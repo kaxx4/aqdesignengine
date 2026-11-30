@@ -112,7 +112,7 @@ def cover(photos):
     return "".join(parts), els
 
 
-def divider(title, number, photos):
+def divider(title, number, photos, lines=()):
     """Chapter divider built on the COVER's composition (user, 2026-11-30: "it still looks weird, make it look like the cover slide"): the same fan of three tilted prints, the crayon bow tied over the middle
     one, the star and sparkles, then the name in white and the edition number in gold stacked below in the cover's big title style. All type sits on clear ground below the prints."""
     els, parts = [], [ground(), ROUGH]
@@ -127,9 +127,14 @@ def divider(title, number, photos):
                  f'<path d="M{bx} {by}C{bx + 60} {by - 40} {bx + 190} {by - 110} {bx + 190} {by - 40}C{bx + 190} {by + 10} {bx + 80} {by - 6} {bx} {by}"/>'
                  f'<path d="M{bx - 10} {by - 8}L{bx - 80} {by + 90}M{bx + 10} {by - 8}L{bx + 80} {by + 90}"/></svg>')
     s1 = fit(title, 200, 900)                                    # the name fills the width like the cover's STARRY / NIGHT
-    tline("title", title, 0, W, 850, s1, 700, s1, els, parts)
-    s2 = 230
-    tline("num", number, 0, W, 850 + s1 + 24, s2, 700, s2 - 40, els, parts, GOLD)
+    ty = 826
+    tline("title", title, 0, W, ty, s1, 700, s1, els, parts)
+    s2 = 200
+    ny = ty + s1 + 14
+    tline("num", number, 0, W, ny, s2, 700, s2 - 40, els, parts, GOLD)
+    # supported facts from the project's own page on ngoaquaterra.com (projects/512 and projects/516), read 2026-11-30; no figure is invented
+    for k, (txt, col) in enumerate(lines):
+        tline(f"fact{k}", txt, 0, W, ny + int(s2 * 0.82) + 34 + k * 46, 34 if k == 0 else 30, 400, 38, els, parts, col, ".06em")
     badge(els, parts)
     parts.append(f'<div data-tag="star" style="position:absolute;left:900px;top:92px;z-index:31">{cp.star(120, 10)}</div>'); els.append(("star", 900, 92, 140, 140))
     sparkles(parts, [(250, 90, 30, 1), (340, 40, 20, .85), (760, 70, 26, .9), (36, 250, 22, .8), (1030, 440, 20, .8), (28, 900, 22, .8), (1030, 880, 26, .9)])
@@ -157,8 +162,8 @@ def sequence():
     camp = [j for j in JOBS if j[1] in ("A medical camp", "The camp team", "Drawing with the kids")]
     closer = [j for j in JOBS if j[1] == "A party, well spent"]
     folderb = [j for j in JOBS if j not in camp and j not in closer]
-    return ([("cover",), ("divider", "Sundarbans", "8.0", [("a", 44, 50, 50), ("a", 6, 50, 40), ("a", 25, 50, 55)])] + [("gift",) + j[1:] for j in camp]
-            + [("divider", "Merry Miracles", "2.0", [("ps21", 2, 50, 40), ("aim", 9, 50, 45), ("ps13", 3, 50, 50)])] + [("gift",) + j[1:] for j in folderb] + [("gift",) + j[1:] for j in closer])
+    return ([("cover",), ("divider", "Sundarbans", "8.0", [("a", 44, 50, 50), ("a", 6, 50, 40), ("a", 25, 50, 55)], [("120+ medical check-ups", "#fff"), ("4 doctors &middot; 15 volunteers", GOLD)])] + [("gift",) + j[1:] for j in camp]
+            + [("divider", "Merry Miracles", "2.0", [("ps21", 2, 50, 40), ("aim", 9, 50, 45), ("ps13", 3, 50, 50)], [("35 kids made Christmas cards", "#fff"), ("day one at Pather Sathi &middot; 4 volunteers", GOLD)])] + [("gift",) + j[1:] for j in folderb] + [("gift",) + j[1:] for j in closer])
 
 
 SEQ = sequence()
@@ -172,7 +177,7 @@ async def main():
             if item[0] == "cover":
                 inner, els = cover(COVER_PHOTOS)
             elif item[0] == "divider":
-                inner, els = divider(item[1], item[2], item[3])
+                inner, els = divider(item[1], item[2], item[3], item[4])
             else:
                 _, l1, l2, photos, layout = item
                 inner, els = gift(n, l1, l2, photos, layout)

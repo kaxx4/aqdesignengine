@@ -299,3 +299,11 @@ pass doesn't waste a cycle re-discovering the same dead ends:
 `VOICE.md` (this is its evidence spine) · `IDEATION.md` §11 (the personality-first technique this
 file's §12 grounds) · `CONTENT_SYSTEM.md` §6 (node map) · `brain/GAPS.md` (the Shikshaq
 visual-system gap this file's §10 surfaces, and other open threads from this ingestion).
+
+## Added 2026-11-30: two December 2025 drives, from the live project pages (ngoaquaterra.com/projects/512 and /516)
+| Fact | Source |
+|---|---|
+| **Sunderbans 8.0**, Sundarbans relief, **13 December 2025**, partner **Pather Sathi**: 15 volunteers, 4 qualified doctors, 120+ medical check-ups, donations "exceeding 25,000" of medicines and stationery (currency not stated on the page, so print "25K+" without a symbol) | `projects/512` |
+| **Merry Miracles Day 1**, workshop, **13 December 2025**, at Pather Sathi: 4 volunteers, 35 kids made Christmas greeting cards; "a two-day celebration" (Day 2 the next day) | `projects/516` |
+| Site-wide counters on `/projects`: 4,000+ saplings, 3,500+ kids reached, 8 Sundarbans trips, 15,000+ bananas distributed, 616+ drives (page header) / 540+ drives written up (footer): the two totals differ on the live site | `/projects` |
+| Neither project page mentions Starry Night or where the money came from, so "Starry Night revenue funded this" is NOT supported by the site; it rests on the requester's statement | checked 2026-11-30 |
