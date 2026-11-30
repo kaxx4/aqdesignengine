@@ -81,7 +81,7 @@ def gift(idx, line1, line2, photos, layout="2x2"):
         tline("l2", line2, BAND_X, BAND_W, 64 + s1 + 12, 36, 400, 38, els, parts, GOLD, ".18em")
     else:
         tline("l1", line1, BAND_X, BAND_W, 92, s1, 700, s1, els, parts)
-    badge(els, parts); idx_tag(idx, els, parts); arrow(els, parts)
+    badge(els, parts); arrow(els, parts)
     parts.append(f'<div data-tag="star" style="position:absolute;left:880px;top:1150px;z-index:31">{cp.star(150, 10)}</div>'); els.append(("star", 880, 1150, 170, 170))
     sparkles(parts, [(240, 216, 22, .9), (1000, 226, 26, 1), (36, 262, 24, .85), (1040, 286, 18, .8)])
     return "".join(parts), els
@@ -104,7 +104,7 @@ def cover(photos):
     tline("t1", "Starry", 0, W, 872, 200, 700, 160, els, parts)
     tline("t2", "Night", 0, W, 1040, 200, 700, 160, els, parts)
     tline("sub", "Where last year&rsquo;s revenue went", 0, W, 1240, 36, 400, 38, els, parts, "#fff", ".04em")
-    badge(els, parts); idx_tag(1, els, parts)
+    badge(els, parts)
     parts.append(f'<div data-tag="star" style="position:absolute;left:900px;top:92px;z-index:31">{cp.star(120, 10)}</div>'); els.append(("star", 900, 92, 140, 140))
     sparkles(parts, [(250, 90, 30, 1), (340, 40, 20, .85), (760, 70, 26, .9), (36, 250, 22, .8), (1030, 440, 20, .8), (28, 900, 22, .8), (1030, 880, 26, .9)])
     return "".join(parts), els
