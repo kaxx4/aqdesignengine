@@ -120,23 +120,31 @@ def stats_slide(title, sub, items, photos=(("a", 12, 50, 45), ("a", 43, 50, 55),
     return "".join(parts), els
 
 
-def cover(photos):
+def cover(photos, kicker="The impact of", lines=("Starry", "Night"), sub="Where last year&rsquo;s revenue went", dy=0):
     """A different composition from the gift-box slides: a fan of three tilted prints, a crayon bow across the middle one, a giant two-line title on clear ground below."""
     els, parts = [], [ground(), ROUGH]
-    fan = [(photos[0], 40, 250, 410, 520, -8, 12), (photos[1], 630, 236, 410, 520, 8, 13), (photos[2], 335, 190, 410, 540, 1.5, 14)]
+    fan = [(photos[0], 40, 250 + dy, 410, 520, -8, 12), (photos[1], 630, 236 + dy, 410, 520, 8, 13), (photos[2], 335, 190 + dy, 410, 540, 1.5, 14)]
     for (key, i, fx, fy), x, y, w, h, rot, z in [(f[0], *f[1:]) for f in fan]:
         parts.append(f'<div data-tag="frame" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#f1ead8;border:2px solid #000;transform:rotate({rot}deg);'
                      f'box-shadow:6px 8px 0 rgba(255,255,255,.12);z-index:{z}"><div data-tag="frame" style="position:absolute;left:12px;top:12px;width:{w - 24}px;height:{h - 62}px;overflow:hidden;background:#000">'
                      f'<img src="{aq.uri(key, i, 1100)}" style="width:100%;height:100%;object-fit:cover;object-position:{fx}% {fy}%"></div></div>')
-    bx, by = 540, 205                                           # the bow ties the fan together, on top of the middle print's top edge
+    bx, by = 540, 205 + dy                                           # the bow ties the fan together, on top of the middle print's top edge
     parts.append(f'<svg data-tag="frame" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;z-index:30;filter:url(#rough)" viewBox="0 0 {W} {H}" fill="none" stroke="{RED}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">'
                  f'<path d="M{bx} {by}C{bx - 60} {by - 40} {bx - 190} {by - 110} {bx - 190} {by - 40}C{bx - 190} {by + 10} {bx - 80} {by - 6} {bx} {by}"/>'
                  f'<path d="M{bx} {by}C{bx + 60} {by - 40} {bx + 190} {by - 110} {bx + 190} {by - 40}C{bx + 190} {by + 10} {bx + 80} {by - 6} {bx} {by}"/>'
                  f'<path d="M{bx - 10} {by - 8}L{bx - 80} {by + 90}M{bx + 10} {by - 8}L{bx + 80} {by + 90}"/></svg>')
-    tline("kicker", "The impact of", 0, W, 820, 40, 400, 42, els, parts, GOLD, ".34em")
-    tline("t1", "Starry", 0, W, 872, 200, 700, 160, els, parts)
-    tline("t2", "Night", 0, W, 1040, 200, 700, 160, els, parts)
-    tline("sub", "Where last year&rsquo;s revenue went", 0, W, 1240, 36, 400, 38, els, parts, "#fff", ".04em")
+    size = 200 if lines == ("Starry", "Night") else fit(max(lines, key=len), 200, 920)    # long titles shrink to the width, the default stays at the cover's 200
+    step = int(size * 0.84)
+    if sub:                                                      # the cover: kicker 820, title 872 / 1040, subtitle 1240
+        ky, t1y = 820, 872
+    else:                                                        # no subtitle (the closer): the title block sits low so its last line ends near 1230
+        t1y = 1230 - int(size * 0.8) - step
+        ky = t1y - 52
+    tline("kicker", kicker, 0, W, ky, 40, 400, 42, els, parts, GOLD, ".34em")
+    tline("t1", lines[0], 0, W, t1y, size, 700, int(size * .8), els, parts)
+    tline("t2", lines[1], 0, W, t1y + step, size, 700, int(size * .8), els, parts)
+    if sub:
+        tline("sub", sub, 0, W, 1240, 36, 400, 38, els, parts, "#fff", ".04em")
     badge(els, parts)
     parts.append(f'<div data-tag="star" style="position:absolute;left:900px;top:92px;z-index:31">{cp.star(120, 10)}</div>'); els.append(("star", 900, 92, 140, 140))
     sparkles(parts, [(250, 90, 30, 1), (340, 40, 20, .85), (760, 70, 26, .9), (36, 250, 22, .8), (1030, 440, 20, .8), (28, 900, 22, .8), (1030, 880, 26, .9)])
@@ -158,10 +166,9 @@ def divider(title, number, photos, lines=()):
                  f'<path d="M{bx} {by}C{bx + 60} {by - 40} {bx + 190} {by - 110} {bx + 190} {by - 40}C{bx + 190} {by + 10} {bx + 80} {by - 6} {bx} {by}"/>'
                  f'<path d="M{bx - 10} {by - 8}L{bx - 80} {by + 90}M{bx + 10} {by - 8}L{bx + 80} {by + 90}"/></svg>')
     s1 = fit(title, 200, 900)                                    # the name fills the width like the cover's STARRY / NIGHT
-    ty = 826
+    ty, s2, gap = (826, 200, 14) if lines else (850, 230, 24)   # no fact lines: the plain cover-style divider as it was before the fact lines were added
     tline("title", title, 0, W, ty, s1, 700, s1, els, parts)
-    s2 = 200
-    ny = ty + s1 + 14
+    ny = ty + s1 + gap
     tline("num", number, 0, W, ny, s2, 700, s2 - 40, els, parts, GOLD)
     # supported facts from the project's own page on ngoaquaterra.com (projects/512 and projects/516), read 2026-11-30; no figure is invented
     for k, (txt, col) in enumerate(lines):
@@ -191,6 +198,7 @@ JOBS = [
 ]
 
 aq.SRC.update({"sc": f"{aq.SP}/impact/sc/src_images", "sc2": f"{aq.SP}/impact/sc2/src_images"})   # screenshots of AQ's own Instagram posts of 19 and 20 Dec 2025, cropped to the photo
+CLOSER_PHOTOS = [("a", 21, 50, 60), ("sn", 1, 50, 45), ("aim", 21, 50, 45)]      # the camp team, the Starry Night party, the Santa masks
 COVER_PHOTOS = [("ps13", 3, 50, 50), ("sn", 8, 50, 50), ("aim", 20, 50, 40)]      # a Merry Miracles Day 1 frame, a Starry Night party frame, a Merry Miracles 3 mask: kept-entry photos only
 
 
@@ -198,9 +206,9 @@ def sequence():
     camp = [j for j in JOBS if j[1] in ("A medical camp", "The camp team", "Drawing with the kids")]
     closer = [j for j in JOBS if j[1] == "A party, well spent"]
     folderb = [j for j in JOBS if j not in camp and j not in closer]
-    return ([("cover",), ("divider", "Sundarbans", "8.0", [("a", 44, 50, 50), ("a", 6, 50, 40), ("a", 25, 50, 55)], [("120+ medical check-ups", "#fff"), ("4 doctors &middot; 15 volunteers", GOLD)]),
+    return ([("cover",), ("divider", "Sundarbans", "8.0", [("a", 44, 50, 50), ("a", 6, 50, 40), ("a", 25, 50, 55)], []),
              ("stats", "Sundarbans 8.0", "by the numbers", [("120+", "medical checkups"), ("4", "qualified doctors"), ("15", "volunteers"), ("25K+", "donated medicines<br>and stationery")])] + [("gift",) + j[1:] for j in camp]
-            + [("divider", "Merry Miracles", "2.0", [("ps14", 2, 50, 45), ("aim", 9, 50, 45), ("ps13", 3, 50, 50)], [("35 kids made Christmas cards", "#fff"), ("day one at Pather Sathi &middot; 4 volunteers", GOLD)])] + [("gift",) + j[1:] for j in folderb] + [("gift",) + j[1:] for j in closer])
+            + [("divider", "Merry Miracles", "2.0", [("ps14", 2, 50, 45), ("aim", 9, 50, 45), ("ps13", 3, 50, 50)], [("35 kids made Christmas cards", "#fff"), ("day one at Pather Sathi &middot; 4 volunteers", GOLD)])] + [("gift",) + j[1:] for j in folderb] + [("closer",)])
 
 
 SEQ = sequence()
@@ -213,6 +221,8 @@ async def main():
         for n, item in enumerate(SEQ, 1):
             if item[0] == "cover":
                 inner, els = cover(COVER_PHOTOS)
+            elif item[0] == "closer":
+                inner, els = cover(CLOSER_PHOTOS, "Starry Night", ("A party,", "well spent"), None, 90)
             elif item[0] == "divider":
                 inner, els = divider(item[1], item[2], item[3], item[4])
             elif item[0] == "stats":
