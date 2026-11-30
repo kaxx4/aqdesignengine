@@ -92,7 +92,7 @@ def gift(idx, line1, line2, photos, layout="2x2", stat=None):
     return "".join(parts), els
 
 
-def stats_slide(title, sub, items, photos=(("a", 12, 50, 45), ("a", 43, 50, 55), ("a", 57, 50, 45))):
+def stats_slide(title, sub, items, photos=(("a", 12, 50, 45), ("a", 43, 50, 55), ("a", 57, 50, 45)), gold_tail=None):
     """A numbers slide in the COVER's family (user, 2026-12-01: "3rd slide looks weird": the first version had no photo, numerals touching the ribbon and labels at uneven heights): the title in the band beside the
     badge, a fan of three tilted prints with the crayon bow, then the four figures in a 2x2 on clear black below, numerals aligned across each row. Figures from the project's page (ngoaquaterra.com/projects/512)."""
     els, parts = [], [ground(), ROUGH]
@@ -107,7 +107,8 @@ def stats_slide(title, sub, items, photos=(("a", 12, 50, 45), ("a", 43, 50, 55),
                  f'<path d="M{bx} {by}C{bx + 60} {by - 40} {bx + 190} {by - 110} {bx + 190} {by - 40}C{bx + 190} {by + 10} {bx + 80} {by - 6} {bx} {by}"/>'
                  f'<path d="M{bx - 10} {by - 8}L{bx - 80} {by + 90}M{bx + 10} {by - 8}L{bx + 80} {by + 90}"/></svg>')
     s1 = fit(title, 96)
-    tline("l1", title, BAND_X, BAND_W, 64, s1, 700, s1, els, parts)
+    html_title = title.replace(gold_tail, f'<span style="color:{GOLD}">{gold_tail}</span>') if gold_tail else title   # the edition number in gold, as on the divider it replaces
+    tline("l1", html_title, BAND_X, BAND_W, 64, s1, 700, s1, els, parts)
     tline("l2", sub, BAND_X, BAND_W, 64 + s1 + 12, 36, 400, 38, els, parts, GOLD, ".18em")
     # the four figures: numeral and label share one row baseline across both columns
     for k, (num, label) in enumerate(items):
@@ -206,8 +207,10 @@ def sequence():
     camp = [j for j in JOBS if j[1] in ("A medical camp", "The camp team", "Drawing with the kids")]
     closer = [j for j in JOBS if j[1] == "A party, well spent"]
     folderb = [j for j in JOBS if j not in camp and j not in closer]
-    return ([("cover",), ("divider", "Sundarbans", "8.0", [("a", 44, 50, 50), ("a", 6, 50, 40), ("a", 25, 50, 55)], []),
-             ("stats", "Sundarbans 8.0", "by the numbers", [("120+", "medical checkups"), ("4", "qualified doctors"), ("15", "volunteers"), ("25K+", "donated medicines<br>and stationery")])] + [("gift",) + j[1:] for j in camp]
+    # slides 2 and 3 merged (user, 2026-12-01: "mix the 2nd and 3rd slide and remove the 3rd slide"): the divider's look (name white, 8.0 gold, its river-sunset fan) on the numbers slide's layout
+    return ([("cover",),
+             ("stats", "Sundarbans 8.0", "by the numbers", [("120+", "medical checkups"), ("4", "qualified doctors"), ("15", "volunteers"), ("25K+", "donated medicines<br>and stationery")],
+              (("a", 44, 50, 50), ("a", 6, 50, 40), ("a", 25, 50, 55)), "8.0")] + [("gift",) + j[1:] for j in camp]
             + [("divider", "Merry Miracles", "2.0", [("ps14", 2, 50, 45), ("aim", 9, 50, 45), ("ps13", 3, 50, 50)], [("35 kids made Christmas cards", "#fff"), ("day one at Pather Sathi &middot; 4 volunteers", GOLD)])] + [("gift",) + j[1:] for j in folderb] + [("closer",)])
 
 
@@ -226,7 +229,7 @@ async def main():
             elif item[0] == "divider":
                 inner, els = divider(item[1], item[2], item[3], item[4])
             elif item[0] == "stats":
-                inner, els = stats_slide(item[1], item[2], item[3])
+                inner, els = stats_slide(item[1], item[2], item[3], item[4], item[5])
             else:
                 l1, l2, photos, layout = item[1:5]
                 inner, els = gift(n, l1, l2, photos, layout, item[5] if len(item) > 5 else None)
