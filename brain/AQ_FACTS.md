@@ -324,3 +324,10 @@ visual-system gap this file's §10 surfaces, and other open threads from this in
 | DShTzQkCaF9 (21 Dec) | 20 Dec: Merry Miracles workshop at Amader Pradakhep, a Wishing Tree activity, children given stockings with gifts |
 | DS4tnhrCaCN (30 Dec) | 21 Dec: another Merry Miracles workshop at Pather Sathi, Christmas stories told and posters made |
 Rule: numbering ("Day 1", "second", "third", "Merry Miracles 3") conflicts across the posts and the site, so do not print an ordinal; use the activity and the date.
+
+## Added 2026-12-01: Science City, from screenshots of AQ's own Instagram posts (user supplied)
+| Post | What it says |
+|---|---|
+| "WINTER CAMP AT SCIENCE CITY 19/12/2025", cover graphic "Merry Miracles **DAY 7** 19.12.2025", 6 slides, posted 19 Dec | in collaboration with @vjmkolkata; hashtag "distribution campaign"; photos show volunteers in pink AQ tees with leaflets and phones among visitors, and an auditorium audience. No figure given |
+| "SCIENCE CITY TOUR / WINTER CAMP", cover graphic "Merry Miracles **DAY 8** 20.12.2025", posted 20 Dec | "we collaborated with @vjmkolkata, @emami_foundation and @ngo.smilemakers to conduct this Winter Camp in Science City, **with 400 children**. They were given the experience of Science City, which was an interactive tour." Ten volunteers are tagged by personal handle (not recorded here). Probably the login-walled post DSfhod2iTn6 |
+**Day numbering now lines up:** the site says Day 1 (13 Dec) and Day 2 (14 Dec), the posts say Day 5 (17 Dec), Day 7 (19 Dec), Day 8 (20 Dec): a day count from 13 Dec. The "second / third Merry Miracles" wording in other captions counts events, not days.

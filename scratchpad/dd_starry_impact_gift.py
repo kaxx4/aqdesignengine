@@ -177,11 +177,14 @@ JOBS = [
     (6, "More Christmas cards", "Pather Sathi &middot; 14 December 2025", [("ps14", 0, 50, 45), ("ps14", 2, 50, 45), ("ps14", 3, 50, 45)], "1+2", "35+ kids &middot; 5 volunteers"),
     (7, "The cookie campaign", "15 December 2025", [("c_avani", 5, 50, 45), ("c_avani", 11, 50, 45), ("c_astit", 0, 50, 45), ("c_astit", 3, 50, 40)], "2x2", "20 cookies at each stop"),
     (8, "Santa mask workshop", "Aim Foundation &middot; 17 December 2025", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], "2x2", "3 kids &middot; 3 volunteers"),
+    (9, "Winter camp", "Science City &middot; 19 December 2025", [("sc", 0, 50, 50), ("sc", 1, 50, 50), ("sc", 2, 50, 50), ("sc", 3, 50, 45)], "2x2", "with @vjmkolkata"),
+    (9, "Science City tour", "20 December 2025", [("sc2", 0, 50, 45), ("sc2", 1, 50, 55), ("sc2", 2, 50, 35), ("sc2", 3, 50, 50)], "2x2", "400 children"),
     (9, "The wishing tree", "Amader Pradakhep &middot; 20 December 2025", [("am", 0, 50, 50), ("am", 4, 50, 60), ("am", 5, 50, 50)], "1+2", "25 kids &middot; 5 volunteers"),
     (10, "Christmas stories", "Pather Sathi &middot; 21 December 2025", [("ps21", 4, 50, 40), ("ps21", 2, 50, 40), ("ps21", 39, 50, 45), ("ps21", 6, 50, 40)], "2x2", "35 kids &middot; 5 volunteers"),
     (11, "A party, well spent", None, [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], "2x2"),
 ]
 
+aq.SRC.update({"sc": f"{aq.SP}/impact/sc/src_images", "sc2": f"{aq.SP}/impact/sc2/src_images"})   # screenshots of AQ's own Instagram posts of 19 and 20 Dec 2025, cropped to the photo
 COVER_PHOTOS = [("ps13", 3, 50, 50), ("sn", 8, 50, 50), ("aim", 20, 50, 40)]      # a Merry Miracles Day 1 frame, a Starry Night party frame, a Merry Miracles 3 mask: kept-entry photos only
 
 
