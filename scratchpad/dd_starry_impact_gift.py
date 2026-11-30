@@ -184,9 +184,10 @@ JOBS = [
     # The user's nine Instagram links (2026-11-30) are AQ's own posts and name the entries. Merry Miracles was a SERIES: 13 Dec cards (Pather Sathi), 14 Dec Sunderbans 8.0 + cards again, 15 Dec cookie distribution,
     # 17 Dec Santa masks, 20 Dec wishing tree (Amader Pradakhep), 21 Dec stories and posters (Pather Sathi). The post and the site disagree on numbering and on the Sundarbans date, so NO Day N label and NO date on the
     # camp slide. Headlines name the activity the caption describes; the gold line gives place and date from the caption (Aim Foundation from the site, /520).
-    (2, "A medical camp", "120+ check-ups", [("a", 6, 50, 40), ("a", 9, 50, 50), ("a", 12, 50, 45), ("a", 57, 50, 45)], "2x2"),
-    (3, "The camp team", "Sundarbans 8.0", [("a", 25, 50, 55), ("a", 43, 50, 55), ("a", 58, 50, 55), ("a", 59, 50, 55)], "2x2"),
-    (4, "Drawing with the kids", "Sundarbans 8.0", [("a", 7, 50, 50), ("a", 16, 50, 55), ("a", 23, 50, 55), ("a", 37, 50, 50)], "2x2"),
+    # Sundarbans 8.0 photos: the 20 frames from AQ's own post of 14 Dec 2025 (screenshots the user supplied 2026-12-01), cropped to the photo
+    (2, "A medical camp", "120+ check-ups", [("sn8", 7, 50, 40), ("sn8", 2, 50, 40), ("sn8", 14, 50, 45), ("sn8", 12, 50, 40)], "2x2"),
+    (3, "The camp team", "Sundarbans 8.0", [("sn8", 3, 50, 40), ("sn8", 9, 50, 40), ("sn8", 10, 50, 40), ("sn8", 19, 50, 70)], "2x2"),
+    (4, "With the kids", "Sundarbans 8.0", [("sn8", 6, 50, 45), ("sn8", 4, 50, 40), ("sn8", 15, 50, 45), ("sn8", 17, 50, 50)], "2x2"),
     (5, "Making Christmas cards", "Pather Sathi &middot; 13 December 2025", [("ps13", 3, 50, 50), ("ps13", 6, 50, 50), ("ps13", 8, 50, 40), ("ps13", 13, 50, 55)], "2x2", "35 kids &middot; 4 volunteers"),
     (6, "More Christmas cards", "Pather Sathi &middot; 14 December 2025", [("ps14", 0, 50, 45), ("ps14", 2, 50, 45), ("ps14", 3, 50, 45)], "1+2", "35+ kids &middot; 5 volunteers"),
     (7, "The cookie campaign", "15 December 2025", [("c_avani", 5, 50, 45), ("c_avani", 11, 50, 45), ("c_astit", 0, 50, 45), ("c_astit", 3, 50, 40)], "2x2", "20 cookies at each stop"),
@@ -198,20 +199,22 @@ JOBS = [
     (11, "A party, well spent", None, [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], "2x2"),
 ]
 
-aq.SRC.update({"sc": f"{aq.SP}/impact/sc/src_images", "sc2": f"{aq.SP}/impact/sc2/src_images"})   # screenshots of AQ's own Instagram posts of 19 and 20 Dec 2025, cropped to the photo
+aq.SRC.update({"sn8": f"{aq.SP}/impact/sn8/src_images", "sc": f"{aq.SP}/impact/sc/src_images", "sc2": f"{aq.SP}/impact/sc2/src_images"})   # screenshots of AQ's own Instagram posts of 19 and 20 Dec 2025, cropped to the photo
 CLOSER_PHOTOS = [("a", 21, 50, 60), ("sn", 1, 50, 45), ("aim", 21, 50, 45)]      # the camp team, the Starry Night party, the Santa masks
 COVER_PHOTOS = [("ps13", 3, 50, 50), ("sn", 8, 50, 50), ("aim", 20, 50, 40)]      # a Merry Miracles Day 1 frame, a Starry Night party frame, a Merry Miracles 3 mask: kept-entry photos only
 
 
 def sequence():
-    camp = [j for j in JOBS if j[1] in ("A medical camp", "The camp team", "Drawing with the kids")]
+    camp = [j for j in JOBS if j[1] in ("A medical camp", "The camp team", "With the kids")]
     closer = [j for j in JOBS if j[1] == "A party, well spent"]
     folderb = [j for j in JOBS if j not in camp and j not in closer]
     # slides 2 and 3 merged (user, 2026-12-01: "mix the 2nd and 3rd slide and remove the 3rd slide"): the divider's look (name white, 8.0 gold, its river-sunset fan) on the numbers slide's layout
     return ([("cover",),
              ("stats", "Sundarbans 8.0", "by the numbers", [("120+", "medical checkups"), ("4", "qualified doctors"), ("15", "volunteers"), ("25K+", "donated medicines<br>and stationery")],
-              (("a", 44, 50, 50), ("a", 6, 50, 40), ("a", 25, 50, 55)), "8.0")] + [("gift",) + j[1:] for j in camp]
-            + [("divider", "Merry Miracles", "2.0", [("ps14", 2, 50, 45), ("aim", 9, 50, 45), ("ps13", 3, 50, 50)], [("35 kids made Christmas cards", "#fff"), ("day one at Pather Sathi &middot; 4 volunteers", GOLD)])] + [("gift",) + j[1:] for j in folderb] + [("closer",)])
+              (("sn8", 18, 50, 50), ("sn8", 1, 50, 40), ("sn8", 8, 50, 50)), "8.0")] + [("gift",) + j[1:] for j in camp]
+            # the Merry Miracles chapter slide uses slide 2's layout (user, 2026-12-01: "use the layout of the 2nd slide"). Four counts, each from ONE event's own page or post and labelled with it; none is a total
+            + [("stats", "Merry Miracles 2.0", "by the numbers", [("400", "children, Science City"), ("35", "kids made cards"), ("25", "kids, wishing tree"), ("20", "cookies at each stop")],
+                 (("ps14", 2, 50, 45), ("aim", 9, 50, 45), ("ps13", 3, 50, 50)), "2.0")] + [("gift",) + j[1:] for j in folderb] + [("closer",)])
 
 
 SEQ = sequence()
