@@ -118,13 +118,13 @@ def divider(title, number, photos):
     els, parts = [], [ground(), ROUGH]
     s1 = fit(title, 110)
     tline("title", title, BAND_X, BAND_W, 80, s1, 700, s1, els, parts)
-    tline("num", number, 0, W, 190, 400, 700, 300, els, parts, GOLD)
-    fan = [(photos[0], 36, 740, 400, 500, -8, 12), (photos[1], 644, 730, 400, 500, 8, 13), (photos[2], 340, 680, 400, 520, 1.5, 14)]
+    tline("num", number, 0, W, 215, 280, 700, 210, els, parts, GOLD)
+    fan = [(photos[0], 44, 655, 400, 520, -8, 12), (photos[1], 616, 645, 400, 520, 8, 13), (photos[2], 340, 595, 400, 540, 1.5, 14)]
     for (key, i, fx, fy), x, y, w, h, rot, z in [(f[0], *f[1:]) for f in fan]:
         parts.append(f'<div data-tag="frame" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#f1ead8;border:2px solid #000;transform:rotate({rot}deg);'
                      f'box-shadow:6px 8px 0 rgba(255,255,255,.12);z-index:{z}"><div data-tag="frame" style="position:absolute;left:12px;top:12px;width:{w - 24}px;height:{h - 62}px;overflow:hidden;background:#000">'
                      f'<img src="{aq.uri(key, i, 1100)}" style="width:100%;height:100%;object-fit:cover;object-position:{fx}% {fy}%"></div></div>')
-    bx, by = 540, 700
+    bx, by = 540, 620
     parts.append(f'<svg data-tag="frame" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;z-index:30;filter:url(#rough)" viewBox="0 0 {W} {H}" fill="none" stroke="{RED}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">'
                  f'<path d="M{bx} {by}C{bx - 60} {by - 40} {bx - 190} {by - 110} {bx - 190} {by - 40}C{bx - 190} {by + 10} {bx - 80} {by - 6} {bx} {by}"/>'
                  f'<path d="M{bx} {by}C{bx + 60} {by - 40} {bx + 190} {by - 110} {bx + 190} {by - 40}C{bx + 190} {by + 10} {bx + 80} {by - 6} {bx} {by}"/>'
