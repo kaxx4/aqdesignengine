@@ -307,3 +307,6 @@ visual-system gap this file's §10 surfaces, and other open threads from this in
 | **Merry Miracles Day 1**, workshop, **13 December 2025**, at Pather Sathi: 4 volunteers, 35 kids made Christmas greeting cards; "a two-day celebration" (Day 2 the next day) | `projects/516` |
 | Site-wide counters on `/projects`: 4,000+ saplings, 3,500+ kids reached, 8 Sundarbans trips, 15,000+ bananas distributed, 616+ drives (page header) / 540+ drives written up (footer): the two totals differ on the live site | `/projects` |
 | Neither project page mentions Starry Night or where the money came from, so "Starry Night revenue funded this" is NOT supported by the site; it rests on the requester's statement | checked 2026-11-30 |
+| Merry Miracles Day 2, workshop, **14 December 2025**, Pather Sathi: 5 volunteers, 35 kids, Christmas carols | `projects/517` |
+| Santa Mask Making - **Merry Miracles 3**, workshop, **17 December 2025**, AIM Foundation: 3 volunteers, 3 kids made Santa masks | `projects/520` |
+| Separate entries, NOT Merry Miracles by name: Cookie Pass On Drive (15 Dec Avani Oxford and Astitva Apartment, 18 Dec Silver Spring Apartment, 20+ cookies each), Stocking Decoration (20 Dec, Amader Pradakhep, 25 kids), Art & Craft (21 Dec, Pather Sathi, 35 kids) | `projects/513, 518, 519, 521, 522` |

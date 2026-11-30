@@ -78,7 +78,8 @@ def gift(idx, line1, line2, photos, layout="2x2"):
     s1 = fit(line1, 96)
     if line2:
         tline("l1", line1, BAND_X, BAND_W, 64, s1, 700, s1, els, parts)
-        tline("l2", line2, BAND_X, BAND_W, 64 + s1 + 12, 36, 400, 38, els, parts, GOLD, ".18em")
+        s2 = min(36, int(BAND_W * 0.95 / (len(line2.replace("&middot;", ".")) * 0.66)))
+        tline("l2", line2, BAND_X, BAND_W, 64 + s1 + 12, s2, 400, s2 + 2, els, parts, GOLD, ".1em")
     else:
         tline("l1", line1, BAND_X, BAND_W, 92, s1, 700, s1, els, parts)
     badge(els, parts)
@@ -142,20 +143,18 @@ def divider(title, number, photos, lines=()):
 
 
 JOBS = [
-    # order (user, 2026-11-30: "medical camp should go first"): the cover, the three medical-camp slides (Drive folder A), then one slide per subfolder of the "Merry Miracles 2025" folder
-    # (Drive folder B) in date order, then the closer
-    (2, "A medical camp", None, [("a", 6, 50, 40), ("a", 9, 50, 50), ("a", 12, 50, 45), ("a", 57, 50, 45)], "2x2"),
-    (3, "The camp team", None, [("a", 25, 50, 55), ("a", 43, 50, 55), ("a", 58, 50, 55), ("a", 59, 50, 55)], "2x2"),
-    (4, "Drawing with the kids", None, [("a", 7, 50, 50), ("a", 16, 50, 55), ("a", 23, 50, 55), ("a", 37, 50, 50)], "2x2"),
-    (5, "Pather Sathi", "13 December 2025", [("ps13", 3, 50, 50), ("ps13", 6, 50, 50), ("ps13", 8, 50, 40), ("ps13", 13, 50, 55)], "2x2"),
-    (6, "Pather Sathi", "14 December 2025", [("ps14", 0, 50, 45), ("ps14", 2, 50, 45), ("ps14", 3, 50, 45)], "1+2"),
-    (7, "The Cookie Campaign", "December 2025", [("c_silver", 3, 50, 45), ("c_avani", 5, 50, 45), ("c_astit", 0, 50, 45), ("c_astit", 3, 50, 40)], "2x2"),
-    (8, "Aim Foundation", "17 December 2025", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], "2x2"),
-    (9, "Amader Pradakhep", "20 December 2025", [("am", 0, 50, 50), ("am", 4, 50, 60), ("am", 5, 50, 50)], "1+2"),
-    (10, "Pather Sathi", "21 December 2025", [("ps21", 4, 50, 40), ("ps21", 2, 50, 40), ("ps21", 39, 50, 45), ("ps21", 6, 50, 40)], "2x2"),
-    (11, "A party, well spent", None, [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], "2x2"),
+    # ONLY the entries the user named (2026-11-30: "merry miracles and sundarbans entries only"), titled and dated as ngoaquaterra.com/projects titles them: Sunderbans 8.0 (13 Dec 2025, /512),
+    # Merry Miracles Day 1 (13 Dec, /516), Merry Miracles Day 2 (14 Dec, /517), Santa Mask Making - Merry Miracles 3 (17 Dec, AIM Foundation, /520). Cookie Pass On, Stocking Decoration (Amader Pradakhep),
+    # Art & Craft (21 Dec) are separate entries and are out.
+    (2, "A medical camp", "120+ check-ups &middot; 13 Dec 2025", [("a", 6, 50, 40), ("a", 9, 50, 50), ("a", 12, 50, 45), ("a", 57, 50, 45)], "2x2"),
+    (3, "The camp team", "Sundarbans 8.0", [("a", 25, 50, 55), ("a", 43, 50, 55), ("a", 58, 50, 55), ("a", 59, 50, 55)], "2x2"),
+    (4, "Drawing with the kids", "Sundarbans 8.0", [("a", 7, 50, 50), ("a", 16, 50, 55), ("a", 23, 50, 55), ("a", 37, 50, 50)], "2x2"),
+    (5, "Merry Miracles Day 1", "Pather Sathi &middot; 13 December 2025", [("ps13", 3, 50, 50), ("ps13", 6, 50, 50), ("ps13", 8, 50, 40), ("ps13", 13, 50, 55)], "2x2"),
+    (6, "Merry Miracles Day 2", "Pather Sathi &middot; 14 December 2025", [("ps14", 0, 50, 45), ("ps14", 2, 50, 45), ("ps14", 3, 50, 45)], "1+2"),
+    (7, "Merry Miracles 3", "Aim Foundation &middot; 17 December 2025", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], "2x2"),
+    (8, "A party, well spent", None, [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], "2x2"),
 ]
-COVER_PHOTOS = [("ps21", 4, 50, 40), ("aim", 20, 50, 40), ("sn", 8, 50, 50)]
+COVER_PHOTOS = [("ps13", 3, 50, 50), ("sn", 8, 50, 50), ("aim", 20, 50, 40)]      # a Merry Miracles Day 1 frame, a Starry Night party frame, a Merry Miracles 3 mask: kept-entry photos only
 
 
 def sequence():
@@ -163,7 +162,7 @@ def sequence():
     closer = [j for j in JOBS if j[1] == "A party, well spent"]
     folderb = [j for j in JOBS if j not in camp and j not in closer]
     return ([("cover",), ("divider", "Sundarbans", "8.0", [("a", 44, 50, 50), ("a", 6, 50, 40), ("a", 25, 50, 55)], [("120+ medical check-ups", "#fff"), ("4 doctors &middot; 15 volunteers", GOLD)])] + [("gift",) + j[1:] for j in camp]
-            + [("divider", "Merry Miracles", "2.0", [("ps21", 2, 50, 40), ("aim", 9, 50, 45), ("ps13", 3, 50, 50)], [("35 kids made Christmas cards", "#fff"), ("day one at Pather Sathi &middot; 4 volunteers", GOLD)])] + [("gift",) + j[1:] for j in folderb] + [("gift",) + j[1:] for j in closer])
+            + [("divider", "Merry Miracles", "2.0", [("ps14", 2, 50, 45), ("aim", 9, 50, 45), ("ps13", 3, 50, 50)], [("35 kids made Christmas cards", "#fff"), ("day one at Pather Sathi &middot; 4 volunteers", GOLD)])] + [("gift",) + j[1:] for j in folderb] + [("gift",) + j[1:] for j in closer])
 
 
 SEQ = sequence()
