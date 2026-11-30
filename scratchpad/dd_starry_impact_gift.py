@@ -59,7 +59,7 @@ def sparkles(parts, pts):
         parts.append(st.sparkle(x, y, sz, o))
 
 
-def gift(idx, line1, line2, photos, layout="2x2"):
+def gift(idx, line1, line2, photos, layout="2x2", stat=None):
     els, parts = [], [ground(), ROUGH]
     if layout == "2x2":
         cells = [(X0, Y0, XM - X0, YM - Y0), (XM, Y0, X1 - XM, YM - Y0), (X0, YM, XM - X0, Y1 - YM), (XM, YM, X1 - XM, Y1 - YM)]
@@ -82,9 +82,33 @@ def gift(idx, line1, line2, photos, layout="2x2"):
         tline("l2", line2, BAND_X, BAND_W, 64 + s1 + 12, s2, 400, s2 + 2, els, parts, GOLD, ".1em")
     else:
         tline("l1", line1, BAND_X, BAND_W, 92, s1, 700, s1, els, parts)
+    if stat:                                                     # a one-line figure strip under the box, left of the swipe arrow, from the site's project pages
+        parts.append(f'<div data-tag="stat" style="position:absolute;left:64px;top:1262px;width:480px;text-align:left;font-family:var(--d);font-weight:700;font-size:30px;line-height:1;text-transform:uppercase;white-space:nowrap;letter-spacing:.04em;color:#fff;-webkit-text-stroke:4px #000;paint-order:stroke fill;z-index:40">{stat}</div>'); els.append(("stat", 64, 1262, 480, 32))
     badge(els, parts)
     if idx != LAST:                                                  # the last slide has nothing to swipe to (user, 2026-11-30: "remove the arrow from the last slide")
         arrow(els, parts)
+    parts.append(f'<div data-tag="star" style="position:absolute;left:880px;top:1150px;z-index:31">{cp.star(150, 10)}</div>'); els.append(("star", 880, 1150, 170, 170))
+    sparkles(parts, [(240, 216, 22, .9), (1000, 226, 26, 1), (36, 262, 24, .85), (1040, 286, 18, .8)])
+    return "".join(parts), els
+
+
+def stats_slide(title, sub, items):
+    """A numbers slide in the gift-box layout: four stat cells (gold numeral, white label) divided by the same crayon ribbon. Figures come from the project's own page (ngoaquaterra.com/projects/512)."""
+    els, parts = [], [ground(), ROUGH]
+    cells = [(X0, Y0, XM - X0, YM - Y0), (XM, Y0, X1 - XM, YM - Y0), (X0, YM, XM - X0, Y1 - YM), (XM, YM, X1 - XM, Y1 - YM)]
+    for (num, label), (x, y, w, h) in zip(items, cells):
+        parts.append(f'<div data-tag="frame" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#0b0b0b;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">'
+                     f'<div style="font-family:var(--d);font-weight:700;font-size:150px;line-height:1;color:{GOLD};-webkit-text-stroke:4px #000;paint-order:stroke fill">{num}</div>'
+                     f'<div style="margin-top:18px;font-family:var(--d);font-weight:400;font-size:34px;line-height:1.15;text-transform:uppercase;letter-spacing:.06em;color:#fff;padding:0 46px">{label}</div></div>')
+    parts.append(f'<svg data-tag="frame" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;z-index:20;filter:url(#rough)" viewBox="0 0 {W} {H}" fill="none" stroke="{RED}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">'
+                 f'<rect x="{X0}" y="{Y0}" width="{X1 - X0}" height="{Y1 - Y0}"/><path d="M{XM} {Y0}V{Y1}M{X0} {YM}H{X1}"/>'
+                 f'<path d="M{XM} {Y0}C{XM - 60} {Y0 - 40} {XM - 190} {Y0 - 110} {XM - 190} {Y0 - 40}C{XM - 190} {Y0 + 10} {XM - 80} {Y0 - 6} {XM} {Y0}"/>'
+                 f'<path d="M{XM} {Y0}C{XM + 60} {Y0 - 40} {XM + 190} {Y0 - 110} {XM + 190} {Y0 - 40}C{XM + 190} {Y0 + 10} {XM + 80} {Y0 - 6} {XM} {Y0}"/>'
+                 f'<path d="M{XM - 10} {Y0 - 8}L{XM - 70} {Y0 + 60}M{XM + 10} {Y0 - 8}L{XM + 70} {Y0 + 60}"/></svg>')
+    s1 = fit(title, 96)
+    tline("l1", title, BAND_X, BAND_W, 64, s1, 700, s1, els, parts)
+    tline("l2", sub, BAND_X, BAND_W, 64 + s1 + 12, 36, 400, 38, els, parts, GOLD, ".18em")
+    badge(els, parts); arrow(els, parts)
     parts.append(f'<div data-tag="star" style="position:absolute;left:880px;top:1150px;z-index:31">{cp.star(150, 10)}</div>'); els.append(("star", 880, 1150, 170, 170))
     sparkles(parts, [(240, 216, 22, .9), (1000, 226, 26, 1), (36, 262, 24, .85), (1040, 286, 18, .8)])
     return "".join(parts), els
@@ -149,12 +173,12 @@ JOBS = [
     (2, "A medical camp", "120+ check-ups", [("a", 6, 50, 40), ("a", 9, 50, 50), ("a", 12, 50, 45), ("a", 57, 50, 45)], "2x2"),
     (3, "The camp team", "Sundarbans 8.0", [("a", 25, 50, 55), ("a", 43, 50, 55), ("a", 58, 50, 55), ("a", 59, 50, 55)], "2x2"),
     (4, "Drawing with the kids", "Sundarbans 8.0", [("a", 7, 50, 50), ("a", 16, 50, 55), ("a", 23, 50, 55), ("a", 37, 50, 50)], "2x2"),
-    (5, "Making Christmas cards", "Pather Sathi &middot; 13 December 2025", [("ps13", 3, 50, 50), ("ps13", 6, 50, 50), ("ps13", 8, 50, 40), ("ps13", 13, 50, 55)], "2x2"),
-    (6, "More Christmas cards", "Pather Sathi &middot; 14 December 2025", [("ps14", 0, 50, 45), ("ps14", 2, 50, 45), ("ps14", 3, 50, 45)], "1+2"),
-    (7, "The cookie campaign", "15 December 2025", [("c_avani", 5, 50, 45), ("c_avani", 11, 50, 45), ("c_astit", 0, 50, 45), ("c_astit", 3, 50, 40)], "2x2"),
-    (8, "Santa mask workshop", "Aim Foundation &middot; 17 December 2025", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], "2x2"),
-    (9, "The wishing tree", "Amader Pradakhep &middot; 20 December 2025", [("am", 0, 50, 50), ("am", 4, 50, 60), ("am", 5, 50, 50)], "1+2"),
-    (10, "Christmas stories", "Pather Sathi &middot; 21 December 2025", [("ps21", 4, 50, 40), ("ps21", 2, 50, 40), ("ps21", 39, 50, 45), ("ps21", 6, 50, 40)], "2x2"),
+    (5, "Making Christmas cards", "Pather Sathi &middot; 13 December 2025", [("ps13", 3, 50, 50), ("ps13", 6, 50, 50), ("ps13", 8, 50, 40), ("ps13", 13, 50, 55)], "2x2", "35 kids &middot; 4 volunteers"),
+    (6, "More Christmas cards", "Pather Sathi &middot; 14 December 2025", [("ps14", 0, 50, 45), ("ps14", 2, 50, 45), ("ps14", 3, 50, 45)], "1+2", "35+ kids &middot; 5 volunteers"),
+    (7, "The cookie campaign", "15 December 2025", [("c_avani", 5, 50, 45), ("c_avani", 11, 50, 45), ("c_astit", 0, 50, 45), ("c_astit", 3, 50, 40)], "2x2", "20 cookies at each stop"),
+    (8, "Santa mask workshop", "Aim Foundation &middot; 17 December 2025", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], "2x2", "3 kids &middot; 3 volunteers"),
+    (9, "The wishing tree", "Amader Pradakhep &middot; 20 December 2025", [("am", 0, 50, 50), ("am", 4, 50, 60), ("am", 5, 50, 50)], "1+2", "25 kids &middot; 5 volunteers"),
+    (10, "Christmas stories", "Pather Sathi &middot; 21 December 2025", [("ps21", 4, 50, 40), ("ps21", 2, 50, 40), ("ps21", 39, 50, 45), ("ps21", 6, 50, 40)], "2x2", "35 kids &middot; 5 volunteers"),
     (11, "A party, well spent", None, [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], "2x2"),
 ]
 
@@ -165,7 +189,8 @@ def sequence():
     camp = [j for j in JOBS if j[1] in ("A medical camp", "The camp team", "Drawing with the kids")]
     closer = [j for j in JOBS if j[1] == "A party, well spent"]
     folderb = [j for j in JOBS if j not in camp and j not in closer]
-    return ([("cover",), ("divider", "Sundarbans", "8.0", [("a", 44, 50, 50), ("a", 6, 50, 40), ("a", 25, 50, 55)], [("120+ medical check-ups", "#fff"), ("4 doctors &middot; 15 volunteers", GOLD)])] + [("gift",) + j[1:] for j in camp]
+    return ([("cover",), ("divider", "Sundarbans", "8.0", [("a", 44, 50, 50), ("a", 6, 50, 40), ("a", 25, 50, 55)], [("120+ medical check-ups", "#fff"), ("4 doctors &middot; 15 volunteers", GOLD)]),
+             ("stats", "Sundarbans 8.0", "by the numbers", [("120+", "medical checkups"), ("4", "qualified doctors"), ("15", "volunteers"), ("25K+", "in donated medicines and stationery")])] + [("gift",) + j[1:] for j in camp]
             + [("divider", "Merry Miracles", "2.0", [("ps14", 2, 50, 45), ("aim", 9, 50, 45), ("ps13", 3, 50, 50)], [("35 kids made Christmas cards", "#fff"), ("day one at Pather Sathi &middot; 4 volunteers", GOLD)])] + [("gift",) + j[1:] for j in folderb] + [("gift",) + j[1:] for j in closer])
 
 
@@ -181,9 +206,11 @@ async def main():
                 inner, els = cover(COVER_PHOTOS)
             elif item[0] == "divider":
                 inner, els = divider(item[1], item[2], item[3], item[4])
+            elif item[0] == "stats":
+                inner, els = stats_slide(item[1], item[2], item[3])
             else:
-                _, l1, l2, photos, layout = item
-                inner, els = gift(n, l1, l2, photos, layout)
+                l1, l2, photos, layout = item[1:5]
+                inner, els = gift(n, l1, l2, photos, layout, item[5] if len(item) > 5 else None)
             await B.render(B.page(W, H, "#000", inner, grain=False), os.path.join(OUT, f"slide_{n:02d}.png"), W, H, elements=els, bleed_tags=("plate",), crop_tags=("plate", "frame"), page_bg="#000")
     print("done ->", OUT, len(SEQ), "slides")
 if __name__ == "__main__":
