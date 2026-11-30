@@ -92,25 +92,31 @@ def gift(idx, line1, line2, photos, layout="2x2", stat=None):
     return "".join(parts), els
 
 
-def stats_slide(title, sub, items):
-    """A numbers slide in the gift-box layout: four stat cells (gold numeral, white label) divided by the same crayon ribbon. Figures come from the project's own page (ngoaquaterra.com/projects/512)."""
+def stats_slide(title, sub, items, photos=(("a", 12, 50, 45), ("a", 43, 50, 55), ("a", 57, 50, 45))):
+    """A numbers slide in the COVER's family (user, 2026-12-01: "3rd slide looks weird": the first version had no photo, numerals touching the ribbon and labels at uneven heights): the title in the band beside the
+    badge, a fan of three tilted prints with the crayon bow, then the four figures in a 2x2 on clear black below, numerals aligned across each row. Figures from the project's page (ngoaquaterra.com/projects/512)."""
     els, parts = [], [ground(), ROUGH]
-    cells = [(X0, Y0, XM - X0, YM - Y0), (XM, Y0, X1 - XM, YM - Y0), (X0, YM, XM - X0, Y1 - YM), (XM, YM, X1 - XM, Y1 - YM)]
-    for (num, label), (x, y, w, h) in zip(items, cells):
-        parts.append(f'<div data-tag="frame" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#0b0b0b;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">'
-                     f'<div style="font-family:var(--d);font-weight:700;font-size:150px;line-height:1;color:{GOLD};-webkit-text-stroke:4px #000;paint-order:stroke fill">{num}</div>'
-                     f'<div style="margin-top:18px;font-family:var(--d);font-weight:400;font-size:34px;line-height:1.15;text-transform:uppercase;letter-spacing:.06em;color:#fff;padding:0 46px">{label}</div></div>')
-    parts.append(f'<svg data-tag="frame" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;z-index:20;filter:url(#rough)" viewBox="0 0 {W} {H}" fill="none" stroke="{RED}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">'
-                 f'<rect x="{X0}" y="{Y0}" width="{X1 - X0}" height="{Y1 - Y0}"/><path d="M{XM} {Y0}V{Y1}M{X0} {YM}H{X1}"/>'
-                 f'<path d="M{XM} {Y0}C{XM - 60} {Y0 - 40} {XM - 190} {Y0 - 110} {XM - 190} {Y0 - 40}C{XM - 190} {Y0 + 10} {XM - 80} {Y0 - 6} {XM} {Y0}"/>'
-                 f'<path d="M{XM} {Y0}C{XM + 60} {Y0 - 40} {XM + 190} {Y0 - 110} {XM + 190} {Y0 - 40}C{XM + 190} {Y0 + 10} {XM + 80} {Y0 - 6} {XM} {Y0}"/>'
-                 f'<path d="M{XM - 10} {Y0 - 8}L{XM - 70} {Y0 + 60}M{XM + 10} {Y0 - 8}L{XM + 70} {Y0 + 60}"/></svg>')
+    fan = [(photos[0], 40, 340, 360, 440, -8, 12), (photos[1], 680, 330, 360, 440, 8, 13), (photos[2], 360, 305, 360, 460, 1.5, 14)]
+    for (key, i, fx, fy), x, y, w, h, rot, z in [(f[0], *f[1:]) for f in fan]:
+        parts.append(f'<div data-tag="frame" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#f1ead8;border:2px solid #000;transform:rotate({rot}deg);'
+                     f'box-shadow:6px 8px 0 rgba(255,255,255,.12);z-index:{z}"><div data-tag="frame" style="position:absolute;left:12px;top:12px;width:{w - 24}px;height:{h - 62}px;overflow:hidden;background:#000">'
+                     f'<img src="{aq.uri(key, i, 1100)}" style="width:100%;height:100%;object-fit:cover;object-position:{fx}% {fy}%"></div></div>')
+    bx, by = 540, 322
+    parts.append(f'<svg data-tag="frame" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;z-index:30;filter:url(#rough)" viewBox="0 0 {W} {H}" fill="none" stroke="{RED}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">'
+                 f'<path d="M{bx} {by}C{bx - 60} {by - 40} {bx - 190} {by - 110} {bx - 190} {by - 40}C{bx - 190} {by + 10} {bx - 80} {by - 6} {bx} {by}"/>'
+                 f'<path d="M{bx} {by}C{bx + 60} {by - 40} {bx + 190} {by - 110} {bx + 190} {by - 40}C{bx + 190} {by + 10} {bx + 80} {by - 6} {bx} {by}"/>'
+                 f'<path d="M{bx - 10} {by - 8}L{bx - 80} {by + 90}M{bx + 10} {by - 8}L{bx + 80} {by + 90}"/></svg>')
     s1 = fit(title, 96)
     tline("l1", title, BAND_X, BAND_W, 64, s1, 700, s1, els, parts)
     tline("l2", sub, BAND_X, BAND_W, 64 + s1 + 12, 36, 400, 38, els, parts, GOLD, ".18em")
+    # the four figures: numeral and label share one row baseline across both columns
+    for k, (num, label) in enumerate(items):
+        col, row = k % 2, k // 2
+        left, y = 40 + col * 500, 880 + row * 190
+        tline(f"n{k}", num, left, 500, y, 110, 700, 96, els, parts, GOLD)
+        tline(f"c{k}", label, left, 500, y + 112, 28, 400, 62 if "<br>" in label else 30, els, parts, "#fff", ".06em")
     badge(els, parts); arrow(els, parts)
-    parts.append(f'<div data-tag="star" style="position:absolute;left:880px;top:1150px;z-index:31">{cp.star(150, 10)}</div>'); els.append(("star", 880, 1150, 170, 170))
-    sparkles(parts, [(240, 216, 22, .9), (1000, 226, 26, 1), (36, 262, 24, .85), (1040, 286, 18, .8)])
+    sparkles(parts, [(250, 226, 24, .9), (1010, 240, 28, 1), (30, 300, 20, .85), (60, 830, 20, .8), (1030, 850, 22, .85), (990, 1250, 24, .9)])
     return "".join(parts), els
 
 
@@ -193,7 +199,7 @@ def sequence():
     closer = [j for j in JOBS if j[1] == "A party, well spent"]
     folderb = [j for j in JOBS if j not in camp and j not in closer]
     return ([("cover",), ("divider", "Sundarbans", "8.0", [("a", 44, 50, 50), ("a", 6, 50, 40), ("a", 25, 50, 55)], [("120+ medical check-ups", "#fff"), ("4 doctors &middot; 15 volunteers", GOLD)]),
-             ("stats", "Sundarbans 8.0", "by the numbers", [("120+", "medical checkups"), ("4", "qualified doctors"), ("15", "volunteers"), ("25K+", "in donated medicines and stationery")])] + [("gift",) + j[1:] for j in camp]
+             ("stats", "Sundarbans 8.0", "by the numbers", [("120+", "medical checkups"), ("4", "qualified doctors"), ("15", "volunteers"), ("25K+", "donated medicines<br>and stationery")])] + [("gift",) + j[1:] for j in camp]
             + [("divider", "Merry Miracles", "2.0", [("ps14", 2, 50, 45), ("aim", 9, 50, 45), ("ps13", 3, 50, 50)], [("35 kids made Christmas cards", "#fff"), ("day one at Pather Sathi &middot; 4 volunteers", GOLD)])] + [("gift",) + j[1:] for j in folderb] + [("gift",) + j[1:] for j in closer])
 
 
