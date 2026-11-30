@@ -35,6 +35,13 @@ addition. Do this automatically; do not wait to be asked each time.
 > produce one. The session that dispatched you owns it. (A Sonnet agent hit this exact conflict and
 > correctly flagged it instead of guessing; that is the right move, and now it has an answer.)
 
+**STANDING RULE: "STARRY NIGHT DESIGN LANGUAGE" (user directive, 2026-11-30).** Whenever an ask says
+"Starry Night(s) design language" (or asks for any Starry Night 3.0 creative), design it in the owner-approved
+Starry Night language, not AQ house style and not Disco Diwali: read `brain/STARRY_NIGHT.md` section 0, build with
+`engine/sn_poster.py` (`python engine/sn_poster.py <kind>`), and use the owner's kit in
+`engine/assets/starry_night/kit/` as it is (never rebuild the title or re-draw a kit element). A new kind reuses
+`title()`, `line()`, `lights_top()`, `gift_pile()`, `footer_strip()` and keeps the difference-blend noise layer on top.
+
 **STANDING RULE: SHIKSHAQ IS NOT AQ (user directive, 2026-11-27).** Whenever an ask names Shikshaq or
 Shikshak (the Kolkata tuition-teacher directory and past-paper library, shikshaq.in), design it in the
 Shikshaq language, with NONE of AQ's palette, fonts, doodles, logo treatment or craft layer. Do this before
