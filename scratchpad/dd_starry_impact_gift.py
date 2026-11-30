@@ -1,0 +1,142 @@
+"""STARRY NIGHT IMPACT CAROUSEL v6, gift-box inspo, Disco Diwali branding with NO blue ground (black, gold dust, grain; no string lights on these slides).
+User (2026-11-30): "place it [the ALL FOR CHARITY badge] on the top left corner, remove the tag from the bottom and adjust the placement of every element, make the cover slide look different from the other slides".
+Content slides: badge top-left, the headline (name in white, date in gold) in the band to its right, the bow and the ribbon box below, which is taller now that the bottom handle is gone. 2x2 photo cells inside a rough red
+crayon ribbon (feTurbulence displacement) with a crossing ribbon and looped bow; 3-photo slides use a wide top cell and two below. COVER is its own composition: a fan of three tilted print frames with a crayon bow
+across the middle one, then a giant two-line STARRY / NIGHT title on clear ground, the subtitle in gold, the star sticker bottom-right.
+No text ever touches a photo. The badge asset is semi-transparent so it sits on an opaque black tile; it carries the word LIVE and a blue wordmark, supplied as is. Facts: names and dates from the Drive folder names; no
+amount, no head-count. Consent caveat: nearly every frame shows children or private residents. Run: PYTHONIOENCODING=utf-8 python scratchpad/dd_starry_impact_gift.py"""
+import asyncio, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dd_starry_impact_carousel as pc
+st, dd, B, cp, aq = pc.st, pc.dd, pc.B, pc.cp, pc.aq
+W, H, GOLD, N = pc.W, pc.H, pc.GOLD, pc.N
+OUT = os.path.join(st.ROOT, "out", "discodiwali", "starry_impact_gift")
+RED = "#d1352b"
+X0, X1, Y0, Y1 = 96, 984, 330, 1236
+XM, YM = (X0 + X1) // 2, (Y0 + Y1) // 2
+BW = 170; BH = round(BW * 1005 / 1061)                       # badge top-left
+BAND_X, BAND_W = 230, 800                                    # headline band to the right of the badge
+
+
+def fit(txt, cap=100, width=780, k=0.68):
+    return min(cap, int(width / (len(txt) * k)))
+
+
+def ground():
+    g = pc.ground()
+    return g.replace(f'<img data-tag="lights" src="{dd.uri("string_lights.png")}" style="position:absolute;left:160px;top:-53px;width:1045px;z-index:5">', "")
+
+
+ROUGH = ('<svg width="0" height="0" style="position:absolute"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7"/>'
+         '<feDisplacementMap in="SourceGraphic" scale="11"/></filter></svg>')
+
+
+def tline(tag, txt, left, width, top, size, weight, h, els, parts, color="#fff", ls="0", z=40):
+    parts.append(f'<div data-tag="{tag}" style="position:absolute;left:{left}px;width:{width}px;top:{top}px;text-align:center;font-family:var(--d);font-weight:{weight};font-size:{size}px;line-height:1;'
+                 f'text-transform:uppercase;white-space:nowrap;letter-spacing:{ls};color:{color};-webkit-text-stroke:4px #000;paint-order:stroke fill;z-index:{z}">{txt}</div>')
+    els.append((tag, left + 20, top, width - 40, h))
+
+
+def badge(els, parts):
+    parts.append(f'<div data-tag="badge" style="position:absolute;left:30px;top:30px;width:{BW}px;height:{BH}px;background:#000;border-radius:20px;transform:rotate(-4deg);'
+                 f'box-shadow:4px 6px 0 rgba(0,0,0,.6);z-index:41"><img src="{dd.uri("live_badge.png")}" style="width:100%;height:100%;display:block"></div>')
+    els.append(("badge", 22, 24, BW + 16, BH + 16))
+
+
+def idx_tag(idx, els, parts):
+    parts.append(f'<div data-tag="idx" style="position:absolute;right:40px;top:22px;font-family:var(--d);font-weight:400;font-size:24px;letter-spacing:.2em;color:#f6dc9a;-webkit-text-stroke:4px #000;paint-order:stroke fill;z-index:41">{idx:02d} / {N:02d}</div>')
+    els.append(("idx", W - 40 - 160, 22, 160, 26))
+
+
+def arrow(els, parts, x=560, y=1262):
+    parts.append(f'<svg data-tag="arrow" style="position:absolute;left:{x}px;top:{y}px;width:200px;height:70px;z-index:30" viewBox="0 0 200 90" fill="none" stroke="{GOLD}" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 12"><path d="M8 52C50 30 100 70 168 46"/></svg>'
+                 f'<svg data-tag="arrowhead" style="position:absolute;left:{x + 135}px;top:{y + 18}px;width:46px;height:46px;z-index:30" viewBox="0 0 60 60"><path d="M6 8L50 28L14 52Z" fill="{GOLD}" transform="rotate(-8 30 30)"/></svg>')
+    els.append(("arrow", x, y, 200, 70))
+
+
+def sparkles(parts, pts):
+    for (x, y, sz, o) in pts:
+        parts.append(st.sparkle(x, y, sz, o))
+
+
+def gift(idx, line1, line2, photos, layout="2x2"):
+    els, parts = [], [ground(), ROUGH]
+    if layout == "2x2":
+        cells = [(X0, Y0, XM - X0, YM - Y0), (XM, Y0, X1 - XM, YM - Y0), (X0, YM, XM - X0, Y1 - YM), (XM, YM, X1 - XM, Y1 - YM)]
+    else:
+        cells = [(X0, Y0, X1 - X0, YM - Y0), (X0, YM, XM - X0, Y1 - YM), (XM, YM, X1 - XM, Y1 - YM)]
+    for (key, i, fx, fy), (x, y, w, h) in zip(photos, cells):
+        parts.append(f'<div data-tag="frame" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;overflow:hidden;background:#000;z-index:12">'
+                     f'<img src="{aq.uri(key, i, 1100)}" style="width:100%;height:100%;object-fit:cover;object-position:{fx}% {fy}%"></div>')
+    vert = f"M{XM} {Y0}V{Y1}" if layout == "2x2" else f"M{XM} {YM}V{Y1}"
+    parts.append(f'<svg data-tag="frame" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;z-index:20;filter:url(#rough)" viewBox="0 0 {W} {H}" fill="none" stroke="{RED}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">'
+                 f'<rect x="{X0}" y="{Y0}" width="{X1 - X0}" height="{Y1 - Y0}"/><path d="{vert}M{X0} {YM}H{X1}"/>'
+                 f'<path d="M{XM} {Y0}C{XM - 60} {Y0 - 40} {XM - 190} {Y0 - 110} {XM - 190} {Y0 - 40}C{XM - 190} {Y0 + 10} {XM - 80} {Y0 - 6} {XM} {Y0}"/>'
+                 f'<path d="M{XM} {Y0}C{XM + 60} {Y0 - 40} {XM + 190} {Y0 - 110} {XM + 190} {Y0 - 40}C{XM + 190} {Y0 + 10} {XM + 80} {Y0 - 6} {XM} {Y0}"/>'
+                 f'<path d="M{XM - 10} {Y0 - 8}L{XM - 70} {Y0 + 60}M{XM + 10} {Y0 - 8}L{XM + 70} {Y0 + 60}"/></svg>')
+    # headline band to the right of the badge: name white, date gold
+    s1 = fit(line1, 96)
+    if line2:
+        tline("l1", line1, BAND_X, BAND_W, 64, s1, 700, s1, els, parts)
+        tline("l2", line2, BAND_X, BAND_W, 64 + s1 + 12, 36, 400, 38, els, parts, GOLD, ".18em")
+    else:
+        tline("l1", line1, BAND_X, BAND_W, 92, s1, 700, s1, els, parts)
+    badge(els, parts)
+    if idx != LAST:                                                  # the last slide has nothing to swipe to (user, 2026-11-30: "remove the arrow from the last slide")
+        arrow(els, parts)
+    parts.append(f'<div data-tag="star" style="position:absolute;left:880px;top:1150px;z-index:31">{cp.star(150, 10)}</div>'); els.append(("star", 880, 1150, 170, 170))
+    sparkles(parts, [(240, 216, 22, .9), (1000, 226, 26, 1), (36, 262, 24, .85), (1040, 286, 18, .8)])
+    return "".join(parts), els
+
+
+def cover(photos):
+    """A different composition from the gift-box slides: a fan of three tilted prints, a crayon bow across the middle one, a giant two-line title on clear ground below."""
+    els, parts = [], [ground(), ROUGH]
+    fan = [(photos[0], 40, 250, 410, 520, -8, 12), (photos[1], 630, 236, 410, 520, 8, 13), (photos[2], 335, 190, 410, 540, 1.5, 14)]
+    for (key, i, fx, fy), x, y, w, h, rot, z in [(f[0], *f[1:]) for f in fan]:
+        parts.append(f'<div data-tag="frame" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#f1ead8;border:2px solid #000;transform:rotate({rot}deg);'
+                     f'box-shadow:6px 8px 0 rgba(255,255,255,.12);z-index:{z}"><div data-tag="frame" style="position:absolute;left:12px;top:12px;width:{w - 24}px;height:{h - 62}px;overflow:hidden;background:#000">'
+                     f'<img src="{aq.uri(key, i, 1100)}" style="width:100%;height:100%;object-fit:cover;object-position:{fx}% {fy}%"></div></div>')
+    bx, by = 540, 205                                           # the bow ties the fan together, on top of the middle print's top edge
+    parts.append(f'<svg data-tag="frame" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;z-index:30;filter:url(#rough)" viewBox="0 0 {W} {H}" fill="none" stroke="{RED}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">'
+                 f'<path d="M{bx} {by}C{bx - 60} {by - 40} {bx - 190} {by - 110} {bx - 190} {by - 40}C{bx - 190} {by + 10} {bx - 80} {by - 6} {bx} {by}"/>'
+                 f'<path d="M{bx} {by}C{bx + 60} {by - 40} {bx + 190} {by - 110} {bx + 190} {by - 40}C{bx + 190} {by + 10} {bx + 80} {by - 6} {bx} {by}"/>'
+                 f'<path d="M{bx - 10} {by - 8}L{bx - 80} {by + 90}M{bx + 10} {by - 8}L{bx + 80} {by + 90}"/></svg>')
+    tline("kicker", "The impact of", 0, W, 820, 40, 400, 42, els, parts, GOLD, ".34em")
+    tline("t1", "Starry", 0, W, 872, 200, 700, 160, els, parts)
+    tline("t2", "Night", 0, W, 1040, 200, 700, 160, els, parts)
+    tline("sub", "Where last year&rsquo;s revenue went", 0, W, 1240, 36, 400, 38, els, parts, "#fff", ".04em")
+    badge(els, parts)
+    parts.append(f'<div data-tag="star" style="position:absolute;left:900px;top:92px;z-index:31">{cp.star(120, 10)}</div>'); els.append(("star", 900, 92, 140, 140))
+    sparkles(parts, [(250, 90, 30, 1), (340, 40, 20, .85), (760, 70, 26, .9), (36, 250, 22, .8), (1030, 440, 20, .8), (28, 900, 22, .8), (1030, 880, 26, .9)])
+    return "".join(parts), els
+
+
+JOBS = [
+    (2, "Pather Sathi", "13 December 2025", [("ps13", 3, 50, 50), ("ps13", 6, 50, 50), ("ps13", 8, 50, 40), ("ps13", 13, 50, 55)], "2x2"),
+    (3, "Pather Sathi", "14 December 2025", [("ps14", 0, 50, 45), ("ps14", 2, 50, 45), ("ps14", 3, 50, 45)], "1+2"),
+    (4, "The Cookie Campaign", "December 2025", [("c_silver", 3, 50, 45), ("c_avani", 5, 50, 45), ("c_astit", 0, 50, 45), ("c_astit", 3, 50, 40)], "2x2"),
+    (5, "Aim Foundation", "17 December 2025", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], "2x2"),
+    (6, "Amader Pradakhep", "20 December 2025", [("am", 0, 50, 50), ("am", 4, 50, 60), ("am", 5, 50, 50)], "1+2"),
+    (7, "Pather Sathi", "21 December 2025", [("ps21", 4, 50, 40), ("ps21", 2, 50, 40), ("ps21", 39, 50, 45), ("ps21", 6, 50, 40)], "2x2"),
+    # the medical camp (Drive folder A), now three slides (user, 2026-11-30: "and more slides to the medical camp"): check-ups at the table, the team in the hall, drawing with the kids
+    (8, "A medical camp", None, [("a", 6, 50, 40), ("a", 9, 50, 50), ("a", 12, 50, 45), ("a", 57, 50, 45)], "2x2"),
+    (9, "The camp team", None, [("a", 25, 50, 55), ("a", 43, 50, 55), ("a", 58, 50, 55), ("a", 59, 50, 55)], "2x2"),
+    (10, "Drawing with the kids", None, [("a", 7, 50, 50), ("a", 16, 50, 55), ("a", 23, 50, 55), ("a", 37, 50, 50)], "2x2"),
+    (11, "A party, well spent", None, [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], "2x2"),
+]
+LAST = max(j[0] for j in JOBS)
+COVER_PHOTOS = [("ps21", 4, 50, 40), ("aim", 20, 50, 40), ("sn", 8, 50, 50)]
+
+
+async def main():
+    os.makedirs(OUT, exist_ok=True)
+    async with B.session():
+        inner, els = cover(COVER_PHOTOS)
+        await B.render(B.page(W, H, "#000", inner, grain=False), os.path.join(OUT, "slide_01.png"), W, H, elements=els, bleed_tags=("plate",), crop_tags=("plate", "frame"), page_bg="#000")
+        for (idx, l1, l2, photos, layout) in JOBS:
+            inner, els = gift(idx, l1, l2, photos, layout)
+            await B.render(B.page(W, H, "#000", inner, grain=False), os.path.join(OUT, f"slide_{idx:02d}.png"), W, H, elements=els, bleed_tags=("plate",), crop_tags=("plate", "frame"), page_bg="#000")
+    print("done ->", OUT)
+if __name__ == "__main__":
+    asyncio.run(main())
