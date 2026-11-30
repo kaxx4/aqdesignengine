@@ -112,24 +112,26 @@ def cover(photos):
     return "".join(parts), els
 
 
-def divider(title, number, kicker):
-    """A typographic chapter divider (user, 2026-11-30: "a slide for Sundarbans 8.0 and Merry Miracles 2.0 as a divider"): no photographs at all, so nothing can sit behind the type. The name in white,
-    the edition number huge in gold, a crayon bow above, copper stickers in the corners, the same badge top-left as every slide."""
+def divider(title, number, photos):
+    """Chapter divider with photographs (user, 2026-11-30: "include photos as well, this looks weird, and remove part one part two"). The name sits in the band beside the badge (like every content slide),
+    the edition number is huge in gold under it, and a fan of three tilted prints with a crayon bow sits BELOW all the type, so no text touches a photo."""
     els, parts = [], [ground(), ROUGH]
-    bx, by = 540, 330
-    parts.append(f'<svg data-tag="frame" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;z-index:20;filter:url(#rough)" viewBox="0 0 {W} {H}" fill="none" stroke="{RED}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">'
+    s1 = fit(title, 110)
+    tline("title", title, BAND_X, BAND_W, 80, s1, 700, s1, els, parts)
+    tline("num", number, 0, W, 190, 400, 700, 300, els, parts, GOLD)
+    fan = [(photos[0], 36, 740, 400, 500, -8, 12), (photos[1], 644, 730, 400, 500, 8, 13), (photos[2], 340, 680, 400, 520, 1.5, 14)]
+    for (key, i, fx, fy), x, y, w, h, rot, z in [(f[0], *f[1:]) for f in fan]:
+        parts.append(f'<div data-tag="frame" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#f1ead8;border:2px solid #000;transform:rotate({rot}deg);'
+                     f'box-shadow:6px 8px 0 rgba(255,255,255,.12);z-index:{z}"><div data-tag="frame" style="position:absolute;left:12px;top:12px;width:{w - 24}px;height:{h - 62}px;overflow:hidden;background:#000">'
+                     f'<img src="{aq.uri(key, i, 1100)}" style="width:100%;height:100%;object-fit:cover;object-position:{fx}% {fy}%"></div></div>')
+    bx, by = 540, 700
+    parts.append(f'<svg data-tag="frame" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;z-index:30;filter:url(#rough)" viewBox="0 0 {W} {H}" fill="none" stroke="{RED}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">'
                  f'<path d="M{bx} {by}C{bx - 60} {by - 40} {bx - 190} {by - 110} {bx - 190} {by - 40}C{bx - 190} {by + 10} {bx - 80} {by - 6} {bx} {by}"/>'
                  f'<path d="M{bx} {by}C{bx + 60} {by - 40} {bx + 190} {by - 110} {bx + 190} {by - 40}C{bx + 190} {by + 10} {bx + 80} {by - 6} {bx} {by}"/>'
                  f'<path d="M{bx - 10} {by - 8}L{bx - 80} {by + 90}M{bx + 10} {by - 8}L{bx + 80} {by + 90}"/></svg>')
-    s1 = fit(title, 150, 900)
-    tline("kicker", kicker, 0, W, 470, 40, 400, 42, els, parts, GOLD, ".34em")
-    tline("title", title, 0, W, 540, s1, 700, s1, els, parts)
-    tline("num", number, 0, W, 540 + s1 + 30, 400, 700, 330, els, parts, GOLD)
-    parts.append(f'<div style="position:absolute;left:{W // 2 - 90}px;top:1170px;width:180px;height:4px;background:{GOLD};z-index:20"></div>'); els.append(("rule", W // 2 - 90, 1170, 180, 4))
     badge(els, parts)
-    parts.append(f'<div data-tag="star" style="position:absolute;left:850px;top:1075px;z-index:31">{cp.star(170, 10)}</div>'); els.append(("star", 850, 1075, 190, 190))
-    parts.append(f'<div data-tag="heart" style="position:absolute;left:40px;top:1030px;z-index:31">{cp.heart(190, 8)}</div>'); els.append(("heart", 40, 1030, 190, 172))
-    sparkles(parts, [(240, 216, 24, .9), (1000, 200, 30, 1), (60, 330, 22, .85), (1030, 420, 20, .8), (110, 720, 26, .9), (980, 760, 22, .85), (300, 1230, 20, .8), (760, 1240, 24, .9)])
+    parts.append(f'<div data-tag="star" style="position:absolute;left:900px;top:250px;z-index:31">{cp.star(130, 10)}</div>'); els.append(("star", 900, 250, 150, 150))
+    sparkles(parts, [(250, 226, 24, .9), (1010, 196, 28, 1), (44, 300, 22, .85), (120, 560, 24, .9), (990, 600, 22, .85), (40, 1270, 20, .8), (1030, 1270, 24, .85)])
     return "".join(parts), els
 
 
@@ -154,8 +156,8 @@ def sequence():
     camp = [j for j in JOBS if j[1] in ("A medical camp", "The camp team", "Drawing with the kids")]
     closer = [j for j in JOBS if j[1] == "A party, well spent"]
     folderb = [j for j in JOBS if j not in camp and j not in closer]
-    return ([("cover",), ("divider", "Sundarbans", "8.0", "Part one")] + [("gift",) + j[1:] for j in camp]
-            + [("divider", "Merry Miracles", "2.0", "Part two")] + [("gift",) + j[1:] for j in folderb] + [("gift",) + j[1:] for j in closer])
+    return ([("cover",), ("divider", "Sundarbans", "8.0", [("a", 44, 50, 50), ("a", 6, 50, 40), ("a", 25, 50, 55)])] + [("gift",) + j[1:] for j in camp]
+            + [("divider", "Merry Miracles", "2.0", [("ps21", 2, 50, 40), ("aim", 9, 50, 45), ("ps13", 3, 50, 50)])] + [("gift",) + j[1:] for j in folderb] + [("gift",) + j[1:] for j in closer])
 
 
 SEQ = sequence()
