@@ -11,7 +11,7 @@ import dd_starry_throwback as st
 import aq_starry_impact_carousel as aq          # photo sources, torn(), uri()  (its main() is guarded below)
 dd, B, cp, W, H, GOLD = st.dd, st.B, st.cp, st.W, st.H, st.GOLD
 OUT = os.path.join(st.ROOT, "out", "discodiwali", "starry_impact")
-N = 6
+N = 7
 CW, TOP_Y, TOP_H, BOT_Y, BOT_H, X0, X1 = 360, 110, 430, 680, 430, 130, 890
 BASE = 628                                                     # arc baseline in the gap band (top photos end 540, bottom photos start 680)
 PATH = f"M 58 950 C 62 780 84 {BASE} 170 {BASE} L 840 {BASE} C 980 {BASE} 1040 560 1040 150"
@@ -61,7 +61,7 @@ def slide(idx, arc, photos, size=46, layout="2x2"):
     cells = "".join(cell(k, i, x, y, w, h, t, b, 3 + 5 * n, fx, fy) for n, ((k, i, fx, fy), (x, y, w, h, t, b)) in enumerate(zip(photos, spots)))
     clear = check_clear([(x, y, w, h) for (x, y, w, h, _, _) in spots], glyph=size * .72)
     els = []
-    parts = [st.ground(), cells]
+    parts = [ground(), cells]
     parts.append(f'<svg data-tag="arc" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;z-index:30" viewBox="0 0 {W} {H}"><defs><path id="ap" d="{PATH}"/></defs>'
                  f'<text style="font-family:var(--d);font-weight:700;font-size:{size}px;letter-spacing:10px;text-transform:uppercase" fill="#fff" stroke="#000" stroke-width="6" paint-order="stroke fill">'
                  f'<textPath href="#ap" startOffset="1%" textLength="1380" lengthAdjust="spacing">{arc}</textPath></text></svg>')
@@ -78,19 +78,59 @@ def slide(idx, arc, photos, size=46, layout="2x2"):
     return "".join(parts), els, clear
 
 
+def ground():
+    """Disco Diwali ground with NO blue (user, 2026-11-30: "remove the blue shades"): pure black, string lights, gold dust, film grain. The navy diya plate is left out."""
+    return ('<div data-tag="plate" style="position:absolute;inset:0;z-index:0;background:#000"></div>'
+            f'<img data-tag="lights" src="{dd.uri("string_lights.png")}" style="position:absolute;left:160px;top:-53px;width:1045px;z-index:5">'
+            f'<img data-tag="plate" src="{dd.uri("sparkles.png")}" style="position:absolute;inset:0;width:{W}px;height:{H}px;object-fit:cover;z-index:30;mix-blend-mode:screen;opacity:.55;pointer-events:none">'
+            f'<img data-tag="plate" src="{dd.uri("grain.png")}" style="position:absolute;inset:0;width:{W}px;height:{H}px;object-fit:cover;z-index:31;mix-blend-mode:screen;opacity:.35;pointer-events:none">')
+
+
+def polaroid(key, i, x, y, w, h, rot, z, fx=50, fy=50, pad=14, foot=48):
+    return (f'<div data-tag="frame" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#f1ead8;border:2px solid #000;transform:rotate({rot}deg);'
+            f'box-shadow:6px 8px 0 rgba(255,255,255,.12);z-index:{z}"><div data-tag="frame" style="position:absolute;left:{pad - 2}px;top:{pad - 2}px;width:{w - 2 * pad}px;height:{h - pad - foot}px;overflow:hidden;background:#000">'
+            f'<img src="{aq.uri(key, i, 1100)}" style="width:100%;height:100%;object-fit:cover;object-position:{fx}% {fy}%"></div></div>')
+
+
+def cover():
+    """Slide 1. Three tilted print frames up top (the party, then two places it went), all type on clear ground BELOW them, never over a photo."""
+    els, parts = [], [ground()]
+    parts += [polaroid("sn", 8, 70, 190, 420, 520, -7, 12, 50, 50), polaroid("aim", 20, 590, 205, 420, 520, 7, 13, 50, 40), polaroid("ps21", 2, 330, 120, 420, 540, 2, 14, 50, 40)]
+    def line(tag, txt, top, size, weight, h, ls="0"):
+        parts.append(f'<div data-tag="{tag}" style="position:absolute;left:0;width:{W}px;top:{top}px;text-align:center;font-family:var(--d);font-weight:{weight};font-size:{size}px;line-height:1;'
+                     f'text-transform:uppercase;white-space:nowrap;letter-spacing:{ls};{STROKE}z-index:40">{txt}</div>'); els.append((tag, 40, top, 1000, h))
+    line("kicker", "The impact of", 800, 38, 400, 40, ".3em")
+    line("title", "Starry Night", 850, 118, 700, 122)
+    line("sub", "Where last year&rsquo;s revenue went", 996, 40, 400, 42, ".04em")
+    parts.append(f'<div data-tag="gold" style="position:absolute;left:{W // 2 - 90}px;top:1062px;width:180px;height:4px;background:{GOLD};z-index:40"></div>'); els.append(("gold", W // 2 - 90, 1062, 180, 4))
+    parts.append(f'<div data-tag="handle" style="position:absolute;left:0;width:{W}px;top:1228px;text-align:center;font-family:var(--d);font-weight:700;font-size:30px;letter-spacing:.14em;{STROKE}z-index:30">@NGO.AQUATERRA</div>')
+    els.append(("handle", 340, 1228, 400, 32))
+    parts.append(f'<div data-tag="idx" style="position:absolute;right:64px;top:50px;font-family:var(--d);font-weight:400;font-size:26px;letter-spacing:.2em;color:#f6dc9a;-webkit-text-stroke:4px #000;paint-order:stroke fill;z-index:41">01 / {N:02d}</div>')
+    els.append(("idx", W - 64 - 170, 50, 170, 28))
+    parts.append(f'<svg data-tag="arrow" style="position:absolute;left:770px;top:1196px;width:200px;height:90px;z-index:30" viewBox="0 0 200 90" fill="none" stroke="{GOLD}" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 12"><path d="M8 52C50 30 100 70 168 46"/></svg>'
+                 f'<svg data-tag="arrowhead" style="position:absolute;left:905px;top:1216px;width:56px;height:56px;z-index:30" viewBox="0 0 60 60"><path d="M6 8L50 28L14 52Z" fill="{GOLD}" transform="rotate(-8 30 30)"/></svg>')
+    els.append(("arrow", 770, 1196, 200, 90))
+    parts.append(f'<div data-tag="heart" style="position:absolute;left:34px;top:1040px;z-index:31">{cp.heart(200, 8)}</div>'); els.append(("heart", 34, 1040, 200, 180))
+    return "".join(parts), els, 99
+
+
+
 SLIDES = [
-    (1, "Starry Night became this", [("sn", 8, 50, 50), ("ps21", 2, 50, 40), ("aim", 20, 50, 45), ("a", 6, 50, 50)], 46, "2x2"),
-    (2, "December at Pather Sathi", [("ps21", 4, 50, 40), ("ps13", 3, 50, 50), ("ps21", 39, 50, 45), ("ps21", 6, 50, 40)], 44, "2x2"),
-    (3, "Santa masks at Aim Foundation", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], 40, "2x2"),
-    (4, "Amader Pradakhep", [("am", 0, 50, 50), ("am", 4, 50, 60), ("am", 5, 50, 50)], 64, "1+2"),
-    (5, "And a medical camp", [("a", 6, 50, 40), ("a", 25, 50, 55), ("a", 8, 50, 50), ("a", 44, 50, 50)], 58, "2x2"),
-    (6, "A party, well spent", [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], 58, "2x2"),
+    (2, "Starry Night became this", [("sn", 8, 50, 50), ("ps21", 2, 50, 40), ("aim", 20, 50, 45), ("a", 6, 50, 50)], 46, "2x2"),
+    (3, "December at Pather Sathi", [("ps21", 4, 50, 40), ("ps13", 3, 50, 50), ("ps21", 39, 50, 45), ("ps21", 6, 50, 40)], 44, "2x2"),
+    (4, "Santa masks at Aim Foundation", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], 40, "2x2"),
+    (5, "Amader Pradakhep", [("am", 0, 50, 50), ("am", 4, 50, 60), ("am", 5, 50, 50)], 64, "1+2"),
+    (6, "And a medical camp", [("a", 6, 50, 40), ("a", 25, 50, 55), ("a", 8, 50, 50), ("a", 44, 50, 50)], 58, "2x2"),
+    (7, "A party, well spent", [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], 58, "2x2"),
 ]
 
 
 async def main():
     os.makedirs(OUT, exist_ok=True)
     async with B.session():
+        inner, els, _ = cover()
+        await B.render(B.page(W, H, "#000", inner, grain=False), os.path.join(OUT, "slide_01.png"), W, H, elements=els, bleed_tags=("plate",), crop_tags=("plate", "frame"), page_bg="#000")
+        print("[cover] rendered")
         for (idx, arc, photos, size, layout) in SLIDES:
             inner, els, clear = slide(idx, arc, photos, size, layout)
             print(f"[slide {idx}] arc clearance from photos: {clear:.0f}px")
