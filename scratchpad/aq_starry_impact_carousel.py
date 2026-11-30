@@ -105,4 +105,5 @@ async def main():
             await B.render(html, f"{OUT}/slide_{k:02d}.png", W, H, elements=els, page_bg="var(--bg)", crop_tags=("frame",),
                            text_pairs=[("handle", INK, "var(--bg)", 26, True), ("idx", INK, "var(--bg)", 20, True)])
     print("done")
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
