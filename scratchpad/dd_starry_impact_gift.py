@@ -210,8 +210,8 @@ def sequence():
     folderb = [j for j in JOBS if j not in camp and j not in closer]
     # slides 2 and 3 merged (user, 2026-12-01: "mix the 2nd and 3rd slide and remove the 3rd slide"): the divider's look (name white, 8.0 gold, its river-sunset fan) on the numbers slide's layout
     return ([("cover",),
-             ("stats", "Sundarbans 8.0", "by the numbers", [("120+", "medical checkups"), ("4", "qualified doctors"), ("15", "volunteers"), ("25K+", "donated medicines<br>and stationery")],
-              (("a", 44, 50, 50), ("a", 6, 50, 40), ("a", 25, 50, 55)), "8.0")] + [("gift",) + j[1:] for j in camp]
+             # slide 2 built like slide 6 (user, 2026-12-01: "make the sundarbans slide look like the merry miracles slide"): the cover-style divider, the original camp photos, two fact lines from the project page
+             ("divider", "Sundarbans", "8.0", [("a", 44, 50, 50), ("a", 6, 50, 40), ("a", 25, 50, 55)], [("120+ medical checkups", "#fff"), ("4 doctors &middot; 15 volunteers", GOLD)])] + [("gift",) + j[1:] for j in camp]
             # slide 6 back to the cover-style divider with its two fact lines (user, 2026-12-01: "the 2nd and 6th slide looked better before")
             + [("divider", "Merry Miracles", "2.0", [("ps14", 2, 50, 45), ("aim", 9, 50, 45), ("ps13", 3, 50, 50)], [("35 kids made Christmas cards", "#fff"), ("day one at Pather Sathi &middot; 4 volunteers", GOLD)])] + [("gift",) + j[1:] for j in folderb] + [("closer",)])
 
