@@ -9,9 +9,11 @@ import asyncio, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dd_starry_throwback as st
 import aq_starry_impact_carousel as aq          # photo sources, torn(), uri()  (its main() is guarded below)
+_SP = aq.SP
+aq.SRC.update({"ps14": f"{_SP}/impact/b_ps1214/src_images", "c_silver": f"{_SP}/impact/c_silver/src_images", "c_avani": f"{_SP}/impact/c_avani/src_images", "c_astit": f"{_SP}/impact/c_astit/src_images"})
 dd, B, cp, W, H, GOLD = st.dd, st.B, st.cp, st.W, st.H, st.GOLD
 OUT = os.path.join(st.ROOT, "out", "discodiwali", "starry_impact")
-N = 7
+N = 9
 CW, TOP_Y, TOP_H, BOT_Y, BOT_H, X0, X1 = 360, 110, 430, 680, 430, 130, 890
 BASE = 628                                                     # arc baseline in the gap band (top photos end 540, bottom photos start 680)
 PATH = f"M 58 950 C 62 780 84 {BASE} 170 {BASE} L 840 {BASE} C 980 {BASE} 1040 560 1040 150"
@@ -116,12 +118,16 @@ def cover():
 
 
 SLIDES = [
-    (2, "Starry Night became this", [("sn", 8, 50, 50), ("ps21", 2, 50, 40), ("aim", 20, 50, 45), ("a", 6, 50, 50)], 46, "2x2"),
-    (3, "December at Pather Sathi", [("ps21", 4, 50, 40), ("ps13", 3, 50, 50), ("ps21", 39, 50, 45), ("ps21", 6, 50, 40)], 44, "2x2"),
-    (4, "Santa masks at Aim Foundation", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], 40, "2x2"),
-    (5, "Amader Pradakhep", [("am", 0, 50, 50), ("am", 4, 50, 60), ("am", 5, 50, 50)], 64, "1+2"),
-    (6, "And a medical camp", [("a", 6, 50, 40), ("a", 25, 50, 55), ("a", 8, 50, 50), ("a", 44, 50, 50)], 58, "2x2"),
-    (7, "A party, well spent", [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], 58, "2x2"),
+    # one slide per subfolder of Drive folder B, in date order (user, 2026-11-30: "make a separate slide for every subfolder from folder B"); the Cookie Campaign folder
+    # holds four sub-subfolders (Barrackpore is empty), its photos are the door-to-door hand-offs
+    (2, "Pather Sathi, 13 Dec", [("ps13", 3, 50, 50), ("ps13", 6, 50, 50), ("ps13", 8, 50, 40), ("ps13", 13, 50, 55)], 44, "2x2"),
+    (3, "Pather Sathi, 14 Dec", [("ps14", 0, 50, 45), ("ps14", 2, 50, 45), ("ps14", 3, 50, 45)], 44, "1+2"),
+    (4, "The Cookie Campaign", [("c_silver", 3, 50, 45), ("c_avani", 5, 50, 45), ("c_astit", 0, 50, 45), ("c_astit", 3, 50, 40)], 46, "2x2"),
+    (5, "Aim Foundation, 17 Dec", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], 42, "2x2"),
+    (6, "Amader Pradakhep, 20 Dec", [("am", 0, 50, 50), ("am", 4, 50, 60), ("am", 5, 50, 50)], 40, "1+2"),
+    (7, "Pather Sathi, 21 Dec", [("ps21", 4, 50, 40), ("ps21", 2, 50, 40), ("ps21", 39, 50, 45), ("ps21", 6, 50, 40)], 44, "2x2"),
+    (8, "And a medical camp", [("a", 6, 50, 40), ("a", 25, 50, 55), ("a", 8, 50, 50), ("a", 44, 50, 50)], 58, "2x2"),
+    (9, "A party, well spent", [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], 58, "2x2"),
 ]
 
 
