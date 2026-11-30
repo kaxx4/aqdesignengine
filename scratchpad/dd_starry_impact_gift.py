@@ -143,17 +143,21 @@ def divider(title, number, photos, lines=()):
 
 
 JOBS = [
-    # ONLY the entries the user named (2026-11-30: "merry miracles and sundarbans entries only"), titled and dated as ngoaquaterra.com/projects titles them: Sunderbans 8.0 (13 Dec 2025, /512),
-    # Merry Miracles Day 1 (13 Dec, /516), Merry Miracles Day 2 (14 Dec, /517), Santa Mask Making - Merry Miracles 3 (17 Dec, AIM Foundation, /520). Cookie Pass On, Stocking Decoration (Amader Pradakhep),
-    # Art & Craft (21 Dec) are separate entries and are out.
-    (2, "A medical camp", "120+ check-ups &middot; 13 Dec 2025", [("a", 6, 50, 40), ("a", 9, 50, 50), ("a", 12, 50, 45), ("a", 57, 50, 45)], "2x2"),
+    # The user's nine Instagram links (2026-11-30) are AQ's own posts and name the entries. Merry Miracles was a SERIES: 13 Dec cards (Pather Sathi), 14 Dec Sunderbans 8.0 + cards again, 15 Dec cookie distribution,
+    # 17 Dec Santa masks, 20 Dec wishing tree (Amader Pradakhep), 21 Dec stories and posters (Pather Sathi). The post and the site disagree on numbering and on the Sundarbans date, so NO Day N label and NO date on the
+    # camp slide. Headlines name the activity the caption describes; the gold line gives place and date from the caption (Aim Foundation from the site, /520).
+    (2, "A medical camp", "120+ check-ups", [("a", 6, 50, 40), ("a", 9, 50, 50), ("a", 12, 50, 45), ("a", 57, 50, 45)], "2x2"),
     (3, "The camp team", "Sundarbans 8.0", [("a", 25, 50, 55), ("a", 43, 50, 55), ("a", 58, 50, 55), ("a", 59, 50, 55)], "2x2"),
     (4, "Drawing with the kids", "Sundarbans 8.0", [("a", 7, 50, 50), ("a", 16, 50, 55), ("a", 23, 50, 55), ("a", 37, 50, 50)], "2x2"),
-    (5, "Merry Miracles Day 1", "Pather Sathi &middot; 13 December 2025", [("ps13", 3, 50, 50), ("ps13", 6, 50, 50), ("ps13", 8, 50, 40), ("ps13", 13, 50, 55)], "2x2"),
-    (6, "Merry Miracles Day 2", "Pather Sathi &middot; 14 December 2025", [("ps14", 0, 50, 45), ("ps14", 2, 50, 45), ("ps14", 3, 50, 45)], "1+2"),
-    (7, "Merry Miracles 3", "Aim Foundation &middot; 17 December 2025", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], "2x2"),
-    (8, "A party, well spent", None, [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], "2x2"),
+    (5, "Making Christmas cards", "Pather Sathi &middot; 13 December 2025", [("ps13", 3, 50, 50), ("ps13", 6, 50, 50), ("ps13", 8, 50, 40), ("ps13", 13, 50, 55)], "2x2"),
+    (6, "More Christmas cards", "Pather Sathi &middot; 14 December 2025", [("ps14", 0, 50, 45), ("ps14", 2, 50, 45), ("ps14", 3, 50, 45)], "1+2"),
+    (7, "The cookie campaign", "15 December 2025", [("c_avani", 5, 50, 45), ("c_avani", 11, 50, 45), ("c_astit", 0, 50, 45), ("c_astit", 3, 50, 40)], "2x2"),
+    (8, "Santa mask workshop", "Aim Foundation &middot; 17 December 2025", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], "2x2"),
+    (9, "The wishing tree", "Amader Pradakhep &middot; 20 December 2025", [("am", 0, 50, 50), ("am", 4, 50, 60), ("am", 5, 50, 50)], "1+2"),
+    (10, "Christmas stories", "Pather Sathi &middot; 21 December 2025", [("ps21", 4, 50, 40), ("ps21", 2, 50, 40), ("ps21", 39, 50, 45), ("ps21", 6, 50, 40)], "2x2"),
+    (11, "A party, well spent", None, [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], "2x2"),
 ]
+
 COVER_PHOTOS = [("ps13", 3, 50, 50), ("sn", 8, 50, 50), ("aim", 20, 50, 40)]      # a Merry Miracles Day 1 frame, a Starry Night party frame, a Merry Miracles 3 mask: kept-entry photos only
 
 

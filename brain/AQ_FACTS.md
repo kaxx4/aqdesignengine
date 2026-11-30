@@ -310,3 +310,17 @@ visual-system gap this file's §10 surfaces, and other open threads from this in
 | Merry Miracles Day 2, workshop, **14 December 2025**, Pather Sathi: 5 volunteers, 35 kids, Christmas carols | `projects/517` |
 | Santa Mask Making - **Merry Miracles 3**, workshop, **17 December 2025**, AIM Foundation: 3 volunteers, 3 kids made Santa masks | `projects/520` |
 | Separate entries, NOT Merry Miracles by name: Cookie Pass On Drive (15 Dec Avani Oxford and Astitva Apartment, 18 Dec Silver Spring Apartment, 20+ cookies each), Stocking Decoration (20 Dec, Amader Pradakhep, 25 kids), Art & Craft (21 Dec, Pather Sathi, 35 kids) | `projects/513, 518, 519, 521, 522` |
+
+## Added 2026-11-30: Merry Miracles as AQ's own Instagram describes it (@ngo.aquaterra, 9 posts the user supplied)
+| Post | What it says |
+|---|---|
+| DSPhjcwid2J (posted 14 Dec 2025) | 13 Dec 2025: "our very first Merry Miracles workshop" at Pather Sathi, children made Christmas cards |
+| DSRdC1dCSFt (14 Dec) | "On 14th of December, 2025, our second Merry Miracles drive, at Sunderbans ... Sunderbans 8.0": 15 volunteers, 4 doctors, over 120 check-ups. **The site's project page dates it 13 Dec 2025: the two disagree** |
+| DSSfafgia5O (15 Dec) | 14 Dec: "our second Merry Miracles workshop" at Pather Sathi, Christmas-themed cards |
+| DSVN2G_ASE6 (16 Dec) | 15 Dec: "our third Merry Miracles campaign", a Cookie Distribution Campaign, explaining the purpose while handing out cookies |
+| DSZQKfoiRDZ (17 Dec) | "Day 5 - 17th December": Christmas Santa Mask Workshop. **The site calls it "Merry Miracles 3": the numbering conflicts** |
+| DSbojZNiRDz (18 Dec) | WINTER CAMP AT SCIENCE CITY 19/12/2025, in collaboration with @vjmkolkata, a distribution campaign. No photos for it in the Drive folders |
+| DSfhod2iTn6 | login wall, content unread |
+| DShTzQkCaF9 (21 Dec) | 20 Dec: Merry Miracles workshop at Amader Pradakhep, a Wishing Tree activity, children given stockings with gifts |
+| DS4tnhrCaCN (30 Dec) | 21 Dec: another Merry Miracles workshop at Pather Sathi, Christmas stories told and posters made |
+Rule: numbering ("Day 1", "second", "third", "Merry Miracles 3") conflicts across the posts and the site, so do not print an ordinal; use the activity and the date.
