@@ -81,7 +81,9 @@ def gift(idx, line1, line2, photos, layout="2x2"):
         tline("l2", line2, BAND_X, BAND_W, 64 + s1 + 12, 36, 400, 38, els, parts, GOLD, ".18em")
     else:
         tline("l1", line1, BAND_X, BAND_W, 92, s1, 700, s1, els, parts)
-    badge(els, parts); arrow(els, parts)
+    badge(els, parts)
+    if idx != N:                                                  # the last slide has nothing to swipe to (user, 2026-11-30: "remove the arrow from the last slide")
+        arrow(els, parts)
     parts.append(f'<div data-tag="star" style="position:absolute;left:880px;top:1150px;z-index:31">{cp.star(150, 10)}</div>'); els.append(("star", 880, 1150, 170, 170))
     sparkles(parts, [(240, 216, 22, .9), (1000, 226, 26, 1), (36, 262, 24, .85), (1040, 286, 18, .8)])
     return "".join(parts), els
