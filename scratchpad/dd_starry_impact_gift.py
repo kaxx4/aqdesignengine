@@ -112,6 +112,27 @@ def cover(photos):
     return "".join(parts), els
 
 
+def divider(title, number, kicker):
+    """A typographic chapter divider (user, 2026-11-30: "a slide for Sundarbans 8.0 and Merry Miracles 2.0 as a divider"): no photographs at all, so nothing can sit behind the type. The name in white,
+    the edition number huge in gold, a crayon bow above, copper stickers in the corners, the same badge top-left as every slide."""
+    els, parts = [], [ground(), ROUGH]
+    bx, by = 540, 330
+    parts.append(f'<svg data-tag="frame" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;z-index:20;filter:url(#rough)" viewBox="0 0 {W} {H}" fill="none" stroke="{RED}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">'
+                 f'<path d="M{bx} {by}C{bx - 60} {by - 40} {bx - 190} {by - 110} {bx - 190} {by - 40}C{bx - 190} {by + 10} {bx - 80} {by - 6} {bx} {by}"/>'
+                 f'<path d="M{bx} {by}C{bx + 60} {by - 40} {bx + 190} {by - 110} {bx + 190} {by - 40}C{bx + 190} {by + 10} {bx + 80} {by - 6} {bx} {by}"/>'
+                 f'<path d="M{bx - 10} {by - 8}L{bx - 80} {by + 90}M{bx + 10} {by - 8}L{bx + 80} {by + 90}"/></svg>')
+    s1 = fit(title, 150, 900)
+    tline("kicker", kicker, 0, W, 470, 40, 400, 42, els, parts, GOLD, ".34em")
+    tline("title", title, 0, W, 540, s1, 700, s1, els, parts)
+    tline("num", number, 0, W, 540 + s1 + 30, 400, 700, 330, els, parts, GOLD)
+    parts.append(f'<div style="position:absolute;left:{W // 2 - 90}px;top:1170px;width:180px;height:4px;background:{GOLD};z-index:20"></div>'); els.append(("rule", W // 2 - 90, 1170, 180, 4))
+    badge(els, parts)
+    parts.append(f'<div data-tag="star" style="position:absolute;left:850px;top:1075px;z-index:31">{cp.star(170, 10)}</div>'); els.append(("star", 850, 1075, 190, 190))
+    parts.append(f'<div data-tag="heart" style="position:absolute;left:40px;top:1030px;z-index:31">{cp.heart(190, 8)}</div>'); els.append(("heart", 40, 1030, 190, 172))
+    sparkles(parts, [(240, 216, 24, .9), (1000, 200, 30, 1), (60, 330, 22, .85), (1030, 420, 20, .8), (110, 720, 26, .9), (980, 760, 22, .85), (300, 1230, 20, .8), (760, 1240, 24, .9)])
+    return "".join(parts), els
+
+
 JOBS = [
     # order (user, 2026-11-30: "medical camp should go first"): the cover, the three medical-camp slides (Drive folder A), then one slide per subfolder of the "Merry Miracles 2025" folder
     # (Drive folder B) in date order, then the closer
@@ -126,18 +147,33 @@ JOBS = [
     (10, "Pather Sathi", "21 December 2025", [("ps21", 4, 50, 40), ("ps21", 2, 50, 40), ("ps21", 39, 50, 45), ("ps21", 6, 50, 40)], "2x2"),
     (11, "A party, well spent", None, [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], "2x2"),
 ]
-LAST = max(j[0] for j in JOBS)
 COVER_PHOTOS = [("ps21", 4, 50, 40), ("aim", 20, 50, 40), ("sn", 8, 50, 50)]
+
+
+def sequence():
+    camp = [j for j in JOBS if j[1] in ("A medical camp", "The camp team", "Drawing with the kids")]
+    closer = [j for j in JOBS if j[1] == "A party, well spent"]
+    folderb = [j for j in JOBS if j not in camp and j not in closer]
+    return ([("cover",), ("divider", "Sundarbans", "8.0", "Part one")] + [("gift",) + j[1:] for j in camp]
+            + [("divider", "Merry Miracles", "2.0", "Part two")] + [("gift",) + j[1:] for j in folderb] + [("gift",) + j[1:] for j in closer])
+
+
+SEQ = sequence()
+LAST = len(SEQ)
 
 
 async def main():
     os.makedirs(OUT, exist_ok=True)
     async with B.session():
-        inner, els = cover(COVER_PHOTOS)
-        await B.render(B.page(W, H, "#000", inner, grain=False), os.path.join(OUT, "slide_01.png"), W, H, elements=els, bleed_tags=("plate",), crop_tags=("plate", "frame"), page_bg="#000")
-        for (idx, l1, l2, photos, layout) in JOBS:
-            inner, els = gift(idx, l1, l2, photos, layout)
-            await B.render(B.page(W, H, "#000", inner, grain=False), os.path.join(OUT, f"slide_{idx:02d}.png"), W, H, elements=els, bleed_tags=("plate",), crop_tags=("plate", "frame"), page_bg="#000")
-    print("done ->", OUT)
+        for n, item in enumerate(SEQ, 1):
+            if item[0] == "cover":
+                inner, els = cover(COVER_PHOTOS)
+            elif item[0] == "divider":
+                inner, els = divider(item[1], item[2], item[3])
+            else:
+                _, l1, l2, photos, layout = item
+                inner, els = gift(n, l1, l2, photos, layout)
+            await B.render(B.page(W, H, "#000", inner, grain=False), os.path.join(OUT, f"slide_{n:02d}.png"), W, H, elements=els, bleed_tags=("plate",), crop_tags=("plate", "frame"), page_bg="#000")
+    print("done ->", OUT, len(SEQ), "slides")
 if __name__ == "__main__":
     asyncio.run(main())
