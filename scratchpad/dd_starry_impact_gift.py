@@ -82,7 +82,7 @@ def gift(idx, line1, line2, photos, layout="2x2"):
     else:
         tline("l1", line1, BAND_X, BAND_W, 92, s1, 700, s1, els, parts)
     badge(els, parts)
-    if idx != N:                                                  # the last slide has nothing to swipe to (user, 2026-11-30: "remove the arrow from the last slide")
+    if idx != LAST:                                                  # the last slide has nothing to swipe to (user, 2026-11-30: "remove the arrow from the last slide")
         arrow(els, parts)
     parts.append(f'<div data-tag="star" style="position:absolute;left:880px;top:1150px;z-index:31">{cp.star(150, 10)}</div>'); els.append(("star", 880, 1150, 170, 170))
     sparkles(parts, [(240, 216, 22, .9), (1000, 226, 26, 1), (36, 262, 24, .85), (1040, 286, 18, .8)])
@@ -119,9 +119,13 @@ JOBS = [
     (5, "Aim Foundation", "17 December 2025", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], "2x2"),
     (6, "Amader Pradakhep", "20 December 2025", [("am", 0, 50, 50), ("am", 4, 50, 60), ("am", 5, 50, 50)], "1+2"),
     (7, "Pather Sathi", "21 December 2025", [("ps21", 4, 50, 40), ("ps21", 2, 50, 40), ("ps21", 39, 50, 45), ("ps21", 6, 50, 40)], "2x2"),
-    (8, "And a medical camp", None, [("a", 6, 50, 40), ("a", 25, 50, 55), ("a", 8, 50, 50), ("a", 44, 50, 50)], "2x2"),
-    (9, "A party, well spent", None, [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], "2x2"),
+    # the medical camp (Drive folder A), now three slides (user, 2026-11-30: "and more slides to the medical camp"): check-ups at the table, the team in the hall, drawing with the kids
+    (8, "A medical camp", None, [("a", 6, 50, 40), ("a", 9, 50, 50), ("a", 12, 50, 45), ("a", 57, 50, 45)], "2x2"),
+    (9, "The camp team", None, [("a", 25, 50, 55), ("a", 43, 50, 55), ("a", 58, 50, 55), ("a", 59, 50, 55)], "2x2"),
+    (10, "Drawing with the kids", None, [("a", 7, 50, 50), ("a", 16, 50, 55), ("a", 23, 50, 55), ("a", 37, 50, 50)], "2x2"),
+    (11, "A party, well spent", None, [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], "2x2"),
 ]
+LAST = max(j[0] for j in JOBS)
 COVER_PHOTOS = [("ps21", 4, 50, 40), ("aim", 20, 50, 40), ("sn", 8, 50, 50)]
 
 
