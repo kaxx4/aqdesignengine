@@ -57,9 +57,14 @@ def gift(idx, line1, line2, photos, layout="2x2", kicker=False, sub=None):
     els.append(("handle", 340, 1238, 400, 32))
     parts.append(f'<div data-tag="idx" style="position:absolute;right:64px;top:30px;font-family:var(--d);font-weight:400;font-size:24px;letter-spacing:.2em;color:#f6dc9a;-webkit-text-stroke:4px #000;paint-order:stroke fill;z-index:41">{idx:02d} / {N:02d}</div>')
     els.append(("idx", W - 64 - 160, 30, 160, 26))
-    if not kicker:                                                # the cover keeps its bottom edge clear for the subtitle
-        parts.append(f'<div data-tag="heart" style="position:absolute;left:14px;top:1060px;z-index:31">{cp.heart(190, 8)}</div>'); els.append(("heart", 14, 1060, 190, 172))
-        parts.append(f'<div data-tag="star" style="position:absolute;left:880px;top:1040px;z-index:31">{cp.star(150, 10)}</div>'); els.append(("star", 880, 1040, 150, 150))
+    # the ALL FOR CHARITY sticker (user, 2026-11-30): engine/assets/disco_diwali/live_badge.png on every slide, bottom-left over the box corner. The asset is SEMI-TRANSPARENT, so it
+    # sits on an opaque black tile (on a photo or the red ribbon it would otherwise wash out, brand note in DISCO_DIWALI.md). It carries the word LIVE and a blue wordmark: supplied as is.
+    bw = 160; bh = round(bw * 1005 / 1061)
+    parts.append(f'<div data-tag="badge" style="position:absolute;left:14px;top:1030px;width:{bw}px;height:{bh}px;background:#000;border-radius:20px;transform:rotate(-6deg);'
+                 f'box-shadow:4px 6px 0 rgba(0,0,0,.6);z-index:31"><img src="{dd.uri("live_badge.png")}" style="width:100%;height:100%;display:block"></div>')
+    els.append(("badge", 6, 1022, bw + 16, bh + 16))
+    star_x, star_y, star_s = (930, 1062, 110) if kicker else (880, 1040, 150)
+    parts.append(f'<div data-tag="star" style="position:absolute;left:{star_x}px;top:{star_y}px;z-index:31">{cp.star(star_s, 10)}</div>'); els.append(("star", star_x, star_y, star_s + 20, star_s + 20))
     if not kicker:
         parts.append(f'<svg data-tag="arrow" style="position:absolute;left:770px;top:1214px;width:200px;height:80px;z-index:30" viewBox="0 0 200 90" fill="none" stroke="{GOLD}" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 12"><path d="M8 52C50 30 100 70 168 46"/></svg>'
                  f'<svg data-tag="arrowhead" style="position:absolute;left:905px;top:1232px;width:50px;height:50px;z-index:30" viewBox="0 0 60 60"><path d="M6 8L50 28L14 52Z" fill="{GOLD}" transform="rotate(-8 30 30)"/></svg>')
