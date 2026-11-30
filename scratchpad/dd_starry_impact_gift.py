@@ -113,25 +113,26 @@ def cover(photos):
 
 
 def divider(title, number, photos):
-    """Chapter divider with photographs (user, 2026-11-30: "include photos as well, this looks weird, and remove part one part two"). The name sits in the band beside the badge (like every content slide),
-    the edition number is huge in gold under it, and a fan of three tilted prints with a crayon bow sits BELOW all the type, so no text touches a photo."""
+    """Chapter divider built on the COVER's composition (user, 2026-11-30: "it still looks weird, make it look like the cover slide"): the same fan of three tilted prints, the crayon bow tied over the middle
+    one, the star and sparkles, then the name in white and the edition number in gold stacked below in the cover's big title style. All type sits on clear ground below the prints."""
     els, parts = [], [ground(), ROUGH]
-    s1 = fit(title, 110)
-    tline("title", title, BAND_X, BAND_W, 80, s1, 700, s1, els, parts)
-    tline("num", number, 0, W, 215, 280, 700, 210, els, parts, GOLD)
-    fan = [(photos[0], 44, 655, 400, 520, -8, 12), (photos[1], 616, 645, 400, 520, 8, 13), (photos[2], 340, 595, 400, 540, 1.5, 14)]
+    fan = [(photos[0], 40, 250, 410, 520, -8, 12), (photos[1], 630, 236, 410, 520, 8, 13), (photos[2], 335, 190, 410, 540, 1.5, 14)]
     for (key, i, fx, fy), x, y, w, h, rot, z in [(f[0], *f[1:]) for f in fan]:
         parts.append(f'<div data-tag="frame" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#f1ead8;border:2px solid #000;transform:rotate({rot}deg);'
                      f'box-shadow:6px 8px 0 rgba(255,255,255,.12);z-index:{z}"><div data-tag="frame" style="position:absolute;left:12px;top:12px;width:{w - 24}px;height:{h - 62}px;overflow:hidden;background:#000">'
                      f'<img src="{aq.uri(key, i, 1100)}" style="width:100%;height:100%;object-fit:cover;object-position:{fx}% {fy}%"></div></div>')
-    bx, by = 540, 620
+    bx, by = 540, 205
     parts.append(f'<svg data-tag="frame" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;z-index:30;filter:url(#rough)" viewBox="0 0 {W} {H}" fill="none" stroke="{RED}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">'
                  f'<path d="M{bx} {by}C{bx - 60} {by - 40} {bx - 190} {by - 110} {bx - 190} {by - 40}C{bx - 190} {by + 10} {bx - 80} {by - 6} {bx} {by}"/>'
                  f'<path d="M{bx} {by}C{bx + 60} {by - 40} {bx + 190} {by - 110} {bx + 190} {by - 40}C{bx + 190} {by + 10} {bx + 80} {by - 6} {bx} {by}"/>'
                  f'<path d="M{bx - 10} {by - 8}L{bx - 80} {by + 90}M{bx + 10} {by - 8}L{bx + 80} {by + 90}"/></svg>')
+    s1 = fit(title, 200, 900)                                    # the name fills the width like the cover's STARRY / NIGHT
+    tline("title", title, 0, W, 850, s1, 700, s1, els, parts)
+    s2 = 230
+    tline("num", number, 0, W, 850 + s1 + 24, s2, 700, s2 - 40, els, parts, GOLD)
     badge(els, parts)
-    parts.append(f'<div data-tag="star" style="position:absolute;left:900px;top:250px;z-index:31">{cp.star(130, 10)}</div>'); els.append(("star", 900, 250, 150, 150))
-    sparkles(parts, [(250, 226, 24, .9), (1010, 196, 28, 1), (44, 300, 22, .85), (120, 560, 24, .9), (990, 600, 22, .85), (40, 1270, 20, .8), (1030, 1270, 24, .85)])
+    parts.append(f'<div data-tag="star" style="position:absolute;left:900px;top:92px;z-index:31">{cp.star(120, 10)}</div>'); els.append(("star", 900, 92, 140, 140))
+    sparkles(parts, [(250, 90, 30, 1), (340, 40, 20, .85), (760, 70, 26, .9), (36, 250, 22, .8), (1030, 440, 20, .8), (28, 900, 22, .8), (1030, 880, 26, .9)])
     return "".join(parts), els
 
 
