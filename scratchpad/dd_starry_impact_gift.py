@@ -113,16 +113,17 @@ def cover(photos):
 
 
 JOBS = [
-    (2, "Pather Sathi", "13 December 2025", [("ps13", 3, 50, 50), ("ps13", 6, 50, 50), ("ps13", 8, 50, 40), ("ps13", 13, 50, 55)], "2x2"),
-    (3, "Pather Sathi", "14 December 2025", [("ps14", 0, 50, 45), ("ps14", 2, 50, 45), ("ps14", 3, 50, 45)], "1+2"),
-    (4, "The Cookie Campaign", "December 2025", [("c_silver", 3, 50, 45), ("c_avani", 5, 50, 45), ("c_astit", 0, 50, 45), ("c_astit", 3, 50, 40)], "2x2"),
-    (5, "Aim Foundation", "17 December 2025", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], "2x2"),
-    (6, "Amader Pradakhep", "20 December 2025", [("am", 0, 50, 50), ("am", 4, 50, 60), ("am", 5, 50, 50)], "1+2"),
-    (7, "Pather Sathi", "21 December 2025", [("ps21", 4, 50, 40), ("ps21", 2, 50, 40), ("ps21", 39, 50, 45), ("ps21", 6, 50, 40)], "2x2"),
-    # the medical camp (Drive folder A), now three slides (user, 2026-11-30: "and more slides to the medical camp"): check-ups at the table, the team in the hall, drawing with the kids
-    (8, "A medical camp", None, [("a", 6, 50, 40), ("a", 9, 50, 50), ("a", 12, 50, 45), ("a", 57, 50, 45)], "2x2"),
-    (9, "The camp team", None, [("a", 25, 50, 55), ("a", 43, 50, 55), ("a", 58, 50, 55), ("a", 59, 50, 55)], "2x2"),
-    (10, "Drawing with the kids", None, [("a", 7, 50, 50), ("a", 16, 50, 55), ("a", 23, 50, 55), ("a", 37, 50, 50)], "2x2"),
+    # order (user, 2026-11-30: "medical camp should go first"): the cover, the three medical-camp slides (Drive folder A), then one slide per subfolder of the "Merry Miracles 2025" folder
+    # (Drive folder B) in date order, then the closer
+    (2, "A medical camp", None, [("a", 6, 50, 40), ("a", 9, 50, 50), ("a", 12, 50, 45), ("a", 57, 50, 45)], "2x2"),
+    (3, "The camp team", None, [("a", 25, 50, 55), ("a", 43, 50, 55), ("a", 58, 50, 55), ("a", 59, 50, 55)], "2x2"),
+    (4, "Drawing with the kids", None, [("a", 7, 50, 50), ("a", 16, 50, 55), ("a", 23, 50, 55), ("a", 37, 50, 50)], "2x2"),
+    (5, "Pather Sathi", "13 December 2025", [("ps13", 3, 50, 50), ("ps13", 6, 50, 50), ("ps13", 8, 50, 40), ("ps13", 13, 50, 55)], "2x2"),
+    (6, "Pather Sathi", "14 December 2025", [("ps14", 0, 50, 45), ("ps14", 2, 50, 45), ("ps14", 3, 50, 45)], "1+2"),
+    (7, "The Cookie Campaign", "December 2025", [("c_silver", 3, 50, 45), ("c_avani", 5, 50, 45), ("c_astit", 0, 50, 45), ("c_astit", 3, 50, 40)], "2x2"),
+    (8, "Aim Foundation", "17 December 2025", [("aim", 20, 50, 40), ("aim", 9, 50, 45), ("aim", 26, 50, 50), ("aim", 28, 50, 35)], "2x2"),
+    (9, "Amader Pradakhep", "20 December 2025", [("am", 0, 50, 50), ("am", 4, 50, 60), ("am", 5, 50, 50)], "1+2"),
+    (10, "Pather Sathi", "21 December 2025", [("ps21", 4, 50, 40), ("ps21", 2, 50, 40), ("ps21", 39, 50, 45), ("ps21", 6, 50, 40)], "2x2"),
     (11, "A party, well spent", None, [("a", 21, 50, 60), ("ps13", 13, 50, 55), ("aim", 21, 50, 45), ("sn", 1, 50, 45)], "2x2"),
 ]
 LAST = max(j[0] for j in JOBS)
