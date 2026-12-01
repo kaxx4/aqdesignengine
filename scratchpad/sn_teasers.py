@@ -22,6 +22,7 @@ JOBS = {
   "t2_hands":   ("p2.jpg", 90, 1480, "50% 55%", 1.1, "MADE BY HAND.", "LIT BY ALL OF US."),
   "t4_loud":    ("p4.jpg", 400, 1020, "42% 50%", 1.15, "BRING YOUR LOUDEST.", "THE SKY CAN TAKE IT."),
   "t5_sky":     ("p5.jpg", 400, 1020, "50% 50%", 1.1, "ONE SKY. ALL OF US.", "SEE YOU UNDER IT."),
+  "t6_topstar": ("p2.jpg", 110, 1560, "58% 35%", 1.15, "THE STAR GOES ON TOP.", "THE REST IS A SURPRISE."),
   "t3_glow":    ("p3.jpg", 150, 1500, "50% 50%", 1.3, "THE GLOW IS BACK.", "KEEP AN EYE ON THE SKY."),
 }
 
