@@ -20,6 +20,8 @@ def photo(name, top, h, pos, bright=1.0, z=2):
 JOBS = {
   "t1_lookup":  ("p1.jpg", 90, 1480, "50% 40%", 1.0, "LOOK UP.", "YOU'LL KNOW WHY."),
   "t2_hands":   ("p2.jpg", 90, 1480, "50% 55%", 1.1, "MADE BY HAND.", "LIT BY ALL OF US."),
+  "t4_loud":    ("p4.jpg", 400, 1020, "42% 50%", 1.15, "BRING YOUR LOUDEST.", "THE SKY CAN TAKE IT."),
+  "t5_sky":     ("p5.jpg", 400, 1020, "50% 50%", 1.1, "ONE SKY. ALL OF US.", "SEE YOU UNDER IT."),
   "t3_glow":    ("p3.jpg", 150, 1500, "50% 50%", 1.3, "THE GLOW IS BACK.", "KEEP AN EYE ON THE SKY."),
 }
 
@@ -36,7 +38,7 @@ async def main():
         br = await pw.chromium.launch(executable_path="/opt/pw-browsers/chromium", args=["--allow-file-access-from-files","--no-sandbox"])
         pg = await br.new_page(device_scale_factor=1)
         await pg.set_viewport_size({"width": Wd, "height": Ht})
-        for k in JOBS:
+        for k in (sys.argv[1:] or JOBS):
             hp = os.path.join(OUT, "_html", k + ".html"); open(hp, "w", encoding="utf-8").write(sn.page(Wd, Ht, build(k)))
             await pg.goto("file://" + hp); await pg.wait_for_function("window.__ready===1"); await pg.wait_for_timeout(500)
             await pg.screenshot(path=os.path.join(OUT, k + ".png"), clip={"x": 0, "y": 0, "width": Wd, "height": Ht}); print("saved", k)
