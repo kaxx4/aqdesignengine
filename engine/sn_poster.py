@@ -33,7 +33,8 @@ WHITE = "#FFFFFF"
 
 # The facts on the owner's poster. They came from the owner's own design, not from me; every kind reads them
 # from here and nowhere else.
-FACTS = {"time": "5 PM TO 9 PM", "venue": "SKY TURF, KARNANI ESTATE", "date": "26TH DECEMBER", "cause": "ALL FOR CHARITY"}
+FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "date": "28TH DECEMBER", "cause": "ALL FOR CHARITY",
+         "soon": "TICKET SALES OPEN SOON", "more": "MORE DETAILS TO FOLLOW"}
 
 
 def _url(name):
@@ -157,7 +158,7 @@ def footer_strip(Ht, Wd=W):
 
 # ── kinds ─────────────────────────────────────────────────────────────────────────────────────────
 import datetime as _dt
-EVENT_DAY = _dt.date(2026, 12, 26)          # FACTS["date"] as a date, for the countdown
+EVENT_DAY = _dt.date(2026, 12, 28)          # FACTS["date"] as a date, for the countdown
 
 
 def _heart_after(size=40, gap=10):
@@ -169,11 +170,13 @@ def _frame(Wd, Ht, *middle, pile=True):
 
 
 def announce(F=FACTS):
-    """The owner's poster, rebuilt: two regular lines, then two bold."""
+    """The owner's poster, rebuilt, in its TEASER state (owner, 2026-12-01): time, then the bold 'ticket sales
+    open soon', then 'more details to follow'. Date and venue are held back; they stay in FACTS for the other kinds."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
-        line(F["time"], 843, 356), line(F["venue"], 895, 649),
-        line(F["date"], 961, 594, bold=True), line(F["cause"], 1018, 396, bold=True), _heart_after())
+        line(F["time"], 855, 356),
+        line(F["soon"], 925, 780, bold=True),
+        line(F["more"], 990, round(649 * len(F["more"]) / 24)))
 
 
 def save_the_date(F=FACTS):
