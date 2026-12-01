@@ -1,0 +1,44 @@
+"""Starry Night teaser stories: one real photo per story, no event name, no facts.
+Language per brain/STARRY_NIGHT.md section 0 (kit assets as they are, NeutralFace tight tracking, difference
+layer on top). Photo sits between the stars overlay and the lights, faded into the black ground."""
+import asyncio, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "engine"))
+import sn_poster as sn
+
+ROOT = sn.ROOT
+OUT = os.path.join(ROOT, "out", "starry_night", "teasers")
+Wd, Ht = sn.SIZES["story"]
+
+def photo(name, top, h, pos, bright=1.0, z=2):
+    src = "file:///" + os.path.join(OUT, "photos", name)
+    m = "linear-gradient(to bottom,transparent 0,#000 16%,#000 66%,transparent 94%)"
+    return (f'<div style="position:absolute;left:0;top:{top}px;width:{Wd}px;height:{h}px;z-index:{z};'
+            f'-webkit-mask-image:{m};mask-image:{m}"><img src="{src}" style="width:100%;height:100%;object-fit:cover;'
+            f'object-position:{pos};filter:brightness({bright}) contrast(1.05)"></div>')
+
+# (photo, top, height, focus, brightness, headline, subline)
+JOBS = {
+  "t1_lookup":  ("p1.jpg", 90, 1480, "50% 40%", 1.0, "LOOK UP.", "YOU'LL KNOW WHY."),
+  "t2_hands":   ("p2.jpg", 90, 1480, "50% 55%", 1.1, "MADE BY HAND.", "LIT BY ALL OF US."),
+  "t3_glow":    ("p3.jpg", 150, 1500, "50% 50%", 1.3, "THE GLOW IS BACK.", "KEEP AN EYE ON THE SKY."),
+}
+
+def build(key):
+    p, top, h, pos, br, head, sub = JOBS[key]
+    hy = 1530 if key == "t3_glow" else 1488
+    return "".join([sn.stars(Wd, Ht), photo(p, top, h, pos, br), sn.lights_top(Wd),
+                    sn.line(head, hy, min(820, 62 * len(head)), bold=True), sn.line(sub, hy + 92, min(620, 36 * len(sub))), sn.gift_pile(Ht, Wd)])
+
+async def main():
+    from playwright.async_api import async_playwright
+    os.makedirs(os.path.join(OUT, "_html"), exist_ok=True)
+    async with async_playwright() as pw:
+        br = await pw.chromium.launch(executable_path="/opt/pw-browsers/chromium", args=["--allow-file-access-from-files","--no-sandbox"])
+        pg = await br.new_page(device_scale_factor=1)
+        await pg.set_viewport_size({"width": Wd, "height": Ht})
+        for k in JOBS:
+            hp = os.path.join(OUT, "_html", k + ".html"); open(hp, "w", encoding="utf-8").write(sn.page(Wd, Ht, build(k)))
+            await pg.goto("file://" + hp); await pg.wait_for_function("window.__ready===1"); await pg.wait_for_timeout(500)
+            await pg.screenshot(path=os.path.join(OUT, k + ".png"), clip={"x": 0, "y": 0, "width": Wd, "height": Ht}); print("saved", k)
+        await br.close()
+asyncio.run(main())
