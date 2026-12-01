@@ -33,7 +33,7 @@ WHITE = "#FFFFFF"
 
 # The facts on the owner's poster. They came from the owner's own design, not from me; every kind reads them
 # from here and nowhere else.
-FACTS = {"time": "5 PM TO 9 PM", "venue": "SKY TURF, KARNANI ESTATE", "date": "26TH DECEMBER", "cause": "ALL FOR CHARITY"}
+FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS", "date": "26TH DECEMBER", "cause": "ALL FOR CHARITY"}
 
 
 def _url(name):
