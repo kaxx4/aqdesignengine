@@ -27,7 +27,7 @@ jittered (outline and inner seams), fills stay flat. For a NEW element with no o
 **Kinds built** (`sn_poster.KINDS`): announce (the owner's poster), save_the_date, countdown (day count
 computed from `EVENT_DAY`), tickets_open, sold_out, story (9:16, link-sticker band left clear), wa_dp
 (square, title centred inside the circle crop). Not yet: carousel, a separate WhatsApp poster.
-**Facts** live only in `sn_poster.FACTS` (5 PM TO 9 PM, 60, CHOWRINGHEE BANQUETS (owner correction 2026-12-01, was Sky Turf), 26TH DECEMBER, ALL FOR
+**Facts** live only in `sn_poster.FACTS` (5 PM TO 9 PM, 60, CHOWRINGHEE BANQUETS (owner correction 2026-12-01, was Sky Turf), 28TH DECEMBER (owner correction 2026-12-01, was 26th), ALL FOR
 CHARITY), taken from the owner's poster. Change them there.
 
 Status: **format module built, 8 announcement variations rendered, awaiting owner pick** (2026-11-30).

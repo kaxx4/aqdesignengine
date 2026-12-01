@@ -33,7 +33,7 @@ WHITE = "#FFFFFF"
 
 # The facts on the owner's poster. They came from the owner's own design, not from me; every kind reads them
 # from here and nowhere else.
-FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS", "date": "26TH DECEMBER", "cause": "ALL FOR CHARITY"}
+FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS", "date": "28TH DECEMBER", "cause": "ALL FOR CHARITY"}
 
 
 def _url(name):
@@ -157,7 +157,7 @@ def footer_strip(Ht, Wd=W):
 
 # ── kinds ─────────────────────────────────────────────────────────────────────────────────────────
 import datetime as _dt
-EVENT_DAY = _dt.date(2026, 12, 26)          # FACTS["date"] as a date, for the countdown
+EVENT_DAY = _dt.date(2026, 12, 28)          # FACTS["date"] as a date, for the countdown
 
 
 def _heart_after(size=40, gap=10):
