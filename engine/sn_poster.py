@@ -169,11 +169,11 @@ def _frame(Wd, Ht, *middle, pile=True):
 
 
 def announce(F=FACTS):
-    """The owner's poster, rebuilt: two regular lines, then two bold."""
+    """The owner's poster, rebuilt: two regular lines, then the date in bold. No cause line (it is in the footer pill)."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
-        line(F["time"], 843, 356), line(F["venue"], 895, 649),
-        line(F["date"], 961, 594, bold=True), line(F["cause"], 1018, 396, bold=True), _heart_after())
+        line(F["time"], 855, 356), line(F["venue"], 907, 649),
+        line(F["date"], 975, 594, bold=True))   # cause lives in the footer pill only (owner, 2026-12-01)
 
 
 def save_the_date(F=FACTS):
