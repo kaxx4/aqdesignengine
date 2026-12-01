@@ -33,7 +33,7 @@ WHITE = "#FFFFFF"
 
 # The facts on the owner's poster. They came from the owner's own design, not from me; every kind reads them
 # from here and nowhere else.
-FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS", "date": "28TH DECEMBER", "cause": "ALL FOR CHARITY"}
+FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "date": "28TH DECEMBER", "cause": "ALL FOR CHARITY"}
 
 
 def _url(name):
@@ -172,7 +172,7 @@ def announce(F=FACTS):
     """The owner's poster, rebuilt: two regular lines, then the date in bold. No cause line (it is in the footer pill)."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
-        line(F["time"], 855, 356), line(F["venue"], 907, 649),
+        line(F["time"], 855, 356), line(F["venue"], 907, round(649 * len(F["venue"]) / 24)),
         line(F["date"], 975, 594, bold=True))   # cause lives in the footer pill only (owner, 2026-12-01)
 
 
