@@ -14,7 +14,8 @@ def load(n):
 B = load("build")
 W, H = 1080, 1920; EDGE = 14
 SRC, PICK, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
-FOCUS = {}          # id -> (x%, y%) overrides, filled after looking at the contact sheets
+START = int(os.environ.get("START", 0))   # continue numbering (and the sticker rotation) after an earlier batch
+FOCUS = {"1HVOew4lSvVpYXr1cWQOQMhRo2sAjyx9E": (44.0, 50.0)}   # id -> (x%, y%) overrides, set after looking at the contact sheets (the boy sat left of the auto window)
 STK = ["heart", "star", "diya", "calendar", "pin"]; SZ = {"heart": 330, "star": 270, "diya": 320, "calendar": 290, "pin": 230}
 def png_uri(im):
     b = io.BytesIO(); im.save(b, "PNG"); return "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
@@ -56,7 +57,7 @@ def cover(i, pid):
 async def main():
     ids = open(PICK).read().split(); os.makedirs(OUT, exist_ok=True); tmp = os.path.join(OUT, "_png"); os.makedirs(tmp, exist_ok=True)
     async with B.session():
-        for i, pid in enumerate(ids):
+        for i, pid in enumerate(ids, START):
             inner, els = cover(i, pid); p = os.path.join(tmp, f"{i + 1:02d}.png")
             await B.render(B.page(W, H, "#000", inner, grain=False), p, W, H, elements=els, bleed_tags=("photo",), crop_tags=("photo",), page_bg="#000")
             Image.open(p).convert("RGB").resize((W, H), Image.LANCZOS).save(os.path.join(OUT, f"cover_{i + 1:02d}.jpg"), quality=90)
@@ -64,8 +65,9 @@ async def main():
         sh = Image.new("RGB", (5 * 300, 2 * 540), (30, 30, 30)); dr = ImageDraw.Draw(sh)
         for k in range(10):
             if s + k >= len(ids): break
-            im = Image.open(os.path.join(OUT, f"cover_{s + k + 1:02d}.jpg")).resize((290, 516)); x, y = (k % 5) * 300 + 5, (k // 5) * 540 + 5
-            sh.paste(im, (x, y)); dr.rectangle((x, y, x + 30, y + 18), fill=(0, 0, 0)); dr.text((x + 3, y + 3), str(s + k + 1), fill=(255, 255, 0))
-        sh.save(os.path.join(tmp, f"sheet_{s // 10}.jpg"), quality=85)
+            n = START + s + k + 1
+            im = Image.open(os.path.join(OUT, f"cover_{n:02d}.jpg")).resize((290, 516)); x, y = (k % 5) * 300 + 5, (k // 5) * 540 + 5
+            sh.paste(im, (x, y)); dr.rectangle((x, y, x + 30, y + 18), fill=(0, 0, 0)); dr.text((x + 3, y + 3), str(n), fill=(255, 255, 0))
+        sh.save(os.path.join(tmp, f"sheet_{START // 10 + s // 10}.jpg" if START == 0 else f"sheet_from{START + 1}.jpg"), quality=85)
     print("done ->", OUT)
 asyncio.run(main())
