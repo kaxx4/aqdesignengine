@@ -132,6 +132,15 @@ def lights_top(Wd, dy=0):
             + img("lights.png", Wd - 200, 170 + dy, w=300, rot=104, z=4))
 
 
+def _outline(px=4, color="#FFFFFF"):
+    """A hard outline traced round an image's alpha: eight unblurred drop-shadows (CSS filter, applied before the rotate)."""
+    offs = [(px, 0), (-px, 0), (0, px), (0, -px), (px * .7, px * .7), (-px * .7, px * .7), (px * .7, -px * .7), (-px * .7, -px * .7)]
+    return "filter:" + " ".join(f"drop-shadow({x:.1f}px {y:.1f}px 0 {color})" for x, y in offs) + ";"
+
+
+GIFT_EDGE = _outline(4)   # owner, 2026-12-03: "give the gifts border"
+
+
 def gift_pile(Ht, Wd=W):
     """The pile bleeding off the bottom (reference: top of the pile at 82% of the height). Canes stand
     BEHIND the gifts, holly sits ON them."""
@@ -141,11 +150,11 @@ def gift_pile(Ht, Wd=W):
         img("candy_cane.png", 350, b - 250, h=185, rot=-4, z=20),
         img("candy_cane.png", 548, b - 240, h=180, rot=6, z=20, flip=True),
         img("candy_cane.png", Wd - 230, b - 215, h=220, rot=8, z=20),
-        img("gift_2.png", -70, b - 120, w=240, rot=-4, z=21),
-        img("gift_3.png", 100, b - 185, w=320, rot=3, z=22),
-        img("gift_1.png", 400, b - 210, w=300, rot=-3, z=22),
-        img("gift_2.png", 630, b - 195, w=310, rot=4, z=21),
-        img("gift_1.png", Wd - 200, b - 135, w=270, rot=-6, z=22),
+        img("gift_2.png", -70, b - 120, w=240, rot=-4, z=21, extra=GIFT_EDGE),
+        img("gift_3.png", 100, b - 185, w=320, rot=3, z=22, extra=GIFT_EDGE),
+        img("gift_1.png", 400, b - 210, w=300, rot=-3, z=22, extra=GIFT_EDGE),
+        img("gift_2.png", 630, b - 195, w=310, rot=4, z=21, extra=GIFT_EDGE),
+        img("gift_1.png", Wd - 200, b - 135, w=270, rot=-6, z=22, extra=GIFT_EDGE),
         img("holly.png", 180, b - 240, w=150, rot=-12, z=24),
         img("holly.png", Wd - 345, b - 225, w=150, rot=10, z=24),
     ])
