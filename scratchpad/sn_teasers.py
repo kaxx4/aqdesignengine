@@ -23,6 +23,9 @@ JOBS = {
   "t4_loud":    ("p4.jpg", 400, 1020, "42% 50%", 1.15, "BRING YOUR LOUDEST.", "THE SKY CAN TAKE IT."),
   "t5_sky":     ("p5.jpg", 400, 1020, "50% 50%", 1.1, "ONE SKY. ALL OF US.", "SEE YOU UNDER IT."),
   "t6_topstar": ("p2.jpg", 110, 1560, "58% 35%", 1.15, "THE STAR GOES ON TOP.", "THE REST IS A SURPRISE."),
+  "t7_headsup": ("p6.jpg", 400, 1020, "30% 50%", 1.15, "HEADS UP.", "SOMETHING'S LIGHTING UP."),
+  "t8_sound":   ("p7.jpg", 400, 1020, "45% 50%", 1.45, "THE SKY HAS A SOUNDTRACK.", "SOUND CHECK: DONE."),
+  "t9_count":   ("p8.jpg", 170, 1380, "50% 22%", 1.2, "COUNT THE STARS.", "WE DARE YOU."),
   "t3_glow":    ("p3.jpg", 150, 1500, "50% 50%", 1.3, "THE GLOW IS BACK.", "KEEP AN EYE ON THE SKY."),
 }
 
