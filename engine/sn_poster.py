@@ -161,6 +161,18 @@ import datetime as _dt
 EVENT_DAY = _dt.date(2026, 12, 28)          # FACTS["date"] as a date, for the countdown
 
 
+def link_pill(cy, text="LINK IN BIO", z=14):
+    """A 'link in bio' pill in the footer pill's language: translucent dark glass, thin gold keyline, NeutralFace bold."""
+    h = 62
+    return (f'<div style="position:absolute;left:{W // 2 - 190}px;top:{cy - h // 2}px;width:380px;height:{h}px;box-sizing:border-box;'
+            f'display:flex;align-items:center;justify-content:center;gap:14px;border-radius:999px;'
+            f'background:rgba(120,112,138,.55);border:2px solid #C9A24B;font-family:NF;font-weight:700;font-size:30px;'
+            f'letter-spacing:{TRACK};color:#fff;line-height:1;z-index:{z}">'
+            f'<span>{_html.escape(text)}</span>'
+            f'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" '
+            f'stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>')
+
+
 def _heart_after(size=40, gap=10):
     return f'<div data-after="1" data-gap="{gap}" style="position:absolute;width:{size}px;height:{size}px;z-index:12">{heart(0, 0, size)}</div>'
 
@@ -170,13 +182,12 @@ def _frame(Wd, Ht, *middle, pile=True):
 
 
 def announce(F=FACTS):
-    """The owner's poster, rebuilt, in its TEASER state (owner, 2026-12-01): time, then the bold 'ticket sales
-    open soon', then 'more details to follow'. Date and venue are held back; they stay in FACTS for the other kinds."""
+    """The owner's poster, rebuilt, in its TEASER state (owner, 2026-12-01): the bold 'ticket sales open soon', 'more details to follow' and a link-in-bio pill. Time, date and venue are held back; they stay in FACTS for the other kinds."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
-        line(F["time"], 855, 356),
-        line(F["soon"], 925, 780, bold=True),
-        line(F["more"], 990, round(649 * len(F["more"]) / 24)))
+        line(F["soon"], 868, 780, bold=True),
+        line(F["more"], 933, round(649 * len(F["more"]) / 24)),
+        link_pill(1008))
 
 
 def save_the_date(F=FACTS):
