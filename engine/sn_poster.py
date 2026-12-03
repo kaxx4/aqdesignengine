@@ -227,8 +227,24 @@ def wa_dp(F=FACTS):
     return Wd, Ht, "".join([stars(Wd, Ht), title(dx=(540 - BLOCK_C[0]) * k, dy=540 - 71 - (BLOCK_C[1] - 71) * k, k=k)])
 
 
+def throwback(F=FACTS, photo="../photos/throwback_cheque.png"):
+    """'On this day, one year ago': a past-event photo in a white-edged frame under a shrunk title. The photo
+    asset is pre-cropped to drop the source's own baked-in logo and caption. Copy states no number for the past
+    event; the only fact used is the coming date, from FACTS."""
+    Wd, Ht = SIZES["feed"]
+    fw, fh = 640, 568
+    fx, fy = (Wd - fw) / 2, 522
+    frame = (f'<div style="position:absolute;left:{fx}px;top:{fy}px;width:{fw}px;height:{fh}px;z-index:10;transform:rotate(-2deg);'
+             f'border:10px solid #fff;box-sizing:content-box;margin:-10px 0 0 -10px;box-shadow:12px 12px 0 rgba(255,255,255,.18);overflow:hidden">'
+             f'<img src="{_url(photo)}" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>')
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-8, k=.6), frame,
+        line("ON THIS DAY, ONE YEAR AGO", 1148, 640, bold=True),
+        line(f'STARRY NIGHT 3.0  /  {F["date"]}', 1206, 600),
+        pile=False) + footer_strip(Ht, Wd)
+
+
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
-         "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
+         "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "throwback": throwback}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
