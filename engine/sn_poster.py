@@ -1,0 +1,253 @@
+"""STARRY NIGHT 3.0: the owner's direction (2026-11-30), as a format module.
+
+Source of truth: training_samples/starry_night/ref_sn20_poster.webp (the owner's poster) plus the owner's
+own asset exports in "SN assets/", copied into engine/assets/starry_night/kit/. The owner re-textured my
+bento elements ("slight texture added ... we're going to be using mine"), so the KIT PNGs are used as they
+are; sn_rough.rough() is only for a new piece the owner has not textured yet (the gold starburst).
+
+THE STACK (bottom to top), as the owner built it:
+  1. pure black ground
+  2. STARS overlay (tiny gold stars, full bleed)
+  3. art: lights in the top corners, the "starry" lockup, the built "Night 3.0" title, tree + snowman,
+     the gift pile bleeding off the bottom, the footer strip (ALL FOR CHARITY / LIVE / AQUATERRA)
+  4. info type in NeutralFace, centred: two regular lines, then two bold lines. Tracking is TIGHTER than
+     the face's default (owner: "neutral face spacing less").
+  5. the owner's noise + glitch-line layer with mix-blend-mode DIFFERENCE on top of everything. On black it
+     adds the speckle and the streaks; on white type it bites dark specks out. That is why the type in the
+     reference looks printed, not typed. Never drop this layer.
+
+The title is the owner's: two exported lockups, "starry" and "Night 3.0" (gold star and sideways 3.0
+included). Owner, 2026-11-30: "just use my assets for the starry night text bit". Never rebuild it.
+
+Coordinates are on the 1080x1350 feed canvas, measured off the 1600x2000 reference (x 0.675)."""
+import asyncio, os, html as _html
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KIT = os.path.join(ROOT, "engine", "assets", "starry_night", "kit")
+FONTS = os.path.join(ROOT, "engine", "assets", "fonts")
+W = 1080
+SIZES = {"feed": (1080, 1350), "story": (1080, 1920), "square": (1080, 1080)}
+
+RED = "#E2303F"          # candy stripe red, sampled off the reference (217,66,81 under the noise layer)
+WHITE = "#FFFFFF"
+
+# The facts on the owner's poster. They came from the owner's own design, not from me; every kind reads them
+# from here and nowhere else.
+FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "date": "28TH DECEMBER", "cause": "ALL FOR CHARITY",
+         "soon": "TICKET SALES OPEN SOON", "more": "MORE DETAILS TO FOLLOW"}
+
+
+def _url(name):
+    return "file:///" + os.path.join(KIT, name).replace("\\", "/")
+
+
+_SIZE_CACHE = {}
+def _asset_size(name):
+    if name not in _SIZE_CACHE:
+        from PIL import Image
+        _SIZE_CACHE[name] = Image.open(os.path.join(KIT, name)).size
+    return _SIZE_CACHE[name]
+
+
+def img(name, x, y, w=None, h=None, rot=0, z=5, flip=False, opacity=1, extra=""):
+    """Place a kit PNG so its (already cropped) content fills width w (or height h) at x, y."""
+    iw, ih = _asset_size(name)
+    if w is None: w = h * iw / ih
+    if h is None: h = w * ih / iw
+    tf = f"rotate({rot}deg)" + (" scaleX(-1)" if flip else "")
+    return (f'<img src="{_url(name)}" style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;'
+            f'transform:{tf};z-index:{z};opacity:{opacity};{extra}">')
+
+
+# ── the title: the owner's two lockups ───────────────────────────────────────────────────────────
+BLOCK = (26, 71, 1036, 783)                  # the title block's ink box in feed coordinates (tree .. 3.0)
+BLOCK_C = ((BLOCK[0] + BLOCK[2]) / 2, (BLOCK[1] + BLOCK[3]) / 2)
+
+
+def title(dx=0, dy=0, k=1.0, deco=True, z=8):
+    """'starry' over 'Night 3.0' (the owner's exports, star and 3.0 included), with the tree and snowman to
+    the left of Night. Laid out in feed coordinates exactly as the poster, then moved by (dx, dy) and scaled
+    by k about the block's top centre, so every kind keeps the same lockup relationship."""
+    parts = [img("lockup_starry.png", 80, 71, w=764, z=1), img("lockup_night.png", 297, 398, w=739, z=2)]
+    if deco:
+        parts += [img("tree.png", 26, 432, h=344, z=1), img("snowman.png", 200, 611, h=165, z=3)]
+    return (f'<div style="position:absolute;left:0;top:0;width:{W}px;height:800px;z-index:{z};'
+            f'transform-origin:540px 71px;transform:translate({dx}px,{dy}px) scale({k})">{"".join(parts)}</div>')
+
+
+# ── shared layers ─────────────────────────────────────────────────────────────────────────────────
+def _fontface():
+    nf = "file:///" + os.path.join(FONTS, "NeutralFace.otf").replace("\\", "/")
+    nfb = "file:///" + os.path.join(FONTS, "NeutralFace-Bold.otf").replace("\\", "/")
+    return (f"@font-face{{font-family:'NF';src:url('{nf}');font-weight:400}}"
+            f"@font-face{{font-family:'NF';src:url('{nfb}');font-weight:700}}"
+            )
+
+
+TRACK = "-0.02em"   # owner: tighter than NeutralFace's default
+
+
+def line(text, cy, width, bold=False, z=12):
+    """One centred info line, fitted in the browser to `width` px of ink (data-fit), centred on cy."""
+    wgt = 700 if bold else 400
+    return (f'<div class="fit" data-w="{width}" data-cy="{cy}" style="position:absolute;left:0;width:{W}px;text-align:center;'
+            f'font-family:NF;font-weight:{wgt};letter-spacing:{TRACK};color:#fff;white-space:nowrap;line-height:1;z-index:{z}">'
+            f'{_html.escape(text)}</div>')
+
+
+def heart(x, y, s, z=12):
+    return (f'<svg style="position:absolute;left:{x}px;top:{y}px;z-index:{z}" width="{s}" height="{s}" viewBox="0 0 24 24">'
+            f'<path d="M12 21.3 3.5 13A5.4 5.4 0 0 1 12 6.1a5.4 5.4 0 0 1 8.5 6.9z" fill="#fff"/></svg>')
+
+
+FIT_JS = """
+document.fonts.ready.then(()=>{document.querySelectorAll('.fit').forEach(e=>{
+  const want=+e.dataset.w, cy=+e.dataset.cy; e.style.fontSize='100px';
+  const r=document.createRange(); r.selectNodeContents(e); let w=r.getBoundingClientRect().width;
+  e.style.fontSize=(100*want/w)+'px'; const b=r.getBoundingClientRect(); e.style.top=(cy-b.height/2)+'px';
+  const hb=e.nextElementSibling; if(hb&&hb.dataset.after){const rr=r.getBoundingClientRect();
+    hb.style.left=(rr.right+ +hb.dataset.gap)+'px'; hb.style.top=(rr.top+rr.height*.5-hb.getBoundingClientRect().height/2)+'px';}
+});window.__ready=1});
+"""
+
+
+def page(Wd, Ht, body):
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{_fontface()}'
+            f'html,body{{margin:0;background:#000}}.c{{position:relative;width:{Wd}px;height:{Ht}px;overflow:hidden;background:#000}}'
+            f'img{{display:block;transform-origin:50% 50%}}</style></head><body><div class="c">{body}'
+            f'<img src="{_url("diff_layer.jpg")}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:difference;z-index:50">'
+            f'</div><script>{FIT_JS}</script></body></html>')
+
+
+def stars(Wd, Ht):
+    return (f'<img src="{_url("stars_overlay.png")}" style="position:absolute;left:0;top:0;width:{Wd}px;height:{Ht}px;object-fit:cover;z-index:1">')
+
+
+def lights_top(Wd, dy=0):
+    """The owner's garland across the top: three copies of the lights cluster, turned so the wire runs along
+    the edge and into the top-right corner."""
+    return (img("lights.png", -95, -120 + dy, w=330, rot=78, z=4)
+            + img("lights.png", 430, -190 + dy, w=360, rot=-96, z=4)
+            + img("lights.png", Wd - 250, -70 + dy, w=360, rot=12, z=4)
+            + img("lights.png", Wd - 200, 170 + dy, w=300, rot=104, z=4))
+
+
+def gift_pile(Ht, Wd=W):
+    """The pile bleeding off the bottom (reference: top of the pile at 82% of the height). Canes stand
+    BEHIND the gifts, holly sits ON them."""
+    b = Ht
+    return "".join([
+        img("candy_cane.png", 30, b - 215, h=210, rot=-8, z=20),
+        img("candy_cane.png", 350, b - 250, h=185, rot=-4, z=20),
+        img("candy_cane.png", 548, b - 240, h=180, rot=6, z=20, flip=True),
+        img("candy_cane.png", Wd - 230, b - 215, h=220, rot=8, z=20),
+        img("gift_2.png", -70, b - 120, w=240, rot=-4, z=21),
+        img("gift_3.png", 100, b - 185, w=320, rot=3, z=22),
+        img("gift_1.png", 400, b - 210, w=300, rot=-3, z=22),
+        img("gift_2.png", 630, b - 195, w=310, rot=4, z=21),
+        img("gift_1.png", Wd - 200, b - 135, w=270, rot=-6, z=22),
+        img("holly.png", 180, b - 240, w=150, rot=-12, z=24),
+        img("holly.png", Wd - 345, b - 225, w=150, rot=10, z=24),
+    ])
+
+
+def footer_strip(Ht, Wd=W):
+    w = 481
+    return img("footer_strip.png", (Wd - w) / 2, Ht - 98, w=w, z=30)
+
+
+# ── kinds ─────────────────────────────────────────────────────────────────────────────────────────
+import datetime as _dt
+EVENT_DAY = _dt.date(2026, 12, 28)          # FACTS["date"] as a date, for the countdown
+
+
+def _heart_after(size=40, gap=10):
+    return f'<div data-after="1" data-gap="{gap}" style="position:absolute;width:{size}px;height:{size}px;z-index:12">{heart(0, 0, size)}</div>'
+
+
+def _frame(Wd, Ht, *middle, pile=True):
+    return "".join([stars(Wd, Ht), lights_top(Wd), *middle] + ([gift_pile(Ht, Wd), footer_strip(Ht, Wd)] if pile else []))
+
+
+def announce(F=FACTS):
+    """The owner's poster, rebuilt, in its TEASER state (owner, 2026-12-01): time, then the bold 'ticket sales
+    open soon', then 'more details to follow'. Date and venue are held back; they stay in FACTS for the other kinds."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(),
+        line(F["time"], 855, 356),
+        line(F["soon"], 925, 780, bold=True),
+        line(F["more"], 990, round(649 * len(F["more"]) / 24)))
+
+
+def save_the_date(F=FACTS):
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(),
+        line("SAVE THE DATE", 846, 420), line(F["date"], 922, 700, bold=True),
+        line(f'{F["time"]}  /  {F["venue"]}', 995, 800))
+
+
+def countdown(F=FACTS, days=None):
+    """Title shrunk to the top so a giant day count can be the hero."""
+    days = days if days is not None else (EVENT_DAY - _dt.date.today()).days
+    Wd, Ht = SIZES["feed"]
+    unit = "DAY TO GO" if days == 1 else "DAYS TO GO"
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-10, k=.72),
+        line(str(days), 715, 150 * len(str(days)), bold=True), line(unit, 860, 470, bold=True),
+        line(f'{F["date"]}  /  {F["venue"]}', 928, 760))
+
+
+def tickets_open(F=FACTS):
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(),
+        line("TICKETS ARE OPEN", 850, 700, bold=True), line("LINK IN BIO", 918, 300),
+        line(f'{F["date"]}  /  {F["time"]}', 975, 560), line(F["venue"], 1022, 470))
+
+
+def sold_out(F=FACTS):
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(),
+        line("SOLD OUT", 870, 640, bold=True), line(f'SEE YOU ON {F["date"]}', 965, 600),
+        line(F["cause"], 1018, 330, bold=True), _heart_after(34, 8))
+
+
+def story(F=FACTS):
+    """9:16. Same skeleton, the title pushed down below the lights, the info given more air,
+    and the band ~1420-1680 left clear for Instagram's link sticker."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, _frame(Wd, Ht, title(dy=230, k=1.0),
+        line(F["time"], 1140, 430), line(F["venue"], 1206, 780),
+        line(F["date"], 1296, 760, bold=True), line(F["cause"], 1372, 480, bold=True), _heart_after(48, 12))
+
+
+def wa_dp(F=FACTS):
+    """WhatsApp group DP: a square the app crops to a CIRCLE. Title only, centred on the block's real
+    centre (531, 427: tree to 3.0, starry top to Night bottom, 1010x712), every corner inside r=540."""
+    Wd, Ht = SIZES["square"]
+    k = .82                                   # half-diagonal 618*.82 = 507 < 540
+    return Wd, Ht, "".join([stars(Wd, Ht), title(dx=(540 - BLOCK_C[0]) * k, dy=540 - 71 - (BLOCK_C[1] - 71) * k, k=k)])
+
+
+KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
+         "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
+
+
+async def render(kinds=None, out_dir=None, scale=2):
+    from playwright.async_api import async_playwright
+    out_dir = out_dir or os.path.join(ROOT, "out", "starry_night", "sn3")
+    os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True); done = []
+    async with async_playwright() as pw:
+        br = await pw.chromium.launch(args=["--allow-file-access-from-files"]); pg = await br.new_page(device_scale_factor=scale)
+        for k in (kinds or KINDS):
+            Wd, Ht, body = KINDS[k]()
+            hp = os.path.join(out_dir, "_html", k + ".html"); open(hp, "w", encoding="utf-8").write(page(Wd, Ht, body))
+            await pg.set_viewport_size({"width": Wd, "height": Ht}); await pg.goto("file:///" + hp.replace("\\", "/"))
+            await pg.wait_for_function("window.__ready===1"); await pg.wait_for_timeout(400)
+            out = os.path.join(out_dir, k + ".png"); await pg.screenshot(path=out, clip={"x": 0, "y": 0, "width": Wd, "height": Ht})
+            done.append(out); print("saved", out)
+        await br.close()
+    return done
+
+
+if __name__ == "__main__":
+    import sys
+    asyncio.run(render(sys.argv[1:] or None))

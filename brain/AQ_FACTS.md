@@ -299,3 +299,35 @@ pass doesn't waste a cycle re-discovering the same dead ends:
 `VOICE.md` (this is its evidence spine) · `IDEATION.md` §11 (the personality-first technique this
 file's §12 grounds) · `CONTENT_SYSTEM.md` §6 (node map) · `brain/GAPS.md` (the Shikshaq
 visual-system gap this file's §10 surfaces, and other open threads from this ingestion).
+
+## Added 2026-11-30: two December 2025 drives, from the live project pages (ngoaquaterra.com/projects/512 and /516)
+| Fact | Source |
+|---|---|
+| **Sunderbans 8.0**, Sundarbans relief, **13 December 2025**, partner **Pather Sathi**: 15 volunteers, 4 qualified doctors, 120+ medical check-ups, donations "exceeding 25,000" of medicines and stationery (currency not stated on the page, so print "25K+" without a symbol) | `projects/512` |
+| **Merry Miracles Day 1**, workshop, **13 December 2025**, at Pather Sathi: 4 volunteers, 35 kids made Christmas greeting cards; "a two-day celebration" (Day 2 the next day) | `projects/516` |
+| Site-wide counters on `/projects`: 4,000+ saplings, 3,500+ kids reached, 8 Sundarbans trips, 15,000+ bananas distributed, 616+ drives (page header) / 540+ drives written up (footer): the two totals differ on the live site | `/projects` |
+| Neither project page mentions Starry Night or where the money came from, so "Starry Night revenue funded this" is NOT supported by the site; it rests on the requester's statement | checked 2026-11-30 |
+| Merry Miracles Day 2, workshop, **14 December 2025**, Pather Sathi: 5 volunteers, 35 kids, Christmas carols | `projects/517` |
+| Santa Mask Making - **Merry Miracles 3**, workshop, **17 December 2025**, AIM Foundation: 3 volunteers, 3 kids made Santa masks | `projects/520` |
+| Separate entries, NOT Merry Miracles by name: Cookie Pass On Drive (15 Dec Avani Oxford and Astitva Apartment, 18 Dec Silver Spring Apartment, 20+ cookies each), Stocking Decoration (20 Dec, Amader Pradakhep, 25 kids), Art & Craft (21 Dec, Pather Sathi, 35 kids) | `projects/513, 518, 519, 521, 522` |
+
+## Added 2026-11-30: Merry Miracles as AQ's own Instagram describes it (@ngo.aquaterra, 9 posts the user supplied)
+| Post | What it says |
+|---|---|
+| DSPhjcwid2J (posted 14 Dec 2025) | 13 Dec 2025: "our very first Merry Miracles workshop" at Pather Sathi, children made Christmas cards |
+| DSRdC1dCSFt (14 Dec) | "On 14th of December, 2025, our second Merry Miracles drive, at Sunderbans ... Sunderbans 8.0": 15 volunteers, 4 doctors, over 120 check-ups. **The site's project page dates it 13 Dec 2025: the two disagree** |
+| DSSfafgia5O (15 Dec) | 14 Dec: "our second Merry Miracles workshop" at Pather Sathi, Christmas-themed cards |
+| DSVN2G_ASE6 (16 Dec) | 15 Dec: "our third Merry Miracles campaign", a Cookie Distribution Campaign, explaining the purpose while handing out cookies |
+| DSZQKfoiRDZ (17 Dec) | "Day 5 - 17th December": Christmas Santa Mask Workshop. **The site calls it "Merry Miracles 3": the numbering conflicts** |
+| DSbojZNiRDz (18 Dec) | WINTER CAMP AT SCIENCE CITY 19/12/2025, in collaboration with @vjmkolkata, a distribution campaign. No photos for it in the Drive folders |
+| DSfhod2iTn6 | login wall, content unread |
+| DShTzQkCaF9 (21 Dec) | 20 Dec: Merry Miracles workshop at Amader Pradakhep, a Wishing Tree activity, children given stockings with gifts |
+| DS4tnhrCaCN (30 Dec) | 21 Dec: another Merry Miracles workshop at Pather Sathi, Christmas stories told and posters made |
+Rule: numbering ("Day 1", "second", "third", "Merry Miracles 3") conflicts across the posts and the site, so do not print an ordinal; use the activity and the date.
+
+## Added 2026-12-01: Science City, from screenshots of AQ's own Instagram posts (user supplied)
+| Post | What it says |
+|---|---|
+| "WINTER CAMP AT SCIENCE CITY 19/12/2025", cover graphic "Merry Miracles **DAY 7** 19.12.2025", 6 slides, posted 19 Dec | in collaboration with @vjmkolkata; hashtag "distribution campaign"; photos show volunteers in pink AQ tees with leaflets and phones among visitors, and an auditorium audience. No figure given |
+| "SCIENCE CITY TOUR / WINTER CAMP", cover graphic "Merry Miracles **DAY 8** 20.12.2025", posted 20 Dec | "we collaborated with @vjmkolkata, @emami_foundation and @ngo.smilemakers to conduct this Winter Camp in Science City, **with 400 children**. They were given the experience of Science City, which was an interactive tour." Ten volunteers are tagged by personal handle (not recorded here). Probably the login-walled post DSfhod2iTn6 |
+**Day numbering now lines up:** the site says Day 1 (13 Dec) and Day 2 (14 Dec), the posts say Day 5 (17 Dec), Day 7 (19 Dec), Day 8 (20 Dec): a day count from 13 Dec. The "second / third Merry Miracles" wording in other captions counts events, not days.
