@@ -240,11 +240,16 @@ def story(F=FACTS):
 
 
 def wa_dp(F=FACTS):
-    """WhatsApp group DP: a square the app crops to a CIRCLE. Title only, centred on the block's real
-    centre (531, 427: tree to 3.0, starry top to Night bottom, 1010x712), every corner inside r=540."""
+    """WhatsApp group DP: a square the app crops to a CIRCLE. The title shrunk to sit between the two borders the
+    poster has (the garland along the top, the gift pile along the bottom), centred on the block's real centre
+    (531, 427: tree to 3.0, starry top to Night bottom, 1010x712). Owner, 2026-12-03: "give the top and bottom
+    border of elements to the pfp". The circle crop eats the corners, so both borders are pulled in toward the
+    middle and the title keeps every corner inside r=540."""
     Wd, Ht = SIZES["square"]
-    k = .82                                   # half-diagonal 618*.82 = 507 < 540
-    return Wd, Ht, "".join([stars(Wd, Ht), title(dx=(540 - BLOCK_C[0]) * k, dy=540 - 71 - (BLOCK_C[1] - 71) * k, k=k)])
+    k = .62                                   # half-diagonal 618*.62 = 383, well inside r=540 and clear of both borders
+    cy = 520
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, dy=95), gift_pile(Ht, Wd),
+                            title(dx=(540 - BLOCK_C[0]) * k, dy=cy - 71 - (BLOCK_C[1] - 71) * k, k=k)])
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
