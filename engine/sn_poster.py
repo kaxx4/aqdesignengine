@@ -182,14 +182,12 @@ def _frame(Wd, Ht, *middle, pile=True):
 
 
 def announce(F=FACTS):
-    """The owner's poster, rebuilt, in its TEASER state (owner, 2026-12-01): time, then the bold 'ticket sales
-    open soon', then 'more details to follow'. Date and venue are held back; they stay in FACTS for the other kinds."""
+    """The owner's poster, rebuilt, in its TEASER state (owner, 2026-12-01): the bold 'ticket sales open soon', 'more details to follow' and a link-in-bio pill. Time, date and venue are held back; they stay in FACTS for the other kinds."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
-        line(F["time"], 822, 356),
-        line(F["soon"], 892, 780, bold=True),
-        line(F["more"], 957, round(649 * len(F["more"]) / 24)),
-        link_pill(1035))
+        line(F["soon"], 868, 780, bold=True),
+        line(F["more"], 933, round(649 * len(F["more"]) / 24)),
+        link_pill(1008))
 
 
 def save_the_date(F=FACTS):
