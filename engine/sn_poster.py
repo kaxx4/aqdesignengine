@@ -160,7 +160,7 @@ def gift_pile(Ht, Wd=W):
     ])
 
 
-def footer_strip(Ht, Wd=W, text=None):
+def footer_strip(Ht, Wd=W, text=None, bottom=14):
     """The footer pill: the owner's strip, rebuilt so its left cell can carry a longer line (owner, 2026-12-04:
     'Your ticket supports Children's Education and Health' replaces 'All for charity'). The LIVE and AQUATERRA
     marks are crops of the owner's own strip (kit/footer_live.png, footer_aq.png), not redrawn; the frame is the
@@ -170,7 +170,7 @@ def footer_strip(Ht, Wd=W, text=None):
     h_svg = f'<img src="{_url("footer_heart.png")}" style="display:inline-block;position:static;height:24px;width:auto;vertical-align:-3px;margin-left:9px">'  # the strip's own heart
     rows = ("YOUR TICKET SUPPORTS", "CHILDREN'S EDUCATION", "AND HEALTH") if text == FACTS["cause"] else (text,)
     lines = "<br>".join(_html.escape(t) for t in rows) + h_svg   # the owner's own white heart, cropped from the strip (kit/footer_heart.png)
-    return (f'<div style="position:absolute;left:{(Wd - w) // 2}px;top:{Ht - h - 14}px;width:{w}px;height:{h}px;box-sizing:border-box;'
+    return (f'<div style="position:absolute;left:{(Wd - w) // 2}px;top:{Ht - h - bottom}px;width:{w}px;height:{h}px;box-sizing:border-box;'
             f'display:flex;align-items:center;justify-content:space-between;padding:0 38px 0 40px;border-radius:999px;'
             f'background:#141414;border:3px solid #C9A24B;z-index:30">'
             f'<div style="font-family:NF;font-weight:700;font-size:23px;line-height:1.14;letter-spacing:{TRACK};color:#E9E9E9;text-align:center;'
@@ -245,12 +245,15 @@ def sold_out(F=FACTS):
 
 
 def story(F=FACTS):
-    """9:16. Same skeleton, the title pushed down below the lights, the info given more air,
-    and the band ~1420-1680 left clear for Instagram's link sticker."""
+    """9:16, in the teaser state of the announcement (owner, 2026-12-04): title pushed down below the lights, the
+    bold 'ticket sales open soon' and 'more details to follow' with air round them, the band ~1420-1680 left clear
+    for Instagram's link sticker (so no link-in-bio pill here: the sticker IS the link), and the footer pill lifted
+    out of the bottom reply-bar zone."""
     Wd, Ht = SIZES["story"]
-    return Wd, Ht, _frame(Wd, Ht, title(dy=230, k=1.0),
-        line(F["time"], 1140, 430), line(F["venue"], 1206, 780),
-        line(F["date"], 1296, 760, bold=True), line(F["cause"], 1372, 480, bold=True), _heart_after(48, 12))
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=230, k=1.0),
+        line(F["soon"], 1180, 860, bold=True),
+        line(F["more"], 1262, round(649 * len(F["more"]) / 24 * 1.12)),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=96)])
 
 
 def wa_dp(F=FACTS):
