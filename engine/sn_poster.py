@@ -247,13 +247,13 @@ def sold_out(F=FACTS):
 def story(F=FACTS):
     """9:16, in the teaser state of the announcement (owner, 2026-12-04): title pushed down below the lights, the
     bold 'ticket sales open soon' and 'more details to follow' with air round them, the band ~1420-1680 left clear
-    for Instagram's link sticker (so no link-in-bio pill here: the sticker IS the link), and the footer pill lifted
-    out of the bottom reply-bar zone."""
+    for Instagram's link sticker, with the link-in-bio pill just above it (owner, 2026-12-04), and the footer pill
+    lifted a little off the bottom edge."""
     Wd, Ht = SIZES["story"]
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=230, k=1.0),
         line(F["soon"], 1180, 860, bold=True),
         line(F["more"], 1262, round(649 * len(F["more"]) / 24 * 1.12)),
-        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=96)])
+        link_pill(1376), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
 def wa_dp(F=FACTS):
