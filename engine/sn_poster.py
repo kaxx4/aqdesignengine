@@ -33,7 +33,7 @@ WHITE = "#FFFFFF"
 
 # The facts on the owner's poster. They came from the owner's own design, not from me; every kind reads them
 # from here and nowhere else.
-FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "date": "28TH DECEMBER", "cause": "YOUR TICKET SUPPORTS CHILDREN'S EDUCATION AND HEALTH",
+FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "date": "28TH DECEMBER", "cause": "YOUR TICKET SUPPORTS CHILDREN'S EDUCATION AND WELFARE",
          "soon": "TICKET SALES OPEN SOON", "more": "MORE DETAILS TO FOLLOW"}
 
 
@@ -119,6 +119,23 @@ def page(Wd, Ht, body):
             f'</div><script>{FIT_JS}</script></body></html>')
 
 
+PHOTOS = os.path.join(ROOT, "engine", "assets", "starry_night", "photos")
+BG_PHOTO = None      # (file, focus, dim): set to put a real event photo under everything (owner, 2026-12-04)
+
+
+def photo_bg(Wd, Ht, name, focus="50% 50%", dim=.62):
+    """A real Starry Night photo as the ground: full-bleed, then a black scrim so the white type and the title keep
+    their contrast (heavier at the middle where the type sits, lighter at the top and bottom edges)."""
+    src = "file:///" + os.path.join(PHOTOS, name).replace("\\", "/")
+    base = (f'<img src="{src}" style="position:absolute;left:0;top:0;width:{Wd}px;height:{Ht}px;object-fit:cover;'
+            f'object-position:{focus};z-index:0">')
+    if dim <= 0:
+        return base          # the photo as it is: fully opaque, no scrim (owner, 2026-12-04)
+    return (base +
+            f'<div style="position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,{dim - .12:.2f}) 0%,'
+            f'rgba(0,0,0,{dim + .1:.2f}) 40%,rgba(0,0,0,{dim + .1:.2f}) 70%,rgba(0,0,0,{dim - .05:.2f}) 100%)"></div>')
+
+
 def stars(Wd, Ht):
     return (f'<img src="{_url("stars_overlay.png")}" style="position:absolute;left:0;top:0;width:{Wd}px;height:{Ht}px;object-fit:cover;z-index:1">')
 
@@ -160,7 +177,7 @@ def gift_pile(Ht, Wd=W):
     ])
 
 
-def footer_strip(Ht, Wd=W, text=None):
+def footer_strip(Ht, Wd=W, text=None, bottom=14):
     """The footer pill: the owner's strip, rebuilt so its left cell can carry a longer line (owner, 2026-12-04:
     'Your ticket supports Children's Education and Health' replaces 'All for charity'). The LIVE and AQUATERRA
     marks are crops of the owner's own strip (kit/footer_live.png, footer_aq.png), not redrawn; the frame is the
@@ -168,9 +185,9 @@ def footer_strip(Ht, Wd=W, text=None):
     text = text or FACTS["cause"]
     w, h = 860, 104
     h_svg = f'<img src="{_url("footer_heart.png")}" style="display:inline-block;position:static;height:24px;width:auto;vertical-align:-3px;margin-left:9px">'  # the strip's own heart
-    rows = ("YOUR TICKET SUPPORTS", "CHILDREN'S EDUCATION", "AND HEALTH") if text == FACTS["cause"] else (text,)
+    rows = ("YOUR TICKET SUPPORTS", "CHILDREN'S EDUCATION", "AND WELFARE") if text == FACTS["cause"] else (text,)
     lines = "<br>".join(_html.escape(t) for t in rows) + h_svg   # the owner's own white heart, cropped from the strip (kit/footer_heart.png)
-    return (f'<div style="position:absolute;left:{(Wd - w) // 2}px;top:{Ht - h - 14}px;width:{w}px;height:{h}px;box-sizing:border-box;'
+    return (f'<div style="position:absolute;left:{(Wd - w) // 2}px;top:{Ht - h - bottom}px;width:{w}px;height:{h}px;box-sizing:border-box;'
             f'display:flex;align-items:center;justify-content:space-between;padding:0 38px 0 40px;border-radius:999px;'
             f'background:#141414;border:3px solid #C9A24B;z-index:30">'
             f'<div style="font-family:NF;font-weight:700;font-size:23px;line-height:1.14;letter-spacing:{TRACK};color:#E9E9E9;text-align:center;'
@@ -201,7 +218,7 @@ def _heart_after(size=40, gap=10):
 
 
 def _frame(Wd, Ht, *middle, pile=True):
-    return "".join([stars(Wd, Ht), lights_top(Wd), *middle] + ([gift_pile(Ht, Wd), footer_strip(Ht, Wd)] if pile else []))
+    return "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), *middle] + ([gift_pile(Ht, Wd), footer_strip(Ht, Wd)] if pile else []))
 
 
 def announce(F=FACTS):
@@ -245,12 +262,15 @@ def sold_out(F=FACTS):
 
 
 def story(F=FACTS):
-    """9:16. Same skeleton, the title pushed down below the lights, the info given more air,
-    and the band ~1420-1680 left clear for Instagram's link sticker."""
+    """9:16, in the teaser state of the announcement (owner, 2026-12-04): title pushed down below the lights, the
+    bold 'ticket sales open soon' and 'more details to follow' with air round them, the band ~1420-1680 left clear
+    for Instagram's link sticker, with the link-in-bio pill just above it (owner, 2026-12-04), and the footer pill
+    lifted a little off the bottom edge."""
     Wd, Ht = SIZES["story"]
-    return Wd, Ht, _frame(Wd, Ht, title(dy=230, k=1.0),
-        line(F["time"], 1140, 430), line(F["venue"], 1206, 780),
-        line(F["date"], 1296, 760, bold=True), line(F["cause"], 1372, 480, bold=True), _heart_after(48, 12))
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=230, k=1.0),
+        line(F["soon"], 1180, 860, bold=True),
+        line(F["more"], 1262, round(649 * len(F["more"]) / 24 * 1.12)),
+        link_pill(1376), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
 def wa_dp(F=FACTS):
