@@ -127,8 +127,11 @@ def photo_bg(Wd, Ht, name, focus="50% 50%", dim=.62):
     """A real Starry Night photo as the ground: full-bleed, then a black scrim so the white type and the title keep
     their contrast (heavier at the middle where the type sits, lighter at the top and bottom edges)."""
     src = "file:///" + os.path.join(PHOTOS, name).replace("\\", "/")
-    return (f'<img src="{src}" style="position:absolute;left:0;top:0;width:{Wd}px;height:{Ht}px;object-fit:cover;'
-            f'object-position:{focus};z-index:0">'
+    base = (f'<img src="{src}" style="position:absolute;left:0;top:0;width:{Wd}px;height:{Ht}px;object-fit:cover;'
+            f'object-position:{focus};z-index:0">')
+    if dim <= 0:
+        return base          # the photo as it is: fully opaque, no scrim (owner, 2026-12-04)
+    return (base +
             f'<div style="position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,{dim - .12:.2f}) 0%,'
             f'rgba(0,0,0,{dim + .1:.2f}) 40%,rgba(0,0,0,{dim + .1:.2f}) 70%,rgba(0,0,0,{dim - .05:.2f}) 100%)"></div>')
 
