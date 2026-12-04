@@ -33,7 +33,7 @@ WHITE = "#FFFFFF"
 
 # The facts on the owner's poster. They came from the owner's own design, not from me; every kind reads them
 # from here and nowhere else.
-FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "date": "28TH DECEMBER", "cause": "ALL FOR CHARITY",
+FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "date": "28TH DECEMBER", "cause": "YOUR TICKET SUPPORTS CHILDREN'S EDUCATION AND HEALTH",
          "soon": "TICKET SALES OPEN SOON", "more": "MORE DETAILS TO FOLLOW"}
 
 
@@ -132,6 +132,15 @@ def lights_top(Wd, dy=0):
             + img("lights.png", Wd - 200, 170 + dy, w=300, rot=104, z=4))
 
 
+def _outline(px=4, color="#FFFFFF"):
+    """A hard outline traced round an image's alpha: eight unblurred drop-shadows (CSS filter, applied before the rotate)."""
+    offs = [(px, 0), (-px, 0), (0, px), (0, -px), (px * .7, px * .7), (-px * .7, px * .7), (px * .7, -px * .7), (-px * .7, -px * .7)]
+    return "filter:" + " ".join(f"drop-shadow({x:.1f}px {y:.1f}px 0 {color})" for x, y in offs) + ";"
+
+
+GIFT_EDGE = _outline(4)   # owner, 2026-12-03: "give the gifts border"
+
+
 def gift_pile(Ht, Wd=W):
     """The pile bleeding off the bottom (reference: top of the pile at 82% of the height). Canes stand
     BEHIND the gifts, holly sits ON them."""
@@ -141,19 +150,33 @@ def gift_pile(Ht, Wd=W):
         img("candy_cane.png", 350, b - 250, h=185, rot=-4, z=20),
         img("candy_cane.png", 548, b - 240, h=180, rot=6, z=20, flip=True),
         img("candy_cane.png", Wd - 230, b - 215, h=220, rot=8, z=20),
-        img("gift_2.png", -70, b - 120, w=240, rot=-4, z=21),
-        img("gift_3.png", 100, b - 185, w=320, rot=3, z=22),
-        img("gift_1.png", 400, b - 210, w=300, rot=-3, z=22),
-        img("gift_2.png", 630, b - 195, w=310, rot=4, z=21),
-        img("gift_1.png", Wd - 200, b - 135, w=270, rot=-6, z=22),
+        img("gift_2.png", -70, b - 120, w=240, rot=-4, z=21, extra=GIFT_EDGE),
+        img("gift_3.png", 100, b - 185, w=320, rot=3, z=22, extra=GIFT_EDGE),
+        img("gift_1.png", 400, b - 210, w=300, rot=-3, z=22, extra=GIFT_EDGE),
+        img("gift_2.png", 630, b - 195, w=310, rot=4, z=21, extra=GIFT_EDGE),
+        img("gift_1.png", Wd - 200, b - 135, w=270, rot=-6, z=22, extra=GIFT_EDGE),
         img("holly.png", 180, b - 240, w=150, rot=-12, z=24),
         img("holly.png", Wd - 345, b - 225, w=150, rot=10, z=24),
     ])
 
 
-def footer_strip(Ht, Wd=W):
-    w = 481
-    return img("footer_strip.png", (Wd - w) / 2, Ht - 98, w=w, z=30)
+def footer_strip(Ht, Wd=W, text=None):
+    """The footer pill: the owner's strip, rebuilt so its left cell can carry a longer line (owner, 2026-12-04:
+    'Your ticket supports Children's Education and Health' replaces 'All for charity'). The LIVE and AQUATERRA
+    marks are crops of the owner's own strip (kit/footer_live.png, footer_aq.png), not redrawn; the frame is the
+    strip's: near-black fill, thin gold keyline, full pill radius."""
+    text = text or FACTS["cause"]
+    w, h = 860, 104
+    h_svg = f'<img src="{_url("footer_heart.png")}" style="display:inline-block;position:static;height:24px;width:auto;vertical-align:-3px;margin-left:9px">'  # the strip's own heart
+    rows = ("YOUR TICKET SUPPORTS", "CHILDREN'S EDUCATION", "AND HEALTH") if text == FACTS["cause"] else (text,)
+    lines = "<br>".join(_html.escape(t) for t in rows) + h_svg   # the owner's own white heart, cropped from the strip (kit/footer_heart.png)
+    return (f'<div style="position:absolute;left:{(Wd - w) // 2}px;top:{Ht - h - 14}px;width:{w}px;height:{h}px;box-sizing:border-box;'
+            f'display:flex;align-items:center;justify-content:space-between;padding:0 38px 0 40px;border-radius:999px;'
+            f'background:#141414;border:3px solid #C9A24B;z-index:30">'
+            f'<div style="font-family:NF;font-weight:700;font-size:23px;line-height:1.14;letter-spacing:{TRACK};color:#E9E9E9;text-align:center;'
+            f'white-space:nowrap">{lines}</div>'
+            f'<img src="{_url("footer_live.png")}" style="position:static;height:70px;width:auto">'
+            f'<img src="{_url("footer_aq.png")}" style="position:static;height:50px;width:auto"></div>')
 
 
 # ── kinds ─────────────────────────────────────────────────────────────────────────────────────────
@@ -231,11 +254,16 @@ def story(F=FACTS):
 
 
 def wa_dp(F=FACTS):
-    """WhatsApp group DP: a square the app crops to a CIRCLE. Title only, centred on the block's real
-    centre (531, 427: tree to 3.0, starry top to Night bottom, 1010x712), every corner inside r=540."""
+    """WhatsApp group DP: a square the app crops to a CIRCLE. The title shrunk to sit between the two borders the
+    poster has (the garland along the top, the gift pile along the bottom), centred on the block's real centre
+    (531, 427: tree to 3.0, starry top to Night bottom, 1010x712). Owner, 2026-12-03: "give the top and bottom
+    border of elements to the pfp". The circle crop eats the corners, so both borders are pulled in toward the
+    middle and the title keeps every corner inside r=540."""
     Wd, Ht = SIZES["square"]
-    k = .82                                   # half-diagonal 618*.82 = 507 < 540
-    return Wd, Ht, "".join([stars(Wd, Ht), title(dx=(540 - BLOCK_C[0]) * k, dy=540 - 71 - (BLOCK_C[1] - 71) * k, k=k)])
+    k = .62                                   # half-diagonal 618*.62 = 383, well inside r=540 and clear of both borders
+    cy = 520
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, dy=95), gift_pile(Ht, Wd),
+                            title(dx=(540 - BLOCK_C[0]) * k, dy=cy - 71 - (BLOCK_C[1] - 71) * k, k=k)])
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
