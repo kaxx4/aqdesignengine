@@ -230,6 +230,14 @@ def announce(F=FACTS):
         link_pill(1008))
 
 
+def wa_poster(F=FACTS):
+    """WhatsApp share poster: the teaser feed poster without the link-in-bio pill (a WhatsApp forward has no bio to point at), type recentred in the room the pill left."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(),
+        line(F["soon"], 892, 780, bold=True),
+        line(F["more"], 957, round(649 * len(F["more"]) / 24)))
+
+
 def save_the_date(F=FACTS):
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
@@ -287,7 +295,7 @@ def wa_dp(F=FACTS):
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
-         "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
+         "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_poster": wa_poster}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
