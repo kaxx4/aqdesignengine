@@ -33,7 +33,7 @@ WHITE = "#FFFFFF"
 
 # The facts on the owner's poster. They came from the owner's own design, not from me; every kind reads them
 # from here and nowhere else.
-FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "date": "28TH DECEMBER", "cause": "ALL FOR CHARITY",
+FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "date": "28TH DECEMBER", "cause": "YOUR TICKET SUPPORTS CHILDREN'S EDUCATION AND HEALTH",
          "soon": "TICKET SALES OPEN SOON", "more": "MORE DETAILS TO FOLLOW"}
 
 
@@ -160,9 +160,22 @@ def gift_pile(Ht, Wd=W):
     ])
 
 
-def footer_strip(Ht, Wd=W):
-    w = 481
-    return img("footer_strip.png", (Wd - w) / 2, Ht - 98, w=w, z=30)
+def footer_strip(Ht, Wd=W, text=None):
+    """The footer pill: the owner's strip, rebuilt so its left cell can carry a longer line (owner, 2026-12-04:
+    'Your ticket supports Children's Education and Health' replaces 'All for charity'). The LIVE and AQUATERRA
+    marks are crops of the owner's own strip (kit/footer_live.png, footer_aq.png), not redrawn; the frame is the
+    strip's: near-black fill, thin gold keyline, full pill radius."""
+    text = text or FACTS["cause"]
+    w, h = 860, 104
+    lines = "<br>".join(_html.escape(t) for t in ("YOUR TICKET SUPPORTS", "CHILDREN'S EDUCATION", "AND HEALTH")) if text == FACTS["cause"] \
+        else _html.escape(text)
+    return (f'<div style="position:absolute;left:{(Wd - w) // 2}px;top:{Ht - h - 14}px;width:{w}px;height:{h}px;box-sizing:border-box;'
+            f'display:flex;align-items:center;justify-content:space-between;padding:0 38px 0 40px;border-radius:999px;'
+            f'background:#141414;border:3px solid #C9A24B;z-index:30">'
+            f'<div style="font-family:NF;font-weight:700;font-size:23px;line-height:1.14;letter-spacing:{TRACK};color:#E9E9E9;'
+            f'white-space:nowrap">{lines}</div>'
+            f'<img src="{_url("footer_live.png")}" style="height:70px;width:auto">'
+            f'<img src="{_url("footer_aq.png")}" style="height:50px;width:auto"></div>')
 
 
 # ── kinds ─────────────────────────────────────────────────────────────────────────────────────────
