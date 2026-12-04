@@ -167,17 +167,16 @@ def footer_strip(Ht, Wd=W, text=None):
     strip's: near-black fill, thin gold keyline, full pill radius."""
     text = text or FACTS["cause"]
     w, h = 860, 104
-    h_svg = ('<svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-3px;margin-left:8px"><path d="M12 21.3 3.5 13A5.4 5.4 0 0 1 '
-             '12 6.1a5.4 5.4 0 0 1 8.5 6.9z" fill="#E9E9E9"/></svg>')
+    h_svg = f'<img src="{_url("footer_heart.png")}" style="display:inline-block;position:static;height:24px;width:auto;vertical-align:-3px;margin-left:9px">'  # the strip's own heart
     rows = ("YOUR TICKET SUPPORTS", "CHILDREN'S EDUCATION", "AND HEALTH") if text == FACTS["cause"] else (text,)
-    lines = "<br>".join(_html.escape(t) for t in rows) + h_svg   # white heart after the last line, as the owner's strip had
+    lines = "<br>".join(_html.escape(t) for t in rows) + h_svg   # the owner's own white heart, cropped from the strip (kit/footer_heart.png)
     return (f'<div style="position:absolute;left:{(Wd - w) // 2}px;top:{Ht - h - 14}px;width:{w}px;height:{h}px;box-sizing:border-box;'
             f'display:flex;align-items:center;justify-content:space-between;padding:0 38px 0 40px;border-radius:999px;'
             f'background:#141414;border:3px solid #C9A24B;z-index:30">'
             f'<div style="font-family:NF;font-weight:700;font-size:23px;line-height:1.14;letter-spacing:{TRACK};color:#E9E9E9;text-align:center;'
             f'white-space:nowrap">{lines}</div>'
-            f'<img src="{_url("footer_live.png")}" style="height:70px;width:auto">'
-            f'<img src="{_url("footer_aq.png")}" style="height:50px;width:auto"></div>')
+            f'<img src="{_url("footer_live.png")}" style="position:static;height:70px;width:auto">'
+            f'<img src="{_url("footer_aq.png")}" style="position:static;height:50px;width:auto"></div>')
 
 
 # ── kinds ─────────────────────────────────────────────────────────────────────────────────────────
