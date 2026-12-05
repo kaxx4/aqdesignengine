@@ -64,3 +64,6 @@ out/decks/
 
 # drive_fetch.py caches each scraped Drive folder page here; regenerable, never source
 .claude/skills/aq-photo-carousel/scripts/.drive_cache/
+
+# Starry Night venue and event photos supplied by the owner (public repo): kept local
+engine/assets/starry_night/photos/
