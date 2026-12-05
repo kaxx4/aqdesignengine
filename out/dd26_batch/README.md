@@ -2,6 +2,14 @@
 
 Two real-photo carousels built with the `aq-photo-carousel` pipeline. Final slides are in `final_jpg/<name>/NN.jpg` (01 = cover), 2160x2700 (1080x1350 at 2x), JPEG q92. The lossless 2x PNGs were rendered to `final/` and are not committed (size). Source photos are not committed either (consent): `jobs.py` names each frame by its Drive folder and file position. Source folder: the "Disco Diwali 3.0" Drive folder.
 
+## Disco Diwali themed versions (preferred for posting)
+`final_jpg/dd26_stalls_disco/` (8) and `final_jpg/dd26_groups_disco/` (7), built by `dd_themed_build.py` (copy of `scratchpad/dd_stalls_groups_carousel.py`; run from repo root, needs the source photos staged as in `jobs.py`). Same photos, captions and slide order as the sets below, restyled in the Disco Diwali format: hand-lettered lockup, copper mask, LIVE badge, string lights, sparkles and grain, navy photo grade, gold NeutralFace type, gold frames with corner brackets on alternating slides over the lotus-diya plate, truthful `NN / NN` counter. Covers carry two preview frames each.
+
+Adaptations from the format rules, stated on purpose: the cover headline is "THE STALLS" / "THE PEOPLE" over a photo ground (the format's ink ground is kept in the margins and the plates), photo slides bend the one-hero rule because the photo is the hero, and no date, venue, price or lineup is printed. The Stalls cover shows a faint sponsor sign ("ARTILY") behind the headline, dimmed but readable: swap the cover ground if that matters.
+Consent caveat is unchanged: groups 01, 02, 04, 06, 07 may show minors.
+
+The sections below describe the plain-AQ versions (`final_jpg/dd26_stalls`, `dd26_groups`).
+
 ## 1. dd26_stalls (8 slides)
 | # | Source | Caption on slide |
 |---|---|---|
