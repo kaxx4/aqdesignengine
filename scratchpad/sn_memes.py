@@ -20,26 +20,26 @@ def fit(text, cx, cy, w, bold=True, stroke=0, z=12, color="#fff"):
             f'z-index:{z};{st}">{text}</div>')
 
 def cat():
-    s = 820 / 736; x, y = 130, 170; h = 805 * s
-    ph = (f'<div style="position:absolute;left:{x}px;top:{y}px;width:820px;height:{h:.0f}px;border-radius:26px;overflow:hidden;'
+    s = 680 / 736; x, y = 200, 335; h = 805 * s
+    ph = (f'<div style="position:absolute;left:{x}px;top:{y}px;width:680px;height:{h:.0f}px;border-radius:26px;overflow:hidden;'
           f'border:4px solid {GOLD};box-sizing:border-box;z-index:10"><img src="{u("cat.png")}" style="width:100%;height:100%"></div>')
     # caption in the photo sits at x 62-637, y 497-575 (of 736x805): new line directly below it, same width
     txt = fit("FOR STARRY NIGHT", x + 350 * s, y + 625 * s, 575 * s, stroke=14, z=11)
-    return "".join([sn.stars(Wd, Ht), sn.lights_top(Wd), ph, txt, sn.gift_pile(Ht, Wd)])
+    return "".join([sn.stars(Wd, Ht), sn.lights_top(Wd), sn.title(k=.4, dy=-46, z=8), ph, txt, sn.gift_pile(Ht, Wd)])
 
 def tada():
-    box = (505, 420, 465, 620)   # x, y, w, h
+    box = (505, 475, 465, 565)   # x, y, w, h
     bx, by, bw, bh = box
-    mh = 553; mw = mh * 289 / 437
+    mh = 520; mw = mh * 289 / 437
     man = (f'<img src="{u("man.png")}" style="position:absolute;left:{bx-28-mw:.0f}px;top:{by+bh-mh+34}px;height:{mh}px;z-index:10;'
            f'{sn._outline(4)}">')
     panel = (f'<div style="position:absolute;left:{bx}px;top:{by}px;width:{bw}px;height:{bh}px;background:{sn.RED};z-index:9;'
              f'border:4px solid #fff;box-sizing:border-box"></div>')
     rows = 6; top = by + 56; step = (bh - 90) / rows
     texts = "".join(fit("STARRY NIGHT", bx + bw / 2, top + step * (i + .5), 390, z=11) for i in range(rows))
-    cap = fit("&ldquo;WHAT DO YOU WANT FOR CHRISTMAS?&rdquo;", 500, 330, 680, bold=True, z=12)
+    cap = fit("&ldquo;WHAT DO YOU WANT FOR CHRISTMAS?&rdquo;", 500, 372, 680, bold=True, z=12)
     holly = sn.img("holly.png", bx - 62, by - 62, w=150, rot=-14, z=13)
-    return "".join([sn.stars(Wd, Ht), sn.lights_top(Wd), cap, panel, texts, holly, man, sn.gift_pile(Ht, Wd)])
+    return "".join([sn.stars(Wd, Ht), sn.lights_top(Wd), sn.title(k=.4, dy=-46, z=8), cap, panel, texts, holly, man, sn.gift_pile(Ht, Wd)])
 
 def seagull():
     cw = 520; g = 14; x0 = (Wd - 2 * cw - g) // 2; ch = cw * 400 / 711; y0 = 468
