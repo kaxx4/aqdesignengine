@@ -312,8 +312,8 @@ def venue(F=FACTS):
     screenshot (MON 28, 4 to 9 PM, 60 Chowringhee Banquets) redrawn as a kit-style card lying across the stamp's edge."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(dy=-15, k=.52),
-        stamp(os.path.join(PHOTOS, "venue_60_chowringhee.jpg"), 318, 790, 400, 500, -4, focus="50% 42%", clip=(-12, -330, 40)),
-        img("icon_card_calendar.png", 556, 560, w=420, rot=3, z=14, extra=GIFT_EDGE))
+        stamp(os.path.join(PHOTOS, "venue_60_chowringhee.jpg"), 300, 790, 380, 480, -4, focus="50% 42%", clip=(-12, -330, 40)),
+        img("icon_card_calendar.png", 540, 505, w=478, rot=3, z=14, extra=GIFT_EDGE))
 
 
 def tickets_open(F=FACTS):

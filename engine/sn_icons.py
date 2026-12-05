@@ -52,30 +52,32 @@ def _pin():
 
 def _card():
     """The owner's Google Calendar screenshot (MON 28, an event block 4 to 9 PM, 60 Chowringhee Banquets), redrawn in the kit's
-    palette: same structure (weekday, big date, hour rows, one block), no Google colours or UI chrome."""
+    palette: same structure (weekday, big date, hour rows, one block), no Google colours or UI chrome. Type is large and the
+    hour rows are cut to the two that matter (4 PM and 9 PM), because the first version's small type read as noise on a phone."""
     PLUM = "#2B1236"
     rows = ""
-    for i, hr in enumerate(["3 PM", "4 PM", "5 PM", "6 PM", "7 PM", "8 PM", "9 PM", "10 PM"]):
-        y = 236 + i * 52
-        rows += (f'<line x1="150" y1="{y}" x2="490" y2="{y}" stroke="{LAV}" stroke-width="4"/>'
-                 f'<text x="40" y="{y + 8}" font-family="NF" font-weight="700" font-size="24" fill="{PLUM}" letter-spacing="1">{hr}</text>')
+    for i in range(8):                                   # 3 PM .. 10 PM grid, labelled only at the event's start and end
+        y = 262 + i * 54
+        rows += f'<line x1="130" y1="{y}" x2="510" y2="{y}" stroke="{LAV}" stroke-width="4"/>'
+    for hr, y in (("4 PM", 262 + 54), ("9 PM", 262 + 6 * 54)):
+        rows += f'<text x="34" y="{y + 11}" font-family="NF" font-weight="700" font-size="32" fill="{PLUM}">{hr}</text>'
     star = "".join(f"{x},{y} " for x, y in [(452,306),(458,326),(478,328),(463,341),(468,361),(452,350),(436,361),(441,341),(426,328),(446,326)])
-    return (f'<rect x="10" y="10" width="520" height="640" rx="38" fill="{PEACH}"/>'
-            f'<text x="40" y="72" font-family="NF" font-weight="700" font-size="30" fill="{PLUM}" letter-spacing="3">MON</text>'
-            f'<text x="494" y="72" text-anchor="end" font-family="NF" font-weight="700" font-size="30" fill="{PURP}" letter-spacing="3">DEC 2026</text>'
-            f'<text x="36" y="178" font-family="NF" font-weight="700" font-size="112" fill="{RED}" letter-spacing="-3">28</text>'
-            f'<line x1="30" y1="206" x2="500" y2="206" stroke="{LAV}" stroke-width="5"/>{rows}'
-            f'<rect x="150" y="288" width="340" height="260" rx="20" fill="{HOT}"/>'
-            f'<text x="172" y="334" font-family="NF" font-weight="700" font-size="31" fill="{PLUM}" letter-spacing="1">STARRY NIGHT</text>'
-            f'<polygon points="{star}" fill="#F5B731" transform="translate(0,175)"/>'
-            f'<text x="172" y="378" font-family="NF" font-weight="700" font-size="27" fill="{PLUM}">4 - 9 PM</text>'
-            f'<text x="172" y="424" font-family="NF" font-weight="700" font-size="27" fill="{PLUM}">60 CHOWRINGHEE</text>'
-            f'<text x="172" y="456" font-family="NF" font-weight="700" font-size="27" fill="{PLUM}">BANQUETS</text>')
+    return (f'<rect x="10" y="10" width="520" height="660" rx="38" fill="{PEACH}"/>'
+            f'<text x="38" y="72" font-family="NF" font-weight="700" font-size="42" fill="{PLUM}" letter-spacing="3">MON</text>'
+            f'<text x="500" y="78" text-anchor="end" font-family="NF" font-weight="700" font-size="38" fill="{PURP}" letter-spacing="2">DEC 2026</text>'
+            f'<text x="32" y="208" font-family="NF" font-weight="700" font-size="138" fill="{RED}" letter-spacing="-4">28</text>'
+            f'<line x1="30" y1="236" x2="510" y2="236" stroke="{LAV}" stroke-width="5"/>{rows}'
+            f'<rect x="130" y="316" width="380" height="270" rx="22" fill="{HOT}"/>'
+            f'<text x="152" y="372" font-family="NF" font-weight="700" font-size="40" fill="{PLUM}">STARRY NIGHT</text>'
+            f'<text x="152" y="428" font-family="NF" font-weight="700" font-size="40" fill="{PLUM}">4 - 9 PM</text>'
+            f'<text x="152" y="488" font-family="NF" font-weight="700" font-size="34" fill="{PLUM}">60 CHOWRINGHEE</text>'
+            f'<text x="152" y="530" font-family="NF" font-weight="700" font-size="34" fill="{PLUM}">BANQUETS</text>'
+            f'<polygon points="{star}" fill="#F5B731" transform="translate(0,212)"/>')
 
 
 # name -> (builder, (w, h) of the svg, roughen amp). The card carries small type, so it is roughened less than the icons.
 ICONS = {"calendar": (_calendar, (600, 600), .011), "clock": (_clock, (600, 600), .011), "pin": (_pin, (600, 600), .011),
-         "card_calendar": (_card, (540, 660), .004)}
+         "card_calendar": (_card, (540, 680), .0022)}
 
 
 def _stipple(im, seed):
