@@ -33,7 +33,7 @@ WHITE = "#FFFFFF"
 
 # The facts on the owner's poster. They came from the owner's own design, not from me; every kind reads them
 # from here and nowhere else.
-FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "date": "28TH DECEMBER", "cause": "YOUR TICKET SUPPORTS CHILDREN'S EDUCATION AND WELFARE",
+FACTS = {"time": "4 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "venue_short": "60, CHOWRINGHEE BANQUETS", "year": "2026", "date": "28TH DECEMBER", "cause": "YOUR TICKET SUPPORTS CHILDREN'S EDUCATION AND WELFARE",
          "soon": "TICKET SALES OPEN SOON", "more": "MORE DETAILS TO FOLLOW"}
 
 
@@ -247,6 +247,29 @@ def countdown(F=FACTS, days=None):
         line(f'{F["date"]}  /  {F["venue"]}', 928, 760))
 
 
+def _col(icon, cx, h, top, bold, regular, size=34):
+    """One info column: an icon (the kit's own look, edged like the gifts) over a bold line and a regular line, centred on cx."""
+    iw, ih = _asset_size(icon)
+    w = h * iw / ih
+    tx = (f'font-family:NF;letter-spacing:{TRACK};color:#fff;white-space:nowrap;line-height:1;font-size:{size}px;'
+          f'position:absolute;left:{cx - 540}px;width:{W}px;text-align:center;z-index:12;')
+    y1 = top + h + 52
+    return (img(icon, cx - w / 2, top + (h - h) / 2, h=h, z=11, extra=GIFT_EDGE)
+            + f'<div style="{tx}top:{y1}px;font-weight:700">{_html.escape(bold)}</div>'
+            + f'<div style="{tx}top:{y1 + size + 14}px;font-weight:400">{_html.escape(regular)}</div>')
+
+
+def details(F=FACTS):
+    """The when and where: calendar, clock and map pin over the date, time and venue (owner, 2026-12-05: 28 December 2026,
+    4 PM to 9 PM, 60 Chowringhee Banquets). Title shrunk to the top like the countdown; three columns under it."""
+    Wd, Ht = SIZES["feed"]
+    t = F["time"].split(" TO ")
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-10, k=.72),
+        _col("icon_calendar.png", 190, 205, 680, F["date"], F["year"]),
+        _col("icon_clock.png", 540, 205, 680, t[0], "TO " + t[1]),
+        _col("icon_pin.png", 880, 205, 680, F["venue_short"].rsplit(" ", 1)[0], F["venue_short"].rsplit(" ", 1)[1]))
+
+
 def tickets_open(F=FACTS):
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
@@ -287,7 +310,7 @@ def wa_dp(F=FACTS):
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
-         "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
+         "details": details, "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
@@ -295,7 +318,7 @@ async def render(kinds=None, out_dir=None, scale=2):
     out_dir = out_dir or os.path.join(ROOT, "out", "starry_night", "sn3")
     os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True); done = []
     async with async_playwright() as pw:
-        br = await pw.chromium.launch(args=["--allow-file-access-from-files"]); pg = await br.new_page(device_scale_factor=scale)
+        br = await pw.chromium.launch(args=["--allow-file-access-from-files", "--no-sandbox"], executable_path=os.environ.get("CHR")); pg = await br.new_page(device_scale_factor=scale)
         for k in (kinds or KINDS):
             Wd, Ht, body = KINDS[k]()
             hp = os.path.join(out_dir, "_html", k + ".html"); open(hp, "w", encoding="utf-8").write(page(Wd, Ht, body))

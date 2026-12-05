@@ -24,10 +24,10 @@ owner's own exports in `engine/assets/starry_night/kit/` (copied from the owner'
 jittered (outline and inner seams), fills stay flat. For a NEW element with no owner export, run
 `engine/sn_rough.py` (`rough(img)`, tuned against the owner's gift) so it matches the set.
 
-**Kinds built** (`sn_poster.KINDS`): announce (the owner's poster), save_the_date, countdown (day count
+**Kinds built** (`sn_poster.KINDS`): announce (the owner's poster), details (2026-12-05: calendar, clock and map-pin icons over date, time, venue; icons are drawn by `engine/sn_icons.py` in the kit's palette and roughened with `sn_rough`, saved as `kit/icon_*.png`; the pin column prints `FACTS["venue_short"]` exactly as the owner supplied it, without ROOFTOP), save_the_date, countdown (day count
 computed from `EVENT_DAY`), tickets_open, sold_out, story (9:16, link-sticker band left clear), wa_dp
 (square, title centred inside the circle crop). Not yet: carousel, a separate WhatsApp poster.
-**Facts** live only in `sn_poster.FACTS` (5 PM TO 9 PM, 60, CHOWRINGHEE BANQUETS, ROOFTOP (owner correction 2026-12-01, was Sky Turf), 28TH DECEMBER (owner correction 2026-12-01, was 26th), ALL FOR
+**Facts** live only in `sn_poster.FACTS` (4 PM TO 9 PM (owner correction 2026-12-05, was 5 PM; 2026 year added), 60, CHOWRINGHEE BANQUETS, ROOFTOP (owner correction 2026-12-01, was Sky Turf), 28TH DECEMBER (owner correction 2026-12-01, was 26th), ALL FOR
 CHARITY), taken from the owner's poster. Change them there.
 
 Status: **format module built, 8 announcement variations rendered, awaiting owner pick** (2026-11-30).
