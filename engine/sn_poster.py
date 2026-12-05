@@ -294,7 +294,7 @@ def stall_call(F=FACTS):
     return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=230, k=1.0),
         line("ARE YOU INTERESTED IN", 1140, 700),
         line("PUTTING UP A STALL?", 1228, 860, bold=True),
-        line(f'AT STARRY NIGHT 3.0  /  {F["date"]}', 1312, 800),
+        line("AT STARRY NIGHT 3.0", 1312, 520),
         link_pill(1396, "DM US TO APPLY"), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
