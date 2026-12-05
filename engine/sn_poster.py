@@ -20,7 +20,7 @@ The title is the owner's: two exported lockups, "starry" and "Night 3.0" (gold s
 included). Owner, 2026-11-30: "just use my assets for the starry night text bit". Never rebuild it.
 
 Coordinates are on the 1080x1350 feed canvas, measured off the 1600x2000 reference (x 0.675)."""
-import asyncio, os, html as _html
+import asyncio, os, html as _html, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT = os.path.join(ROOT, "engine", "assets", "starry_night", "kit")
@@ -33,7 +33,7 @@ WHITE = "#FFFFFF"
 
 # The facts on the owner's poster. They came from the owner's own design, not from me; every kind reads them
 # from here and nowhere else.
-FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "date": "28TH DECEMBER", "cause": "ALL FOR CHARITY",
+FACTS = {"time": "4 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "venue_short": "60, CHOWRINGHEE BANQUETS", "year": "2026", "date": "28TH DECEMBER", "cause": "YOUR TICKET SUPPORTS CHILDREN'S EDUCATION AND WELFARE",
          "soon": "TICKET SALES OPEN SOON", "more": "MORE DETAILS TO FOLLOW"}
 
 
@@ -119,6 +119,60 @@ def page(Wd, Ht, body):
             f'</div><script>{FIT_JS}</script></body></html>')
 
 
+PHOTOS = os.path.join(ROOT, "engine", "assets", "starry_night", "photos")
+BG_PHOTO = None      # (file, focus, dim): set to put a real event photo under everything (owner, 2026-12-04)
+
+
+def photo_bg(Wd, Ht, name, focus="50% 50%", dim=.62):
+    """A real Starry Night photo as the ground: full-bleed, then a black scrim so the white type and the title keep
+    their contrast (heavier at the middle where the type sits, lighter at the top and bottom edges)."""
+    src = "file:///" + os.path.join(PHOTOS, name).replace("\\", "/")
+    base = (f'<img src="{src}" style="position:absolute;left:0;top:0;width:{Wd}px;height:{Ht}px;object-fit:cover;'
+            f'object-position:{focus};z-index:0">')
+    if dim <= 0:
+        return base          # the photo as it is: fully opaque, no scrim (owner, 2026-12-04)
+    return (base +
+            f'<div style="position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,{dim - .12:.2f}) 0%,'
+            f'rgba(0,0,0,{dim + .1:.2f}) 40%,rgba(0,0,0,{dim + .1:.2f}) 70%,rgba(0,0,0,{dim - .05:.2f}) 100%)"></div>')
+
+
+# ── the stamp: a perforated cream frame for a photo (owner inspo, 2026-12-04) ───────────────────────
+STAMP_CREAM = "#F4F0E6"
+
+
+def _stamp_mask(w, h, r=19, step=58):
+    """An alpha mask: the full rectangle with a half-circle bitten out every `step` px along all four edges."""
+    nx, ny = round(w / step), round(h / step); cs = []
+    for i in range(nx + 1):
+        x = i * w / nx; cs += [(x, 0), (x, h)]
+    for j in range(1, ny):
+        y = j * h / ny; cs += [(0, y), (w, y)]
+    d = f"M0 0H{w}V{h}H0Z " + " ".join(f"M{x - r:.1f} {y:.1f}a{r} {r} 0 1 0 {2 * r} 0a{r} {r} 0 1 0 {-2 * r} 0Z" for x, y in cs)
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}"><path fill-rule="evenodd" d="{d}" fill="black"/></svg>'
+    return "data:image/svg+xml," + urllib.parse.quote(svg)
+
+
+def paperclip(x, y, rot):
+    return (f'<svg style="position:absolute;left:{x}px;top:{y}px;z-index:30;transform:rotate({rot}deg);filter:drop-shadow(3px 5px 0 rgba(0,0,0,.55))" '
+            f'width="120" height="230" viewBox="0 0 60 115" fill="none" stroke-linecap="round">'
+            f'<path d="M20 78V22a13 13 0 0 1 26 0v66a20 20 0 0 1-40 0V30" stroke="#E9E9E9" stroke-width="5"/>'
+            f'<path d="M20 78V22a13 13 0 0 1 26 0v66a20 20 0 0 1-40 0V30" stroke="#8d8d8d" stroke-width="1.5"/></svg>')
+
+
+def stamp(photo, cx, cy, iw, ih, rot, focus="50% 50%", pad=58, clip=None, z=10):
+    """A photo (absolute path) in a perforated stamp, centred on (cx, cy), inner photo iw x ih, tilted `rot` degrees.
+    clip=(rot, dx, dy) adds a paperclip near the top-right corner, nudged by (dx, dy)."""
+    w, h = iw + 2 * pad, ih + 2 * pad; m = _stamp_mask(w, h); x, y = cx - w / 2, cy - h / 2
+    ph = "file:///" + photo.replace("\\", "/")
+    out = (f'<div style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w}px;height:{h}px;z-index:{z};transform:rotate({rot}deg);'
+           f'filter:drop-shadow(0 0 22px rgba(201,162,75,.45)) drop-shadow(5px 8px 0 rgba(0,0,0,.6))">'
+           f'<div style="width:{w}px;height:{h}px;background:{STAMP_CREAM};-webkit-mask:url(\'{m}\');mask:url(\'{m}\')"></div>'
+           f'<img src="{ph}" style="position:absolute;left:{pad}px;top:{pad}px;width:{iw}px;height:{ih}px;object-fit:cover;object-position:{focus}"></div>')
+    if clip:
+        out += paperclip(x + w - 150 + clip[1], y - 70 + clip[2], clip[0])
+    return out
+
+
 def stars(Wd, Ht):
     return (f'<img src="{_url("stars_overlay.png")}" style="position:absolute;left:0;top:0;width:{Wd}px;height:{Ht}px;object-fit:cover;z-index:1">')
 
@@ -132,6 +186,15 @@ def lights_top(Wd, dy=0):
             + img("lights.png", Wd - 200, 170 + dy, w=300, rot=104, z=4))
 
 
+def _outline(px=4, color="#FFFFFF"):
+    """A hard outline traced round an image's alpha: eight unblurred drop-shadows (CSS filter, applied before the rotate)."""
+    offs = [(px, 0), (-px, 0), (0, px), (0, -px), (px * .7, px * .7), (-px * .7, px * .7), (px * .7, -px * .7), (-px * .7, -px * .7)]
+    return "filter:" + " ".join(f"drop-shadow({x:.1f}px {y:.1f}px 0 {color})" for x, y in offs) + ";"
+
+
+GIFT_EDGE = _outline(4)   # owner, 2026-12-03: "give the gifts border"
+
+
 def gift_pile(Ht, Wd=W):
     """The pile bleeding off the bottom (reference: top of the pile at 82% of the height). Canes stand
     BEHIND the gifts, holly sits ON them."""
@@ -141,19 +204,33 @@ def gift_pile(Ht, Wd=W):
         img("candy_cane.png", 350, b - 250, h=185, rot=-4, z=20),
         img("candy_cane.png", 548, b - 240, h=180, rot=6, z=20, flip=True),
         img("candy_cane.png", Wd - 230, b - 215, h=220, rot=8, z=20),
-        img("gift_2.png", -70, b - 120, w=240, rot=-4, z=21),
-        img("gift_3.png", 100, b - 185, w=320, rot=3, z=22),
-        img("gift_1.png", 400, b - 210, w=300, rot=-3, z=22),
-        img("gift_2.png", 630, b - 195, w=310, rot=4, z=21),
-        img("gift_1.png", Wd - 200, b - 135, w=270, rot=-6, z=22),
+        img("gift_2.png", -70, b - 120, w=240, rot=-4, z=21, extra=GIFT_EDGE),
+        img("gift_3.png", 100, b - 185, w=320, rot=3, z=22, extra=GIFT_EDGE),
+        img("gift_1.png", 400, b - 210, w=300, rot=-3, z=22, extra=GIFT_EDGE),
+        img("gift_2.png", 630, b - 195, w=310, rot=4, z=21, extra=GIFT_EDGE),
+        img("gift_1.png", Wd - 200, b - 135, w=270, rot=-6, z=22, extra=GIFT_EDGE),
         img("holly.png", 180, b - 240, w=150, rot=-12, z=24),
         img("holly.png", Wd - 345, b - 225, w=150, rot=10, z=24),
     ])
 
 
-def footer_strip(Ht, Wd=W):
-    w = 481
-    return img("footer_strip.png", (Wd - w) / 2, Ht - 98, w=w, z=30)
+def footer_strip(Ht, Wd=W, text=None, bottom=14):
+    """The footer pill: the owner's strip, rebuilt so its left cell can carry a longer line (owner, 2026-12-04:
+    'Your ticket supports Children's Education and Health' replaces 'All for charity'). The LIVE and AQUATERRA
+    marks are crops of the owner's own strip (kit/footer_live.png, footer_aq.png), not redrawn; the frame is the
+    strip's: near-black fill, thin gold keyline, full pill radius."""
+    text = text or FACTS["cause"]
+    w, h = 860, 104
+    h_svg = f'<img src="{_url("footer_heart.png")}" style="display:inline-block;position:static;height:24px;width:auto;vertical-align:-3px;margin-left:9px">'  # the strip's own heart
+    rows = ("YOUR TICKET SUPPORTS", "CHILDREN'S EDUCATION", "AND WELFARE") if text == FACTS["cause"] else (text,)
+    lines = "<br>".join(_html.escape(t) for t in rows) + h_svg   # the owner's own white heart, cropped from the strip (kit/footer_heart.png)
+    return (f'<div style="position:absolute;left:{(Wd - w) // 2}px;top:{Ht - h - bottom}px;width:{w}px;height:{h}px;box-sizing:border-box;'
+            f'display:flex;align-items:center;justify-content:space-between;padding:0 38px 0 40px;border-radius:999px;'
+            f'background:#141414;border:3px solid #C9A24B;z-index:30">'
+            f'<div style="font-family:NF;font-weight:700;font-size:23px;line-height:1.14;letter-spacing:{TRACK};color:#E9E9E9;text-align:center;'
+            f'white-space:nowrap">{lines}</div>'
+            f'<img src="{_url("footer_live.png")}" style="position:static;height:70px;width:auto">'
+            f'<img src="{_url("footer_aq.png")}" style="position:static;height:50px;width:auto"></div>')
 
 
 # ── kinds ─────────────────────────────────────────────────────────────────────────────────────────
@@ -161,22 +238,33 @@ import datetime as _dt
 EVENT_DAY = _dt.date(2026, 12, 28)          # FACTS["date"] as a date, for the countdown
 
 
+def link_pill(cy, text="LINK IN BIO", z=14):
+    """A 'link in bio' pill in the footer pill's language: translucent dark glass, thin gold keyline, NeutralFace bold."""
+    h = 62
+    return (f'<div style="position:absolute;left:{W // 2 - 190}px;top:{cy - h // 2}px;width:380px;height:{h}px;box-sizing:border-box;'
+            f'display:flex;align-items:center;justify-content:center;gap:14px;border-radius:999px;'
+            f'background:rgba(120,112,138,.55);border:2px solid #C9A24B;font-family:NF;font-weight:700;font-size:30px;'
+            f'letter-spacing:{TRACK};color:#fff;line-height:1;z-index:{z}">'
+            f'<span>{_html.escape(text)}</span>'
+            f'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" '
+            f'stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>')
+
+
 def _heart_after(size=40, gap=10):
     return f'<div data-after="1" data-gap="{gap}" style="position:absolute;width:{size}px;height:{size}px;z-index:12">{heart(0, 0, size)}</div>'
 
 
 def _frame(Wd, Ht, *middle, pile=True):
-    return "".join([stars(Wd, Ht), lights_top(Wd), *middle] + ([gift_pile(Ht, Wd), footer_strip(Ht, Wd)] if pile else []))
+    return "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), *middle] + ([gift_pile(Ht, Wd), footer_strip(Ht, Wd)] if pile else []))
 
 
 def announce(F=FACTS):
-    """The owner's poster, rebuilt, in its TEASER state (owner, 2026-12-01): time, then the bold 'ticket sales
-    open soon', then 'more details to follow'. Date and venue are held back; they stay in FACTS for the other kinds."""
+    """The owner's poster, rebuilt, in its TEASER state (owner, 2026-12-01): the bold 'ticket sales open soon', 'more details to follow' and a link-in-bio pill. Time, date and venue are held back; they stay in FACTS for the other kinds."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
-        line(F["time"], 855, 356),
-        line(F["soon"], 925, 780, bold=True),
-        line(F["more"], 990, round(649 * len(F["more"]) / 24)))
+        line(F["soon"], 868, 780, bold=True),
+        line(F["more"], 933, round(649 * len(F["more"]) / 24)),
+        link_pill(1008))
 
 
 def save_the_date(F=FACTS):
@@ -196,6 +284,38 @@ def countdown(F=FACTS, days=None):
         line(f'{F["date"]}  /  {F["venue"]}', 928, 760))
 
 
+def _col(icon, cx, h, top, bold, regular, size=34):
+    """One info column: an icon (the kit's own look, edged like the gifts) over a bold line and a regular line, centred on cx."""
+    iw, ih = _asset_size(icon)
+    w = h * iw / ih
+    tx = (f'font-family:NF;letter-spacing:{TRACK};color:#fff;white-space:nowrap;line-height:1;font-size:{size}px;'
+          f'position:absolute;left:{cx - 540}px;width:{W}px;text-align:center;z-index:12;')
+    y1 = top + h + 52
+    return (img(icon, cx - w / 2, top + (h - h) / 2, h=h, z=11, extra=GIFT_EDGE)
+            + f'<div style="{tx}top:{y1}px;font-weight:700">{_html.escape(bold)}</div>'
+            + f'<div style="{tx}top:{y1 + size + 14}px;font-weight:700">{_html.escape(regular)}</div>')
+
+
+def details(F=FACTS):
+    """The when and where: calendar, clock and map pin over the date, time and venue (owner, 2026-12-05: 28 December 2026,
+    4 PM to 9 PM, 60 Chowringhee Banquets). Title shrunk to the top like the countdown; three columns under it."""
+    Wd, Ht = SIZES["feed"]
+    t = F["time"].split(" TO ")
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-10, k=.72),
+        _col("icon_calendar.png", 190, 205, 680, F["date"], F["year"]),
+        _col("icon_clock.png", 540, 205, 680, t[0], "TO " + t[1]),
+        _col("icon_pin.png", 880, 205, 680, F["venue_short"].rsplit(" ", 1)[0], F["venue_short"].rsplit(" ", 1)[1]))
+
+
+def venue(F=FACTS):
+    """Where and when, with the real place: the owner's photo of the courtyard in a stamp, and the owner's Google Calendar
+    screenshot (MON 28, 4 to 9 PM, 60 Chowringhee Banquets) redrawn as a kit-style card lying across the stamp's edge."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-15, k=.52),
+        stamp(os.path.join(PHOTOS, "venue_60_chowringhee.jpg"), 300, 790, 380, 480, -4, focus="50% 42%", clip=(-12, -330, 40)),
+        img("icon_card_calendar.png", 540, 505, w=478, rot=3, z=14, extra=GIFT_EDGE))
+
+
 def tickets_open(F=FACTS):
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
@@ -211,20 +331,28 @@ def sold_out(F=FACTS):
 
 
 def story(F=FACTS):
-    """9:16. Same skeleton, the title pushed down below the lights, the info given more air,
-    and the band ~1420-1680 left clear for Instagram's link sticker."""
+    """9:16, in the teaser state of the announcement (owner, 2026-12-04): title pushed down below the lights, the
+    bold 'ticket sales open soon' and 'more details to follow' with air round them, the band ~1420-1680 left clear
+    for Instagram's link sticker, with the link-in-bio pill just above it (owner, 2026-12-04), and the footer pill
+    lifted a little off the bottom edge."""
     Wd, Ht = SIZES["story"]
-    return Wd, Ht, _frame(Wd, Ht, title(dy=230, k=1.0),
-        line(F["time"], 1140, 430), line(F["venue"], 1206, 780),
-        line(F["date"], 1296, 760, bold=True), line(F["cause"], 1372, 480, bold=True), _heart_after(48, 12))
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=230, k=1.0),
+        line(F["soon"], 1180, 860, bold=True),
+        line(F["more"], 1262, round(649 * len(F["more"]) / 24 * 1.12)),
+        link_pill(1376), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
 def wa_dp(F=FACTS):
-    """WhatsApp group DP: a square the app crops to a CIRCLE. Title only, centred on the block's real
-    centre (531, 427: tree to 3.0, starry top to Night bottom, 1010x712), every corner inside r=540."""
+    """WhatsApp group DP: a square the app crops to a CIRCLE. The title shrunk to sit between the two borders the
+    poster has (the garland along the top, the gift pile along the bottom), centred on the block's real centre
+    (531, 427: tree to 3.0, starry top to Night bottom, 1010x712). Owner, 2026-12-03: "give the top and bottom
+    border of elements to the pfp". The circle crop eats the corners, so both borders are pulled in toward the
+    middle and the title keeps every corner inside r=540."""
     Wd, Ht = SIZES["square"]
-    k = .82                                   # half-diagonal 618*.82 = 507 < 540
-    return Wd, Ht, "".join([stars(Wd, Ht), title(dx=(540 - BLOCK_C[0]) * k, dy=540 - 71 - (BLOCK_C[1] - 71) * k, k=k)])
+    k = .62                                   # half-diagonal 618*.62 = 383, well inside r=540 and clear of both borders
+    cy = 520
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, dy=95), gift_pile(Ht, Wd),
+                            title(dx=(540 - BLOCK_C[0]) * k, dy=cy - 71 - (BLOCK_C[1] - 71) * k, k=k)])
 
 
 def throwback(F=FACTS, photo="../photos/throwback_cheque.png"):
@@ -238,13 +366,14 @@ def throwback(F=FACTS, photo="../photos/throwback_cheque.png"):
              f'border:10px solid #fff;box-sizing:content-box;margin:-10px 0 0 -10px;box-shadow:12px 12px 0 rgba(255,255,255,.18);overflow:hidden">'
              f'<img src="{_url(photo)}" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>')
     return Wd, Ht, _frame(Wd, Ht, title(dy=-8, k=.6), frame,
-        line("ON THIS DAY, ONE YEAR AGO", 1148, 640, bold=True),
-        line(f'STARRY NIGHT 3.0  /  {F["date"]}', 1206, 600),
+        line("ON THIS DAY, ONE YEAR AGO", 1140, 640, bold=True),
+        line(f'STARRY NIGHT 3.0  /  {F["date"]}', 1192, 600),
         pile=False) + footer_strip(Ht, Wd)
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
-         "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "throwback": throwback}
+         "details": details, "venue": venue, "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
+         "throwback": throwback}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
@@ -252,7 +381,7 @@ async def render(kinds=None, out_dir=None, scale=2):
     out_dir = out_dir or os.path.join(ROOT, "out", "starry_night", "sn3")
     os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True); done = []
     async with async_playwright() as pw:
-        br = await pw.chromium.launch(args=["--allow-file-access-from-files"]); pg = await br.new_page(device_scale_factor=scale)
+        br = await pw.chromium.launch(args=["--allow-file-access-from-files", "--no-sandbox"], executable_path=os.environ.get("CHR")); pg = await br.new_page(device_scale_factor=scale)
         for k in (kinds or KINDS):
             Wd, Ht, body = KINDS[k]()
             hp = os.path.join(out_dir, "_html", k + ".html"); open(hp, "w", encoding="utf-8").write(page(Wd, Ht, body))
