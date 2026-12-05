@@ -24,7 +24,7 @@ def cat():
     ph = (f'<div style="position:absolute;left:{x}px;top:{y}px;width:820px;height:{h:.0f}px;border-radius:26px;overflow:hidden;'
           f'border:4px solid {GOLD};box-sizing:border-box;z-index:10"><img src="{u("cat.png")}" style="width:100%;height:100%"></div>')
     # caption in the photo sits at x 62-637, y 497-575 (of 736x805): new line directly below it, same width
-    txt = fit("STARRY NIGHT", x + 350 * s, y + 625 * s, 575 * s, stroke=14, z=11)
+    txt = fit("FOR STARRY NIGHT", x + 350 * s, y + 625 * s, 575 * s, stroke=14, z=11)
     return "".join([sn.stars(Wd, Ht), sn.lights_top(Wd), ph, txt, sn.gift_pile(Ht, Wd)])
 
 def tada():
