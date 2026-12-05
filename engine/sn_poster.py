@@ -256,7 +256,7 @@ def _col(icon, cx, h, top, bold, regular, size=34):
     y1 = top + h + 52
     return (img(icon, cx - w / 2, top + (h - h) / 2, h=h, z=11, extra=GIFT_EDGE)
             + f'<div style="{tx}top:{y1}px;font-weight:700">{_html.escape(bold)}</div>'
-            + f'<div style="{tx}top:{y1 + size + 14}px;font-weight:400">{_html.escape(regular)}</div>')
+            + f'<div style="{tx}top:{y1 + size + 14}px;font-weight:700">{_html.escape(regular)}</div>')
 
 
 def details(F=FACTS):
