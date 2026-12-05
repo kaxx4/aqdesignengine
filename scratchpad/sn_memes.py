@@ -25,7 +25,7 @@ def cat():
           f'border:4px solid {GOLD};box-sizing:border-box;z-index:10"><img src="{u("cat.png")}" style="width:100%;height:100%"></div>')
     # caption in the photo sits at x 62-637, y 497-575 (of 736x805): new line directly below it, same width
     txt = fit("FOR STARRY NIGHT", x + 350 * s, y + 625 * s, 575 * s, stroke=14, z=11)
-    return "".join([sn.stars(Wd, Ht), sn.lights_top(Wd), sn.title(k=.4, dy=-46, z=8), ph, txt, sn.gift_pile(Ht, Wd)])
+    return "".join([sn.stars(Wd, Ht), sn.lights_top(Wd), sn.title(k=.4, dy=-46, z=8), ph, txt, sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd)])
 
 def tada():
     box = (505, 475, 465, 565)   # x, y, w, h
@@ -39,7 +39,7 @@ def tada():
     texts = "".join(fit("STARRY NIGHT", bx + bw / 2, top + step * (i + .5), 390, z=11) for i in range(rows))
     cap = fit("&ldquo;WHAT DO YOU WANT FOR CHRISTMAS?&rdquo;", 500, 372, 680, bold=True, z=12)
     holly = sn.img("holly.png", bx - 62, by - 62, w=150, rot=-14, z=13)
-    return "".join([sn.stars(Wd, Ht), sn.lights_top(Wd), sn.title(k=.4, dy=-46, z=8), cap, panel, texts, holly, man, sn.gift_pile(Ht, Wd)])
+    return "".join([sn.stars(Wd, Ht), sn.lights_top(Wd), sn.title(k=.4, dy=-46, z=8), cap, panel, texts, holly, man, sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd)])
 
 def seagull():
     cw = 520; g = 14; x0 = (Wd - 2 * cw - g) // 2; ch = cw * 400 / 711; y0 = 468
@@ -48,7 +48,7 @@ def seagull():
         r, c = divmod(i, 2); hh = [398, 393, 392, 394][i] * cw / 711
         cells += (f'<div style="position:absolute;left:{x0 + c * (cw + g)}px;top:{y0 + r * (ch + g):.0f}px;width:{cw}px;height:{hh:.0f}px;'
                   f'border:3px solid {GOLD};box-sizing:border-box;overflow:hidden;z-index:10"><img src="{u(f"sea{i+1}.png")}" style="width:100%;height:100%"></div>')
-    return "".join([sn.stars(Wd, Ht), sn.lights_top(Wd), sn.title(k=.5, z=8), cells, sn.gift_pile(Ht, Wd)])
+    return "".join([sn.stars(Wd, Ht), sn.lights_top(Wd), sn.title(k=.5, z=8), cells, sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd)])
 
 JOBS = {"cat": cat, "tada": tada, "seagull": seagull}
 
