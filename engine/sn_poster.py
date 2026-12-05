@@ -298,8 +298,18 @@ def stall_call(F=FACTS):
         link_pill(1396, "DM US TO APPLY"), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
+def stall_call_feed(F=FACTS):
+    """The stall_call ask on the 4:5 feed canvas (owner, 2026-12-05): announce()'s frame, same copy as the story."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(),
+        line("ARE YOU INTERESTED IN", 868, 520),
+        line("PUTTING UP A STALL?", 934, 780, bold=True),
+        line("AT STARRY NIGHT 3.0", 992, 380),
+        link_pill(1058, "DM US TO APPLY"))
+
+
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
-         "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "stall_call": stall_call}
+         "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "stall_call": stall_call, "stall_call_feed": stall_call_feed}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
