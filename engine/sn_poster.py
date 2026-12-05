@@ -20,7 +20,7 @@ The title is the owner's: two exported lockups, "starry" and "Night 3.0" (gold s
 included). Owner, 2026-11-30: "just use my assets for the starry night text bit". Never rebuild it.
 
 Coordinates are on the 1080x1350 feed canvas, measured off the 1600x2000 reference (x 0.675)."""
-import asyncio, os, html as _html
+import asyncio, os, html as _html, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT = os.path.join(ROOT, "engine", "assets", "starry_night", "kit")
@@ -134,6 +134,43 @@ def photo_bg(Wd, Ht, name, focus="50% 50%", dim=.62):
     return (base +
             f'<div style="position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,{dim - .12:.2f}) 0%,'
             f'rgba(0,0,0,{dim + .1:.2f}) 40%,rgba(0,0,0,{dim + .1:.2f}) 70%,rgba(0,0,0,{dim - .05:.2f}) 100%)"></div>')
+
+
+# ── the stamp: a perforated cream frame for a photo (owner inspo, 2026-12-04) ───────────────────────
+STAMP_CREAM = "#F4F0E6"
+
+
+def _stamp_mask(w, h, r=19, step=58):
+    """An alpha mask: the full rectangle with a half-circle bitten out every `step` px along all four edges."""
+    nx, ny = round(w / step), round(h / step); cs = []
+    for i in range(nx + 1):
+        x = i * w / nx; cs += [(x, 0), (x, h)]
+    for j in range(1, ny):
+        y = j * h / ny; cs += [(0, y), (w, y)]
+    d = f"M0 0H{w}V{h}H0Z " + " ".join(f"M{x - r:.1f} {y:.1f}a{r} {r} 0 1 0 {2 * r} 0a{r} {r} 0 1 0 {-2 * r} 0Z" for x, y in cs)
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}"><path fill-rule="evenodd" d="{d}" fill="black"/></svg>'
+    return "data:image/svg+xml," + urllib.parse.quote(svg)
+
+
+def paperclip(x, y, rot):
+    return (f'<svg style="position:absolute;left:{x}px;top:{y}px;z-index:30;transform:rotate({rot}deg);filter:drop-shadow(3px 5px 0 rgba(0,0,0,.55))" '
+            f'width="120" height="230" viewBox="0 0 60 115" fill="none" stroke-linecap="round">'
+            f'<path d="M20 78V22a13 13 0 0 1 26 0v66a20 20 0 0 1-40 0V30" stroke="#E9E9E9" stroke-width="5"/>'
+            f'<path d="M20 78V22a13 13 0 0 1 26 0v66a20 20 0 0 1-40 0V30" stroke="#8d8d8d" stroke-width="1.5"/></svg>')
+
+
+def stamp(photo, cx, cy, iw, ih, rot, focus="50% 50%", pad=58, clip=None, z=10):
+    """A photo (absolute path) in a perforated stamp, centred on (cx, cy), inner photo iw x ih, tilted `rot` degrees.
+    clip=(rot, dx, dy) adds a paperclip near the top-right corner, nudged by (dx, dy)."""
+    w, h = iw + 2 * pad, ih + 2 * pad; m = _stamp_mask(w, h); x, y = cx - w / 2, cy - h / 2
+    ph = "file:///" + photo.replace("\\", "/")
+    out = (f'<div style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w}px;height:{h}px;z-index:{z};transform:rotate({rot}deg);'
+           f'filter:drop-shadow(0 0 22px rgba(201,162,75,.45)) drop-shadow(5px 8px 0 rgba(0,0,0,.6))">'
+           f'<div style="width:{w}px;height:{h}px;background:{STAMP_CREAM};-webkit-mask:url(\'{m}\');mask:url(\'{m}\')"></div>'
+           f'<img src="{ph}" style="position:absolute;left:{pad}px;top:{pad}px;width:{iw}px;height:{ih}px;object-fit:cover;object-position:{focus}"></div>')
+    if clip:
+        out += paperclip(x + w - 150 + clip[1], y - 70 + clip[2], clip[0])
+    return out
 
 
 def stars(Wd, Ht):
@@ -270,6 +307,15 @@ def details(F=FACTS):
         _col("icon_pin.png", 880, 205, 680, F["venue_short"].rsplit(" ", 1)[0], F["venue_short"].rsplit(" ", 1)[1]))
 
 
+def venue(F=FACTS):
+    """Where and when, with the real place: the owner's photo of the courtyard in a stamp, and the owner's Google Calendar
+    screenshot (MON 28, 4 to 9 PM, 60 Chowringhee Banquets) redrawn as a kit-style card lying across the stamp's edge."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-15, k=.52),
+        stamp(os.path.join(PHOTOS, "venue_60_chowringhee.jpg"), 318, 790, 400, 500, -4, focus="50% 42%", clip=(-12, -330, 40)),
+        img("icon_card_calendar.png", 556, 560, w=420, rot=3, z=14, extra=GIFT_EDGE))
+
+
 def tickets_open(F=FACTS):
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
@@ -310,7 +356,7 @@ def wa_dp(F=FACTS):
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
-         "details": details, "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
+         "details": details, "venue": venue, "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
 
 
 async def render(kinds=None, out_dir=None, scale=2):

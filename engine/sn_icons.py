@@ -50,7 +50,32 @@ def _pin():
             f'<circle cx="300" cy="222" r="44" fill="{PEACH}"/>')
 
 
-ICONS = {"calendar": _calendar, "clock": _clock, "pin": _pin}
+def _card():
+    """The owner's Google Calendar screenshot (MON 28, an event block 4 to 9 PM, 60 Chowringhee Banquets), redrawn in the kit's
+    palette: same structure (weekday, big date, hour rows, one block), no Google colours or UI chrome."""
+    PLUM = "#2B1236"
+    rows = ""
+    for i, hr in enumerate(["3 PM", "4 PM", "5 PM", "6 PM", "7 PM", "8 PM", "9 PM", "10 PM"]):
+        y = 236 + i * 52
+        rows += (f'<line x1="150" y1="{y}" x2="490" y2="{y}" stroke="{LAV}" stroke-width="4"/>'
+                 f'<text x="40" y="{y + 8}" font-family="NF" font-weight="700" font-size="24" fill="{PLUM}" letter-spacing="1">{hr}</text>')
+    star = "".join(f"{x},{y} " for x, y in [(452,306),(458,326),(478,328),(463,341),(468,361),(452,350),(436,361),(441,341),(426,328),(446,326)])
+    return (f'<rect x="10" y="10" width="520" height="640" rx="38" fill="{PEACH}"/>'
+            f'<text x="40" y="72" font-family="NF" font-weight="700" font-size="30" fill="{PLUM}" letter-spacing="3">MON</text>'
+            f'<text x="494" y="72" text-anchor="end" font-family="NF" font-weight="700" font-size="30" fill="{PURP}" letter-spacing="3">DEC 2026</text>'
+            f'<text x="36" y="178" font-family="NF" font-weight="700" font-size="112" fill="{RED}" letter-spacing="-3">28</text>'
+            f'<line x1="30" y1="206" x2="500" y2="206" stroke="{LAV}" stroke-width="5"/>{rows}'
+            f'<rect x="150" y="288" width="340" height="260" rx="20" fill="{HOT}"/>'
+            f'<text x="172" y="334" font-family="NF" font-weight="700" font-size="31" fill="{PLUM}" letter-spacing="1">STARRY NIGHT</text>'
+            f'<polygon points="{star}" fill="#F5B731" transform="translate(0,175)"/>'
+            f'<text x="172" y="378" font-family="NF" font-weight="700" font-size="27" fill="{PLUM}">4 - 9 PM</text>'
+            f'<text x="172" y="424" font-family="NF" font-weight="700" font-size="27" fill="{PLUM}">60 CHOWRINGHEE</text>'
+            f'<text x="172" y="456" font-family="NF" font-weight="700" font-size="27" fill="{PLUM}">BANQUETS</text>')
+
+
+# name -> (builder, (w, h) of the svg, roughen amp). The card carries small type, so it is roughened less than the icons.
+ICONS = {"calendar": (_calendar, (600, 600), .011), "clock": (_clock, (600, 600), .011), "pin": (_pin, (600, 600), .011),
+         "card_calendar": (_card, (540, 660), .004)}
 
 
 def _stipple(im, seed):
@@ -65,18 +90,19 @@ def _stipple(im, seed):
 
 async def build(out_dir=None):
     from playwright.async_api import async_playwright
-    out_dir = out_dir or sn.KIT; done = []
+    out_dir = out_dir or sn.KIT; done = []; only = sys.argv[1:]
     async with async_playwright() as pw:
         br = await pw.chromium.launch(args=["--allow-file-access-from-files", "--no-sandbox"], executable_path=os.environ.get("CHR"))
-        pg = await br.new_page(device_scale_factor=2, viewport={"width": 600, "height": 600})
-        for k, fn in ICONS.items():
+        pg = await br.new_page(device_scale_factor=2, viewport={"width": 700, "height": 700})
+        for k, (fn, (vw, vh), amp) in ICONS.items():
+            if only and k not in only: continue
             html = (f'<!doctype html><html><head><style>{sn._fontface()}html,body{{margin:0;background:transparent}}</style></head>'
-                    f'<body><svg width="600" height="600" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">{fn()}</svg></body></html>')
+                    f'<body><svg width="{vw}" height="{vh}" viewBox="0 0 {vw} {vh}" xmlns="http://www.w3.org/2000/svg">{fn()}</svg></body></html>')
             hp = os.path.join(out_dir, f"_icon_{k}.html"); open(hp, "w").write(html)
             await pg.goto("file://" + hp); await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(300)
             png = os.path.join(out_dir, f"_icon_{k}.png"); await pg.screenshot(path=png, omit_background=True)
             im = Image.open(png).convert("RGBA"); os.remove(png); os.remove(hp)
-            im = rough(_stipple(im, 7 + len(k)), seed=3)
+            im = rough(_stipple(im, 7 + len(k)), amp=amp, seed=3)
             dst = os.path.join(out_dir, f"icon_{k}.png"); im.save(dst); done.append(dst); print("saved", dst, im.size)
         await br.close()
     return done
