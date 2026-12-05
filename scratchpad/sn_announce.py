@@ -24,7 +24,7 @@ JOBS = {
   "a4_astro":     ("a4.jpg", 560, 940, "62% 50%", 1.7, "SAVE YOUR NIGHT.", SOON),
   "a5_hands":     ("a5.jpg", 560, 940, "50% 50%", 1.5, "HANDS UP IF YOU'RE COMING.", SOON),
   "a6_purple":    ("a6.jpg", 560, 940, "50% 50%", 1.3, "BRING YOUR PEOPLE.", SOON),
-  "a8_red":       ("a8.jpg", 520, 1000, "50% 40%", 1.5, "SEE YOU UNDER THE LIGHTS.", SOON),
+  "a8_red":       ("a8.jpg", 520, 1000, "50% 40%", 1.5, "THE SKY IS WAITING.", SOON),
   "a7_loud":      ("a7.jpg", 560, 940, "40% 50%", 1.4, "BRING YOUR LOUD.", SOON),
 }
 
