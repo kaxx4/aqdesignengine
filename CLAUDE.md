@@ -22,6 +22,42 @@ expected to outlive any single context window and must resume **with no user int
 > State lives in `brain/RECREATION_QUEUE.json`. Never restart the run from scratch; never skip a
 > poster silently — park blockers with `runqueue.py fail`.
 
+**STANDING RULE — THE CONTEXT WEB (user directive, 2026-10-08):** the brain is a self-healing,
+self-learning web, not a pile of docs. `engine/brainweb.py` is its nervous system; every session
+feeds it and reads it. No user prompt is needed for any of this:
+1. **On entering the repo:** run `python engine/brainweb.py brief` (heals first, then prints what
+   was rejected before, open gaps, and strong claims not yet written into prose).
+2. **Before answering anything about AQ facts, voice, brand or past decisions:** run
+   `python engine/brainweb.py query <words>` — it searches claims AND all brain prose, and each
+   pull counts as a use. If it finds nothing, that is a gap: record it.
+3. **When the user feeds context** (docs, dumps, corrections, preferences, numbers): store the raw
+   text with `brainweb.py inbox -` (stdin; lands in gitignored `brain/_private/`), then extract
+   ATOMIC claims: `brainweb.py claim "<one fact>" --kind fact|rule|pref|voice|design|gap|decision|person|event
+   --home <brain doc stem> --tags a,b --src <inbox id>`. One fact per claim. Re-asserting a known
+   fact reinforces it, never duplicates it. Supersede a changed fact with `--supersedes <id>`.
+   **The repo is PUBLIC:** anything sensitive (finances, children, internal opinions, contacts)
+   gets `--private`. When unsure, ask — do not publish by default.
+4. **When the user reacts to output** ("too flat", "love this", "that's wrong"): `brainweb.py fb <id>
+   approve|reject "<why>"`; if no claim exists for it yet, create one first. Rejected-twice claims
+   retire themselves (reversible). This is how a correction made once stays made.
+5. **Then fold strong claims into the prose** doc named in `--home` and mark `brainweb.py filed <id>`.
+   `brain/web/DIGEST.md` (`brainweb.py digest`) lists what is waiting. The prose stays the readable
+   layer; the ledger is the memory.
+6. **Self-healing is automatic** after every write (dedupe, re-home orphans, cut supersede cycles,
+   quarantine corrupt ledger lines, rebuild `brain/web/CLAIMS.md`). `brainweb.py heal --check` is a
+   dry run; `heal --apply-docs` rewrites broken `[[wikilinks]]` (never automatic). `build.render()`
+   logs every gate rule that fires; a rule firing 5+ times in 30 days opens a GAP claim saying the
+   upstream default is wrong — encode it per §8 and the gap closes.
+7. **Feeding `.fig` / big dumps:** `python engine/figread.py parse FILE.fig out.json` decodes a Figma
+   file (node tree, text, fonts, colours; images stay in the zip, pull one with `figread.py image`).
+   For volume, split text into ~20k-char chunks and fan out Haiku agents (max 20 concurrent) that
+   ONLY write proposed-claim JSON to scratch. **Never let an agent ingest or decide privacy.**
+   Haiku extraction is good recall and unreliable precision (it conflated events, swapped numbers,
+   attached a DJ to the wrong event): regex-force sensitive text private, dedupe, read every
+   public candidate, drop or fix, record conflicts as `gap` claims, then ingest in bulk with
+   `brainweb.AUTO_HEAL = False` and one `heal()` at the end.
+Self-test: `scratchpad/test_brainweb.py` (23 assertions).
+
 **STANDING RULE — companion art piece (user directive, 2026-07-18):** every time this engine is
 used to produce output (Workflow A generation, Workflow B recreation, or any other run of
 `engine.generate` / a bespoke script), also invoke the `/canvas-design` skill once alongside it to
@@ -318,8 +354,10 @@ elements = []                               # keep a bbox (x,y,w,h) per placed e
 # 5 doodles (ring, arrow, squiggle, zigzag, spiral) are STROKE-drawn and reject `fill=`, so that
 # pattern silently discarded the colour and rendered their hard-coded default (a pink arrow came
 # out tomato). stamp() resolves the right kwarg by introspection. See §10.
-def doodle(kind, x, y, size, fill, rot=0, z=7, style="clean"):
-    return (f'<div style="position:absolute;top:{y}px;left:{x}px;width:{size}px;height:{size}px;'
+def doodle(kind, x, y, size, fill, rot=0, z=7, style="clean", tag=None):
+    # data-tag = the label you use in `elements`, so ignore pairs and the DOM gate agree on a
+    # name (an untagged wrapper made every doodle ignore pair "match no data-tag", round 2 2026-12-06)
+    return (f'<div data-tag="{tag or kind}" style="position:absolute;top:{y}px;left:{x}px;width:{size}px;height:{size}px;'
             f'z-index:{z}">{dd.stamp(kind, fill, rot=rot, style=style)}</div>')
 
 # --- build each element as an absolutely-positioned div/svg, and APPEND ITS TRUE BBOX ---
@@ -414,7 +452,7 @@ box (`h`, flow the next element off this), the content box (`ink_h`), and the TR
 (`glyph_w`/`glyph_h`, size collision bboxes off this). Every layout bug in session 10 was a guessed
 text dimension.
 
-Run with `PYTHONIOENCODING=utf-8 python gen_<slug8>_vN.py` (the utf-8 flag matters for the ✓/⚠
+Run with `PYTHONIOENCODING=utf-8 python -u gen_<slug8>_vN.py` (`-u` streams the gate lines as they print instead of all at exit, which matters when renders run in parallel; the utf-8 flag matters for the ✓/⚠
 glyphs on Windows). Then **Read the rendered PNG and run the looking gate (§3).**
 
 ---
@@ -805,6 +843,28 @@ Each row is a flaw caught by eye during the 44-sample pass, now guarded by rule.
 | A brand's spec table said a colour was "dark" (white text) while its code MEASURED the contrast and chose ink: a hand-typed white tile on a green was 2.72:1 | Shikshaq, 2026-11-27 | `shikshaq.palette_from_seed` ports the measured rule; never read a "dark" flag, measure |
 | A brand's own signature (heavy orange display type on bone) measures 2.42:1 and no owner ruling covers it | Shikshaq, 2026-11-27 | allowed only when declared (`data-accent-display`), only at 28px or more and bold, and reported on every render; recorded as open decision D1 in `brain/SHIKSHAQ.md` |
 
+| **Workflow A's `generate()` printed `final_ok=True` on a hero number running 60px off-canvas.** It judged only pixel fill/contrast; the measured DOM tier (§7b) never ran on Workflow A, and `number_hero` sized the numeral from a density constant, so any number over ~4 characters overflowed and density escalation made it WORSE | persona run, 2026-12-06 | `generate()` runs `reconcile.measure_dom` and fails on clipped / off-canvas / sideways-spilling TEXT · `engine.FIT_JS`: `data-fit` text is fitted in the browser (shrink to fit, grow to fill, capped by height), `data-hug` boxes narrow to it. Self-test: `scratchpad/test_persona_rules.py` |
+| Workflow A still decided text colour from the hand-kept `INK_ON` set in **11 places**, the exact table §10 already retired for returning white on pink at 3.14:1. White band copy on lemon shipped at 1.56:1 | persona run, 2026-12-06 | every decision now calls `core.text_on()`; the self-test forbids `in INK_ON` in `engine.py` |
+| Body-copy contrast rule applied to a HERO numeral: `text_on(mint)` is ink, and ink type under the house's ink hard shadow smears into one blob, so the craft layer vanished | persona run, 2026-12-06 | **`core.display_on(fill)`** returns (text, shadow) for display type: white + ink shadow wherever white clears the 3:1 large floor, else ink + CREAM shadow |
+| Fixed y-positions in `number_hero`: a label that grew with density ran into the chips row; a fixed-height block left an empty strip under a short numeral; the star doodle sat on the last digit | persona run, 2026-12-06 | `data-below="tag:gap"` STACKS each row off the painted bottom of the one above; the block hugs width AND height; the star rides the block's corner (`corner-star`) and the number's fit width reserves its reach (`STAR_REACH`) |
+| `engine.R_doodle` still used the `try: fn(fill=..) except TypeError` ladder §10 retired, so Workflow A's stroke doodles lost their colour | persona run, 2026-12-06 | `R_doodle` calls `dd.stamp()` |
+| `generate()` stopping on a failing-but-unescalatable verdict left no `png`/`final_ok` in its report and crashed the metrics stage | persona run, 2026-12-06 | the report always carries both |
+| A cold chromium start per Workflow A attempt (plus a blind 1.2s sleep) took one poster past 8 minutes on a busy machine | persona run, 2026-12-06 | one browser per `generate()` call; waits on `document.fonts.ready`, not a timer |
+| A story's whole call to action sat under Instagram's reply bar and its top labels under the profile bar; every gate CLEAN | persona run, 2026-12-06 | **`core.STORY_SAFE`** (220 top / 280 bottom) + `measure_dom` → `story_unsafe`, printed by `render()` as an advisory for any canvas >=1800 tall |
+| Nesting text inside a card (the house recommendation) earned one `UNTRACKED` advisory per child — 14 on one story — so the advice was punished by the gate | persona run, 2026-12-06 | `reconcile_boxes(..., containers=)`: a child wholly inside a DECLARED container is accounted for; an undeclared box still reports, so a doodle dropped inside a headline box is still caught |
+| `build.logo(dark=True)` only added a drop-shadow, though §9 says a dark ground gets the cream pill; every dark build hand-rolled the pill and read `logo.png` with PIL to size it | persona run, 2026-12-06 | `logo(dark=True)` is the pill · **`build.logo_box()`** returns the box it occupies |
+| The `thumbsup` doodle's cuff was a 10px bar 8px clear of the hand, which reads as a stray mark at small sizes | persona run, 2026-12-06 | cuff widened to 18px and tucked to a 4px gap |
+| `radial_orbit` placed its ring of satellites at a fixed radius from a fixed centre, so density escalation pushed the bottom satellites under the footer band and a corner debris circle sat on the kicker | persona run round 2, 2026-12-06 | the orbit is SOLVED into the band between the header and the footer (radius capped by the room), the focal number is `data-fit` to its disc, the debris circle is gone |
+| `display_on(INK)` returned an INK hard shadow for white type on a black slab: the craft layer vanished exactly like ink-on-mint did | persona run round 2, 2026-12-06 | `display_on` falls back to a CREAM shadow wherever ink is under 1.6:1 against the fill. Self-test: `test_persona_rules.py` assertion 5 |
+| `stacked_zones`: the list panel was `cs(6)+row_h+28` wide, so it and every pill ran past the right margin; its footer was hardcoded white at 70% on a band that comes out LEMON for a pink hero (unreadable); the title sat small in a big card | persona run round 3, 2026-12-06 | panel = content width, pills inside it; footer uses `text_on(band)`; title and row labels are `data-fit`. **`data-fit-group`**: list rows only shrink and all take the smallest size, so one long label cannot set its own size |
+| `giant_type`: two 27%-alpha rings ran through the logo and the hero word (the catalogued dirt); a pink mass clipped the ascender of the word; the tags sat at a fixed y, so they either left a dead gap or met the descenders | persona run round 3 | rings removed; the word starts below the mass; tags and body STACK off the painted word with a gap in `em` of its size (`data-below="title:0.22em"`) |
+| `FIT_JS` stacking measured an element's LINE BOX whenever it had a child (a coloured full stop), and a .82 line box ends above the descenders | persona run round 3 | stacking always takes the lower of the painted text and the box. Caught by its own new assertion |
+| A 150px regular-weight Instrument Serif accent word (never bold, by brand rule) was held to 4.5:1 and HARD-FAILED at 3.78:1: the large-text relief needed `bold` | persona run round 3 | **`core.is_large(size_px)`**: >=24px at ANY weight; every contrast floor reads it. Deliberately stricter than WCAG's 18.66px-bold clause, so a 20px bold mint label still fails (`test_layout_rules`) |
+| `invisible_fill` walked straight THROUGH an `<img>` (no background colour) to the page ground, so the cream logo pill on any full-bleed photo was reported invisible on every render | persona run round 3 | an `img`/`svg`/`video`/`canvas` in the stack is a backing surface; the check stops and says nothing |
+| `buried_text` counted any `background-image` as solid, so a panel under its own `tex.grid_lines()` texture (2px rules, transparent between) was "buried" 9/9 — and the report named the LOGO, the first blocker it met | persona run round 3 | a gradient with see-through stops does not block unless the element also has an opaque fill; a checkerboard still does (`test_buried_text` 29) |
+| On a story the logo sat at the default y=56, under Instagram's profile bar, and `story_unsafe` ignored it (not text); `under_filled_quadrants` counted the covered bottom 280px as a dead half on every story | persona run round 3 | `build.logo(story=True)` / `logo_box(story=True)`; the logo is in `story_unsafe`'s scope; story quadrants are judged inside the visible band |
+| `design.py` crashed on a Windows console (cp1252) on its first ⚠ glyph | persona run round 3 | it reconfigures stdout to utf-8 |
+
 Collision AUTO-nudge is encoded: `layout.collision_nudge` repositions the later-placed element of a
 colliding pair away from the earlier (anchor) one, opt-in via `preflight(..., auto_nudge=True)`.
 Self-test: `scratchpad/test_collision_nudge.py`. (Session 9; see `brain/DECISIONS.md`.)
@@ -901,7 +961,7 @@ drifted: old text ramp and orange-deep). When the site changes, refresh the snap
   `test_recreation.py` (47) ·
   `test_stylebank.py` (64) · `test_buried_text.py` (29) · `test_repo_hygiene.py` (30) · `test_runqueue.py` (22) ·
   `test_dispatch.py` (25)** —
-  **482 assertions total across 16 files, all verified passing 2026-09-23**. **Plus `test_shikshaq.py` (160), the Shikshaq format module, verified passing 2026-11-27**; it runs the module's gate against fixtures reproducing real bugs and EXECUTES the worked examples and scaffolds as shipped. `test_repo_hygiene.py`
+  **482 assertions total across 16 files, all verified passing 2026-09-23**. **Plus `test_persona_rules.py` (31), the rules from the 2026-12-06 persona run (three rounds).** **Plus `test_shikshaq.py` (160), the Shikshaq format module, verified passing 2026-11-27**; it runs the module's gate against fixtures reproducing real bugs and EXECUTES the worked examples and scaffolds as shipped. `test_repo_hygiene.py`
   EXECUTES the §6 template and requires it to pass its own gate — the copy-paste
   skeleton carried a dead path for months precisely because nobody ever ran it.. All in `scratchpad/`.
   Run them before trusting the gate stack.
@@ -918,7 +978,8 @@ drifted: old text ramp and orange-deep). When the site changes, refresh the snap
   (a full-canvas field of named pills), duotone photo (two-plate riso that keeps faces), and
   notched interlocking slabs. These are worked examples, NOT registered archetypes — the
   Workflow A registry is still the same four.
-- **Real content source:** `welfare_projects_rows.csv` (558 logged welfare projects, 2021–2026) is
+- **Real content source:** `welfare_projects_rows.csv` (558 logged welfare projects, 2021–2026; the original
+  lives OUTSIDE the repo in `AquaTerra Backups/`, the in-repo copy is `out/CSV_IMAGE_FILL/welfare_projects_rows_FILLED.csv`) is
   the first real dataset wired into generation. Counted figures: 558 projects · 291 workshops ·
   126 returns to Pather Sathi · 3,756 volunteer TURNOUTS (not unique volunteers — the qualifier
   travels with the number, `VOICE.md` §2). Worked examples: `scratchpad/gen_csv_batch_v5.py`,

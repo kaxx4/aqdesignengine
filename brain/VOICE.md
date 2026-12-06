@@ -1,12 +1,12 @@
 # VOICE — the AQ marketing voice system across verticals
 
 Status: **specification, not yet encoded.** This is the written spec for `engine/copy.py`
-(the COPYWRITER component, `GENERATION_MAP.md` §[2], still unbuilt). Nothing here runs yet.
+(the COPYWRITER component, [[GENERATION_MAP]] §[2], still unbuilt). Nothing here runs yet.
 Sign off on the writing first; §11 lists what encoding it will require.
 
 Supersedes the two thin voice notes it was built from:
-- `DECISIONS.md` §Voice (4 rules)
-- `ENGINE.md` §VOICE (1 line)
+- [[DECISIONS]] §Voice (4 rules)
+- [[ENGINE]] §VOICE (1 line)
 
 Both are folded into §1 below and should be replaced by a pointer to this file once approved.
 
@@ -17,7 +17,7 @@ Both are folded into §1 below and should be replaced by a pointer to this file 
 Today the engine has exactly one voice: an 8-line `snark` bank in `engine/engine.py:35`
 ("cv? never met her", "run by literal teenagers"). It is a good voice. It is also the *only*
 voice, so a corporate CSR deck and a stray-dog feeding drive come out sounding identical, and
-`ENGINE_STATE.md` already records the consequence: exact wording repeats across the 44-sample batch.
+[[ENGINE_STATE]] already records the consequence: exact wording repeats across the 44-sample batch.
 
 We are extending along four axes:
 
@@ -58,7 +58,7 @@ These never bend. Not for a corporate client, not for a government form, not for
 6. **At least one real fingerprint per piece** — a real number, a real place, a real programme
    name, a real date. A piece with no fingerprint is a mood board, not marketing.
 7. Copy must survive being held up against the photo. "Every plate, every form" on an image with
-   neither is a fail, already caught once (`CAROUSEL_PLAYBOOK.md` §5).
+   neither is a fail, already caught once ([[CAROUSEL_PLAYBOOK]] §5).
 
 **Stance — the part that is actually distinctive**
 8. **Never preachy.** No lecture, no moral, no "we must."
@@ -75,13 +75,16 @@ These never bend. Not for a corporate client, not for a government form, not for
 12. **Soft CTAs only.** "pick a lane." "come once, decide after." Never "donate now", never
     "act today", never a countdown pressure line.
 13. Hinglish is fine and native. Do not sanitise it out for a formal audience; just use less of it.
-    Real vocabulary AQ actually uses (from `AQ_FACTS.md` §12, not invented): *yaar, ngl, lowkey,
+    Real vocabulary AQ actually uses (from [[AQ_FACTS]] §12, not invented): *yaar, ngl, lowkey,
     bhai.* Draw from this list before reaching for generic Hindi.
 
 **The dryness**
 14. The house register is dry and understated. The joke, when there is one, is always at AQ's own
     expense ("run by literal teenagers", "1,200 of us, still unhinged"), never at anyone else's,
     and never at the expense of the people served. **Self-deprecating, never other-deprecating.**
+
+> [!warning] Conflict: "1,200 of us" here, and "1,200 members" in §2, do not match [[AQ_FACTS]] §1 (850+ active in 2026, about 1,100 in 2025) or §9 (1,050+ in the CSR pitch). Both are illustrations with no source. Keep both; the owner should pick the count the house voice uses.
+
 15. **The Description Ban (added 2026-08-26, source: `aq-master-brief.md` Rule 5 — a real invariant
     this file was missing entirely).** Never include a paragraph describing what AQ *is*.
     "AquaTerra is a student-run NGO where teenagers turn ideas into real projects" is the exact
@@ -94,7 +97,7 @@ These never bend. Not for a corporate client, not for a government form, not for
 
 ## 2. THE TRUTH LADDER (governs every number, in every vertical)
 
-Extends the hard rule in `CLAUDE.md` §9 and the `index_tag` precedent in `CAROUSEL_PLAYBOOK.md` §6.
+Extends the hard rule in `CLAUDE.md` §9 and the `index_tag` precedent in [[CAROUSEL_PLAYBOOK]] §6.
 
 | Tier | Definition | May appear as | Example |
 |---|---|---|---|
@@ -109,11 +112,11 @@ A scoped number that loses its qualifier becomes a fabricated one. "534 drives" 
 number or the number does not ship.**
 
 CSR/institutional-partner content is where this ladder is under the most pressure and matters the
-most — see §4. The real fact bank behind every number on this ladder is `AQ_FACTS.md`; pull real
+most — see §4. The real fact bank behind every number on this ladder is [[AQ_FACTS]]; pull real
 figures from there rather than inventing plausible-sounding ones.
 
 **Claim laundering (added 2026-08-26, adopted from external research into a comparable fact-checked
-content system — see `DECISIONS.md`).** A specific failure mode worth naming: don't let a partner's
+content system — see [[DECISIONS]]).** A specific failure mode worth naming: don't let a partner's
 or a program's number borrow the credibility of an unrelated official source. Example: AQ's real
 DARPAN registration (`AQLLMS.txt`) is a genuine, citable fact about AQ's legal status — it does
 NOT make an adjacent, less-verified claim (say, a specific dollar-value "impact" figure from a
@@ -158,7 +161,7 @@ matter justifies, applied in §7).
   session; it does not own an outcome.
 
 ### shikshaq
-**Confirmed 2026-08-26 as its own distinct system, not an education sub-lane** — see `AQ_FACTS.md`
+**Confirmed 2026-08-26 as its own distinct system, not an education sub-lane** — see [[AQ_FACTS]]
 §10 for the full sourcing. Three real, shipped things education doesn't have:
 - A distinct **audience**: tutors/teachers being recruited to list on the platform, not just
   students/parents using it. Real published copy addresses them directly, in a persona voice:
@@ -167,18 +170,18 @@ matter justifies, applied in §7).
 - A distinct **visual system** `engine/core.py` does not currently encode: black background,
   orange (#FF9500/#FF9800) + blue (#5B5FFF/#5B6FFF) neon-gradient accents, a graduation-cap
   doodle, a leaf/hat logo mark, and a recurring WhatsApp-chat-bubble mockup format. Tracked as an
-  open engineering gap in `GAPS.md` #5, not solved here.
+  open engineering gap in [[GAPS]] #5, not solved here.
 - NOUNS: tutor profiles, verification, the discovery layer, WhatsApp contact, the 11-day problem
 - VERBS: verify, discover, contact, list, match
 - PROOF: real, sourced UX research — "11 days to under 48 hours," "50+ verified tutors,"
-  zero-commission model. See `AQ_FACTS.md` §10 for the full sourced figures.
+  zero-commission model. See [[AQ_FACTS]] §10 for the full sourced figures.
 - PULL: **up 1** for tutor-recruitment content specifically (real published copy is sharper/
   funnier than the AQUATERRA-proper default — "YOUR TUITION TEACHER HAS 69 SKILLS. MAKING A
   SHIKSHAQ PROFILE ISN'T ONE OF THEM."); stays at the house default for student/parent-facing
   platform copy, which reads more like the trust-first product register in the source docs.
 - HARD: never claim to employ, vet-guarantee, or take responsibility for a tutor's teaching
   quality — the platform's own terms are explicit that it handles zero payments and zero
-  employment relationships and accepts zero liability for outcomes (`AQ_FACTS.md` §10).
+  employment relationships and accepts zero liability for outcomes ([[AQ_FACTS]] §10).
 
 ### roots (apparel venture — NOT the same as the "clothes/kits" lane below)
 **Added 2026-08-26** — the ingestion surfaced a real distinction the original lane list conflated.
@@ -188,8 +191,8 @@ clothing welfare lane.
 - VERBS: wear, fund, design, sell
 - PROOF: real production photography exists (kraft-paper tags, flat-lay merchandise shots) — use
   it as reference for what "real" looks like here, same real-assets rule as everywhere else.
-- PULL: open question — see `GAPS.md` #6. "Apparel that's more of a voice rather than fashion" is
-  a real positioning line (`AQ_FACTS.md` §11) that suggests ROOTS may want its own register
+- PULL: open question — see [[GAPS]] #6. "Apparel that's more of a voice rather than fashion" is
+  a real positioning line ([[AQ_FACTS]] §11) that suggests ROOTS may want its own register
   distinct from general AQUATERRA content, not yet resolved.
 
 ### animal welfare
@@ -211,7 +214,7 @@ clothing welfare lane.
 
 ### clothes / kits
 **Not the same as ROOTS (below).** This lane is donated, collected clothing distributed as
-welfare (real figure: 2,500kg / 2.5 tons collected and donated, `AQ_FACTS.md` §2) — a welfare
+welfare (real figure: 2,500kg / 2.5 tons collected and donated, [[AQ_FACTS]] §2) — a welfare
 activity, zero revenue. ROOTS is a sold apparel brand. Confirmed distinct 2026-08-26; the original
 spec had conflated them.
 - NOUNS: winter clothing, school kits, racks, sizes, the drive
@@ -256,7 +259,7 @@ counts as proof to that reader.
 
 **"donors" removed 2026-08-26 — see below.** The row this table used to have for individual
 donors is gone, not renamed. AquaTerra runs on 0% individual donations by explicit, stated
-organizational policy (`AQ_FACTS.md` §8) — the audience that row was built for does not exist as
+organizational policy ([[AQ_FACTS]] §8) — the audience that row was built for does not exist as
 a real AQ practice. What remains in its place is corporate/CSR (already in this table, now backed
 by a real sent proposal instead of an invented register) and the new tutors/teachers row, which
 Shikshaq's real published recruitment copy proves is a distinct persona the base system never
@@ -269,7 +272,7 @@ decide after."
 - **HARD RULE: never ask a volunteer for money.** The corpus states it outright: "nothing, in
   either direction. we do not fundraise from you." Volunteer-facing and CSR-facing copy do not
   mix on one piece. If a brief asks for both, that is two pieces.
-- **The real value proposition, confirmed 2026-08-26 (`AQ_FACTS.md` §12, source:
+- **The real value proposition, confirmed 2026-08-26 ([[AQ_FACTS]] §12, source:
   `AquaTerra_Customers.md`), goes deeper than barrier-removal:** "AquaTerra is built for students
   first; social impact is created through them, not just for others." The real, stated draws are
   certificates, leadership roles, documented work experience, a social outlet, and real
@@ -285,17 +288,17 @@ recruitment copy addresses tutors directly, by role, in a chat-style format: "Ma
 derivatives and trigonometry stop being scary in my class. I'll help you set up your Shikshaq
 profile." "Chemistry Ma'am... How about I walk you through Shikshaq?"
 - The ask is specific and low-friction: list a verified profile, get discovered, keep 100% of
-  earnings (Shikshaq is zero-commission — a real, checkable fact, `AQ_FACTS.md` §10).
+  earnings (Shikshaq is zero-commission — a real, checkable fact, [[AQ_FACTS]] §10).
 - Register runs slightly hotter than the AQUATERRA house default for this one persona — real
   shipped copy is genuinely playful/cheeky ("YOUR TUITION TEACHER HAS 69 SKILLS. MAKING A
   SHIKSHAQ PROFILE ISN'T ONE OF THEM."), closer to register 4 than the general default of 3.
 - Never imply Shikshaq vets teaching quality or takes responsibility for outcomes — its own terms
-  are explicit that it's connection-only (`AQ_FACTS.md` §10).
+  are explicit that it's connection-only ([[AQ_FACTS]] §10).
 
 ### corporate / CSR — confirmed 2026-08-26 against a real sent proposal
 Ceiling 1 means **no jokes at all**, and this is the only place lowercase-everything starts to
 cost credibility. This section was originally a proposed register; it is now validated almost
-exactly by a real document — the Emami Foundation CSR proposal (`AQ_FACTS.md` §9), which is
+exactly by a real document — the Emami Foundation CSR proposal ([[AQ_FACTS]] §9), which is
 formal, zero-snark, zero-Hinglish, compliance-and-metrics-forward throughout.
 - Keep: specificity, honest numbers, no savior framing, soft close.
 - Drop: snark, Hinglish density, fragments.
@@ -309,7 +312,7 @@ formal, zero-snark, zero-Hinglish, compliance-and-metrics-forward throughout.
   scale-of-reach as a benefit to the partner, not just scale-of-impact.
 - Still no preachiness. A CSR deck that lectures a company about responsibility is off-voice.
 - **This audience does not get a "donors" framing.** AquaTerra's real revenue model has 0%
-  individual donations (`AQ_FACTS.md` §8) — CSR is an institutional B2B partnership, not an
+  individual donations ([[AQ_FACTS]] §8) — CSR is an institutional B2B partnership, not an
   emotional individual ask. Do not write a CSR piece as if it were a personal-donor appeal; the
   register, the ask, and the proof are all different (see the table note above).
 
@@ -374,7 +377,7 @@ would a caption is a category error for this channel specifically.
 
 Notes:
 - **"fundraise" renamed "partner (CSR)" 2026-08-26.** AquaTerra runs 0% individual donations by
-  stated policy (`AQ_FACTS.md` §8) — there is no real individual-giving intent to write for. The
+  stated policy ([[AQ_FACTS]] §8) — there is no real individual-giving intent to write for. The
   intent that exists is a CSR partnership pitch, shaped like the real Emami proposal: map AQ's
   actual programs to the partner's compliance pillars, then prove delivery. "One kit. one child,
   one term." (the old house example) was an invented individual-donor line — the real equivalent,
@@ -392,7 +395,7 @@ Notes:
 
 ## 7. COMPOSITION — how the four layers resolve
 
-Applied in this order. Each step constrains the next, mirroring the decision cascade in `TASTE.md`.
+Applied in this order. Each step constrains the next, mirroring the decision cascade in [[TASTE]].
 
 ```
 1. AUDIENCE  sets the register CEILING and the snark budget      (hard cap)
@@ -472,7 +475,7 @@ violates §1.8 (preachy) or §1.10 (savior).
   not a CV exercise, and leading with the certificate contradicts "cv? never met her."
 
 **AI-tell scrub — mechanical, two-tier, added 2026-08-26** (adopted from external research into a
-current Instagram-focused content-skill repo; see `DECISIONS.md` for the source). This is a
+current Instagram-focused content-skill repo; see [[DECISIONS]] for the source). This is a
 pre-publish pass, distinct from voice/tone — it catches copy that reads as machine-generated
 regardless of whether it otherwise obeys every rule above.
 - *Forensic tier (delete on sight):* leaked model markers, unfilled template blanks like
@@ -513,6 +516,9 @@ Lane = health (pull -1). All copy below obeys §2: the only numbers used are one
 > chip: `run by students, audited like it isn't`
 > *(no cost figure appears because the brief did not supply one. §2.)*
 
+> [!warning] Stale: example 4 uses the retired "donors" audience and the old "fundraise" intent. §4 renamed "fundraise" to "partner (CSR)" and removed the donor row on 2026-08-26, and [[AQ_FACTS]] §8 records 0% individual donations. Kept as a historical example. Do not copy its copy.
+
+
 **5. corporate / CSR · linkedin · report** (ceiling 1, sentence case, no chips)
 > `Six volunteers ran a health camp in the Sundarbans this Saturday, with three doctors
 > donating the day. Screenings covered blood pressure, sugar and vision. Every patient record
@@ -550,7 +556,7 @@ Not built. Scoped here so §12 sign-off covers the plan, not just the prose.
 1. **`VOICE_PROFILE(lane, audience, channel, intent) -> profile`** — pure resolution of §7:
    returns register int, snark budget, tense, sentence shape, length budgets, noun/verb/proof banks.
    No text generation. Deterministic, trivially unit-testable.
-2. **Slot grammars, not banks** (`GENERATION_MAP.md` §[2]) — kicker / hero / label / chips / band /
+2. **Slot grammars, not banks** ([[GENERATION_MAP]] §[2]) — kicker / hero / label / chips / band /
    body per archetype, filled from brief nouns crossed with lane vocabulary. This is what stops the
    ~10-post repeat cycle.
 3. **`banned_phrase_scan(text)`** — §9 as a hard gate. Zero false positives, so it can auto-run in
@@ -562,7 +568,7 @@ Not built. Scoped here so §12 sign-off covers the plan, not just the prose.
 6. **`register_check(text, profile)`** — advisory only. Detecting tone by rule is unreliable;
    it flags for the looking gate rather than blocking, in line with the CLAUDE.md §8 rule that a
    noisy check must never sit in the auto-gate.
-7. **Ledger integration** (`GENERATION_MAP.md` §[5]) — reject any phrase used in the last N pieces.
+7. **Ledger integration** ([[GENERATION_MAP]] §[5]) — reject any phrase used in the last N pieces.
    Voice variety and visual variety are the same problem and want the same ledger.
 8. **Self-test** — `scratchpad/test_voice.py`, per CLAUDE.md §8.3: every assertion reproduces a
    real failure. Seed cases: the "day 1/8" fabrication, a volunteer piece carrying a donation ask,
@@ -572,23 +578,23 @@ Build order: gates 3-5 first (mechanical, high value, independent), then 1, then
 
 ---
 
-## 12. OPEN QUESTIONS — now tracked centrally in `GAPS.md`
+## 12. OPEN QUESTIONS — now tracked centrally in [[GAPS]]
 
 This section listed six questions as of first draft. A real content-ingestion pass on
-2026-08-26 (see `AQ_FACTS.md` and `DECISIONS.md`) resolved four of them with sourced facts rather
-than guesses — full resolutions are in `GAPS.md`'s RESOLVED section, summarized here:
+2026-08-26 (see [[AQ_FACTS]] and [[DECISIONS]]) resolved four of them with sourced facts rather
+than guesses — full resolutions are in [[GAPS]]'s RESOLVED section, summarized here:
 
-1. ~~Two competing lane taxonomies~~ — **resolved.** Neither list was fully right; `AQ_FACTS.md`
+1. ~~Two competing lane taxonomies~~ — **resolved.** Neither list was fully right; [[AQ_FACTS]]
    §1-11 is the real, sourced lane/fact bank, and it surfaces two lanes neither prior list had
    cleanly separated (ROOTS vs. the welfare "clothes/kits" lane — see §3 above).
 2. ~~Is Shikshaq a separate voice~~ — **resolved, yes**, on three independent grounds. See §3
-   above and `AQ_FACTS.md` §10.
+   above and [[AQ_FACTS]] §10.
 3. ~~The donor register is largely invented~~ — **resolved by removal.** There is no donor
-   audience to write for; see §4's note and `AQ_FACTS.md` §8.
+   audience to write for; see §4's note and [[AQ_FACTS]] §8.
 5. ~~Does AQ take individual donations at all~~ — **resolved, no, by explicit stated policy** —
-   0% of revenue, `AQ_FACTS.md` §8.
+   0% of revenue, [[AQ_FACTS]] §8.
 
-Still genuinely open — see `GAPS.md` #3-4 for the live tracking:
+Still genuinely open — see [[GAPS]] #3-4 for the live tracking:
 4. **LinkedIn, WhatsApp and email have zero precedent** in the ingested corpus. Every rule in §5
    for those three is still invented. If real copy on those surfaces turns up, it should drive
    the rules instead.
@@ -599,25 +605,25 @@ Still genuinely open — see `GAPS.md` #3-4 for the live tracking:
 
 ## 13. SEE ALSO — this file's place in the tree
 
-- **Hub:** `CONTENT_SYSTEM.md` — indexes this file alongside every other surface; its §1 spine
+- **Hub:** [[CONTENT_SYSTEM]] — indexes this file alongside every other surface; its §1 spine
   diagram is where `VOICE_PROFILE` (§7 here) sits relative to brand tokens and the gate stack.
-- **Feeds into:** `IDEATION.md` §5 step 7 calls `VOICE_PROFILE` directly as part of resolving a
-  brief; `IDEATION.md` §7 (LinkedIn) and `BROCHURE_CATALOG.md` §4/§7 both apply this file's
+- **Feeds into:** [[IDEATION]] §5 step 7 calls `VOICE_PROFILE` directly as part of resolving a
+  brief; [[IDEATION]] §7 (LinkedIn) and [[BROCHURE_CATALOG]] §4/§7 both apply this file's
   audience ceilings (§4) to their own formats rather than restating them.
-- **Built precedent:** `CAROUSEL_PLAYBOOK.md` §5 ("sticker copy must describe THIS photo") and §6
+- **Built precedent:** [[CAROUSEL_PLAYBOOK]] §5 ("sticker copy must describe THIS photo") and §6
   ("never let a sticker/tag invent a fact") are the truth-ladder (§2) and fingerprint rule (§1.6)
   already operating in shipped code — this file generalizes what that playbook does by hand.
-- **Shares its resolution logic with:** `TASTE.md`'s decision cascade (§7's precedence rule —
+- **Shares its resolution logic with:** [[TASTE]]'s decision cascade (§7's precedence rule —
   audience caps, intent shapes, lane fills, channel cuts, invariants veto — is the same "each
-  choice constrains the next, don't hedge" structure `TASTE.md` uses for visual composition).
-- **Fixes discovered while using this file** log in `DECISIONS.md`, per `CLAUDE.md` §8 — not a
+  choice constrains the next, don't hedge" structure [[TASTE]] uses for visual composition).
+- **Fixes discovered while using this file** log in [[DECISIONS]], per `CLAUDE.md` §8 — not a
   new changelog here.
-- **Evidence spine:** `AQ_FACTS.md` — every real number, real quote, and sourced claim this file
+- **Evidence spine:** [[AQ_FACTS]] — every real number, real quote, and sourced claim this file
   now cites traces back to that file, ingested 2026-08-26 from AQ's actual strategy docs, CSR
   proposal, and published posts. Pull real figures from there; don't invent plausible ones.
-- **Open questions:** `GAPS.md` — the live, centrally-tracked version of §12 above.
+- **Open questions:** [[GAPS]] — the live, centrally-tracked version of §12 above.
 - **Standing practice, added 2026-08-26:** re-ground this file against real published/internal
   copy periodically, not just once. The 2026-08-26 ingestion is the first instance of this
   practice (adopted from external research into how a comparable voice system re-derives style
-  from real samples rather than only prescriptive rules — see `DECISIONS.md`); repeat it
+  from real samples rather than only prescriptive rules — see [[DECISIONS]]); repeat it
   whenever a meaningful amount of new real content exists to check this file's rules against.
