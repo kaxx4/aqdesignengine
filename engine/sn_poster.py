@@ -270,6 +270,16 @@ def sold_out(F=FACTS):
         line(F["cause"], 1018, 330, bold=True), _heart_after(34, 8))
 
 
+def group_full(F=FACTS, n=1):
+    """WhatsApp 'group N is full' poster: the Disco Diwali sold-out beat (small group tag, huge IS FULL, a wink line, details to follow) in the Starry Night kit."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(),
+        line(f"GROUP {n}", 828, 250, bold=True),
+        line("IS FULL", 928, 600, bold=True),
+        line("THAT WAS FAST. YOU DID THIS.", 1038, 600, bold=True),
+        line(F["more"], 1090, 400))
+
+
 def story(F=FACTS):
     """9:16, in the teaser state of the announcement (owner, 2026-12-04): title pushed down below the lights, the
     bold 'ticket sales open soon' and 'more details to follow' with air round them, the band ~1420-1680 left clear
@@ -296,7 +306,7 @@ def wa_dp(F=FACTS):
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
-         "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_poster": wa_poster}
+         "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_poster": wa_poster, "group_full": group_full}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
