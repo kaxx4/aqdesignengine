@@ -8,7 +8,7 @@
 
 On the two ink-based slides, every element carried `border:7px solid var(--ink)` plus
 `box-shadow:12px 12px 0 var(--ink)` against an ink page. The entire AQ craft layer — "thick ink
-outlines · hard-offset ink shadows" from [[09 Brand Constants]] — deleted itself.
+outlines · hard-offset ink shadows" from [[09 Brand Constants and Vocabulary|09 Brand Constants]] — deleted itself.
 
 The slides still rendered. They passed `css_var_check`, passed `same_as_bg_scan`, and `preflight`
 reported **CLEAN ✓**. They simply looked flat and cheap next to the cream slides. Caught by the
@@ -16,8 +16,9 @@ reported **CLEAN ✓**. They simply looked flat and cheap next to the cream slid
 
 ## Why every existing guard missed it
 
-[[Shape fill equals page bg (invisible)]] is guarded by `same_as_bg_scan`, which inspects
-`background:` declarations. The craft layer does not live in `background:` — it lives in `border:`
+[[Shape fill equals page bg (invisible)]] was once guarded by `same_as_bg_scan`, which inspected
+`background:` declarations. That scan no longer auto-runs in `render()` (see the comment in
+`engine/build.py`), and the current fill check is `layout.invisible_color_check`. The craft layer does not live in `background:` — it lives in `border:`
 and `box-shadow:`, and **nothing checked those properties at all**. This is the same failure shape
 as the showcase5b invisible bubble: an entire property family sitting outside every gate's field
 of view.

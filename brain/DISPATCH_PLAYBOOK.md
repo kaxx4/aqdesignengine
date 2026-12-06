@@ -107,7 +107,7 @@ ship type nobody can read on a phone.
 
 ## 4. VOICE
 
-Full system: `brain/VOICE.md`. For this series specifically:
+Full system: [[VOICE]]. For this series specifically:
 
 - Audience is **volunteers / recruits** — register ceiling 4, snark budget 2, "you" is a peer.
 - Intent is mostly **announcement** (date, place, one line of what) with some **recruit**.
@@ -125,7 +125,7 @@ Full system: `brain/VOICE.md`. For this series specifically:
 - **Soft CTAs only.** Every ask still leaves an easy, un-shamed exit — "it is worth booking a spot
   at some point rather than leaving it to the end" does that plainly. "register now, spots are
   filling fast" does not, and it is off-voice even if everything else passes.
-- **Never ask a volunteer for money.** Hard rule, `VOICE.md` §4.
+- **Never ask a volunteer for money.** Hard rule, [[VOICE]] §4.
 - **No paragraph explaining what AQ is.** The content is the explanation.
 - Every number must be real. If you are not sure, leave it out.
 
@@ -137,7 +137,7 @@ deliberate — the format never drifts, and the words stay written by someone wh
 ## 5. THE LOOKING GATE — do not skip this
 
 The automated checks are proxies. They pass things that are visually broken. **Open every PNG
-and look at it** before anything goes out (`CLAUDE.md` §3, `brain/VISUAL_REVIEW.md`):
+and look at it** before anything goes out (`CLAUDE.md` §3, [[VISUAL_REVIEW]]):
 
 - every word readable, nothing clipped by an edge or another element
 - one clear hero; the eye knows where to land
@@ -184,4 +184,4 @@ Carried from the verbal brief of 2026-09-22, unverified:
    which reads as the former.
 4. **Magazine inductions** — "after the first draft" is as specific as the brief was.
 
-See also: `brain/VOICE.md`, `brain/CONTENT_SYSTEM.md`, `brain/AQ_FACTS.md`, `CLAUDE.md` §3 and §9.
+See also: [[VOICE]], [[CONTENT_SYSTEM]], [[AQ_FACTS]], `CLAUDE.md` §3 and §9.
