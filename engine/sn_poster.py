@@ -334,6 +334,22 @@ def early_bird(F=FACTS, price="RS 600", opens="8TH DECEMBER"):
              rich=f'ON SALE <b style="font-weight:700">{_html.escape(opens.split(" ")[0])}</b> {_html.escape(" ".join(opens.split(" ")[1:]))}'))
 
 
+def _on_sale(opens):
+    day, rest = opens.split(" ")[0], " ".join(opens.split(" ")[1:])
+    return f'ON SALE <b style="font-weight:700">{_html.escape(day)}</b> {_html.escape(rest)}'
+
+
+def early_bird_story(F=FACTS, price="RS 600", opens="8TH DECEMBER"):
+    """9:16 early bird story, laid out like story(): title below the lights, copy under it, the band ~1420-1680 left clear
+    for Instagram's link sticker, footer pill lifted off the bottom edge. No link-in-bio pill: no link was given."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=230, k=1.0),
+        line("EARLY BIRD TICKETS", 1196, 860, bold=True),
+        line(price, 1300, 170 * len(price) / 3.2 * 1.2, bold=True),
+        line(f"ON SALE {opens}", 1388, 620, rich=_on_sale(opens)),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+
 def sold_out(F=FACTS):
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
@@ -367,7 +383,7 @@ def wa_dp(F=FACTS):
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
-         "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
+         "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird, "early_bird_story": early_bird_story, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
