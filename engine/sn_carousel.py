@@ -42,9 +42,12 @@ def happening():
     cards = []
     for i, (x, y, rot) in enumerate(((168, 654, -8), (404, 668, 1), (640, 650, 8))):
         src = ("file:///" + CAR_THUMBS[i].replace(chr(92), "/")) if i < len(CAR_THUMBS) else ""
-        inner = f'<img src="{src}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover">' if src else ""
+        inner = (f'<img src="{src}" style="position:absolute;left:-12px;top:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(9px)">' if src else "") + (
+            '<div style="position:absolute;inset:0;background:rgba(0,0,0,.35)"></div>'
+            '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:NF;font-weight:700;'
+            'font-size:190px;color:#fff;letter-spacing:-0.02em;line-height:1">?</div>')
         cards.append(_box(x, y, 272, 340, inner, shadow + f";transform:rotate({rot}deg)", z=11 + i))
-    return Wd, Ht, _frame(Wd, Ht, "", 0, title(k=.42, dy=-10),
+    return Wd, Ht, _frame(Wd, Ht, "", 0, title(k=.42, dy=-10, tree=False),
         line("IT'S", 440, 200, bold=True), line("HAPPENING.", 574, 960, bold=True),
         *cards, link_pill(1062, "SWIPE FOR THE REVEAL", w=560))
 
@@ -53,7 +56,7 @@ def happening():
 def cause():
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, _ground(Wd, Ht, CAR_PHOTOS["charity"]), -40,
-        title(k=.3, dy=-6),
+        title(k=.3, dy=-6, tree=False),
         line("YOUR TICKET", 440, 900, bold=True), line("SUPPORTS", 575, 900, bold=True),
         line("CHILDREN'S EDUCATION", 715, 820, bold=True), line("& WELFARE", 785, 400, bold=True))
 
@@ -75,7 +78,7 @@ def calendar(F=sn.FACTS):
         f'<div style="position:absolute;left:34px;top:30px;font-family:NF;font-weight:700;font-size:40px;color:{ink};letter-spacing:-0.02em">MON, 28 DEC 2026</div>{hours}{event}',
         f"background:#fff;border:3px solid #C9A24B;border-radius:34px;overflow:hidden;box-sizing:border-box", z=14)
     rings = img("candy_cane.png", 640, 622, h=100, rot=0, z=16) + img("candy_cane.png", 820, 622, h=100, rot=0, z=16)
-    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-6),
+    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-6, tree=False),
         line("BLOCK YOUR", 352, 800, bold=True), line("CALENDAR", 458, 700, bold=True),
         line("THREE DAYS AFTER CHRISTMAS", 536, 700), line("THREE DAYS BEFORE NEW YEAR'S EVE", 582, 860),
         card, rings)
@@ -108,7 +111,7 @@ def location(F=sn.FACTS):
         _map().replace('width="920"', 'width="930"'),
         "border:5px solid #fff;border-radius:30px;overflow:hidden;box-sizing:border-box;box-shadow:0 14px 34px rgba(0,0,0,.55);transform:rotate(-3deg)", z=14)
     return Wd, Ht, _frame(Wd, Ht, _ground(Wd, Ht, CAR_PHOTOS["location"], .45), -40,
-        title(k=.3, dy=-6), mp, _box(430, 344, 120, 150, pin, "transform:rotate(-3deg)", z=16),
+        title(k=.3, dy=-6, tree=False), mp, _box(430, 344, 120, 150, pin, "transform:rotate(-3deg)", z=16),
         line("60, CHOWRINGHEE", 735, 900, bold=True), line("BANQUETS", 840, 640, bold=True),
         line("60, CHOWRINGHEE ROAD, BISHOP LEFROY RD,", 925, 820), line("KOLKATA, WEST BENGAL 700020", 968, 560),
         line("ON THE ROOFTOP", 1032, 400, bold=True))

@@ -64,13 +64,13 @@ BLOCK = (26, 71, 1036, 783)                  # the title block's ink box in feed
 BLOCK_C = ((BLOCK[0] + BLOCK[2]) / 2, (BLOCK[1] + BLOCK[3]) / 2)
 
 
-def title(dx=0, dy=0, k=1.0, deco=True, z=8):
+def title(dx=0, dy=0, k=1.0, deco=True, z=8, tree=True):
     """'starry' over 'Night 3.0' (the owner's exports, star and 3.0 included), with the tree and snowman to
     the left of Night. Laid out in feed coordinates exactly as the poster, then moved by (dx, dy) and scaled
     by k about the block's top centre, so every kind keeps the same lockup relationship."""
     parts = [img("lockup_starry.png", 80, 71, w=764, z=1), img("lockup_night.png", 297, 398, w=739, z=2)]
     if deco:
-        parts += [img("tree.png", 26, 432, h=344, z=1), img("snowman.png", 200, 611, h=165, z=3)]
+        parts += ([img("tree.png", 26, 432, h=344, z=1)] if tree else []) + [img("snowman.png", 200, 611, h=165, z=3)]
     return (f'<div style="position:absolute;left:0;top:0;width:{W}px;height:800px;z-index:{z};'
             f'transform-origin:540px 71px;transform:translate({dx}px,{dy}px) scale({k})">{"".join(parts)}</div>')
 
