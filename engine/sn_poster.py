@@ -159,7 +159,7 @@ def paperclip(x, y, rot):
             f'<path d="M20 78V22a13 13 0 0 1 26 0v66a20 20 0 0 1-40 0V30" stroke="#8d8d8d" stroke-width="1.5"/></svg>')
 
 
-def stamp(photo, cx, cy, iw, ih, rot, focus="50% 50%", pad=58, clip=None, z=10):
+def stamp(photo, cx, cy, iw, ih, rot, focus="50% 50%", pad=58, clip=None, z=10, overlay=""):
     """A photo (absolute path) in a perforated stamp, centred on (cx, cy), inner photo iw x ih, tilted `rot` degrees.
     clip=(rot, dx, dy) adds a paperclip near the top-right corner, nudged by (dx, dy)."""
     w, h = iw + 2 * pad, ih + 2 * pad; m = _stamp_mask(w, h); x, y = cx - w / 2, cy - h / 2
@@ -167,7 +167,7 @@ def stamp(photo, cx, cy, iw, ih, rot, focus="50% 50%", pad=58, clip=None, z=10):
     out = (f'<div style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w}px;height:{h}px;z-index:{z};transform:rotate({rot}deg);'
            f'filter:drop-shadow(0 0 22px rgba(201,162,75,.45)) drop-shadow(5px 8px 0 rgba(0,0,0,.6))">'
            f'<div style="width:{w}px;height:{h}px;background:{STAMP_CREAM};-webkit-mask:url(\'{m}\');mask:url(\'{m}\')"></div>'
-           f'<img src="{ph}" style="position:absolute;left:{pad}px;top:{pad}px;width:{iw}px;height:{ih}px;object-fit:cover;object-position:{focus}"></div>')
+           f'<img src="{ph}" style="position:absolute;left:{pad}px;top:{pad}px;width:{iw}px;height:{ih}px;object-fit:cover;object-position:{focus}">{overlay}</div>')
     if clip:
         out += paperclip(x + w - 150 + clip[1], y - 70 + clip[2], clip[0])
     return out
@@ -316,14 +316,33 @@ def venue(F=FACTS):
         img("icon_card_calendar.png", 540, 505, w=478, rot=3, z=14, extra=GIFT_EDGE))
 
 
+def _caption(pad, iw, ih, lines, size=44):
+    """Type ON the photo (owner, 2026-12-07: 'text to be added to the picture, and bigger'): a black scrim rising from the photo's
+    foot, then centred NeutralFace lines (regular, then bold) inside it. Lives inside the stamp so it tilts with the photo."""
+    n = len(lines); h = round(n * size * 1.18 + 70)
+    rows = "".join(f'<div style="font-weight:{700 if b else 400}">{_html.escape(t)}</div>' for t, b in lines)
+    return (f'<div style="position:absolute;left:{pad}px;top:{pad + ih - h - 40}px;width:{iw}px;height:{h + 40}px;'
+            f'background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.78) 38%,rgba(0,0,0,.86))"></div>'
+            f'<div style="position:absolute;left:{pad}px;top:{pad + ih - n * size * 1.18 - 26:.0f}px;width:{iw}px;text-align:center;'
+            f'font-family:NF;font-size:{size}px;line-height:1.18;letter-spacing:{TRACK};color:#fff;white-space:nowrap">{rows}</div>')
+
+
+def meme(photo, lines, size, focus="50% 50%", rot=-3, clipspec=(14, 10, 20)):
+    """Photo meme: title shrunk to the top, one big stamp with the caption on the picture, the gift pile and footer pill under it."""
+    Wd, Ht = SIZES["feed"]; iw, ih, pad = 640, 620, 32
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-30, k=.42),
+        stamp(os.path.join(PHOTOS, photo), 540, 750, iw, ih, rot, focus=focus, pad=pad, clip=clipspec,
+              overlay=_caption(pad, iw, ih, lines, size)))
+
+
 def plotting(F=FACTS):
-    """Teaser meme (owner, 2026-12-07): the skeleton in the Santa hat, hands steepled, 'plotting to get Starry Night tickets'.
-    Title shrunk to the top, the photo in a perforated stamp (photo is 600x600, kept square), the caption under it, the footer pill below."""
-    Wd, Ht = SIZES["feed"]
-    return Wd, Ht, _frame(Wd, Ht, title(dy=-15, k=.5),
-        stamp(os.path.join(PHOTOS, "skeleton_santa.jpg"), 540, 700, 360, 360, -3, focus="50% 40%", pad=44, clip=(14, 10, 20)),
-        line("PLOTTING TO GET", 975, 520),
-        line("STARRY NIGHT TICKETS", 1042, 760, bold=True))
+    """The skeleton in the Santa hat, hands steepled (owner, 2026-12-07)."""
+    return meme("skeleton_santa.jpg", [("PLOTTING TO GET", False), ("STARRY NIGHT TICKETS", True)], 46, focus="50% 40%")
+
+
+def cat_tree(F=FACTS):
+    """The cat in the tree costume (owner, 2026-12-07)."""
+    return meme("cat_tree.jpg", [("IN THIS TOWN EVERYONE", False), ("GOES TO STARRY NIGHT", False), ("EVEN ME, HUSS HUSS HUSS", True)], 38, focus="50% 35%", rot=3, clipspec=(-12, -500, 20))
 
 
 def tickets_open(F=FACTS):
@@ -366,7 +385,7 @@ def wa_dp(F=FACTS):
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
-         "details": details, "venue": venue, "plotting": plotting, "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
+         "details": details, "venue": venue, "plotting": plotting, "cat_tree": cat_tree, "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
