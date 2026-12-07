@@ -101,8 +101,23 @@ def location(F=sn.FACTS):
         line("ON THE ROOFTOP", 1044, 380, bold=True))
 
 
+def wa_details(F=sn.FACTS):
+    """WhatsApp 'when and where' poster (Disco Diwali reference: weekday, huge date, time, map card, venue, address, rooftop),
+    in the Starry Night kit: black ground, the bare lockup on top, the map card from the Disco Diwali carousel."""
+    Wd, Ht = SIZES["feed"]
+    mp = _box(220, 486, 640, 300,
+        f'<img src="{MAP}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover">',
+        "border:5px solid #fff;border-radius:28px;overflow:hidden;box-sizing:border-box;box-shadow:0 14px 34px rgba(0,0,0,.55);transform:rotate(-3deg)", z=14)
+    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.24, dy=-16, deco=False),
+        line("MONDAY", 278, 300), line("28 DECEMBER", 362, 860, bold=True),
+        line(f"2026  \u00b7  {F['time']}", 440, 600, bold=True), mp,
+        line("60, CHOWRINGHEE", 838, 700, bold=True), line("BANQUETS", 906, 460, bold=True),
+        line("60, CHOWRINGHEE ROAD, BISHOP LEFROY RD,", 972, 640), line("KOLKATA, WEST BENGAL 700020", 1006, 430),
+        line("ON THE ROOFTOP", 1054, 330, bold=True))
+
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details})
 
 if __name__ == "__main__":
     import sys, asyncio
