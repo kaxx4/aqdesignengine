@@ -33,7 +33,7 @@ WHITE = "#FFFFFF"
 
 # The facts on the owner's poster. They came from the owner's own design, not from me; every kind reads them
 # from here and nowhere else.
-FACTS = {"time": "5 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "date": "28TH DECEMBER", "cause": "YOUR TICKET SUPPORTS CHILDREN'S EDUCATION AND WELFARE",
+FACTS = {"time": "4 PM TO 9 PM", "venue": "60, CHOWRINGHEE BANQUETS, ROOFTOP", "date": "28TH DECEMBER", "cause": "YOUR TICKET SUPPORTS CHILDREN'S EDUCATION AND WELFARE",
          "soon": "TICKET SALES OPEN SOON", "more": "MORE DETAILS TO FOLLOW"}
 
 
