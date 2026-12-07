@@ -328,10 +328,9 @@ def phase1(F=FACTS, price="RS 600", opens="8TH DECEMBER"):
     since the event itself is FACTS["date"]; the price and sale date are arguments, not facts of the event."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
-        line("PHASE 1 TICKETS", 866, 640, bold=True),
-        line(price, 944, 170 * len(price) / 3.2, bold=True),
-        line(f"ON SALE {opens}", 1012, 520),
-        line(f'EVENT ON {F["date"]}', 1060, 440))
+        line("PHASE 1 TICKETS", 890, 640, bold=True),
+        line(price, 968, 170 * len(price) / 3.2, bold=True),
+        line(f"ON SALE {opens}", 1036, 520))
 
 
 def sold_out(F=FACTS):
