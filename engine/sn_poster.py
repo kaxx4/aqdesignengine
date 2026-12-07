@@ -323,12 +323,12 @@ def tickets_open(F=FACTS):
         line(f'{F["date"]}  /  {F["time"]}', 975, 560), line(F["venue"], 1022, 470))
 
 
-def phase1(F=FACTS, price="RS 600", opens="8TH DECEMBER"):
-    """Phase 1 ticket sale (owner, 2026-12-07: price 600rs, date 8/12/2026). The date is read as the day phase 1 goes on sale,
+def early_bird(F=FACTS, price="RS 600", opens="8TH DECEMBER"):
+    """Early bird ticket sale (owner, 2026-12-07: price 600rs, date 8/12/2026; first called "phase 1", corrected to "early bird" the same day). The date is read as the day phase 1 goes on sale,
     since the event itself is FACTS["date"]; the price and sale date are arguments, not facts of the event."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
-        line("PHASE 1 TICKETS", 890, 640, bold=True),
+        line("EARLY BIRD TICKETS", 890, 720, bold=True),
         line(price, 968, 170 * len(price) / 3.2, bold=True),
         line(f"ON SALE {opens}", 1036, 520,
              rich=f'ON SALE <b style="font-weight:700">{_html.escape(opens.split(" ")[0])}</b> {_html.escape(" ".join(opens.split(" ")[1:]))}'))
@@ -367,7 +367,7 @@ def wa_dp(F=FACTS):
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
-         "details": details, "venue": venue, "tickets_open": tickets_open, "phase1": phase1, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
+         "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
