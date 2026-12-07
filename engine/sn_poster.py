@@ -332,13 +332,13 @@ def early_bird(F=FACTS, price="RS 600", opens="8TH DECEMBER", time="6 PM"):
     return Wd, Ht, _frame(Wd, Ht, title(),
         line("EARLY BIRD TICKETS", 866, 720, bold=True),
         line(price, 940, 170 * len(price) / 3.2, bold=True),
-        line("PER SPOT", 998, 190),
+        line("PER SPOT", 998, 200, bold=True),
         line(sale, 1052, 600, rich=_on_sale(opens, time)))
 
 
 def _on_sale(opens, time=""):
     day, rest = opens.split(" ")[0], " ".join(opens.split(" ")[1:])
-    t = f" &middot; {_html.escape(time)}" if time else ""
+    t = f' &middot; <b style="font-weight:700">{_html.escape(time)}</b>' if time else ""
     return f'ON SALE <b style="font-weight:700">{_html.escape(day)}</b> {_html.escape(rest)}{t}'
 
 
@@ -350,7 +350,7 @@ def early_bird_story(F=FACTS, price="RS 600", opens="8TH DECEMBER", time="6 PM")
     return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=230, k=1.0),
         line("EARLY BIRD TICKETS", 1128, 860, bold=True),
         line(price, 1232, 170 * len(price) / 3.2 * 1.2, bold=True),
-        line("PER SPOT", 1306, 240),
+        line("PER SPOT", 1306, 250, bold=True),
         line(sale, 1372, 720, rich=_on_sale(opens, time)),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
