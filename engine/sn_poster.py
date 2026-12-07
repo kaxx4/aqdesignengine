@@ -87,12 +87,12 @@ def _fontface():
 TRACK = "-0.02em"   # owner: tighter than NeutralFace's default
 
 
-def line(text, cy, width, bold=False, z=12):
+def line(text, cy, width, bold=False, z=12, rich=None):
     """One centred info line, fitted in the browser to `width` px of ink (data-fit), centred on cy."""
     wgt = 700 if bold else 400
     return (f'<div class="fit" data-w="{width}" data-cy="{cy}" style="position:absolute;left:0;width:{W}px;text-align:center;'
             f'font-family:NF;font-weight:{wgt};letter-spacing:{TRACK};color:#fff;white-space:nowrap;line-height:1;z-index:{z}">'
-            f'{_html.escape(text)}</div>')
+            f'{rich if rich is not None else _html.escape(text)}</div>')
 
 
 def heart(x, y, s, z=12):
@@ -332,6 +332,38 @@ def tickets_open(F=FACTS):
         line(f'{F["date"]}  /  {F["time"]}', 975, 560), line(F["venue"], 1022, 470))
 
 
+def early_bird(F=FACTS, price="RS 650", opens="8TH DECEMBER", time="6 PM"):
+    """Early bird ticket sale (owner, 2026-12-07: price 600rs per spot, changed to 650 the same day, date 8/12/2026, 6 PM; first called "phase 1", corrected to
+    "early bird" the same day). The date and time are read as when the sale opens, since the event itself is FACTS["date"];
+    price, sale date and time are arguments, not facts of the event."""
+    Wd, Ht = SIZES["feed"]
+    sale = f"ON SALE {opens} \u00b7 {time}"
+    return Wd, Ht, _frame(Wd, Ht, title(),
+        line("EARLY BIRD TICKETS", 866, 720, bold=True),
+        line(price, 940, 170 * len(price) / 3.2, bold=True),
+        line("PER SPOT", 998, 200, bold=True),
+        line(sale, 1052, 600, rich=_on_sale(opens, time)))
+
+
+def _on_sale(opens, time=""):
+    day, rest = opens.split(" ")[0], " ".join(opens.split(" ")[1:])
+    t = f' &middot; <b style="font-weight:700">{_html.escape(time)}</b>' if time else ""
+    return f'ON SALE <b style="font-weight:700">{_html.escape(day)}</b> {_html.escape(rest)}{t}'
+
+
+def early_bird_story(F=FACTS, price="RS 650", opens="8TH DECEMBER", time="6 PM"):
+    """9:16 early bird story, laid out like story(): title below the lights, copy under it, the band ~1420-1680 left clear
+    for Instagram's link sticker, footer pill lifted off the bottom edge. No link-in-bio pill: no link was given."""
+    Wd, Ht = SIZES["story"]
+    sale = f"ON SALE {opens} \u00b7 {time}"
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=230, k=1.0),
+        line("EARLY BIRD TICKETS", 1128, 860, bold=True),
+        line(price, 1232, 170 * len(price) / 3.2 * 1.2, bold=True),
+        line("PER SPOT", 1306, 250, bold=True),
+        line(sale, 1372, 720, rich=_on_sale(opens, time)),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+
 def sold_out(F=FACTS):
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
@@ -391,7 +423,8 @@ def throwback(F=FACTS, photo="../photos/throwback_cheque.png"):
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
-         "details": details, "venue": venue, "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
+         "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
+         "early_bird_story": early_bird_story, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
          "wa_poster": wa_poster, "group_full": group_full, "throwback": throwback}
 
 
