@@ -32,7 +32,7 @@ def _ground(Wd, Ht, spec, dim=0):
 
 
 def _frame(Wd, Ht, ground, lights_dy, *middle):
-    return "".join([ground, stars(Wd, Ht), lights_top(Wd, dy=lights_dy), *middle, gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+    return "".join([ground, stars(Wd, Ht), lights_top(Wd, dy=lights_dy, center=False), *middle, gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 
 # 1 ── IT'S HAPPENING ─────────────────────────────────────────────────────────────────────────────

@@ -140,11 +140,11 @@ def stars(Wd, Ht):
     return (f'<img src="{_url("stars_overlay.png")}" style="position:absolute;left:0;top:0;width:{Wd}px;height:{Ht}px;object-fit:cover;z-index:1">')
 
 
-def lights_top(Wd, dy=0):
+def lights_top(Wd, dy=0, center=True):
     """The owner's garland across the top: three copies of the lights cluster, turned so the wire runs along
     the edge and into the top-right corner."""
     return (img("lights.png", -95, -120 + dy, w=330, rot=78, z=4)
-            + img("lights.png", 430, -190 + dy, w=360, rot=-96, z=4)
+            + (img("lights.png", 430, -190 + dy, w=360, rot=-96, z=4) if center else "")   # the top-centre cluster sits behind a small logo
             + img("lights.png", Wd - 250, -70 + dy, w=360, rot=12, z=4)
             + img("lights.png", Wd - 200, 170 + dy, w=300, rot=104, z=4))
 
