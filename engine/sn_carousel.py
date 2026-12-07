@@ -115,8 +115,20 @@ def wa_details(F=sn.FACTS):
         line("ON THE ROOFTOP", 1056, 350, bold=True))
 
 
+def story_details(F=sn.FACTS):
+    """Story with the details in: the teaser story plus weekday and date, time and venue between the title and the
+    link pill (the band ~1420-1680 stays clear for Instagram's link sticker). 'Ticket sales open soon' stays."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=170, k=1.0),
+        line("MONDAY, 28 DECEMBER", 1068, 880, bold=True),
+        line(f"2026  \u00b7  {F['time']}", 1141, 660, bold=True),
+        line(F["venue"], 1206, 880),
+        line(F["soon"], 1290, 620, bold=True),
+        link_pill(1376), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details})
 
 if __name__ == "__main__":
     import sys, asyncio
