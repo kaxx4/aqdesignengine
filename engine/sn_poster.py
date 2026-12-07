@@ -201,10 +201,10 @@ import datetime as _dt
 EVENT_DAY = _dt.date(2026, 12, 28)          # FACTS["date"] as a date, for the countdown
 
 
-def link_pill(cy, text="LINK IN BIO", z=14, arrow="right"):
+def link_pill(cy, text="LINK IN BIO", z=14, arrow="right", w=380):
     """A 'link in bio' pill in the footer pill's language: translucent dark glass, thin gold keyline, NeutralFace bold."""
     h = 62
-    return (f'<div style="position:absolute;left:{W // 2 - 190}px;top:{cy - h // 2}px;width:380px;height:{h}px;box-sizing:border-box;'
+    return (f'<div style="position:absolute;left:{W // 2 - w // 2}px;top:{cy - h // 2}px;width:{w}px;height:{h}px;box-sizing:border-box;'
             f'display:flex;align-items:center;justify-content:center;gap:14px;border-radius:999px;'
             f'background:rgba(120,112,138,.55);border:2px solid #C9A24B;font-family:NF;font-weight:700;font-size:30px;'
             f'letter-spacing:{TRACK};color:#fff;line-height:1;z-index:{z}">'
