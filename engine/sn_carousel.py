@@ -105,14 +105,14 @@ def wa_details(F=sn.FACTS):
     """WhatsApp 'when and where' poster (Disco Diwali reference: weekday, huge date, time, map card, venue, address, rooftop),
     in the Starry Night kit: black ground, the bare lockup on top, the map card from the Disco Diwali carousel."""
     Wd, Ht = SIZES["feed"]
-    mp = _box(220, 486, 640, 300,
+    mp = _box(220, 516, 640, 300,
         f'<img src="{MAP}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover">',
         "border:5px solid #fff;border-radius:28px;overflow:hidden;box-sizing:border-box;box-shadow:0 14px 34px rgba(0,0,0,.55);transform:rotate(-3deg)", z=14)
-    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.24, dy=-16, deco=False),
-        line("MONDAY", 278, 300), line("28 DECEMBER", 362, 860, bold=True),
-        line(f"2026  \u00b7  {F['time']}", 440, 600, bold=True), mp,
-        line("60, CHOWRINGHEE", 872, 760, bold=True), line("BANQUETS", 950, 500, bold=True),
-        line("ON THE ROOFTOP", 1030, 360, bold=True))
+    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.24, dy=14, deco=False),
+        line("MONDAY", 308, 300), line("28 DECEMBER", 392, 860, bold=True),
+        line(f"2026  \u00b7  {F['time']}", 470, 600, bold=True), mp,
+        line("60, CHOWRINGHEE", 902, 760, bold=True), line("BANQUETS", 980, 500, bold=True),
+        line("ON THE ROOFTOP", 1058, 360, bold=True))
 
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
