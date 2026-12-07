@@ -5,9 +5,9 @@ footer pill, difference-blend noise on top); no new kit art is drawn.
 ADAPTATIONS (recorded per CLAUDE.md section 2/5):
   - the reference's top-left 'ALL FOR CHARITY' badge is dropped: the footer pill already carries the owner's
     'Your ticket supports Children's Education and Welfare' line on every slide.
-  - the reference's Google-Maps screenshot is replaced by a flat SCHEMATIC map (real-assets-only rule: no fake UI
-    screenshots). Street names are the ones printed on the reference slide for the same venue.
-  - the reference's copper calendar/pin ornaments become kit candy canes (calendar) and a flat pin (map).
+  - the venue map is the Disco Diwali carousel's own map card (engine/assets/disco_diwali/map_60_chowringhee.jpg,
+    same venue), used as the owner asked.
+  - the reference's copper calendar/pin ornaments become kit candy canes (calendar).
 Photos are never committed: set CAR_PHOTOS from a local folder (see the scratchpad driver); with None the
 ground is the owner's pure black."""
 import os
@@ -47,7 +47,7 @@ def happening():
             '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:NF;font-weight:700;'
             'font-size:190px;color:#fff;letter-spacing:-0.02em;line-height:1">?</div>')
         cards.append(_box(x, y, 272, 340, inner, shadow + f";transform:rotate({rot}deg)", z=11 + i))
-    return Wd, Ht, _frame(Wd, Ht, "", 0, title(k=.42, dy=-10, tree=False),
+    return Wd, Ht, _frame(Wd, Ht, "", 0, title(k=.42, dy=-10, deco=False),
         line("IT'S", 440, 200, bold=True), line("HAPPENING.", 574, 960, bold=True),
         *cards, link_pill(1062, "SWIPE FOR THE REVEAL", w=560))
 
@@ -56,7 +56,7 @@ def happening():
 def cause():
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, _ground(Wd, Ht, CAR_PHOTOS["charity"]), -40,
-        title(k=.3, dy=-6, tree=False),
+        title(k=.3, dy=-6, deco=False),
         line("YOUR TICKET", 440, 900, bold=True), line("SUPPORTS", 575, 900, bold=True),
         line("CHILDREN'S EDUCATION", 715, 820, bold=True), line("& WELFARE", 785, 400, bold=True))
 
@@ -78,43 +78,27 @@ def calendar(F=sn.FACTS):
         f'<div style="position:absolute;left:34px;top:30px;font-family:NF;font-weight:700;font-size:40px;color:{ink};letter-spacing:-0.02em">MON, 28 DEC 2026</div>{hours}{event}',
         f"background:#fff;border:3px solid #C9A24B;border-radius:34px;overflow:hidden;box-sizing:border-box", z=14)
     rings = img("candy_cane.png", 640, 622, h=100, rot=0, z=16) + img("candy_cane.png", 820, 622, h=100, rot=0, z=16)
-    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-6, tree=False),
+    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-6, deco=False),
         line("BLOCK YOUR", 352, 800, bold=True), line("CALENDAR", 458, 700, bold=True),
         line("THREE DAYS AFTER CHRISTMAS", 536, 700), line("THREE DAYS BEFORE NEW YEAR'S EVE", 582, 860),
         card, rings)
 
 
 # 4 ── THE VENUE ──────────────────────────────────────────────────────────────────────────────────
-def _map():
-    road = "#fff"
-    def r(x1, y1, x2, y2, w): return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{road}" stroke-width="{w}" stroke-linecap="round"/>'
-    def t(x, y, s, rot=0, size=15, c="#8A8578"):
-        return (f'<text x="{x}" y="{y}" transform="rotate({rot} {x} {y})" font-family="NF" font-weight="700" font-size="{size}" '
-                f'fill="{c}" letter-spacing="0.5">{s}</text>')
-    blocks = "".join(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#E3DFD3"/>' for x, y, w, h in (
-        (20, 20, 170, 120), (20, 190, 170, 130), (240, 20, 170, 120), (240, 190, 170, 130),
-        (560, 20, 140, 120), (560, 190, 140, 130), (750, 20, 190, 120), (750, 190, 190, 130)))
-    park = '<rect x="240" y="190" width="150" height="100" rx="8" fill="#BFD8B8"/>'
-    svg = (f'<svg width="920" height="340" viewBox="0 0 960 340" style="display:block;position:static"><rect width="960" height="340" fill="#F1EEE4"/>{blocks}{park}'
-           + r(0, 165, 960, 165, 22) + r(470, 0, 470, 340, 34) + r(215, 0, 215, 340, 16) + r(725, 0, 725, 340, 16) + r(0, 60, 960, 60, 12) + r(0, 280, 960, 280, 12)
-           + t(488, 40, "CHOWRINGHEE RD", 90, 17) + t(30, 158, "BISHOP LEFROY RD", 0, 17) + t(520, 268, "SUBURBAN HOSPITAL RD", 0, 15)
-           + '</svg>')
-    return svg
+MAP = "file:///" + os.path.join(sn.ROOT, "engine", "assets", "disco_diwali", "map_60_chowringhee.jpg").replace(chr(92), "/")
 
 
 def location(F=sn.FACTS):
+    """The venue slide. The map is the Disco Diwali carousel's own card (same venue, owner's instruction 2026-12-07)."""
     Wd, Ht = SIZES["feed"]
-    pin = ('<svg style="position:absolute;left:0;top:0" width="120" height="150" viewBox="0 0 120 150">'
-           '<path d="M60 146C60 146 8 88 8 56a52 52 0 0 1 104 0c0 32-52 90-52 90z" fill="#E2303F" stroke="#fff" stroke-width="7"/>'
-           '<circle cx="60" cy="56" r="20" fill="#fff"/></svg>')
-    mp = _box(74, 300, 930, 300,
-        _map().replace('width="920"', 'width="930"'),
+    mp = _box(110, 292, 860, 405,
+        f'<img src="{MAP}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover">',
         "border:5px solid #fff;border-radius:30px;overflow:hidden;box-sizing:border-box;box-shadow:0 14px 34px rgba(0,0,0,.55);transform:rotate(-3deg)", z=14)
     return Wd, Ht, _frame(Wd, Ht, _ground(Wd, Ht, CAR_PHOTOS["location"], .45), -40,
-        title(k=.3, dy=-6, tree=False), mp, _box(430, 344, 120, 150, pin, "transform:rotate(-3deg)", z=16),
-        line("60, CHOWRINGHEE", 735, 900, bold=True), line("BANQUETS", 840, 640, bold=True),
-        line("60, CHOWRINGHEE ROAD, BISHOP LEFROY RD,", 925, 820), line("KOLKATA, WEST BENGAL 700020", 968, 560),
-        line("ON THE ROOFTOP", 1032, 400, bold=True))
+        title(k=.3, dy=-6, deco=False), mp,
+        line("60, CHOWRINGHEE", 775, 860, bold=True), line("BANQUETS", 872, 560, bold=True),
+        line("60, CHOWRINGHEE ROAD, BISHOP LEFROY RD,", 944, 780), line("KOLKATA, WEST BENGAL 700020", 984, 520),
+        line("ON THE ROOFTOP", 1044, 380, bold=True))
 
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
