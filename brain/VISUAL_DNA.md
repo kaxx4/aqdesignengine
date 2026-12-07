@@ -1,18 +1,18 @@
 # VISUAL DNA — what all 44 references actually taught (session 2026-07-24, amended since)
 
 **Maintenance note:** the base findings below (§0-9) are from the 2026-07-24 corpus-wide pass and
-are unchanged. Later per-poster recreation sessions (`brain/RECREATION_AUDIT.md`'s 2026-07-25
+are unchanged. Later per-poster recreation sessions ([[RECREATION_AUDIT]]'s 2026-07-25
 "SHOWCASE RUN" and subsequent single-poster sessions, e.g. `2022ebef4ffad5` on 2026-09-03) have
 kept confirming §5a's under-filled/DETAIL-TOO-LOW findings and adding new caught-by-eye failure
-classes — see the dated addenda inline (search this file for "2026-09" etc.) and `DECISIONS.md`
+classes — see the dated addenda inline (search this file for "2026-09" etc.) and [[DECISIONS]]
 for the full write-ups. Treat §5a's "Standing gaps" as still open as of the latest recreation
 session, not resolved just because this header is old.
 
 Derived by LOOKING at every one of the 44 posters in `training_samples/reference_posters/` against a
 fixed schema (archetype, reading axis, hero %, base field, accent role, type treatment, eye-candy
-mode, density, transferable move, reachability). Per-poster teardowns: `brain/dna/batch_01..06.md`.
+mode, density, transferable move, reachability). Per-poster teardowns: [[batch_01]] to [[batch_06]] (in `dna/`).
 
-This supersedes nothing in TASTE.md — it OPERATIONALISES it. TASTE.md says taste is "a committed
+This supersedes nothing in [[TASTE]] — it OPERATIONALISES it. [[TASTE]] says taste is "a committed
 cascade of intentional decisions." This document is the measured vocabulary those decisions choose
 from, extracted from the corpus instead of improvised.
 
@@ -20,7 +20,9 @@ from, extracted from the corpus instead of improvised.
 
 ## 0. THE HEADLINE FINDING (read this before anything else)
 
-**The engine can reach roughly a fifth of its own reference corpus.**
+**The engine fully reaches about one in seven of its own reference corpus (6 of 44), and about one in three fully or partly (14 of 44).**
+
+> [!note] Resolved 2026-10-08: the headline now uses the table's own counts. 6 of 44 is about 14%, and 14 of 44 is about 32%, so "roughly a fifth" was wrong. The repo manual `CLAUDE.md` §12 (outside this vault) gives the same counts (~6 full, ~8 partial, ~30 unreachable).
 
 | Reachability by the 4 built archetypes | Count |
 |---|---|
@@ -31,7 +33,7 @@ from, extracted from the corpus instead of improvised.
 This is the real reason generation needs hand-holding every time — and it is NOT primarily a
 content-input problem. Hand-feeding the content dict is a symptom. The cause is that the archetype
 vocabulary is far narrower than the taste it is trying to serve, so the operator compensates by
-steering each piece manually. **You cannot one-shot your way out of a 20%-coverage vocabulary.**
+steering each piece manually. **You cannot one-shot your way out of a vocabulary that fully reaches only about 14% of the corpus (6 of 44).**
 
 Corollary that matters more than any single rule below: three of the engine's OWN GATES actively
 reject good reference designs (§6). Widening the vocabulary without fixing the gates would just move
@@ -71,7 +73,7 @@ about half the time:
 - batch 5 (`b2d4cc55d7`): 6 accents as large object fills on a flooded cobalt field
 - batch 6 (`d252704dc5`): accents as full pattern fields — "deliberately un-AQ: accents flood"
 
-This is corroborated by the engine's own history: `DECISIONS.md` records that `accent_flood_check`
+This is corroborated by the engine's own history: [[DECISIONS]] records that `accent_flood_check`
 had to be left manual-only because it FAILED a design the looking gate had already approved.
 
 **RULE — `palette_mode` ∈ {`punctuation`, `container_fill`, `flooded`}, chosen by the director per
@@ -204,7 +206,7 @@ repetition if each duplicate is actually visible. A first rebuild offset the dec
 copies toward the frontmost card (down-right, nested inside its bounds) and the whole cascade
 collapsed to one flat card with no gate catching it. Offset direction must point AWAY from where
 the front copy already covers. Encoded as `layout.cascade_peek_check` (see CLAUDE.md §10,
-`brain/DECISIONS.md` 2026-09-03) — opt-in/advisory via `preflight(..., cascade_stacks=[...])`.
+[[DECISIONS]] 2026-09-03) — opt-in/advisory via `preflight(..., cascade_stacks=[...])`.
 
 ---
 
@@ -221,7 +223,9 @@ the front copy already covers. Encoded as `layout.cascade_peek_check` (see CLAUD
 | `annotated_map` | 1 | new |
 | `flat_lay_tableau`, `type_sandwich`, `object_in_context`, `single_object_portrait` | 1 each | new |
 
-Build order implied: **card_grid_board → sticker_pile → photo_card_stack → diagonal_cascade**, then
+> [!note] Resolved 2026-10-08: the canonical roadmap is [[ENGINE_STATE]] (pending: `diagonal_cascade`, `off_frame_bleed`, `scatter_collage`, `isometric_grid`, `corner_anchor`). In this table, `scatter_pack` and `sticker_pile` have the same dense-pile role as `scatter_collage`. `card_grid_board`, `photo_card_stack` and the single-reference names are not on the canonical roadmap. Their demand counts stay here as evidence.
+
+Historical build order (before the canonical list was fixed): **card_grid_board → sticker_pile → photo_card_stack → diagonal_cascade**, then
 unblock `off_frame_bleed` via the gate profiles in §6. Those four plus the gate fix would move
 coverage from ~20% to a rough ~60% of the corpus.
 
@@ -241,10 +245,10 @@ built in this order, and building it out of order will not work:
 1. **Fix the gates (§6).** Until gates carry per-archetype intent, every new archetype fights them.
 2. **Widen the vocabulary (§8)** — four archetypes + the shared primitives.
 3. **Add the word-level type layer (§4)** and the sticker treatment (§1) as cross-archetype craft.
-4. **Then** automate the decision cascade (director) and the copy — see `brain/GENERATION_MAP.md`.
+4. **Then** automate the decision cascade (director) and the copy — see [[GENERATION_MAP]].
 
-Automating decisions over a 20%-coverage vocabulary would just produce confident, fast, repetitive
-output — the exact "template collapse" TASTE.md names as a failure mode.
+Automating decisions over a vocabulary that fully reaches only about 14% of the corpus would just produce confident, fast, repetitive
+output — the exact "template collapse" [[TASTE]] names as a failure mode.
 
 ---
 

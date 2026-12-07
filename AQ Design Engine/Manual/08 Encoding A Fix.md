@@ -13,7 +13,7 @@ poster — you do NOT just fix the one output. You:
    string, a color pair) and returns issues (empty == pass). Skip anything it can't resolve rather
    than guessing (e.g. `invisible_color_check` ignores gradients, never assumes).
 3. **Prove it with a self-test** that reproduces the exact historical bug. See
-   `scratchpad/test_layout_rules.py` — 21 assertions, each reconstructs a real failure (sample 21's
+   `scratchpad/test_layout_rules.py` — 86 assertions (run 2026-10-08, all passing; the 28 count was the 2026-08-03 rebuild, see [[Session Log]]), each reconstructs a real failure (sample 21's
    invisible badge, 32's undefined var, 26's collision, 44's overflowing star). A rule you can't
    demonstrate catching its bug is not done.
 4. **Wire it into the gate** — add it to `preflight` if it's zero-false-positive; auto-run it in
