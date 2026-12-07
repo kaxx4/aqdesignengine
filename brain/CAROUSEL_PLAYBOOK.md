@@ -123,7 +123,7 @@ and is now either an encoded rule or a standing instruction.
   each individual post is internally systematic.
 - Keep the source photos for each post in its own `scratchpad/carousel_<slug>/src_images/` folder,
   mirroring this session's `scratchpad/carousel_sunderbans8/`.
-- Every post still owes the full looking gate (`brain/VISUAL_REVIEW.md`) AND the standing
+- Every post still owes the full looking gate ([[VISUAL_REVIEW]]) AND the standing
   `/canvas-design` companion-art rule (CLAUDE.md preamble) — batch size does not waive either.
 - If a NEW general failure class turns up during the batch (not covered by the checklist above),
   stop and add it here per CLAUDE.md §8 before continuing — that is what keeps the 30th post better
@@ -132,10 +132,10 @@ and is now either an encoded rule or a standing instruction.
 ## See also
 This playbook is the one surface where the wider voice system is already running, in practice:
 §5 ("sticker copy must match the actual photo") and §6 ("never let a sticker/tag invent a fact")
-are the truth ladder and fingerprint rule now written up in full at `VOICE.md` §2 and §1.6 — this
-playbook did them first, by hand, before they had a name. `IDEATION.md` treats "always/usually a
+map to [[VOICE]] §1.7 (copy must survive the photo) and to §1.5 and §2 (never fabricate a fact). The fingerprint rule is [[VOICE]] §1.6 — this
+playbook did them first, by hand, before they had a name. [[IDEATION]] treats "always/usually a
 carousel" as a post-type property (§5a) and points back here as the built implementation. Node
-map: `CONTENT_SYSTEM.md` §6.
+map: [[CONTENT_SYSTEM]] §6.
 
 ## Impact carousel from a funded-project photo dump (2026-11-30) — `scratchpad/aq_starry_impact_carousel.py`
 Six AQ-house slides (cream, welfare mint) on a 2x2-torn-grid + arc-text inspo; JPEGs in `sample_outputs/aq_starry_impact/`. Method: a wrapper div carries `drop-shadow` and its child carries the jagged `clip-path`, so the hard ink shadow follows the torn edge; arc text is an SVG `textPath` on an S-curve with `textLength` so any caption spans the curve (short captions need a bigger font, or the letters spread). Lessons: (1) a photo's own banner outranks the folder you assumed: the "medical camp" frames read PATHER SATHI, so the slide was captioned for what is visible, not the trip name; (2) the Drive public-page scrape returns only the first page of a large folder: for 60+ items list through the Drive connector and pull stills with `drive.google.com/thumbnail?id=ID&sz=w1400`; (3) a funding claim (revenue -> projects) comes from the requester, not the photos, so no figure or head-count is printed: an amount slide needs the real number; (4) nearly every frame shows children: consent check with the partner organisations before posting.

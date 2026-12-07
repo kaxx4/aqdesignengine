@@ -2,11 +2,11 @@
 
 **Seen in:** 19, 44
 
-**Encoded guard:** `layout.star_text_width`
+**Encoded guard:** `layout.star_text_width` (a helper; `preflight` and `render` do not call it, so it is not an automatic gate)
 
-This failure class was caught by eye during the 44-sample Workflow B recreation pass and is now
-guarded by an automated rule in `engine/layout.py` (or `engine/preview.py` / `engine/build.py` as
-noted), per the "encode the fix" loop in [[08 Encoding A Fix]].
+This failure class was caught by eye during the 44-sample Workflow B recreation pass. It has a helper
+(see Encoded guard above), but nothing calls it automatically. The helper came from the "encode the
+fix" loop in [[08 Encoding A Fix]]. (Corrected 2026-10-08: the earlier wording said "automated".)
 
 ## Samples where this was seen
 [[Sample 19]], [[Sample 44]]

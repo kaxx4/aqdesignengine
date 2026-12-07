@@ -1,0 +1,712 @@
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"v2.png","ts":1791451260.918367}
+{"op":"claim","id":"c79026397","text":"Website is ngoaquaterra.com and the Instagram handle is @ngo.aquaterra","kind":"fact","home":"DISPATCH_PLAYBOOK","tags":["brand","dispatch"],"src":"seed:memory","conf":0.95,"ts":1791451305.6832302}
+{"op":"claim","id":"cbb682d07","text":"DISPATCH gives no special highlight to any single item; every item gets identical treatment and the masthead is the only hero","kind":"pref","home":"DISPATCH_PLAYBOOK","tags":["dispatch","layout"],"src":"seed:memory","conf":0.9,"ts":1791451305.852013}
+{"op":"claim","id":"cd4511ce2","text":"Copy says the thing plainly and narratively; do not try to be cool or use clipped mood lines or performative asides","kind":"voice","home":"VOICE","tags":["copy","dispatch"],"src":"seed:memory","conf":0.9,"ts":1791451306.0208955}
+{"op":"claim","id":"cddce4391","text":"WhatsApp text is short and headers only; detail lives in the poster body and the stories","kind":"pref","home":"DISPATCH_PLAYBOOK","tags":["whatsapp","dispatch"],"src":"seed:memory","conf":0.9,"ts":1791451306.1773777}
+{"op":"claim","id":"c1afcd632","text":"Posters must be eye candy using the AQ craft layer: ink outlines, hard shadows, department colour blocks, stickers, doodles; a plain cream list reads as flat","kind":"design","home":"TASTE","tags":["craft","eye-candy"],"src":"seed:session_log","conf":0.9,"ts":1791451306.339088}
+{"op":"claim","id":"cd0085d77","text":"Chrome, gloss and glass effects are banned for AQ; they broke the design language","kind":"rule","home":"TASTE","tags":["banned","craft"],"src":"seed:session_log","conf":0.95,"ts":1791451306.4720166}
+{"op":"claim","id":"ccf9fe541","text":"Large blank dead zones read as lazy; fill space by scaling existing elements up before adding filler doodles","kind":"rule","home":"TASTE","tags":["density"],"src":"seed:session_log","conf":0.9,"ts":1791451306.6066413}
+{"op":"claim","id":"c9916adfb","text":"Halftone applies to photos only and is flat on solid colours; use it as seasoning","kind":"rule","home":"TASTE","tags":["halftone","craft"],"src":"seed:session_log","conf":0.9,"ts":1791451306.7504718}
+{"op":"claim","id":"ce0e06157","text":"Never guilt-trip, never savior-frame, never fabricate a number on any AQ surface","kind":"rule","home":"VOICE","tags":["voice","ethics"],"src":"seed:content_system","conf":0.98,"ts":1791451306.8885987}
+{"op":"use","ref":"cd0085d77","ctx":"query","ts":1791451307.1992886}
+{"op":"use","ref":"c9916adfb","ctx":"query","ts":1791451307.4147549}
+{"op":"link","a":"cd0085d77","b":"c9916adfb","why":"same craft-layer family","ts":1791451307.539863}
+{"op":"use","ref":"cddce4391","ctx":"query","ts":1791451307.8933084}
+{"op":"use","ref":"cd4511ce2","ctx":"query","ts":1791451307.89431}
+{"op":"use","ref":"ccf9fe541","ctx":"query","ts":1791451307.89431}
+{"op":"filed","ref":"c79026397","ts":1791451316.7589338}
+{"op":"filed","ref":"cbb682d07","ts":1791451316.93913}
+{"op":"filed","ref":"cd4511ce2","ts":1791451317.1103225}
+{"op":"filed","ref":"cddce4391","ts":1791451317.2675576}
+{"op":"filed","ref":"c1afcd632","ts":1791451317.4697893}
+{"op":"filed","ref":"cd0085d77","ts":1791451317.6296043}
+{"op":"filed","ref":"ccf9fe541","ts":1791451317.7995787}
+{"op":"filed","ref":"c9916adfb","ts":1791451318.0160131}
+{"op":"filed","ref":"ce0e06157","ts":1791451318.2705739}
+{"op":"claim","id":"c118b499a","text":"Disco Diwali is AQ's flagship Diwali-season fundraiser: a DJ-led party night with food and sales stalls, cash prizes and surprise gifts, net proceeds going directly into welfare projects","kind":"event","home":"AQ_FACTS","tags":["disco-diwali","fundraiser"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.85,"ts":1791452950.5770304}
+{"op":"claim","id":"c79db11b9","text":"Disco Diwali 2026 is tentatively in the 2nd week of November 2026, expects 600+ attendees, and targets school students (classes 6-12) and college students","kind":"event","home":"AQ_FACTS","tags":["disco-diwali","2026"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.8,"ts":1791452950.9937787}
+{"op":"claim","id":"c53083501","text":"Paradox 2026 after-party ('Disco after party @ Sunset') is on 6 June 2026, 5-9 PM, at 60 Chowringhee, expecting 500+ attendees, targeting school (classes 9-12) and college students, with food and sales stalls","kind":"event","home":"AQ_FACTS","tags":["paradox","2026","after-party"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.8,"ts":1791452951.028783}
+{"op":"claim","id":"cbbe3916c","text":"Paradox deck stats: 9.5L+ funds raised at the last Paradox, 12 competitive events, 300+ student organizing team, 750+ student participants, 15 food stalls and counters (Disco Diwali pitch deck, 2026)","kind":"fact","home":"AQ_FACTS","tags":["paradox","stats","deck"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.6,"ts":1791452951.0574894}
+{"op":"claim","id":"c3db4487a","text":"Stats from the last event per the Paradox 2026 stalls deck: 4.5L+ raised from tickets, 650+ student attendees, 18 food and product stalls, 250+ student organizing team","kind":"fact","home":"AQ_FACTS","tags":["paradox","stats","deck"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.6,"ts":1791452951.093102}
+{"op":"claim","id":"c6d945205","text":"Past event track record per the Disco Diwali pitch deck, footfall then funds raised: 550+ / 3 lakhs at Sky Turf (DJ Saif Side); 350+ / 1.7 lakhs at Orbit Crystal; 400+ / 2.2 lakhs at 60 Chowringhee (DJ Omar); 1000+ / 8.9 lakhs; 500+ / 4.3 lakhs at 60 Chowringhee (DJ Amay); 550+ / 6.7 lakhs at Sky Turf (DJ Rajiv). Event names are not given in the deck","kind":"fact","home":"AQ_FACTS","tags":["events","track-record","deck"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.6,"ts":1791452951.121614}
+{"op":"claim","id":"c046cae3f","text":"Audience reach quoted in the Disco Diwali and stalls decks: 1.2K+ students, 4.8K+ Instagram followers, 1.5M+ impressions on Instagram; the later run-pitch deck says 1.5K+ students and 5K+ followers","kind":"fact","home":"AQ_FACTS","tags":["reach","instagram","deck"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.6,"ts":1791452951.1576202}
+{"op":"claim","id":"c467c445b","text":"Org stats in the newest deck (run pitch): 5+ years of welfare activity, 550+ societal welfare projects, 1.5K+ active student volunteers, fundraisers that raised Rs 15 lakh+ for welfare, official workshops with 25+ schools and colleges across Kolkata. Older decks said 4+ years, 1.3K+ volunteers and Rs 10 lakh+","kind":"fact","home":"AQ_FACTS","tags":["org-stats","deck"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.6,"ts":1791452951.1958146}
+{"op":"claim","id":"c48e283c7","text":"Key impact metrics in the newest slides: 5K+ saplings planted, 1600+ doctor checkups in Sunderbans, 3000+ dogs fed across Kolkata, 15K+ bananas distributed in the most recent campaign, 4000+ kids reached across workshops, 2.5 tons of clothes collected. Older decks said 2000+ dogs and 3500+ kids","kind":"fact","home":"AQ_FACTS","tags":["impact","deck"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.6,"ts":1791452951.2239163}
+{"op":"claim","id":"cc72f123e","text":"AQ completed projects per year per the annual progress slide, read in order: 2021: 52, 2022: 64, 2023: 80, 2024: 92, 2025: 112 (the slide text order is ambiguous; this reading sums to 400 and fits the 558 logged projects through 2026)","kind":"fact","home":"AQ_FACTS","tags":["projects","yearly"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.5,"ts":1791452951.252961}
+{"op":"claim","id":"c474d594b","text":"AQ has run 10+ welfare drives in a single day with different themes","kind":"fact","home":"AQ_FACTS","tags":["welfare","drives"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.7,"ts":1791452951.2875092}
+{"op":"claim","id":"cdad1cc65","text":"Sponsor pitch angle 'what makes AquaTerra different': WELFARE (net proceeds directly fund projects and campaigns), VISIBILITY (a night in front of thousands of Kolkata's most engaged students), STUDENT RUN (every event planned and run entirely by student volunteers)","kind":"voice","home":"VOICE","tags":["pitch","sponsors"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.8,"ts":1791452951.3205094}
+{"op":"claim","id":"c45d903e7","text":"Sponsor pitch angle 'why this fits you': a unique audience (a hard-to-reach youth demographic with indirect reach into parent and family networks), brand awareness (placement across signage, content and take-home merchandise that lasts beyond the event), and a welfare motive (all proceeds are directed to charity)","kind":"voice","home":"VOICE","tags":["pitch","sponsors"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.8,"ts":1791452951.3515444}
+{"op":"claim","id":"c46c72eb6","text":"AQ community students come from DBPC, La Martiniere for Boys, La Martiniere for Girls, South City International, Loreto, Modern High and other leading Kolkata schools","kind":"fact","home":"AQ_FACTS","tags":["audience","schools"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.75,"ts":1791452951.3798025}
+{"op":"claim","id":"c554107be","text":"AQ promotes events through Instagram reels and posts, the website plus offline marketing stunts and events, and school networks and class groups","kind":"fact","home":"AQ_FACTS","tags":["promotion","channels"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.75,"ts":1791452951.4088159}
+{"op":"claim","id":"c5f1bed2c","text":"Disco Diwali sponsorship structure: title sponsor, co-sponsor, associate sponsor, plus partner slots for education, fashion, cafe, media and hydration, and in-kind partners for media, food, gifts and stationery; 12 individually sponsorable events (cricket, table tennis, HR, MUN, photography, dance, Hyrox, esports, IPL auction, Shark Tank, basketball, pickleball)","kind":"fact","home":"AQ_FACTS","tags":["sponsorship","structure"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.75,"ts":1791452951.4383383}
+{"op":"claim","id":"c7b2a05da","text":"Sponsors are offered 80G certificates for contributions, and the decks state CSR registration approval is in process","kind":"fact","home":"AQ_FACTS","tags":["80g","csr","sponsors"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.8,"ts":1791452951.4693704}
+{"op":"claim","id":"c72875f58","text":"The sponsor decks are built as 1920x1080 and 1206x678 slide frames (frames 79-94 plus named Frame exports) and as very tall single-page exports (Pitch Deck 1407x21701, Stalls Deck 2607x12125); they are design references for the sponsorship surface","kind":"source","home":"BROCHURE_CATALOG","tags":["decks","figma","design"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.9,"ts":1791452951.4976323}
+{"op":"claim","id":"c99209ce9","text":"Event stats drift across the sponsor decks: volunteers 1.3K+ vs 1.5K+, years 4+ vs 5+, fundraised 10 lakh+ vs 15 lakh+, dogs fed 2000+ vs 3000+, kids reached 3500+ vs 4000+, projects 550+ vs 500+, Paradox 8 vs 10 vs 12 events. Decide which deck is the source of truth and date each figure","kind":"gap","home":"GAPS","tags":["drift","stats"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.9,"ts":1791452951.741758}
+{"op":"claim","id":"c3ce8047f","text":"Two large Figma files (Paradox 4.0.fig 1.4 GB, THINGY.fig 3.5 GB) in the events dump are not yet decoded; PDF images and chart slides (social media presence, offline engagement, age diversity, volunteer network, past partners logos) were not yet viewed, only their text","kind":"gap","home":"GAPS","tags":["figma","ingestion"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.9,"ts":1791452951.7736754}
+{"op":"claim","id":"cb61334c7","text":"Verify the yearly project counts 52/64/80/92/112 against welfare_projects_rows.csv, which is not in the repo; the slide text order is ambiguous","kind":"gap","home":"GAPS","tags":["verify","projects"],"src":"2026-10-08_001_events-dump-pdf-text","conf":0.8,"ts":1791452951.808432}
+{"op":"claim","id":"c5982ffba","text":"Named past events from the Disco Diwali deck's track-record slides (footfall / funds raised): The Starry Night at Sky Turf, DJ Saif Side, 550+ / 3 lakhs; Disco Diwali at Orbit Crystal, 350+ / 1.7 lakhs (poster reads 27th October, Sunday); Paradox (first poster art) 1000+ / 8.9 lakhs; The AQ Punjabi Night, 8 June 2025, 60 Chowringhee, DJ Omar, 400+ / 2.2 lakhs; Starry Night 2.0 'Scarlet and Snow edition', 26th December, Sky Turf, DJ Rajiv, 550+ / 6.7 lakhs; Paradox 2025 (sports at 11:11, VS Arena and Battleground; business event at Desi Lane Esplanade) 1000+, with its party at 60 Chowringhee Banquet 500+ / 4.3 lakhs, DJ Amay. Years on two posters are not legible in the thumbnails","kind":"fact","home":"AQ_FACTS","tags":["events","track-record","deck"],"src":"2026-10-08_001_events-dump-pdf-text+visual","conf":0.65,"ts":1791453062.2419815}
+{"op":"supersede","old":"c6d945205","new":"c5982ffba","ts":1791453062.2429824}
+{"op":"claim","id":"cc9663a62","text":"AQ completed projects per year, read from the annual progress slide: 2021: 52, 2022: 64, 2023: 80 (highlighted), 2024: 92, 2025: 112","kind":"fact","home":"AQ_FACTS","tags":["projects","yearly"],"src":"2026-10-08_001_events-dump-pdf-text+visual","conf":0.85,"ts":1791453062.3075943}
+{"op":"supersede","old":"cc72f123e","new":"cc9663a62","ts":1791453062.3075943}
+{"op":"retire","ref":"cb61334c7","why":"ambiguity resolved by viewing the slide","ts":1791453062.3421836}
+{"op":"claim","id":"c0de1c16c","text":"Cross-check the yearly project counts 52/64/80/92/112 (sum 400) against welfare_projects_rows.csv, which is not in the repo","kind":"gap","home":"GAPS","tags":["verify","projects"],"src":"2026-10-08_001_events-dump-pdf-text+visual","conf":0.7,"ts":1791453062.3521833}
+{"op":"claim","id":"ca17271dc","text":"The sponsor decks' Social Media Presence slide shows an Instagram profile screenshot: 697 posts, 5,019 followers, 20 following (small print, read from a thumbnail)","kind":"fact","home":"AQ_FACTS","tags":["instagram","stats","deck"],"src":"2026-10-08_001_events-dump-pdf-text+visual","conf":0.6,"ts":1791453062.392083}
+{"op":"claim","id":"c2063cb14","text":"The Sponsorship Tiers slide is a tree: Disco Diwali, then Powered By or Title Sponsor and Co Sponsor, with Associate Sponsor and Media Sponsor under Co Sponsor, and Hydration, Cafe and Fashion sponsors below","kind":"fact","home":"AQ_FACTS","tags":["sponsorship","structure"],"src":"2026-10-08_001_events-dump-pdf-text+visual","conf":0.75,"ts":1791453062.4296176}
+{"op":"claim","id":"c96688407","text":"Past partners shown as logos on the sponsor decks include mPokket, OSHEA Herbals, Poshan, Realmark, Pizza Hut, Subway, Red Bull, Raymond, Heritage Carpets, Desi Lane, Citi Style, Salsawala Studios, Magik Lighting, Popski, Police, 91.9 Friends FM, Premier Metals, Navin Classes, Media Box, Calcutta Cacophony and others; names read from small logos so verify before quoting","kind":"fact","home":"AQ_FACTS","tags":["partners","logos"],"src":"2026-10-08_001_events-dump-pdf-text+visual","conf":0.6,"ts":1791453062.4683359}
+{"op":"claim","id":"c78631017","text":"Sponsor-deck palette measured from the slides: indigo #5764FF, mint green #2BD685, black #000000, off-white #FFF9F4, orange-red #F94101, deep violet #621FD8 and #3D05B6 (annual progress slide). Slides are mostly full-bleed single colour, alternating black, indigo and green","kind":"design","home":"BROCHURE_CATALOG","tags":["sponsor-deck","palette","design"],"src":"2026-10-08_001_events-dump-pdf-text+visual","conf":0.85,"ts":1791453062.5117123}
+{"op":"claim","id":"c8d00e994","text":"Sponsor-deck component vocabulary: heavy uppercase display headlines; flat rounded pill chips carrying a big number, a tiny caption and an emoji or icon, in indigo or mint; rounded cards on colour slides with icon, label and small caption; a tilted black sticker-label over a party photo ('Aquaterra', 'Demographics'); logo-wall grids for partners; poster pairs joined by arrows for the track record; dark-overlay party photos behind title slides; rotated frames for welfare workshop photos","kind":"design","home":"BROCHURE_CATALOG","tags":["sponsor-deck","components","design"],"src":"2026-10-08_001_events-dump-pdf-text+visual","conf":0.75,"ts":1791453062.5522456}
+{"op":"claim","id":"cd1997498","text":"The sponsor decks are flat: no ink outlines and no hard offset shadows, and their palette (indigo, bright mint #2BD685, orange-red) differs from the poster engine's cream ground and accents (sky, mint #1B8A5A, tomato, grape). Open question whether this is an official sponsorship-surface style the engine should encode or a one-off","kind":"gap","home":"GAPS","tags":["sponsor-deck","brand","design"],"src":"2026-10-08_001_events-dump-pdf-text+visual","conf":0.85,"ts":1791453062.5958872}
+{"op":"claim","id":"c7e84d23b","text":"Figma facts: Paradox 4.0.fig holds a very tall single canvas of roughly 100 stacked frames with 1107 embedded images, and THINGY.fig a large sprawling canvas with 2668 images; both are zip archives with canvas.fig (fig-kiwi binary, 31 MB and 50 MB), meta.json and a thumbnail, exported 2026-10-08","kind":"source","home":"BROCHURE_CATALOG","tags":["figma","ingestion"],"src":"2026-10-08_001_events-dump-pdf-text+visual","conf":0.9,"ts":1791453062.6374993}
+{"op":"claim","id":"cc8127179","text":"Paradox 3.0 (June 2025) is recorded elsewhere in the brain as 300 attendees, but the sponsor decks give Paradox 2025 a footfall of 1000+ and a 500+ party at 60 Chowringhee Banquet; reconcile which figure applies to which event","kind":"gap","home":"GAPS","tags":["drift","paradox"],"src":"2026-10-08_001_events-dump-pdf-text+visual","conf":0.8,"ts":1791453062.684115}
+{"op":"retire","ref":"c3ce8047f","why":"superseded by the named .fig facts","ts":1791453062.724601}
+{"op":"claim","id":"c58fea80e","text":"Still unread from the events dump: the decoded node tree and text of Paradox 4.0.fig and THINGY.fig, and the 1107 plus 2668 embedded images; the PDF slides have been viewed as a contact sheet only","kind":"gap","home":"GAPS","tags":["figma","ingestion"],"src":"2026-10-08_001_events-dump-pdf-text+visual","conf":0.9,"ts":1791453062.736109}
+{"op":"claim","id":"c1e90a59f","text":"Paradox 4.0 is the fifth anniversary edition of a fundraising festival brought to you by NGO AquaTerra.","kind":"event","home":"AQ_FACTS","tags":["festival","anniversary","fundraising","figma","p4_01"],"src":"figdump:p4_01","conf":0.8,"ts":1791453777.841062}
+{"op":"claim","id":"c2d4e469f","text":"Paradox 4.0 runs 1st to 6th June, 2026 in Kolkata, India.","kind":"event","home":"AQ_FACTS","tags":["dates","location","figma","p4_01"],"src":"figdump:p4_01","conf":0.8,"ts":1791453777.9543717}
+{"op":"claim","id":"cbc9962e5","text":"Paradox 2026 features 10 events over 6 days.","kind":"fact","home":"AQ_FACTS","tags":["event_count","duration","figma","p4_01"],"src":"figdump:p4_01","conf":0.8,"ts":1791453778.0491357}
+{"op":"claim","id":"c585e9668","text":"TERR MUN is a Model UN event (UNHRC Committee) on 4th and 5th June, 2026 at Desi Lane, Esplanade with agenda on Rights of the Child and Violations of Human Rights in Armed Conflicts.","kind":"event","home":"AQ_FACTS","tags":["MUN","UNHRC","venue","dates","figma","p4_01"],"src":"figdump:p4_01","conf":0.8,"ts":1791453778.121701}
+{"op":"claim","id":"c6b7da816","text":"Paradox 2026 design surfaces include Instagram posters (3240x1440), WhatsApp posters (1080x1440), stories (1080x1920), feed posters (1080x1350), and profile pictures (3240x3240).","kind":"design","home":"CONTENT_SYSTEM","tags":["surfaces","dimensions","figma","p4_01"],"src":"figdump:p4_01","conf":0.8,"ts":1791453778.190827}
+{"op":"claim","id":"c5550e0a4","text":"Typography for Paradox frames uses Barlow, Neutral Face, Sigmar One, and Stretch Pro fonts.","kind":"design","home":"TASTE","tags":["fonts","typography","figma","p4_01"],"src":"figdump:p4_01","conf":0.8,"ts":1791453778.2718263}
+{"op":"claim","id":"c721fecee","text":"Paradox event venues include 60 Chowringhee Banquet, Desi Lane Esplanade, Chetla Park Athletic Club, and 11:11 Pick a Court.","kind":"fact","home":"AQ_FACTS","tags":["venues","locations","figma","p4_01"],"src":"figdump:p4_01","conf":0.8,"ts":1791453778.336997}
+{"op":"claim","id":"c2f8aac56","text":"Paradox design includes event posters for Instagram, carousels, WhatsApp posters, stories, profile pictures/stickers, and a CORE frame with team leadership credits.","kind":"design","home":"CONTENT_SYSTEM","tags":["deliverables","formats","figma","p4_01"],"src":"figdump:p4_01","conf":0.8,"ts":1791453778.4069905}
+{"op":"claim","id":"cba5534d7","text":"Paradox 2026 includes 10 competitive events: Cricket, Shark Tank, Basketball, IPL Auction, Pickleball, Dance, MUN, FIFA, Best Manager, Photography.","kind":"event","home":"AQ_FACTS","tags":["paradox","events","structure","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453778.5116959}
+{"op":"claim","id":"c5a735b97","text":"Paradox 2026 tagline: win big or go home, but don't stay at home.","kind":"voice","home":"VOICE","tags":["paradox","tagline","tone","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453778.611761}
+{"op":"claim","id":"c8fb426c1","text":"Paradox 2026 voice: the summer your CV definitely needs.","kind":"voice","home":"VOICE","tags":["paradox","tagline","positioning","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453778.7210608}
+{"op":"claim","id":"c0874148a","text":"Paradox 2026 voice: you're here to party. your money's here to help.","kind":"voice","home":"VOICE","tags":["paradox","tagline","charity","purpose","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453778.8153331}
+{"op":"claim","id":"c33fed907","text":"5th anniversary party tagline: for the parties with a cause.","kind":"voice","home":"VOICE","tags":["anniversary","tagline","charity","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453778.9266388}
+{"op":"claim","id":"c5edaeb73","text":"Instagram story format (Paradox frames): 1080×1920 pixels, fonts Neutral Face and Sigmar One.","kind":"design","home":"TASTE","tags":["instagram-story","dimensions","fonts","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453779.0421972}
+{"op":"claim","id":"c8b1b34cb","text":"Paradox 2026 design uses fonts: Neutral Face (display), Sigmar One (headlines), Stretch Pro (varied usage).","kind":"design","home":"TASTE","tags":["typography","fonts","system","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453779.1562116}
+{"op":"claim","id":"c1a1a842e","text":"Paradox 2026 voice: stand by your favourite teams like never before.","kind":"voice","home":"VOICE","tags":["paradox","tagline","loyalty","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453779.270727}
+{"op":"claim","id":"c3dd6a30d","text":"Paradox 2026 runs 1st-6th June with 10 ways to win and prize money distributed across all 10 events for winners and runners-up.","kind":"fact","home":"AQ_FACTS","tags":["paradox","dates","prizes","structure","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453779.3649633}
+{"op":"claim","id":"c8dbb3cc9","text":"Paradox 2026 voice: no wins promised, fun definitely.","kind":"voice","home":"VOICE","tags":["paradox","tagline","tone","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453779.4449606}
+{"op":"claim","id":"c186102cc","text":"AQ's 5th anniversary party is on June 6, 2026 at 60 Chowringhee banquet, Kolkata, starting 5:00 pm onwards.","kind":"event","home":"AQ_FACTS","tags":["anniversary","event_details","venue","date","time","figma","p4_04"],"src":"figdump:p4_04","conf":0.8,"ts":1791453779.5164907}
+{"op":"claim","id":"c153cc631","text":"Event materials use Neutral Face and Sigmar One fonts for social templates and collateral.","kind":"design","home":"TASTE","tags":["fonts","design_system","typography","figma","p4_04"],"src":"figdump:p4_04","conf":0.8,"ts":1791453779.633995}
+{"op":"claim","id":"c2b9142c6","text":"Social media formats used for the event include Instagram feed posters (1080×1350), Instagram stories (1080×1920), WhatsApp posters (1080×1350), and a profile picture size (595×842).","kind":"design","home":"BROCHURE_CATALOG","tags":["canvas_sizes","social_media","surface_types","figma","p4_04"],"src":"figdump:p4_04","conf":0.8,"ts":1791453779.7590795}
+{"op":"claim","id":"c2f47ed2c","text":"The event features 14+ stalls and food vendors including The Artstop, The Twisted, Popskiland, The Craze, Pizza Hut, Cravella, Mystique, Artistry, Zaairah, Meet Cute, Subway, Beadify, Artily, and Arica.","kind":"fact","home":"AQ_FACTS","tags":["stalls","vendors","partners","figma","p4_04"],"src":"figdump:p4_04","conf":0.8,"ts":1791453779.8731654}
+{"op":"claim","id":"c955ef938","text":"Stalls at the event offer food, desserts, beverages, mocktails, popsicles, jewellery, cosmetics, nails and body art.","kind":"fact","home":"AQ_FACTS","tags":["stall_categories","vendor_types","figma","p4_04"],"src":"figdump:p4_04","conf":0.8,"ts":1791453779.9945724}
+{"op":"claim","id":"c7e82b784","text":"Paradox 2026 is presented as a fundraising festival ('The fifth edition of a fundraising fest by students - for students').","kind":"fact","home":"AQ_FACTS","tags":["event_series","student_led","fundraising","figma","p4_04"],"src":"figdump:p4_04","conf":0.8,"ts":1791453780.1224344}
+{"op":"claim","id":"cc43ecaf1","text":"Call-to-action for event registration is 'Link in bio' or 'Link below' on social media posts.","kind":"voice","home":"VOICE","tags":["cta","social_media","messaging","figma","p4_04"],"src":"figdump:p4_04","conf":0.8,"ts":1791453780.2471719}
+{"op":"claim","id":"c19da35e8","text":"Instagram story template (1080x1920) using Neutral Face and Sigmar One fonts for anniversary event promotion.","kind":"design","home":"CONTENT_SYSTEM","tags":["frame","social_template","story_format","instagram","figma","p4_05"],"src":"figdump:p4_05","conf":0.8,"ts":1791453780.359575}
+{"op":"claim","id":"c9f758689","text":"The event issues certificates of participation and certificates of merit for winners.","kind":"fact","home":"AQ_FACTS","tags":["paradox","awards","certification","figma","p4_06"],"src":"figdump:p4_06","conf":0.8,"ts":1791453781.0508974}
+{"op":"claim","id":"c584410aa","text":"The certificate frame includes 'winner' and 'runner-up' badge labels for award recognition.","kind":"design","home":"BROCHURE_CATALOG","tags":["awards","labels","badging","figma","p4_06"],"src":"figdump:p4_06","conf":0.8,"ts":1791453781.3408427}
+{"op":"claim","id":"c577c717c","text":"AQ's 5th anniversary party dress code is Beach Casuals - linens and sundresses.","kind":"rule","home":"AQ_FACTS","tags":["dress code","event","figma","p4_08"],"src":"figdump:p4_08","conf":0.8,"ts":1791453781.6168613}
+{"op":"claim","id":"c445cc70c","text":"Instagram story frames for Paradox events are 1080x1920 pixels; feed posts are 1080x1350 pixels.","kind":"design","home":"BROCHURE_CATALOG","tags":["canvas","dimensions","Instagram","figma","p4_08"],"src":"figdump:p4_08","conf":0.8,"ts":1791453781.8965504}
+{"op":"claim","id":"cbff46276","text":"Music at AQ's 5th anniversary party provided by DJs: BAGLAMI, Onrique, Megumi, Mercii and many more. Music ends sharply at 9:00 PM.","kind":"event","home":"AQ_FACTS","tags":["entertainment","dj","music","end-time","figma","p4_09"],"src":"figdump:p4_09","conf":0.8,"ts":1791453782.2489355}
+{"op":"claim","id":"cc6c94e0a","text":"5th anniversary party rules: wristbands required upon entry; physical ID (school/college) mandatory; no vapes, e-cigarettes, or alcohol permitted.","kind":"rule","home":"AQ_FACTS","tags":["event-rules","security","prohibited-items","figma","p4_09"],"src":"figdump:p4_09","conf":0.8,"ts":1791453782.4318764}
+{"op":"claim","id":"c0efab058","text":"Event attendees cannot access building areas beyond venue without approval; restricted access enforced by security.","kind":"rule","home":"AQ_FACTS","tags":["event-rules","security","venue-access","figma","p4_09"],"src":"figdump:p4_09","conf":0.8,"ts":1791453782.573034}
+{"op":"claim","id":"c6cd8a849","text":"No liability held for loss or theft of personal belongings at the anniversary party; attendees advised to take care of valuables.","kind":"rule","home":"AQ_FACTS","tags":["event-rules","liability","figma","p4_09"],"src":"figdump:p4_09","conf":0.8,"ts":1791453782.8504467}
+{"op":"claim","id":"c93a4ba42","text":"Disco Diwali is AquaTerra's flagship Diwali fundraiser, held in 2nd week of November 2026.","kind":"event","home":"AQ_FACTS","tags":["fundraiser","diwali","annual-event","figma","p4_09"],"src":"figdump:p4_09","conf":0.8,"ts":1791453783.2360103}
+{"op":"claim","id":"c2ae082c5","text":"Disco Diwali event format includes 15 food stalls/counters, competitive events (Dance, Hyrox, Esports, IPL Auction, Shark Tank, Basketball, Pickleball), and disco after party.","kind":"fact","home":"AQ_FACTS","tags":["event-format","activities","food","competition","figma","p4_09"],"src":"figdump:p4_09","conf":0.8,"ts":1791453783.464704}
+{"op":"claim","id":"c4e56b0de","text":"Instagram post frame: 1080x1350 pixels; Story frame: 1080x1920 pixels; Reel Cover frame: 1080x1920 pixels.","kind":"design","home":"CONTENT_SYSTEM","tags":["frame-size","dimensions","social-media","figma","p4_09"],"src":"figdump:p4_09","conf":0.8,"ts":1791453783.6553054}
+{"op":"claim","id":"cad15f3b0","text":"Design uses Neutral Face and Sigmar One fonts for event posters, menus, and social frames.","kind":"design","home":"TASTE","tags":["typography","fonts","branding","figma","p4_09"],"src":"figdump:p4_09","conf":0.8,"ts":1791453783.9929168}
+{"op":"claim","id":"c504d9232","text":"Paradox 2026 features 15 food stalls and counters plus disco after-party at sunset.","kind":"fact","home":"AQ_FACTS","tags":["paradox","experience","amenities","figma","p4_10"],"src":"figdump:p4_10","conf":0.8,"ts":1791453784.4210653}
+{"op":"claim","id":"c8f4ea014","text":"AquaTerra is a registered NGO with 80G tax certification, DARPAN registration, and CSR approval in process.","kind":"fact","home":"AQ_FACTS","tags":["organization","registration","legal","figma","p4_10"],"src":"figdump:p4_10","conf":0.8,"ts":1791453784.7122638}
+{"op":"claim","id":"c73e502b0","text":"AquaTerra social media: 1.2K+ students, 4.8K+ followers, 1.5M+ impressions on Instagram.","kind":"fact","home":"AQ_FACTS","tags":["social-media","reach","figma","p4_10"],"src":"figdump:p4_10","conf":0.8,"ts":1791453785.0229945}
+{"op":"claim","id":"ca5975231","text":"AquaTerra conducts official workshops with 25+ schools and colleges across Kolkata.","kind":"fact","home":"AQ_FACTS","tags":["education","reach","figma","p4_10"],"src":"figdump:p4_10","conf":0.8,"ts":1791453785.379805}
+{"op":"claim","id":"c0e7377fd","text":"Paradox 2026 partnership tiers: Title Sponsor, Co-sponsor, Associate Sponsor, Education/Cafe/Fashion Partners with tiered benefits.","kind":"fact","home":"AQ_FACTS","tags":["sponsorship","structure","figma","p4_10"],"src":"figdump:p4_10","conf":0.8,"ts":1791453785.677056}
+{"op":"claim","id":"c8600d65f","text":"Design frames use fonts: Druk Wide Bold (display), Neutral Face, Inter, Newake, Stretch Pro for event collateral.","kind":"design","home":"TASTE","tags":["typography","system","figma","p4_10"],"src":"figdump:p4_10","conf":0.8,"ts":1791453786.0674753}
+{"op":"claim","id":"c8750eee9","text":"Event color palette (hex): FDE047 (yellow), 01F501 (green), EF4444 (red), 00C6E7 (cyan), FE70B8 (pink), 552EB8 (purple).","kind":"design","home":"TASTE","tags":["colors","brand","figma","p4_10"],"src":"figdump:p4_10","conf":0.8,"ts":1791453786.625422}
+{"op":"claim","id":"cfd841d3e","text":"PARADOX 2026 tagline: 'We're turning this year! And we want you there.'","kind":"voice","home":"VOICE","tags":["PARADOX","tagline","engagement","figma","p4_11"],"src":"figdump:p4_11","conf":0.8,"ts":1791453787.228534}
+{"op":"claim","id":"c13cb5353","text":"AquaTerra annual project completion: 52 (2021), 64 (2022), 80 (2023), 92 (2024), 112 (2025).","kind":"fact","home":"AQ_FACTS","tags":["AquaTerra","projects","annual progress","figma","p4_11"],"src":"figdump:p4_11","conf":0.8,"ts":1791453787.795083}
+{"op":"claim","id":"c0400acb9","text":"Disco Diwali 2026 scheduled for 2nd week of November 2026, targeting 600+ attendees from schools (classes 6-12) and colleges.","kind":"event","home":"AQ_FACTS","tags":["Disco Diwali","2026","date","target audience","figma","p4_11"],"src":"figdump:p4_11","conf":0.8,"ts":1791453788.3575644}
+{"op":"claim","id":"c25b84acc","text":"AquaTerra Stalls Poster frame size: 2601x1301px. Sponsorship Leaflet: 595x842px. Brochure: 1190x842px. Deck frames: 1920x1080px.","kind":"design","home":"BROCHURE_CATALOG","tags":["frame sizes","canvas dimensions","figma","p4_11"],"src":"figdump:p4_11","conf":0.8,"ts":1791453788.8114827}
+{"op":"claim","id":"c8677c248","text":"Design frames use fonts: Druk Wide Bold (headlines), Neutral Face (body), Stretch Pro (accent), Inter (supplemental). One frame uses Barlow Condensed.","kind":"design","home":"TASTE","tags":["fonts","typography","figma","p4_11"],"src":"figdump:p4_11","conf":0.8,"ts":1791453789.279777}
+{"op":"claim","id":"cae9c155d","text":"AquaTerra is a student-led NGO run by 1,100+ Kolkata kids; Paradox is its biggest single-week fundraiser.","kind":"fact","home":"AQ_FACTS","tags":["org","scale","event-role","figma","p4_12"],"src":"figdump:p4_12","conf":0.8,"ts":1791453789.8615122}
+{"op":"claim","id":"cbf4ac918","text":"AquaTerra holds 80G (tax-exempt) certification and directs 100% of Paradox proceeds to charity.","kind":"fact","home":"AQ_FACTS","tags":["legal","compliance","charity","figma","p4_12"],"src":"figdump:p4_12","conf":0.8,"ts":1791453790.286548}
+{"op":"claim","id":"c78d85bad","text":"Paradox 2026 is marketed as a fest, fundraiser, and friend group you didn't know you needed; tagline is pick your poison / every rupee becomes someone's poison.","kind":"voice","home":"VOICE","tags":["tagline","brand","positioning","figma","p4_12"],"src":"figdump:p4_12","conf":0.8,"ts":1791453790.7088752}
+{"op":"claim","id":"c0d499061","text":"Website footer copy attributes Paradox: © 2026 AquaTerra · 80G certified · all proceeds → welfare.","kind":"voice","home":"VOICE","tags":["footer","branding","compliance","figma","p4_12"],"src":"figdump:p4_12","conf":0.8,"ts":1791453791.417966}
+{"op":"claim","id":"cf83e73f5","text":"Paradox 2026 website surface is built with Figma/html.to.design and uses fonts: Arial, Boldonse, Bricolage Grotesque, Caveat, JetBrains Mono, Segoe UI Symbol; moodboard adds 15+ additional display/script fonts.","kind":"design","home":"BROCHURE_CATALOG","tags":["typography","design-system","tooling","figma","p4_12"],"src":"figdump:p4_12","conf":0.8,"ts":1791453792.03657}
+{"op":"claim","id":"ca78c234a","text":"Paradox 2025 is a 7-day fundraising festival with 12 competitive events and an after-party, raising funds for AQ welfare projects.","kind":"event","home":"AQ_FACTS","tags":["paradox","festival","2025","figma","p4_13"],"src":"figdump:p4_13","conf":0.8,"ts":1791453792.5687091}
+{"op":"claim","id":"c3b2b095b","text":"Paradox 2025 venue: 60 Chowringhee Banquet Hall, Ballygunge, Calcutta; dates 2nd–8th June 2025.","kind":"fact","home":"AQ_FACTS","tags":["venue","date","location","figma","p4_13"],"src":"figdump:p4_13","conf":0.8,"ts":1791453793.2515836}
+{"op":"claim","id":"c253e4464","text":"Paradox 2025 impact: 1800+ dogs fed, 3500+ kids reached via workshops, 1600+ doctor checkups in Sunderbans, 1.25 tons clothes collected, 4K+ saplings planted, 15K+ bananas distributed.","kind":"fact","home":"AQ_FACTS","tags":["impact","metrics","welfare","figma","p4_13"],"src":"figdump:p4_13","conf":0.8,"ts":1791453793.8627574}
+{"op":"claim","id":"c06bf0efa","text":"Design system note: Paradox 2025 deck uses fonts Changa One (headers), Neutral Face (body), and Newake (accent), 1206x678px frame size.","kind":"design","home":"TASTE","tags":["fonts","typography","figma","p4_13"],"src":"figdump:p4_13","conf":0.8,"ts":1791453794.3084402}
+{"op":"claim","id":"c362b08ab","text":"Disco Diwali 2025 is a MET GALA EDITION themed event with dress code indo-western, all proceeds go to charity.","kind":"event","home":"AQ_FACTS","tags":["event","fundraiser","dress-code","figma","th_01"],"src":"figdump:th_01","conf":0.8,"ts":1791453794.6076696}
+{"op":"claim","id":"cf72e6422","text":"PARADOX 2025 is a 7-day event held June 2nd–8th at 60 Chowringhee, Ballygunge, Calcutta, featuring 12 competitive events, food stalls, disco after sunset, and cash prizes.","kind":"event","home":"AQ_FACTS","tags":["event","festival","competitions","figma","th_01"],"src":"figdump:th_01","conf":0.8,"ts":1791453794.9508522}
+{"op":"claim","id":"ce2749f3f","text":"AquaTerra voice: We are by the students, for the students, of the students; a bunch of college kids ready to face the world.","kind":"voice","home":"VOICE","tags":["identity","student-led","values","figma","th_01"],"src":"figdump:th_01","conf":0.8,"ts":1791453795.2340405}
+{"op":"claim","id":"c9ed4cfcd","text":"AquaTerra voice: Just like our attendance and relationships are a bit crooked, the world is a bit too. So we come together to make the world a bit seedha (straight).","kind":"voice","home":"VOICE","tags":["philosophy","humor","cultural","figma","th_01"],"src":"figdump:th_01","conf":0.8,"ts":1791453795.491786}
+{"op":"claim","id":"cdc94b192","text":"PARADOX 2025 in-kind partnership offerings include Food, Stationary, Media, Gift, and Merchandise categories.","kind":"fact","home":"AQ_FACTS","tags":["partnership","offerings","figma","th_01"],"src":"figdump:th_01","conf":0.8,"ts":1791453796.977243}
+{"op":"claim","id":"cfd8713b0","text":"Disco Diwali 2025 posters use Bayon and Neutral Face fonts; event story frames use Instrument Serif and Neutral Face.","kind":"design","home":"TASTE","tags":["typography","font-choice","figma","th_01"],"src":"figdump:th_01","conf":0.8,"ts":1791453797.429124}
+{"op":"claim","id":"c98950259","text":"Scarlet & Snow edition event scheduled for 26th December, 5pm-9pm.","kind":"event","home":"AQ_FACTS","tags":["event","charity","fundraiser","figma","th_02"],"src":"figdump:th_02","conf":0.8,"ts":1791453797.9816618}
+{"op":"claim","id":"c26220e34","text":"Event dress code is western, couples wear red and singles wear white.","kind":"fact","home":"AQ_FACTS","tags":["event_details","figma","th_02"],"src":"figdump:th_02","conf":0.8,"ts":1791453798.43762}
+{"op":"claim","id":"c23efc64d","text":"Event held at Sky Turf, Karnani Estate with gates closing at 6:30pm.","kind":"fact","home":"AQ_FACTS","tags":["event_venue","figma","th_02"],"src":"figdump:th_02","conf":0.8,"ts":1791453798.7896383}
+{"op":"claim","id":"c575471e7","text":"Blood donation event in partnership with Lions Club Kolkata Aastha and Vishwa Jagriti Mission Trust on 20 December 2025 at 10 AM, Science City Kolkata.","kind":"event","home":"AQ_FACTS","tags":["event","healthcare","partnership","figma","th_02"],"src":"figdump:th_02","conf":0.8,"ts":1791453799.3262568}
+{"op":"claim","id":"cb7f34c86","text":"AquaTerra's website is www.ngoaquaterra.com.","kind":"fact","home":"AQ_FACTS","tags":["contact","figma","th_02"],"src":"figdump:th_02","conf":0.8,"ts":1791453799.7849908}
+{"op":"claim","id":"c4034e0e2","text":"Event tagline: 'All for Charity' used across event marketing materials.","kind":"voice","home":"VOICE","tags":["tagline","event","figma","th_02"],"src":"figdump:th_02","conf":0.8,"ts":1791453800.254934}
+{"op":"claim","id":"c3cd4b8a6","text":"AquaTerra describes itself as 'just a bunch of students trying to fix our lil duniya' in voice copy.","kind":"voice","home":"VOICE","tags":["brand_voice","tagline","figma","th_02"],"src":"figdump:th_02","conf":0.8,"ts":1791453800.7884905}
+{"op":"claim","id":"cdd31f92f","text":"Core design surfaces include Instagram posts (1631x2038 px), stories (1146x2038 px), WhatsApp posters (1631x2038 px), and deck slides (1206x678 px).","kind":"design","home":"BROCHURE_CATALOG","tags":["surfaces","dimensions","figma","th_02"],"src":"figdump:th_02","conf":0.8,"ts":1791453801.1795702}
+{"op":"claim","id":"c1b0f3acc","text":"Event branding consistently attributes events to 'TEAM AQUATERRA' across all promotional materials and poster variations.","kind":"design","home":"VOICE","tags":["branding","figma","th_02"],"src":"figdump:th_02","conf":0.8,"ts":1791453801.6685545}
+{"op":"claim","id":"cfb578176","text":"Team AquaTerra 'scarlet & snow edition' event scheduled for December 26, 5–9 pm at Sky Turf, Karnani Estate, Kolkata.","kind":"event","home":"AQ_FACTS","tags":["event","team-aquaterra","december","figma","th_03"],"src":"figdump:th_03","conf":0.8,"ts":1791453802.1346424}
+{"op":"claim","id":"c73b9b1cb","text":"Dress code for the scarlet & snow edition: couples wear red, singles wear white.","kind":"fact","home":"AQ_FACTS","tags":["event-detail","dress-code","figma","th_03"],"src":"figdump:th_03","conf":0.8,"ts":1791453802.9575284}
+{"op":"claim","id":"c1cc7bfeb","text":"Nandu Jee stall at Team AquaTerra event serves food with tagline 'Serving chaos and cravings' (on the house).","kind":"fact","home":"AQ_FACTS","tags":["stall","food","tagline","figma","th_03"],"src":"figdump:th_03","conf":0.8,"ts":1791453803.5524585}
+{"op":"claim","id":"cbb4a7aee","text":"DIY Gingerbread House workshop at Team AquaTerra event described as 'sweet walls, no rent, pure festive vibes, crafted with your very own hands.'","kind":"fact","home":"AQ_FACTS","tags":["activity","diy-workshop","figma","th_03"],"src":"figdump:th_03","conf":0.8,"ts":1791453804.2908192}
+{"op":"claim","id":"cd95608b7","text":"Team AquaTerra event partners: Realmark (title sponsor), DL Handicrafts (associate sponsor), Odd Affair (fashion partner), Yors Water (hydration partner), Calcutta Cacophony (media partner).","kind":"fact","home":"AQ_FACTS","tags":["partnership","sponsorship","figma","th_03"],"src":"figdump:th_03","conf":0.8,"ts":1791453804.8562777}
+{"op":"claim","id":"c483856fc","text":"Starry Night 2.0 event is on 26th December 2025 at Sky Turf, Karnani Estate between 5 and 9 PM.","kind":"event","home":"AQ_FACTS","tags":["event","venue","date","figma","th_04"],"src":"figdump:th_04","conf":0.8,"ts":1791453805.585482}
+{"op":"claim","id":"c2a407bf2","text":"For the Stars Season 2 is a basketball fundraiser on 20th December 2025 from 2–9 PM at Chetla Park Athletic Club, Alipore.","kind":"event","home":"AQ_FACTS","tags":["basketball","fundraiser","date","venue","figma","th_04"],"src":"figdump:th_04","conf":0.8,"ts":1791453806.3840344}
+{"op":"claim","id":"c3b5e4650","text":"Disco Diwali event is on 22nd October 2025 at 60 Chowringhee Banquets between 5 and 9 PM.","kind":"event","home":"AQ_FACTS","tags":["event","venue","date","figma","th_04"],"src":"figdump:th_04","conf":0.8,"ts":1791453807.3464286}
+{"op":"claim","id":"cb569f486","text":"Summer Sunset event is on 6th June 2025 at 60 Chowringhee Rooftop Banquets between 5 and 9 PM.","kind":"event","home":"AQ_FACTS","tags":["event","venue","date","figma","th_04"],"src":"figdump:th_04","conf":0.8,"ts":1791453808.0899816}
+{"op":"claim","id":"cffae340e","text":"AquaTerra is a DARPAN-certified NGO by Government of India, registration AAFTT2300ME20251.","kind":"fact","home":"AQ_FACTS","tags":["aquaterra","legal-status","certification","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453809.10313}
+{"op":"claim","id":"cb6f42c2b","text":"DISCO DIWALI 2025 stalls include: Bombay Kulfi, Arica, Pristine Edge, Kinda Crafter, ODD AFFAIR, MYSTIQUE, AURA WITH LOVE, Subway, ZAAIRAH, MEET CUTE, beans2coffee.","kind":"event","home":"AQ_FACTS","tags":["disco-diwali","vendors","stalls","food-beverage","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453809.8388526}
+{"op":"claim","id":"c9604ef4b","text":"Roots brand voice copy: 'Serving chaos and cravings', 'Made to give back'.","kind":"voice","home":"VOICE","tags":["roots","tagline","brand-voice","positioning","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453810.6922374}
+{"op":"claim","id":"c330c1df5","text":"DISCO DIWALI 2025 core messaging: 'all for charity', '[on the house]' (food/beverage complimentary).","kind":"voice","home":"VOICE","tags":["disco-diwali","tagline","messaging","purpose","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453811.293189}
+{"op":"claim","id":"c4bce18de","text":"DISCO DIWALI 2025 headline: 'We've booked out the best spot under the stars, for the last Friday of the year'.","kind":"voice","home":"VOICE","tags":["disco-diwali","tagline","copy","positioning","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453811.8656142}
+{"op":"claim","id":"c017047a2","text":"AquaTerra organizational voice: 'Youth-led, Change-driven' core positioning.","kind":"voice","home":"VOICE","tags":["aquaterra","brand-voice","positioning","identity","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453812.4020233}
+{"op":"claim","id":"c2d1ab472","text":"DISCO DIWALI 2025 design assets use Instagram story format (1080×1920px) and A3/A4 poster sizes; presentation decks in 16:9 format (1920×1080px).","kind":"design","home":"TASTE","tags":["disco-diwali","canvas-sizes","formats","surfaces","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453812.75951}
+{"op":"claim","id":"c1fceaac5","text":"Clothes Collection Drive: 4 months, 145 volunteers, 40+ locations, 2,500+ kg collected; promotes sustainable reuse and addresses basic living needs.","kind":"fact","home":"AQ_FACTS","tags":["project","welfare","numbers","figma","th_06"],"src":"figdump:th_06","conf":0.8,"ts":1791453813.4753063}
+{"op":"claim","id":"c94e54fb6","text":"Pather Sathi: continuous Sunday education program (2.5 years), 160 volunteers, 65+ children, providing books, stationery, and learning support.","kind":"fact","home":"AQ_FACTS","tags":["project","education","numbers","figma","th_06"],"src":"figdump:th_06","conf":0.8,"ts":1791453814.0289137}
+{"op":"claim","id":"c2cbb338c","text":"PARADOX annual fest: 3 editions, 3,000+ participants, 12 events.","kind":"fact","home":"AQ_FACTS","tags":["event","festival","numbers","figma","th_06"],"src":"figdump:th_06","conf":0.8,"ts":1791453814.749024}
+{"op":"claim","id":"cd763ff6d","text":"Plantation Drive: 30+ drives, 4,000+ saplings planted across Kolkata; promotes environmental sustainability and long-term ecological responsibility.","kind":"fact","home":"AQ_FACTS","tags":["project","environment","numbers","figma","th_06"],"src":"figdump:th_06","conf":0.8,"ts":1791453815.2311344}
+{"op":"claim","id":"c540c4ac3","text":"Food Donation Drive: 750+ food packets distributed across multiple Kolkata locations; addresses food insecurity in vulnerable communities.","kind":"fact","home":"AQ_FACTS","tags":["project","food","numbers","figma","th_06"],"src":"figdump:th_06","conf":0.8,"ts":1791453816.3030348}
+{"op":"claim","id":"c90363929","text":"TERRATHON '26: sports tournament April 10-12 with cricket, football, pickleball; all proceeds go to welfare.","kind":"event","home":"AQ_FACTS","tags":["event","fundraiser","sports","figma","th_06"],"src":"figdump:th_06","conf":0.8,"ts":1791453817.5013216}
+{"op":"claim","id":"c5a7915f9","text":"AquaTerra's tagline: 'YOUTH-LED. CHANGE-DRIVEN.' emphasizing student-led organization and action-oriented impact.","kind":"voice","home":"VOICE","tags":["tagline","brand-voice","figma","th_06"],"src":"figdump:th_06","conf":0.8,"ts":1791453818.7877314}
+{"op":"claim","id":"cc1740ef1","text":"Roots by AquaTerra positioning: 'Not just another clothing brand; apparel that's more of a voice rather than fashion.'","kind":"voice","home":"VOICE","tags":["brand-positioning","apparel","figma","th_06"],"src":"figdump:th_06","conf":0.8,"ts":1791453819.5424247}
+{"op":"claim","id":"c157e4668","text":"Disco Diwali 2025 is an event scheduled for 22nd October from 5 pm to 9 pm at rooftop venue, 60 Chowringhee, Kolkata.","kind":"event","home":"AQ_FACTS","tags":["event","disco-diwali","2025","venue","timing","figma","th_07"],"src":"figdump:th_07","conf":0.8,"ts":1791453820.4171576}
+{"op":"claim","id":"c1a0e1f64","text":"Disco Diwali 2025 is a charity event with all proceeds going to charity.","kind":"event","home":"AQ_FACTS","tags":["disco-diwali","charity","fundraising","figma","th_07"],"src":"figdump:th_07","conf":0.8,"ts":1791453821.3560095}
+{"op":"claim","id":"cc82e67d2","text":"Disco Diwali 2025 featured music by DJ Rachit and DJ Amay from Bombay.","kind":"event","home":"AQ_FACTS","tags":["disco-diwali","music","dj","entertainment","figma","th_07"],"src":"figdump:th_07","conf":0.8,"ts":1791453821.9764845}
+{"op":"claim","id":"c024ab1c0","text":"Entry to Disco Diwali 2025 requires physical ID (school/college/work ID); digital IDs not accepted.","kind":"rule","home":"AQ_FACTS","tags":["disco-diwali","rules","entry","figma","th_07"],"src":"figdump:th_07","conf":0.8,"ts":1791453822.8229363}
+{"op":"claim","id":"ca9d14e7d","text":"Disco Diwali 2025 strictly prohibits alcohol, vapes, e-cigarettes, and intoxicating substances; violations result in confiscation.","kind":"rule","home":"AQ_FACTS","tags":["disco-diwali","rules","prohibited-items","figma","th_07"],"src":"figdump:th_07","conf":0.8,"ts":1791453823.6684415}
+{"op":"claim","id":"c3217d7bf","text":"Disco Diwali 2025 organizers hold no liability for loss, theft, or damage of personal belongings.","kind":"rule","home":"AQ_FACTS","tags":["disco-diwali","rules","liability","figma","th_07"],"src":"figdump:th_07","conf":0.8,"ts":1791453824.4942462}
+{"op":"claim","id":"ce6fd34cb","text":"Disco Diwali 2025 venue includes food and accessory stalls; attendees advised to carry cash accordingly.","kind":"event","home":"AQ_FACTS","tags":["disco-diwali","stalls","vendors","figma","th_07"],"src":"figdump:th_07","conf":0.8,"ts":1791453825.1915767}
+{"op":"claim","id":"cbdbd7a4f","text":"Disco Diwali 2025 security team reserves the right to remove attendees not adhering to event guidelines.","kind":"rule","home":"AQ_FACTS","tags":["disco-diwali","rules","enforcement","figma","th_07"],"src":"figdump:th_07","conf":0.8,"ts":1791453826.1593075}
+{"op":"claim","id":"c16ddc78f","text":"TERRATHON 2026 is an event organized by AquaTerra on 10th, 11th, and 12th of April.","kind":"event","home":"AQ_FACTS","tags":["terrathon","2026","event","timing","figma","th_07"],"src":"figdump:th_07","conf":0.8,"ts":1791453826.9444027}
+{"op":"claim","id":"cbcd0f47b","text":"Disco Diwali 2025 promotional frames used fonts: Bayon and Neutral Face for display and body text.","kind":"design","home":"TASTE","tags":["fonts","typography","disco-diwali","figma","th_07"],"src":"figdump:th_07","conf":0.8,"ts":1791453827.4513695}
+{"op":"claim","id":"ceac30b0a","text":"Branding tagline \"Brought to you by NGO.AquaTerra\" appears as repeated watermark across design templates.","kind":"voice","home":"VOICE","tags":["branding","tagline","watermark","signature","figma","p4_03"],"src":"figdump:p4_03","conf":0.8,"ts":1791453827.9315064}
+{"op":"claim","id":"c8630dd63","text":"The anniversary event has a summer beach casual dress code: linens and sundresses.","kind":"pref","home":"VOICE","tags":["dress_code","theme","summer","figma","p4_04"],"src":"figdump:p4_04","conf":0.8,"ts":1791453828.4004142}
+{"op":"claim","id":"cf377c638","text":"Event proceeds are 'all for charity', indicating fundraising purpose.","kind":"fact","home":"AQ_FACTS","tags":["fundraising","charity","purpose","figma","p4_04"],"src":"figdump:p4_04","conf":0.8,"ts":1791453829.2008474}
+{"op":"claim","id":"cfb7fbf69","text":"Event theme includes 'sunset' imagery and seaside/ocean visual elements (beach emoji, seashell, whale, sea-inspired decorations).","kind":"design","home":"TASTE","tags":["visual_theme","mood","design_elements","figma","p4_04"],"src":"figdump:p4_04","conf":0.8,"ts":1791453829.7911527}
+{"op":"claim","id":"cace19386","text":"Anniversary party visual design employs summer and sunset themes with beach emojis (🏖️) and clock motif (🕔).","kind":"design","home":"TASTE","tags":["design_theme","visual_element","emoji","decoration","figma","p4_05"],"src":"figdump:p4_05","conf":0.8,"ts":1791453830.5222223}
+{"op":"claim","id":"c5adb188d","text":"Paradox 2026 is an event organized by Aquaterra with multiple competitions including Wicket Wars, Soccer Storm, Dream Deck, Startup Standoff, Pickle Jam, Shutternaut, and The Showstopper.","kind":"event","home":"AQ_FACTS","tags":["Paradox","2026","competitions","figma","p4_08"],"src":"figdump:p4_08","conf":0.8,"ts":1791453831.0609846}
+{"op":"claim","id":"cb58436d3","text":"Paradox 2026 events include Wicket Wars (cricket), Soccer Storm, Dream Deck, Startup Standoff, Pickle Jam, Shutternaut (photography), and The Showstopper.","kind":"fact","home":"AQ_FACTS","tags":["event","competitions","figma","p4_08"],"src":"figdump:p4_08","conf":0.8,"ts":1791453831.8640292}
+{"op":"claim","id":"c391b8b05","text":"AQ uses Instagram Stories (2539x3174) with Gloria Hallelujah font for playful event recaps and behind-the-scenes event commentary.","kind":"design","home":"BROCHURE_CATALOG","tags":["Instagram","canvas","fonts","voice","figma","p4_08"],"src":"figdump:p4_08","conf":0.8,"ts":1791453832.6816752}
+{"op":"claim","id":"cd990fa78","text":"Paradox 2026 tagline: 'We're turning this year' / 'All for charity' positioning the event as a fundraiser.","kind":"voice","home":"VOICE","tags":["tagline","messaging","figma","p4_10"],"src":"figdump:p4_10","conf":0.8,"ts":1791453833.277861}
+{"op":"claim","id":"c8b9212a0","text":"AquaTerra emphasizes 'Access to the biggest Kolkata student network' as a key sponsor benefit message.","kind":"voice","home":"VOICE","tags":["positioning","value-prop","figma","p4_10"],"src":"figdump:p4_10","conf":0.8,"ts":1791453834.131773}
+{"op":"claim","id":"ccdb0cfc4","text":"Stalls at PARADOX 2026 offer high footfall, direct audience connection, social media exposure, basic amenities, dedicated shoutouts, brand showcase, and ample space.","kind":"fact","home":"IDEATION","tags":["PARADOX 2026","sponsorship","stalls","figma","p4_11"],"src":"figdump:p4_11","conf":0.8,"ts":1791453834.9798136}
+{"op":"claim","id":"cb028c872","text":"AquaTerra community includes students from DBPC, La Martiniere for Boys, La Martiniere for Girls, South City International, Loreto, and Modern High schools in Kolkata.","kind":"fact","home":"AQ_FACTS","tags":["AquaTerra","schools","community","figma","p4_11"],"src":"figdump:p4_11","conf":0.8,"ts":1791453835.6633847}
+{"op":"claim","id":"c5219abd4","text":"Disco Diwali is described as a traditional Diwali event with food/sales stalls, cash prizes, surprise gifts, and DJ entertainment.","kind":"event","home":"IDEATION","tags":["Disco Diwali","event format","figma","p4_11"],"src":"figdump:p4_11","conf":0.8,"ts":1791453836.3723848}
+{"op":"claim","id":"ccc8184f2","text":"AquaTerra's key differentiators: student-run, welfare-focused operations, and visibility across thousands of engaged Kolkata students.","kind":"fact","home":"VOICE","tags":["AquaTerra","brand positioning","figma","p4_11"],"src":"figdump:p4_11","conf":0.8,"ts":1791453837.166162}
+{"op":"claim","id":"c35502b9e","text":"AquaTerra promotion channels: school networks/groups, Instagram/reels, marketing posts, website, and offline stunts/events.","kind":"fact","home":"IDEATION","tags":["AquaTerra","marketing channels","figma","p4_11"],"src":"figdump:p4_11","conf":0.8,"ts":1791453838.0058494}
+{"op":"claim","id":"cba9ef353","text":"Paradox sponsorship tagline for brand visibility: put your logo on something kids will actually remember.","kind":"voice","home":"VOICE","tags":["sponsorship","tagline","value-prop","figma","p4_12"],"src":"figdump:p4_12","conf":0.8,"ts":1791453838.8323667}
+{"op":"claim","id":"c2ba945ba","text":"Paradox after-party positioning: the only school night that ends at 10pm.","kind":"voice","home":"VOICE","tags":["event","positioning","unique-appeal","figma","p4_12"],"src":"figdump:p4_12","conf":0.8,"ts":1791453839.7495217}
+{"op":"claim","id":"cd94aeef8","text":"Paradox donation option: Skip the brackets; send the money; AQ sends a receipt and 80G certificate by email.","kind":"voice","home":"VOICE","tags":["donation","call-to-action","simplicity","figma","p4_12"],"src":"figdump:p4_12","conf":0.8,"ts":1791453840.7952168}
+{"op":"claim","id":"ccf199552","text":"Paradox opens now for Phase 1 early registration; Phase 2 regular opens two weeks before event; door registration at the gate.","kind":"fact","home":"AQ_FACTS","tags":["registration","timeline","phases","figma","p4_12"],"src":"figdump:p4_12","conf":0.8,"ts":1791453841.592771}
+{"op":"claim","id":"cff3f3eb0","text":"Website navigation includes: Events, Contact, After Party, Sponsor, Our Team, Blog, Get involved, Become a Sponsor.","kind":"design","home":"BROCHURE_CATALOG","tags":["navigation","site-structure","ia","figma","p4_12"],"src":"figdump:p4_12","conf":0.8,"ts":1791453842.5330262}
+{"op":"claim","id":"c1660dd7f","text":"Paradox 2025 partnership types include: Cafe Partner, Fashion Partner, Education Partner, Media partner, and in-kind offerings (food, stationery, gift items).","kind":"fact","home":"AQ_FACTS","tags":["partnerships","figma","p4_13"],"src":"figdump:p4_13","conf":0.8,"ts":1791453843.7258368}
+{"op":"claim","id":"ca4cdd642","text":"Paradox 2026 event list: Dance, Hyrox, Esports, IPL Auction, Shark Tank, Basketball, Pickleball, Cricket, Table Tennis, HR PR, MUN, Photography; each has cash prizes.","kind":"fact","home":"AQ_FACTS","tags":["events","competitions","figma","p4_13"],"src":"figdump:p4_13","conf":0.8,"ts":1791453844.8029041}
+{"op":"claim","id":"c8fb8b3db","text":"Premier Metals confirmed as Associate Sponsor for multiple AQ events (Paradox 2025, Starry Night 2025); past partner of record.","kind":"fact","home":"AQ_FACTS","tags":["sponsor","partner","figma","p4_13"],"src":"figdump:p4_13","conf":0.8,"ts":1791453845.7805076}
+{"op":"claim","id":"cd810cc36","text":"Paradox's core value: 'all proceeds go towards a good cause across our work' — 100% of event revenue supports AQ welfare projects.","kind":"voice","home":"VOICE","tags":["values","transparency","figma","p4_13"],"src":"figdump:p4_13","conf":0.8,"ts":1791453846.8792827}
+{"op":"claim","id":"c164ea489","text":"Primary fonts used are Neutral Face, Bayon, Gloria Hallelujah, and Instrument Serif for event materials.","kind":"design","home":"TASTE","tags":["typography","fonts","figma","th_02"],"src":"figdump:th_02","conf":0.8,"ts":1791453848.3225517}
+{"op":"claim","id":"c54e80c94","text":"DJ Rajiv performs at the Team AquaTerra event with venues including Zomaland, Bastian, and Mercii.","kind":"fact","home":"AQ_FACTS","tags":["entertainment","performer","venues","figma","th_03"],"src":"figdump:th_03","conf":0.8,"ts":1791453849.3231363}
+{"op":"claim","id":"c8720c1c9","text":"Polaroids & Photobooth activity at Team AquaTerra event with tagline 'Each moment worthy of a polaroid.'","kind":"fact","home":"AQ_FACTS","tags":["activity","entertainment","figma","th_03"],"src":"figdump:th_03","conf":0.8,"ts":1791453850.2915862}
+{"op":"claim","id":"c37162f53","text":"DIY Hoodies workshop at Team AquaTerra event with tagline 'Craft a hoodie so personal, it'll feel like your diary.'","kind":"fact","home":"AQ_FACTS","tags":["activity","diy-workshop","figma","th_03"],"src":"figdump:th_03","conf":0.8,"ts":1791453851.1093962}
+{"op":"claim","id":"cb44bfca8","text":"Borough Market stall at Team AquaTerra event features 'London market magic—hot cocoa and chocolate dipped berries.'","kind":"fact","home":"AQ_FACTS","tags":["stall","food","figma","th_03"],"src":"figdump:th_03","conf":0.8,"ts":1791453851.8950012}
+{"op":"claim","id":"c0dba30a6","text":"DIY Charm Bar activity at Team AquaTerra event described as 'Make Your Own Magic. Whip up tiny trinkets with big personality.'","kind":"fact","home":"AQ_FACTS","tags":["activity","diy-workshop","figma","th_03"],"src":"figdump:th_03","conf":0.8,"ts":1791453852.5705457}
+{"op":"claim","id":"cb9f71c42","text":"Confession Wall activity at Team AquaTerra event taglined 'Write it, fold it, free it—A corner for the thoughts that refuse to behave.'","kind":"fact","home":"AQ_FACTS","tags":["activity","interactive","figma","th_03"],"src":"figdump:th_03","conf":0.8,"ts":1791453853.3395817}
+{"op":"claim","id":"c81f137c6","text":"Period Pain Stimulator activity at Team AquaTerra event with tagline 'Men, meet cramps.'","kind":"fact","home":"AQ_FACTS","tags":["activity","awareness","figma","th_03"],"src":"figdump:th_03","conf":0.8,"ts":1791453854.2990777}
+{"op":"claim","id":"c8a426036","text":"Design frames use Neutral Face font for Team AquaTerra event materials (story frames 1080×1920, 1146×2038 px).","kind":"design","home":"TASTE","tags":["font","typography","frame-size","figma","th_03"],"src":"figdump:th_03","conf":0.8,"ts":1791453855.1638107}
+{"op":"claim","id":"cb07a7b3e","text":"Shikshaq is a youth-driven ed-tech platform helping students find tuition teachers, with search, browse, contact features.","kind":"fact","home":"AQ_FACTS","tags":["shikshaq","venture","ed-tech","product-description","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453858.5779421}
+{"op":"claim","id":"c47ddf7a7","text":"Roots is an AQ D2C/B2B apparel and lifestyle company created to fuel welfare endeavours.","kind":"fact","home":"AQ_FACTS","tags":["roots","venture","apparel","purpose","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453859.619443}
+{"op":"claim","id":"c9e7beca6","text":"DISCO DIWALI 2025 event features: photo booth, confession wall, tattoo stall, DJ setup, three Little Bit Sober (LBS) zones.","kind":"event","home":"AQ_FACTS","tags":["disco-diwali","experience","attractions","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453860.938873}
+{"op":"claim","id":"cdee133fe","text":"DISCO DIWALI 2025 primary sponsors: REALMARK (title), YORS WATER (hydration partner), ODD AFFAIR (fashion partner).","kind":"event","home":"AQ_FACTS","tags":["disco-diwali","sponsors","partnerships","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453861.7090538}
+{"op":"claim","id":"ccba4056d","text":"Shikshaq tagline: 'The platform that gives learning the super-powers it deserves' / 'Youth-driven platform with vision to help students find Perfect Teacher'.","kind":"voice","home":"VOICE","tags":["shikshaq","tagline","brand-voice","value-prop","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453862.5622952}
+{"op":"claim","id":"c8fac3ec8","text":"Roots brand purpose: Apparel company designed as D2C/B2B with custom DIY T-shirt print kits and limited-edition pieces with child-made artwork.","kind":"fact","home":"AQ_FACTS","tags":["roots","product","features","business-model","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453863.718024}
+{"op":"claim","id":"c2edb4eba","text":"AquaTerra organizational vision statement: 'Where passion projects don't die in Notes apps. Where collabs feel like friendships, and where trying something new isn't scary — it's in our fingerprint'.","kind":"voice","home":"VOICE","tags":["aquaterra","vision","culture","brand-voice","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453864.9179168}
+{"op":"claim","id":"cf4e29898","text":"AquaTerra operates three ventures: Shikshaq (ed-tech platform), Roots (apparel/merchandise), and a small business marketing service.","kind":"fact","home":"AQ_FACTS","tags":["aquaterra","ventures","portfolio","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453865.9085014}
+{"op":"claim","id":"c214b3e6e","text":"AquaTerra started with 10 volunteers planting trees and grew to a team of 1,000 people focused on connecting with those who need support.","kind":"fact","home":"AQ_FACTS","tags":["history","origin","team","figma","th_06"],"src":"figdump:th_06","conf":0.8,"ts":1791453866.6897397}
+{"op":"claim","id":"c470b6473","text":"AquaTerra website states: 'The platform that gives learning the super-powers it deserves' as core mission for education initiatives.","kind":"voice","home":"VOICE","tags":["mission","education","figma","th_06"],"src":"figdump:th_06","conf":0.8,"ts":1791453867.9727771}
+{"op":"claim","id":"c47b779f3","text":"Fonts used in AquaTerra design: Neutral Face (primary), Instrument Serif (accent), Bebas Neue, Abel (display), Grand Stylus.","kind":"design","home":"TASTE","tags":["typography","fonts","figma","th_06"],"src":"figdump:th_06","conf":0.8,"ts":1791453868.869923}
+{"op":"claim","id":"c10ef568c","text":"Disco Diwali 2025 sold 400+ passes and reached sold-out status.","kind":"event","home":"AQ_FACTS","tags":["disco-diwali","sales","sold-out","figma","th_07"],"src":"figdump:th_07","conf":0.8,"ts":1791453869.8231063}
+{"op":"claim","id":"ca7873cd9","text":"Disco Diwali 2025 restricted areas beyond the rooftop venue require approval from organizers to access.","kind":"rule","home":"AQ_FACTS","tags":["disco-diwali","rules","restricted-access","figma","th_07"],"src":"figdump:th_07","conf":0.8,"ts":1791453870.530085}
+{"op":"claim","id":"ccc069ace","text":"Disco Diwali 2025 offered limited stall spots (5 spots) for businesses to set up at the event.","kind":"event","home":"AQ_FACTS","tags":["disco-diwali","stalls","vendors","business-opportunity","figma","th_07"],"src":"figdump:th_07","conf":0.8,"ts":1791453871.1662354}
+{"op":"claim","id":"cb5f8aefe","text":"AquaTerra promotional and document frames used fonts: Abel, Bebas Neue, Neutral Face for certificates and team materials.","kind":"design","home":"TASTE","tags":["fonts","typography","corporate","figma","th_07"],"src":"figdump:th_07","conf":0.8,"ts":1791453871.6848903}
+{"op":"claim","id":"ca8884ce9","text":"Registrations messaging includes 'Registrations Open Tomorrow @ 6pm', 'Registrations Are Live!!', and 'Episode 01'.","kind":"voice","home":"VOICE","tags":["registration","messaging","copywriting","figma","p4_01"],"src":"figdump:p4_01","conf":0.8,"ts":1791453872.1940618}
+{"op":"claim","id":"c58687d7b","text":"Paradox 2026 voice: show up and prove you deserve to be win.","kind":"voice","home":"VOICE","tags":["paradox","tagline","call-to-action","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453872.7225618}
+{"op":"claim","id":"ca26295fa","text":"5th anniversary party venue at Chowringhee Banquet includes dance cypher, DIY t-shirts, charm bar, period pain simulator, press-ons, diy sunglasses, boba mocktails, polaroid, subway food.","kind":"fact","home":"AQ_FACTS","tags":["anniversary","activities","vendors","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453873.2787461}
+{"op":"claim","id":"c6406967f","text":"5th anniversary party features DJs: Baglami, Onrique, Megumi, Mercii and more.","kind":"fact","home":"AQ_FACTS","tags":["anniversary","entertainment","djs","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453873.8903375}
+{"op":"claim","id":"cde9981a2","text":"Paradox 2026 winners receive free entry to the after-party as prize.","kind":"fact","home":"AQ_FACTS","tags":["paradox","prizes","incentives","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453874.797605}
+{"op":"claim","id":"ceffd0427","text":"Paradox 2026 positioning: real competition, real skills, real growth; network across your city in 6 days.","kind":"voice","home":"VOICE","tags":["paradox","positioning","value-prop","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453875.7705798}
+{"op":"claim","id":"c01d982a9","text":"5th anniversary party registration: limited spots available, register now call-to-action emphasized across promotional materials.","kind":"fact","home":"IDEATION","tags":["anniversary","cta","urgency","figma","p4_02"],"src":"figdump:p4_02","conf":0.8,"ts":1791453876.4259777}
+{"op":"claim","id":"c2eba736f","text":"AQ Instagram story templates use Neutral Face and Sigmar One fonts for event announcements.","kind":"design","home":"BROCHURE_CATALOG","tags":["fonts","Instagram","stories","figma","p4_08"],"src":"figdump:p4_08","conf":0.8,"ts":1791453877.4994829}
+{"op":"claim","id":"c890d2d8b","text":"Paradox 2026 Instagram story frames use Gloria Hallelujah font for casual, playful captions about event activities and moments.","kind":"design","home":"BROCHURE_CATALOG","tags":["fonts","voice","casual","Instagram","figma","p4_08"],"src":"figdump:p4_08","conf":0.8,"ts":1791453878.4597447}
+{"op":"claim","id":"c4f221963","text":"Shutternaut is a photography competition at Paradox 2026.","kind":"fact","home":"AQ_FACTS","tags":["event","Shutternaut","figma","p4_08"],"src":"figdump:p4_08","conf":0.8,"ts":1791453879.5622962}
+{"op":"claim","id":"c2b0a26fc","text":"Paradox 2026 events were presented across multiple Instagram post and story templates with consistent 'Brought to you by Team Aquaterra' branding.","kind":"design","home":"BROCHURE_CATALOG","tags":["branding","Instagram","template","figma","p4_08"],"src":"figdump:p4_08","conf":0.8,"ts":1791453880.7029257}
+{"op":"claim","id":"cd2a4c4f9","text":"Disco Diwali 2026 expects 1000+ footfall and will raise funds for welfare projects with 25% of revenue going to feeding stray cats.","kind":"event","home":"AQ_FACTS","tags":["fundraiser","impact","charity","footfall","figma","p4_09"],"src":"figdump:p4_09","conf":0.8,"ts":1791453881.4757607}
+{"op":"claim","id":"cac63aeb3","text":"AquaTerra's standing message: 'We're AquaTerra, a registered non-governmental organisation' emphasizing charitable contribution, social welfare responsibility, and proceeds toward good cause.","kind":"voice","home":"VOICE","tags":["positioning","voice","figma","p4_13"],"src":"figdump:p4_13","conf":0.8,"ts":1791453882.3064768}
+{"op":"claim","id":"ccc53b801","text":"80G tax certification offered as sponsor benefit at Starry Night 2025 (all sponsorship tiers receive this); emphasizes charitable status.","kind":"fact","home":"AQ_FACTS","tags":["certification","tax","figma","p4_13"],"src":"figdump:p4_13","conf":0.8,"ts":1791453883.101732}
+{"op":"claim","id":"ccd101cdd","text":"The Folks Behind the Curtains is an AquaTerra campaign/roster document covering JULY-DEC 2025 period.","kind":"fact","home":"AQ_FACTS","tags":["campaign","timeline","figma","th_01"],"src":"figdump:th_01","conf":0.8,"ts":1791453884.645739}
+{"op":"claim","id":"c1e5771c7","text":"Roots expansion plans: (1) Stabilize B2B, (2) Format DIY kits for public ordering, (3) Expand to lifestyle products.","kind":"decision","home":"AQ_FACTS","tags":["roots","strategy","roadmap","expansion","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453885.3164678}
+{"op":"claim","id":"c8fba48a6","text":"AquaTerra has six main departments: Projects, Events, HR, Socials, Finance, Website.","kind":"fact","home":"AQ_FACTS","tags":["aquaterra","organization","structure","departments","figma","th_05"],"src":"figdump:th_05","conf":0.8,"ts":1791453885.9154046}
+{"op":"claim","id":"c6a778459","text":"Roots by AquaTerra: D2C/B2B apparel and lifestyle company designed to fuel welfare endeavors; limited edition pieces feature artwork by children.","kind":"fact","home":"AQ_FACTS","tags":["initiative","social-enterprise","apparel","figma","th_06"],"src":"figdump:th_06","conf":0.8,"ts":1791453886.4343235}
+{"op":"claim","id":"c38f7f463","text":"CSR program helps organizations turn commitments into meaningful action through structured in-kind initiatives in education, healthcare, environment, welfare.","kind":"fact","home":"AQ_FACTS","tags":["csr","program","offerings","figma","th_06"],"src":"figdump:th_06","conf":0.8,"ts":1791453887.0472488}
+{"op":"claim","id":"c3944356c","text":"Recruitment messaging emphasizes 'Join the BEST in town' and 'Host Thousands!' to attract event volunteers.","kind":"voice","home":"VOICE","tags":["recruitment","copy","figma","th_06"],"src":"figdump:th_06","conf":0.8,"ts":1791453887.7299259}
+{"op":"claim","id":"c459ba63d","text":"Dream Deck event at Paradox 2026 involved participants creating their own 'super team'.","kind":"fact","home":"AQ_FACTS","tags":["event","Dream Deck","figma","p4_08"],"src":"figdump:p4_08","conf":0.75,"ts":1791453888.447051}
+{"op":"claim","id":"c5f436853","text":"AQ's Instagram event announcements use a casual, Hindi-mixed tone ('kal', 'bhai', emojis) appealing to youth audiences.","kind":"voice","home":"VOICE","tags":["tone","Instagram","audience","language","figma","p4_08"],"src":"figdump:p4_08","conf":0.75,"ts":1791453889.10115}
+{"op":"claim","id":"cfde7b4f5","text":"5th anniversary party theme: Summer sunset experience with multiple activity zones and entertainment.","kind":"fact","home":"AQ_FACTS","tags":["anniversary","theme","concept","figma","p4_02"],"src":"figdump:p4_02","conf":0.7,"ts":1791453890.9106462}
+{"op":"claim","id":"ca5283996","text":"Pickle Jam is an event featuring badminton/racquet sports at Paradox 2026.","kind":"fact","home":"AQ_FACTS","tags":["event","Pickle Jam","figma","p4_08"],"src":"figdump:p4_08","conf":0.7,"ts":1791453892.0908823}
+{"op":"claim","id":"c4c556264","text":"DISCO DIWALI 2025 event scheduled for 22nd October, 5:00 PM to 9:00 PM at 60 Chowringhee Banquet, Terrace & Hall.","kind":"event","home":"AQ_FACTS","tags":["event","disco-diwali","venue","timing","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.6020746}
+{"op":"claim","id":"c8fba3997","text":"Entry requires physical ID (school/college/work). Digital IDs not accepted.","kind":"rule","home":"AQ_FACTS","tags":["event-rules","entry-requirement","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.6281621}
+{"op":"claim","id":"cf0907a60","text":"Prohibited items: alcohol, VAPES, e-cigarettes, and intoxicating substances strictly forbidden and will be confiscated.","kind":"rule","home":"AQ_FACTS","tags":["event-rules","prohibited","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.6516802}
+{"op":"claim","id":"cd99bf57e","text":"Venue holds no liability for loss, theft, or damage of personal belongings.","kind":"rule","home":"AQ_FACTS","tags":["event-rules","liability","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.6727207}
+{"op":"claim","id":"c25dfdbdc","text":"Attendees not permitted to access areas of the venue beyond the approved space without approval.","kind":"rule","home":"AQ_FACTS","tags":["event-rules","restricted-access","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.695758}
+{"op":"claim","id":"cb87f2591","text":"Security desk and core members available for assistance; attendees can approach for help if uncomfortable.","kind":"rule","home":"AQ_FACTS","tags":["event-rules","support","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.7187579}
+{"op":"claim","id":"c13af21a2","text":"Entry on cash basis, first-come-first-serve with limited spots available.","kind":"fact","home":"AQ_FACTS","tags":["event","entry-fee","ticketing","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.7412906}
+{"op":"claim","id":"c219d61b3","text":"Period pain simulator featured as event attraction; tagline 'Men, meet cramps.'","kind":"fact","home":"AQ_FACTS","tags":["event-attraction","education","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.7642667}
+{"op":"claim","id":"c717b2189","text":"DJ Amay flying in from BOM-CCU to perform at the event.","kind":"fact","home":"AQ_FACTS","tags":["event-attraction","performance","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.786276}
+{"op":"claim","id":"c52b5adb9","text":"Little Bit Sober vendor providing Asian food with flavours and a kick; not included in entry fee.","kind":"fact","home":"AQ_FACTS","tags":["vendor","food","partner","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.8114035}
+{"op":"claim","id":"c3da6c389","text":"Nandu Jee vendor serving chaos and cravings on the house at the event.","kind":"fact","home":"AQ_FACTS","tags":["vendor","food","partner","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.835415}
+{"op":"claim","id":"c11706322","text":"Puchka stall rolling in with spice and chaos, served on the house.","kind":"fact","home":"AQ_FACTS","tags":["vendor","food","partner","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.858927}
+{"op":"claim","id":"ce22f6f28","text":"Polaroid photography and photo booth features available; tagline 'Your moment, our Polaroid.'","kind":"fact","home":"AQ_FACTS","tags":["event-attraction","activity","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.8869343}
+{"op":"claim","id":"c4875e77b","text":"Semi-permanent tattoo stall at event; tagline 'Commitment issues? Semi-permanent tattoos.'","kind":"fact","home":"AQ_FACTS","tags":["event-attraction","activity","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.9167502}
+{"op":"claim","id":"c2723f6a7","text":"Live Dhol performance; tagline 'Feel the bass, desi style.'","kind":"fact","home":"AQ_FACTS","tags":["event-attraction","performance","music","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.940753}
+{"op":"claim","id":"c43164907","text":"Spray paint T-shirt activity; tagline 'Paint it your way.'","kind":"fact","home":"AQ_FACTS","tags":["event-attraction","activity","diy","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.9675725}
+{"op":"claim","id":"c4bd30578","text":"Neon bands and coupons available; tagline 'Your color, your cue.'","kind":"fact","home":"AQ_FACTS","tags":["event-attraction","activity","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453951.9956217}
+{"op":"claim","id":"c743e8ab4","text":"DIY bracelets activity; tagline 'Make it. Wear it.'","kind":"fact","home":"AQ_FACTS","tags":["event-attraction","activity","diy","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453952.0234654}
+{"op":"claim","id":"c3234c01d","text":"Event giveaway: 5 disco diwali passes given away on the house.","kind":"fact","home":"AQ_FACTS","tags":["promotion","giveaway","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453952.0487103}
+{"op":"claim","id":"c79d7f5c6","text":"Event positioned as all for charity supporting NGO.AQUATERRA.","kind":"fact","home":"AQ_FACTS","tags":["event","cause","mission","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453952.076715}
+{"op":"claim","id":"c044c0f60","text":"\"Your contribution makes hope possible\" is AQ's tagline used on Polaroid-style frame designs (628x767 pixels).","kind":"voice","home":"VOICE","tags":["tagline","messaging","figma","th_10"],"src":"figdump:th_10","conf":0.8,"ts":1791453952.152785}
+{"op":"claim","id":"c690b1802","text":"\"Brought to you by ngo.aquaterra\" is a consistent branding attribution across all Figma frames.","kind":"voice","home":"VOICE","tags":["branding","attribution","figma","th_10"],"src":"figdump:th_10","conf":0.8,"ts":1791453952.1854205}
+{"op":"claim","id":"c43ff1ea5","text":"Disco Diwali Met Gala Edition event with Instagram story slides and promotional materials.","kind":"event","home":"AQ_FACTS","tags":["event","diwali","instagram","story","figma","th_11"],"src":"figdump:th_11","conf":0.8,"ts":1791453952.2109816}
+{"op":"claim","id":"ce0e8ead1","text":"Branding copy 'BROUGHT TO YOU BY NGO.AQUATERRA' used as closing message on slides.","kind":"voice","home":"VOICE","tags":["branding","credit-line","call-to-action","figma","th_11"],"src":"figdump:th_11","conf":0.8,"ts":1791453952.2390094}
+{"op":"claim","id":"c3840f578","text":"Team AquaTerra hosts 'Scarlet & Snow' edition event on 26th December, 5 PM to 9 PM at Sky Turf Karnani Estate, Kolkata.","kind":"event","home":"AQ_FACTS","tags":["event","team-aquaterra","venue","date","time","figma","th_12"],"src":"figdump:th_12","conf":0.8,"ts":1791453952.2660458}
+{"op":"claim","id":"c127a4de5","text":"Event dress code: couples wear red, singles wear white. All proceeds go to charity.","kind":"rule","home":"AQ_FACTS","tags":["event-rule","scarlet-snow","dress-code","charity","figma","th_12"],"src":"figdump:th_12","conf":0.8,"ts":1791453952.2924082}
+{"op":"claim","id":"cdd161769","text":"Physical ID (school/college ID or work ID) required for entry; digital IDs not accepted. Event begins at 5:00 PM sharp, ends when music stops at 9:00 PM.","kind":"rule","home":"AQ_FACTS","tags":["event-rule","id","timing","figma","th_12"],"src":"figdump:th_12","conf":0.8,"ts":1791453952.3191438}
+{"op":"claim","id":"c2b9533f6","text":"Attendees cannot access areas of the venue building beyond the event space without approval from organizers.","kind":"rule","home":"AQ_FACTS","tags":["event-rule","restricted-access","figma","th_12"],"src":"figdump:th_12","conf":0.8,"ts":1791453952.3586676}
+{"op":"claim","id":"c1d86f436","text":"If uncomfortable or requiring help at the event, attendees can approach the security desk or any core member.","kind":"rule","home":"AQ_FACTS","tags":["event-rule","support","figma","th_12"],"src":"figdump:th_12","conf":0.8,"ts":1791453952.382767}
+{"op":"claim","id":"cb6497d2a","text":"Event venue features various food and accessory stalls. Attendees advised to carry cash accordingly.","kind":"rule","home":"AQ_FACTS","tags":["event-feature","stalls","figma","th_12"],"src":"figdump:th_12","conf":0.8,"ts":1791453952.4083064}
+{"op":"claim","id":"c60b3446a","text":"Security team reserves right to remove anyone not adhering to event guidelines.","kind":"rule","home":"AQ_FACTS","tags":["event-rule","enforcement","figma","th_12"],"src":"figdump:th_12","conf":0.8,"ts":1791453952.4340708}
+{"op":"claim","id":"cb739296a","text":"Event branding includes 'BROUGHT TO YOU BY NGO.AQUATERRA' on all promotional posters.","kind":"design","home":"VOICE","tags":["branding","tagline","event","figma","th_12"],"src":"figdump:th_12","conf":0.8,"ts":1791453952.4620101}
+{"op":"claim","id":"cbdc1ea63","text":"Copy line 'travis couldn't so we did' appears in Disco Diwali story slide 2.","kind":"voice","home":"VOICE","tags":["copy","tagline","voice","figma","th_11"],"src":"figdump:th_11","conf":0.8,"ts":1791453952.4851646}
+{"op":"claim","id":"cddd7b902","text":"Copy 'powered by ALL FOR CHARITY' used as endorsement message with heart emoji.","kind":"voice","home":"VOICE","tags":["copy","endorsement","charity","figma","th_11"],"src":"figdump:th_11","conf":0.8,"ts":1791453952.510682}
+{"op":"claim","id":"cf9ff284d","text":"Flower ring toss, spin the wheel, and other carnival-style activities featured at venue.","kind":"fact","home":"AQ_FACTS","tags":["event-attraction","activity","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453952.5356848}
+{"op":"claim","id":"c83975c95","text":"Roots brand providing DIY T-shirt customization at event venue.","kind":"fact","home":"AQ_FACTS","tags":["vendor","partner","activity","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453952.5592115}
+{"op":"claim","id":"cc05bf1d0","text":"Venue features cafes/food stalls: Nandus, Pizza Hut, Bombay Kulfi, plus various artisan stalls (Beadify, Pristine Edge, Ujwal stall).","kind":"fact","home":"AQ_FACTS","tags":["vendor","venue","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453952.587436}
+{"op":"claim","id":"c5122778a","text":"DISCO DIWALI met gala edition is the promotional theme/edition name for the event poster series.","kind":"design","home":"VOICE","tags":["branding","tagline","campaign","figma","th_08"],"src":"figdump:th_08","conf":0.8,"ts":1791453952.6148653}
+{"op":"claim","id":"ccdf8eb17","text":"Tagline 'Travis couldn't so we did (our passes resell better)' used in poster series for Scarlet & Snow event.","kind":"voice","home":"VOICE","tags":["tagline","event-copy","scarlet-snow","figma","th_12"],"src":"figdump:th_12","conf":0.8,"ts":1791453952.6724234}
+{"op":"claim","id":"cc5dac8a5","text":"Event messaging emphasizes EDM culture, social engagement, and brand partnerships; voice is casual, youth-focused, playful.","kind":"voice","home":"VOICE","tags":["tone","audience","brand-voice","figma","th_08"],"src":"figdump:th_08","conf":0.7,"ts":1791453952.7036293}
+{"op":"claim","id":"c8fceaba5","text":"Paradox 2026 figures differ between draft frames in Paradox 4.0.fig: dates (1-6 June, 3-7 June, 1st week of June), event count (10, 12 or 15), expected reach (450+, 800+, 1000+, 1200+ students). The 1-6 June, 10-event version appears in the final-looking design frames. Confirm the current numbers before quoting","kind":"gap","home":"GAPS","tags":["drift","paradox"],"src":"figdump:review","conf":0.85,"ts":1791454033.6023538}
+{"op":"claim","id":"c27a759d5","text":"Shikshaq figures conflict between frames: 130+ tuition teachers onboarded versus 500+ teachers and 130+ past papers. Confirm which is current","kind":"gap","home":"GAPS","tags":["drift","shikshaq"],"src":"figdump:review","conf":0.85,"ts":1791454034.9187336}
+{"op":"claim","id":"c74e829ce","text":"A design frame says AquaTerra does not accept any donations, while Paradox copy offers a donation route with an 80G receipt. Clarify the donations policy before it is used in any copy","kind":"gap","home":"GAPS","tags":["policy","donations"],"src":"figdump:review","conf":0.85,"ts":1791454036.1950579}
+{"op":"claim","id":"c694e340b","text":"Several Haiku-extracted event claims conflated frames from different events (Disco Diwali 2025 on 22 October and the Scarlet and Snow edition on 26 December reuse template frames). Event-to-sponsor and event-to-DJ mappings from the working file need a human check","kind":"gap","home":"GAPS","tags":["drift","events","review"],"src":"figdump:review","conf":0.85,"ts":1791454037.4615352}
+{"op":"use","ref":"c3dd6a30d","ctx":"query","ts":1791454049.8365467}
+{"op":"use","ref":"c2d4e469f","ctx":"query","ts":1791454049.8365467}
+{"op":"use","ref":"cba5534d7","ctx":"query","ts":1791454049.8365467}
+{"op":"use","ref":"cbc9962e5","ctx":"query","ts":1791454049.8383422}
+{"op":"claim","id":"c656cce76","text":"Measured from Paradox 4.0.fig text: Neutral Face carries about 76 percent of all characters (Regular 117,861 and Bold 40,969), with Sigmar One for display accents, then Inter, JetBrains Mono, Druk Wide Bold, Bricolage Grotesque, Boldonse, Stretch Pro, Barlow and Gloria Hallelujah for handwritten captions","kind":"design","home":"TASTE","tags":["fonts","measured","paradox"],"src":"figdump:measured","conf":0.9,"ts":1791456906.4766495}
+{"op":"claim","id":"c09a88b12","text":"Measured from THINGY.fig text: Neutral Face Regular and Bold are used almost equally (about 67,800 characters each), with Instrument Serif (Regular and Italic, about 9,500 characters) as the serif accent, plus Montserrat, Apple Garamond Light, Gloria Hallelujah, Abel and Bebas Neue","kind":"design","home":"TASTE","tags":["fonts","measured","thingy"],"src":"figdump:measured","conf":0.9,"ts":1791456906.5076623}
+{"op":"claim","id":"c2462b776","text":"Working-file solid colours by painted area, Paradox 4.0: black #000000 45 percent, white 11.5, royal blue #274BB1 9, cream #FBF5E5 and #FBF5E6 about 12 combined, grey #D9D9D9 6.7, red #FF4338 5.9, off-white #FFF9F4 4.4, indigo #5864FF 3.4, mint #2CD785, yellow #FFD23F. THINGY: white 32, royal blue #274BB1 30, black 24.5, off-white #FFF9F4 4, green #6EAB38 3.6, pink #EC6597, amber #FFC100","kind":"design","home":"TASTE","tags":["palette","measured"],"src":"figdump:measured","conf":0.9,"ts":1791456906.5371864}
+{"op":"claim","id":"ca12dc90a","text":"The working Figma files use a different palette from engine/core.py: cream #FBF5E5 and off-white #FFF9F4 (engine CREAM is #F4EFE0), red #FF4338 (engine tomato #FF4D2E), and a dominant royal blue #274BB1 that the engine has no token for (engine sky is #3DA9FC). Decide whether the engine tokens or the working-file colours are canon","kind":"gap","home":"GAPS","tags":["palette","brand","engine"],"src":"figdump:measured","conf":0.9,"ts":1791456906.5714915}
+{"op":"claim","id":"c0e74d7af","text":"Standard design surfaces measured in the working files: Instagram feed 1080x1350 (40 frames in Paradox 4.0), Instagram story 1080x1920 (100 frames), WhatsApp poster 1631x2038 and 1080x1440, large poster 1888x2361, Instagram banner 3240x1440, deck slide 1206x678 and 1920x1080, web page 3158x1776, A4 595x842, and 2539x3174 story-recap frames","kind":"design","home":"BROCHURE_CATALOG","tags":["surfaces","measured","sizes"],"src":"figdump:measured","conf":0.9,"ts":1791456906.6014926}
+{"op":"claim","id":"c0d4de143","text":"Paradox 4.0.fig has an AQ STICKER WORKBOARD page of 73 top-level nodes, mostly vectorised sticker images about 1254x1254, which is a ready asset library for the sticker vocabulary in the engine","kind":"source","home":"TASTE","tags":["stickers","assets","figma"],"src":"figdump:measured","conf":0.85,"ts":1791456906.631492}
+{"op":"claim","id":"c76f8ea8f","text":"Paradox 4.0.fig pages: WORKBOARD (528 top-level nodes: posters, stories, certificates, registrations, social templates), AQ STICKER WORKBOARD (73), FINAL DECK (64), WEBSITE SS (3), MOODBOARD (35), DECK (40). THINGY.fig pages: Rough Work and Docs (562 nodes: decks, MOUs, posters, venue layouts, templates) and goodmorning (162: coupon, stall and story frames)","kind":"source","home":"CONTENT_SYSTEM","tags":["figma","inventory"],"src":"figdump:measured","conf":0.95,"ts":1791456906.663061}
+{"op":"claim","id":"c9996aeec","text":"When fanning out Haiku agents to extract claims from design text, expect good recall and poor precision: they conflate events that share template frames, attach a performer or sponsor to the wrong event, swap adjacent numbers and invent generic claims from template text. Always regex-force sensitive text private, dedupe, read every public candidate and cross-check numbers against a source slide before ingesting","kind":"decision","home":"CONTENT_SYSTEM","tags":["process","swarm","quality"],"src":"figdump:measured","conf":0.9,"ts":1791456906.7317417}
+{"op":"claim","id":"ceb4ecddc","text":"Figma reading procedure that works: decode canvas.fig with engine/figread.py (zstd needs the zstandard package; Kiwi 64-bit varints cap at 9 bytes), parse once to JSON, then run outline, text and style, and build image contact sheets for visual review; never extract the whole archive because the embedded images are most of its several gigabytes","kind":"decision","home":"CONTENT_SYSTEM","tags":["figma","process"],"src":"figdump:measured","conf":0.9,"ts":1791456906.8003287}
+{"op":"filed","ref":"c118b499a","ts":1791457032.5173936}
+{"op":"filed","ref":"c79db11b9","ts":1791457032.8815022}
+{"op":"filed","ref":"c53083501","ts":1791457032.8815022}
+{"op":"filed","ref":"cbbe3916c","ts":1791457032.8825016}
+{"op":"filed","ref":"c3db4487a","ts":1791457032.8825016}
+{"op":"filed","ref":"c046cae3f","ts":1791457032.8835022}
+{"op":"filed","ref":"c467c445b","ts":1791457032.8845024}
+{"op":"filed","ref":"c48e283c7","ts":1791457032.8855038}
+{"op":"filed","ref":"cdad1cc65","ts":1791457032.8855038}
+{"op":"filed","ref":"c45d903e7","ts":1791457032.8855038}
+{"op":"filed","ref":"c46c72eb6","ts":1791457032.8865159}
+{"op":"filed","ref":"c554107be","ts":1791457032.8865159}
+{"op":"filed","ref":"c5f1bed2c","ts":1791457032.8875122}
+{"op":"filed","ref":"c7b2a05da","ts":1791457032.8875122}
+{"op":"filed","ref":"c72875f58","ts":1791457032.888512}
+{"op":"filed","ref":"c5982ffba","ts":1791457032.888512}
+{"op":"filed","ref":"cc9663a62","ts":1791457032.888512}
+{"op":"filed","ref":"ca17271dc","ts":1791457032.8895133}
+{"op":"filed","ref":"c2063cb14","ts":1791457032.8895133}
+{"op":"filed","ref":"c96688407","ts":1791457032.8905146}
+{"op":"filed","ref":"c78631017","ts":1791457032.8905146}
+{"op":"filed","ref":"c8d00e994","ts":1791457032.8915193}
+{"op":"filed","ref":"c7e84d23b","ts":1791457032.8915193}
+{"op":"filed","ref":"c1e90a59f","ts":1791457032.8925152}
+{"op":"filed","ref":"c2d4e469f","ts":1791457032.8925152}
+{"op":"filed","ref":"cbc9962e5","ts":1791457032.8935122}
+{"op":"filed","ref":"c585e9668","ts":1791457032.8935122}
+{"op":"filed","ref":"c6b7da816","ts":1791457032.8945136}
+{"op":"filed","ref":"c5550e0a4","ts":1791457032.8945136}
+{"op":"filed","ref":"c721fecee","ts":1791457032.8955133}
+{"op":"filed","ref":"c2f8aac56","ts":1791457032.8955133}
+{"op":"filed","ref":"cba5534d7","ts":1791457032.896513}
+{"op":"filed","ref":"c5a735b97","ts":1791457032.896513}
+{"op":"filed","ref":"c8fb426c1","ts":1791457032.8975124}
+{"op":"filed","ref":"c0874148a","ts":1791457032.8975124}
+{"op":"filed","ref":"c33fed907","ts":1791457032.898512}
+{"op":"filed","ref":"c5edaeb73","ts":1791457032.898512}
+{"op":"filed","ref":"c8b1b34cb","ts":1791457032.898512}
+{"op":"filed","ref":"c1a1a842e","ts":1791457032.8995128}
+{"op":"filed","ref":"c3dd6a30d","ts":1791457032.8995128}
+{"op":"filed","ref":"c8dbb3cc9","ts":1791457032.8995128}
+{"op":"filed","ref":"c186102cc","ts":1791457032.9010656}
+{"op":"filed","ref":"c153cc631","ts":1791457032.9018722}
+{"op":"filed","ref":"c2b9142c6","ts":1791457032.9018722}
+{"op":"filed","ref":"c2f47ed2c","ts":1791457032.9029305}
+{"op":"filed","ref":"c955ef938","ts":1791457032.9029305}
+{"op":"filed","ref":"c7e82b784","ts":1791457032.90398}
+{"op":"filed","ref":"cc43ecaf1","ts":1791457032.90398}
+{"op":"filed","ref":"c19da35e8","ts":1791457032.9049416}
+{"op":"filed","ref":"c9f758689","ts":1791457032.9049416}
+{"op":"filed","ref":"c584410aa","ts":1791457032.905939}
+{"op":"filed","ref":"c577c717c","ts":1791457032.9069388}
+{"op":"filed","ref":"c445cc70c","ts":1791457032.9079416}
+{"op":"filed","ref":"cbff46276","ts":1791457032.9079416}
+{"op":"filed","ref":"cc6c94e0a","ts":1791457032.9089432}
+{"op":"filed","ref":"c0efab058","ts":1791457032.9099407}
+{"op":"filed","ref":"c6cd8a849","ts":1791457032.9109426}
+{"op":"filed","ref":"c93a4ba42","ts":1791457032.9109426}
+{"op":"filed","ref":"c2ae082c5","ts":1791457032.9119868}
+{"op":"filed","ref":"c4e56b0de","ts":1791457032.9119868}
+{"op":"filed","ref":"cad15f3b0","ts":1791457032.9119868}
+{"op":"filed","ref":"c504d9232","ts":1791457032.9129846}
+{"op":"filed","ref":"c8f4ea014","ts":1791457032.9134917}
+{"op":"filed","ref":"c73e502b0","ts":1791457032.9134917}
+{"op":"filed","ref":"ca5975231","ts":1791457032.9145374}
+{"op":"filed","ref":"c0e7377fd","ts":1791457032.9145374}
+{"op":"filed","ref":"c8600d65f","ts":1791457032.915549}
+{"op":"filed","ref":"c8750eee9","ts":1791457032.915549}
+{"op":"filed","ref":"cfd841d3e","ts":1791457032.9165502}
+{"op":"filed","ref":"c13cb5353","ts":1791457032.91755}
+{"op":"filed","ref":"c0400acb9","ts":1791457032.9185524}
+{"op":"filed","ref":"c25b84acc","ts":1791457032.9185524}
+{"op":"filed","ref":"c8677c248","ts":1791457032.9195511}
+{"op":"filed","ref":"cae9c155d","ts":1791457032.9195511}
+{"op":"filed","ref":"cbf4ac918","ts":1791457032.9205496}
+{"op":"filed","ref":"c78d85bad","ts":1791457032.9205496}
+{"op":"filed","ref":"c0d499061","ts":1791457032.921548}
+{"op":"filed","ref":"cf83e73f5","ts":1791457032.921548}
+{"op":"filed","ref":"ca78c234a","ts":1791457032.9225497}
+{"op":"filed","ref":"c3b2b095b","ts":1791457032.9225497}
+{"op":"filed","ref":"c253e4464","ts":1791457032.92355}
+{"op":"filed","ref":"c06bf0efa","ts":1791457032.92355}
+{"op":"filed","ref":"c362b08ab","ts":1791457032.9246006}
+{"op":"filed","ref":"cf72e6422","ts":1791457032.9246006}
+{"op":"filed","ref":"ce2749f3f","ts":1791457032.9255478}
+{"op":"filed","ref":"c9ed4cfcd","ts":1791457032.9266071}
+{"op":"filed","ref":"cdc94b192","ts":1791457032.9266071}
+{"op":"filed","ref":"cfd8713b0","ts":1791457032.927548}
+{"op":"filed","ref":"c98950259","ts":1791457032.927548}
+{"op":"filed","ref":"c26220e34","ts":1791457032.9285493}
+{"op":"filed","ref":"c23efc64d","ts":1791457032.9285493}
+{"op":"filed","ref":"c575471e7","ts":1791457032.9295733}
+{"op":"filed","ref":"cb7f34c86","ts":1791457032.9295733}
+{"op":"filed","ref":"c4034e0e2","ts":1791457032.930552}
+{"op":"filed","ref":"c3cd4b8a6","ts":1791457032.930552}
+{"op":"filed","ref":"cdd31f92f","ts":1791457032.9315455}
+{"op":"filed","ref":"c1b0f3acc","ts":1791457032.9315455}
+{"op":"filed","ref":"cfb578176","ts":1791457032.932548}
+{"op":"filed","ref":"c73b9b1cb","ts":1791457032.932548}
+{"op":"filed","ref":"c1cc7bfeb","ts":1791457032.9335597}
+{"op":"filed","ref":"cbb4a7aee","ts":1791457032.934305}
+{"op":"filed","ref":"cd95608b7","ts":1791457032.93484}
+{"op":"filed","ref":"c483856fc","ts":1791457032.9353883}
+{"op":"filed","ref":"c2a407bf2","ts":1791457032.9359183}
+{"op":"filed","ref":"c3b5e4650","ts":1791457032.936466}
+{"op":"filed","ref":"cb569f486","ts":1791457032.937001}
+{"op":"filed","ref":"cffae340e","ts":1791457032.9375544}
+{"op":"filed","ref":"cb6f42c2b","ts":1791457032.938098}
+{"op":"filed","ref":"c9604ef4b","ts":1791457032.938098}
+{"op":"filed","ref":"c330c1df5","ts":1791457032.9386363}
+{"op":"filed","ref":"c4bce18de","ts":1791457032.9391782}
+{"op":"filed","ref":"c017047a2","ts":1791457032.9397147}
+{"op":"filed","ref":"c2d1ab472","ts":1791457032.9397147}
+{"op":"filed","ref":"c1fceaac5","ts":1791457032.9402592}
+{"op":"filed","ref":"c94e54fb6","ts":1791457032.9408057}
+{"op":"filed","ref":"c2cbb338c","ts":1791457032.9413478}
+{"op":"filed","ref":"cd763ff6d","ts":1791457032.941896}
+{"op":"filed","ref":"c540c4ac3","ts":1791457032.942986}
+{"op":"filed","ref":"c90363929","ts":1791457032.942986}
+{"op":"filed","ref":"c5a7915f9","ts":1791457032.9435275}
+{"op":"filed","ref":"cc1740ef1","ts":1791457032.9440734}
+{"op":"filed","ref":"c157e4668","ts":1791457032.9446113}
+{"op":"filed","ref":"c1a0e1f64","ts":1791457032.945157}
+{"op":"filed","ref":"cc82e67d2","ts":1791457032.945686}
+{"op":"filed","ref":"c024ab1c0","ts":1791457032.9462192}
+{"op":"filed","ref":"ca9d14e7d","ts":1791457032.9467554}
+{"op":"filed","ref":"c3217d7bf","ts":1791457032.9467554}
+{"op":"filed","ref":"ce6fd34cb","ts":1791457032.9472938}
+{"op":"filed","ref":"cbdbd7a4f","ts":1791457032.9478242}
+{"op":"filed","ref":"c16ddc78f","ts":1791457032.9478242}
+{"op":"filed","ref":"cbcd0f47b","ts":1791457032.948504}
+{"op":"filed","ref":"ceac30b0a","ts":1791457032.9496217}
+{"op":"filed","ref":"c8630dd63","ts":1791457032.9503334}
+{"op":"filed","ref":"cf377c638","ts":1791457032.9508805}
+{"op":"filed","ref":"cfb7fbf69","ts":1791457032.9519718}
+{"op":"filed","ref":"cace19386","ts":1791457032.9530718}
+{"op":"filed","ref":"c5adb188d","ts":1791457032.9536092}
+{"op":"filed","ref":"cb58436d3","ts":1791457032.9541433}
+{"op":"filed","ref":"c391b8b05","ts":1791457032.9547026}
+{"op":"filed","ref":"cd990fa78","ts":1791457032.9557834}
+{"op":"filed","ref":"c8b9212a0","ts":1791457032.956939}
+{"op":"filed","ref":"cb028c872","ts":1791457032.957498}
+{"op":"filed","ref":"ccc8184f2","ts":1791457032.9580495}
+{"op":"filed","ref":"cba9ef353","ts":1791457032.9585984}
+{"op":"filed","ref":"c2ba945ba","ts":1791457032.9591365}
+{"op":"filed","ref":"cd94aeef8","ts":1791457032.9591365}
+{"op":"filed","ref":"ccf199552","ts":1791457032.9601474}
+{"op":"filed","ref":"cff3f3eb0","ts":1791457032.9601474}
+{"op":"filed","ref":"c1660dd7f","ts":1791457032.9601474}
+{"op":"filed","ref":"ca4cdd642","ts":1791457032.9613092}
+{"op":"filed","ref":"c8fb8b3db","ts":1791457032.9613092}
+{"op":"filed","ref":"cd810cc36","ts":1791457032.9623067}
+{"op":"filed","ref":"c164ea489","ts":1791457032.9623067}
+{"op":"filed","ref":"c54e80c94","ts":1791457032.963307}
+{"op":"filed","ref":"c8720c1c9","ts":1791457032.9639156}
+{"op":"filed","ref":"c37162f53","ts":1791457032.9644513}
+{"op":"filed","ref":"cb44bfca8","ts":1791457032.9644513}
+{"op":"filed","ref":"c0dba30a6","ts":1791457032.9654615}
+{"op":"filed","ref":"cb9f71c42","ts":1791457032.9654615}
+{"op":"filed","ref":"c81f137c6","ts":1791457032.966462}
+{"op":"filed","ref":"c8a426036","ts":1791457032.966462}
+{"op":"filed","ref":"cb07a7b3e","ts":1791457032.9674616}
+{"op":"filed","ref":"c47ddf7a7","ts":1791457032.9674616}
+{"op":"filed","ref":"c9e7beca6","ts":1791457032.9689732}
+{"op":"filed","ref":"cdee133fe","ts":1791457032.9689732}
+{"op":"filed","ref":"ccba4056d","ts":1791457032.9689732}
+{"op":"filed","ref":"c8fac3ec8","ts":1791457032.9699845}
+{"op":"filed","ref":"c2edb4eba","ts":1791457032.9709852}
+{"op":"filed","ref":"cf4e29898","ts":1791457032.9709852}
+{"op":"filed","ref":"c214b3e6e","ts":1791457032.9719868}
+{"op":"filed","ref":"c470b6473","ts":1791457032.9719868}
+{"op":"filed","ref":"c47b779f3","ts":1791457032.9719868}
+{"op":"filed","ref":"c10ef568c","ts":1791457032.9735005}
+{"op":"filed","ref":"ca7873cd9","ts":1791457032.9735005}
+{"op":"filed","ref":"ccc069ace","ts":1791457032.9735005}
+{"op":"filed","ref":"cb5f8aefe","ts":1791457032.9745188}
+{"op":"filed","ref":"ca8884ce9","ts":1791457032.9755118}
+{"op":"filed","ref":"c58687d7b","ts":1791457032.9755118}
+{"op":"filed","ref":"ca26295fa","ts":1791457032.9765112}
+{"op":"filed","ref":"c6406967f","ts":1791457032.9765112}
+{"op":"filed","ref":"cde9981a2","ts":1791457032.9775138}
+{"op":"filed","ref":"ceffd0427","ts":1791457032.9775138}
+{"op":"filed","ref":"c2eba736f","ts":1791457032.9775138}
+{"op":"filed","ref":"c890d2d8b","ts":1791457032.9788928}
+{"op":"filed","ref":"c4f221963","ts":1791457032.979558}
+{"op":"filed","ref":"c2b0a26fc","ts":1791457032.979558}
+{"op":"filed","ref":"cd2a4c4f9","ts":1791457032.9805708}
+{"op":"filed","ref":"cac63aeb3","ts":1791457032.9805708}
+{"op":"filed","ref":"ccc53b801","ts":1791457032.9805708}
+{"op":"filed","ref":"ccd101cdd","ts":1791457032.982082}
+{"op":"filed","ref":"c1e5771c7","ts":1791457032.9830973}
+{"op":"filed","ref":"c8fba48a6","ts":1791457032.9830973}
+{"op":"filed","ref":"c6a778459","ts":1791457032.9840968}
+{"op":"filed","ref":"c38f7f463","ts":1791457032.9840968}
+{"op":"filed","ref":"c3944356c","ts":1791457032.9840968}
+{"op":"filed","ref":"c459ba63d","ts":1791457032.9850967}
+{"op":"filed","ref":"c5f436853","ts":1791457032.9850967}
+{"op":"filed","ref":"cfde7b4f5","ts":1791457032.9866042}
+{"op":"filed","ref":"ca5283996","ts":1791457032.9866042}
+{"op":"filed","ref":"c4c556264","ts":1791457032.9876158}
+{"op":"filed","ref":"c8fba3997","ts":1791457032.9876158}
+{"op":"filed","ref":"cf0907a60","ts":1791457032.988616}
+{"op":"filed","ref":"cd99bf57e","ts":1791457032.988616}
+{"op":"filed","ref":"c25dfdbdc","ts":1791457032.988616}
+{"op":"filed","ref":"cb87f2591","ts":1791457032.990129}
+{"op":"filed","ref":"c13af21a2","ts":1791457032.9906774}
+{"op":"filed","ref":"c219d61b3","ts":1791457032.9906774}
+{"op":"filed","ref":"c717b2189","ts":1791457032.9916883}
+{"op":"filed","ref":"c52b5adb9","ts":1791457032.9916883}
+{"op":"filed","ref":"c3da6c389","ts":1791457032.9928417}
+{"op":"filed","ref":"c11706322","ts":1791457032.9938402}
+{"op":"filed","ref":"ce22f6f28","ts":1791457032.9938402}
+{"op":"filed","ref":"c4875e77b","ts":1791457032.9948452}
+{"op":"filed","ref":"c2723f6a7","ts":1791457032.9953563}
+{"op":"filed","ref":"c43164907","ts":1791457032.9963675}
+{"op":"filed","ref":"c4bd30578","ts":1791457032.9963675}
+{"op":"filed","ref":"c743e8ab4","ts":1791457032.997368}
+{"op":"filed","ref":"c3234c01d","ts":1791457032.997368}
+{"op":"filed","ref":"c79d7f5c6","ts":1791457032.9983683}
+{"op":"filed","ref":"c044c0f60","ts":1791457032.9983683}
+{"op":"filed","ref":"c690b1802","ts":1791457032.9998755}
+{"op":"filed","ref":"c43ff1ea5","ts":1791457032.9998755}
+{"op":"filed","ref":"ce0e8ead1","ts":1791457033.0014396}
+{"op":"filed","ref":"c3840f578","ts":1791457033.002452}
+{"op":"filed","ref":"c127a4de5","ts":1791457033.002452}
+{"op":"filed","ref":"cdd161769","ts":1791457033.0039635}
+{"op":"filed","ref":"c2b9533f6","ts":1791457033.0039635}
+{"op":"filed","ref":"c1d86f436","ts":1791457033.0049794}
+{"op":"filed","ref":"cb6497d2a","ts":1791457033.0049794}
+{"op":"filed","ref":"c60b3446a","ts":1791457033.0049794}
+{"op":"filed","ref":"cb739296a","ts":1791457033.005978}
+{"op":"filed","ref":"cbdc1ea63","ts":1791457033.005978}
+{"op":"filed","ref":"cddd7b902","ts":1791457033.0069747}
+{"op":"filed","ref":"cf9ff284d","ts":1791457033.0084891}
+{"op":"filed","ref":"c83975c95","ts":1791457033.0095026}
+{"op":"filed","ref":"cc05bf1d0","ts":1791457033.0095026}
+{"op":"filed","ref":"c5122778a","ts":1791457033.010503}
+{"op":"filed","ref":"ccdf8eb17","ts":1791457033.0110693}
+{"op":"filed","ref":"cc5dac8a5","ts":1791457033.0110693}
+{"op":"filed","ref":"c656cce76","ts":1791457033.0120785}
+{"op":"filed","ref":"c09a88b12","ts":1791457033.0120785}
+{"op":"filed","ref":"c2462b776","ts":1791457033.0130818}
+{"op":"filed","ref":"c0e74d7af","ts":1791457033.0130818}
+{"op":"filed","ref":"c0d4de143","ts":1791457033.0141394}
+{"op":"filed","ref":"c76f8ea8f","ts":1791457033.0141394}
+{"op":"filed","ref":"ceb4ecddc","ts":1791457033.0151389}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"v2.png","ts":1791457116.1561754}
+{"op":"use","ref":"c58fea80e","ctx":"query","ts":1791457406.0885167}
+{"op":"use","ref":"c7e84d23b","ctx":"query","ts":1791457406.089517}
+{"op":"use","ref":"c0d4de143","ctx":"query","ts":1791457406.089517}
+{"op":"use","ref":"cba5534d7","ctx":"query","ts":1791457406.0905151}
+{"op":"use","ref":"ceb4ecddc","ctx":"query","ts":1791457406.0920217}
+{"op":"use","ref":"c694e340b","ctx":"query","ts":1791457406.0930293}
+{"op":"use","ref":"cbc9962e5","ctx":"query","ts":1791457406.0930293}
+{"op":"claim","id":"cbb339573","text":"The Paradox 4.0 Figma holds 224 unique embedded images (3,775 refs before dedupe across the dump): 62 event photos, 48 partner logos, 39 stickers, 24 icons, 19 illustrations, 16 posters, 7 textures, 6 screenshots","kind":"source","home":"CONTENT_SYSTEM","tags":["assets","figma","paradox"],"src":"figdump:images:Paradox 4.0.fig","conf":0.85,"ts":1791457426.94809}
+{"op":"claim","id":"ce0ebe198","text":"AQ sticker library style (Paradox 4.0 workboard): flat cartoon objects with a thick white die-cut outline and a small black accent or drop shadow; subjects are everyday and playful: wave, bananas, paper airplane, paw print, globe with sunglasses, bubbles, sprout, smiling and winking star, juice carton, snowflake, pixel alien, pencil, puzzle pieces, smiling cloud, megaphone, puppy, camera, birthday cake, lanyards and wristbands","kind":"design","home":"TASTE","tags":["sticker","vocabulary","paradox"],"src":"figdump:images:Paradox 4.0.fig","conf":0.8,"ts":1791457426.9770977}
+{"op":"claim","id":"c98c2bd1e","text":"Sticker palette in the Paradox 4.0 workboard is saturated primaries and pinks: blue, yellow, pink or magenta, red, green, purple; the set pairs near-duplicate variants (with and without sunglasses, pink and red carton) so a poster can pick a colourway","kind":"design","home":"TASTE","tags":["sticker","palette","paradox"],"src":"figdump:images:Paradox 4.0.fig","conf":0.7,"ts":1791457427.006448}
+{"op":"claim","id":"c52971488","text":"A second decoration family in the workboard is hand-drawn black ink marks with rough textured strokes: concentric ovals, spirals, crosshatch bands, starburst spokes, rough squares and circles, wavy crown lines, bold hand-lettered numerals; they are flat single-colour and read as brush or marker, not vector-clean","kind":"design","home":"TASTE","tags":["ink-mark","vocabulary","paradox"],"src":"figdump:images:Paradox 4.0.fig","conf":0.75,"ts":1791457427.0405095}
+{"op":"claim","id":"c5948c6a5","text":"Event posters in the Paradox 4.0 file are mostly vertical with a single dominant treatment each: neon green and purple music poster, blue checkerboard background, large numeral on blue with white type, black-and-white photo cut-out with magenta geometry, green starburst museum-style poster, globe with palm trees and stars for Summer Sunset","kind":"design","home":"VISUAL_DNA","tags":["posters","paradox","event"],"src":"figdump:images:Paradox 4.0.fig","conf":0.7,"ts":1791457427.07313}
+{"op":"claim","id":"c92d8aa21","text":"Instagram insight screenshots and profile screenshots were used inside the sponsor decks as social proof; they are real screenshots of AQ accounts, not mockups","kind":"fact","home":"SPONSOR_DECKS","tags":["sponsor","screenshots"],"src":"figdump:images:Paradox 4.0.fig","conf":0.7,"ts":1791457427.1041367}
+{"op":"claim","id":"c0eb4852b","text":"Still unread from the events dump: the THINGY.fig embedded images (1,389 referenced) and the remaining Paradox WORKBOARD and other pages' images; the 224 Paradox DECK images are catalogued in brain/_private/asset_catalog_paradox4.json. Descriptions were written by a small model from contact sheets, so subjects and visible text are hints to be verified, not facts","kind":"gap","home":"GAPS","tags":["assets","figma","ingest"],"src":"figdump:images:Paradox 4.0.fig","conf":0.85,"ts":1791457427.2567434}
+{"op":"retire","ref":"c58fea80e","why":"retired","ts":1791457434.1227846}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"v2.png","ts":1791457438.646959}
+{"op":"use","ref":"c0eb4852b","ctx":"query","ts":1791457445.8171778}
+{"op":"use","ref":"cbb339573","ctx":"query","ts":1791457445.818182}
+{"op":"use","ref":"cba5534d7","ctx":"query","ts":1791457445.8191857}
+{"op":"use","ref":"c694e340b","ctx":"query","ts":1791457445.8211799}
+{"op":"use","ref":"cbc9962e5","ctx":"query","ts":1791457445.8221776}
+{"op":"use","ref":"c554107be","ctx":"query","ts":1791457445.8231795}
+{"op":"use","ref":"c2cbb338c","ctx":"query","ts":1791457445.8241801}
+{"op":"use","ref":"ca12dc90a","ctx":"query","ts":1791459203.1866038}
+{"op":"use","ref":"c694e340b","ctx":"query","ts":1791459203.1876059}
+{"op":"use","ref":"cd1997498","ctx":"query","ts":1791459203.1886048}
+{"op":"use","ref":"c78631017","ctx":"query","ts":1791459203.1896076}
+{"op":"use","ref":"c0e74d7af","ctx":"query","ts":1791459203.1896076}
+{"op":"use","ref":"c98c2bd1e","ctx":"query","ts":1791459203.190606}
+{"op":"use","ref":"c8750eee9","ctx":"query","ts":1791459203.190606}
+{"op":"use","ref":"c2462b776","ctx":"query","ts":1791459203.191605}
+{"op":"use","ref":"c74e829ce","ctx":"query","ts":1791459203.483773}
+{"op":"claim","id":"c0f11c811","text":"DECISION (user, 2026-10-08): palette is canon BY SURFACE. Instagram and poster work uses the engine tokens (cream #F4EFE0, outlines, hard shadows, accent set). Sponsor decks use the deck palette and flat style (indigo #5764FF, mint #2BD685, black, off-white #FFF9F4, orange-red #F94101; no outlines or hard shadows). Do not mix the two on one piece","kind":"decision","home":"SPONSOR_DECKS","tags":["palette","canon","sponsor"],"src":"user:2026-10-08","conf":0.95,"ts":1791459213.8673549}
+{"op":"supersede","old":"ca12dc90a","new":"c0f11c811","ts":1791459213.8683548}
+{"op":"claim","id":"cba4d7fe0","text":"The sponsor-deck flat style (no ink outlines, no hard shadows, indigo/mint/orange-red palette) is an official sponsorship-surface style, separate from the poster craft layer","kind":"decision","home":"SPONSOR_DECKS","tags":["sponsor","style","canon"],"src":"user:2026-10-08","conf":0.9,"ts":1791459213.8892787}
+{"op":"supersede","old":"cd1997498","new":"cba4d7fe0","ts":1791459213.8902786}
+{"op":"claim","id":"cc2ac4412","text":"DECISION (user, 2026-10-08): net proceeds from events fund welfare projects directly; copy may say so. This does NOT settle whether AQ accepts direct donations (one frame says no donations are accepted, Paradox copy offers an 80G donation route); that stays open until the user clarifies","kind":"decision","home":"VOICE","tags":["donations","copy"],"src":"user:2026-10-08","conf":0.85,"ts":1791459213.915239}
+{"op":"claim","id":"c59a34564","text":"DECISION (user, 2026-10-08): past partner and stall-vendor names stay in public claims because they already appear on published sponsor decks; prices, contacts and terms stay private","kind":"decision","home":"SPONSOR_DECKS","tags":["partners","privacy"],"src":"user:2026-10-08","conf":0.9,"ts":1791459213.935239}
+{"op":"claim","id":"cd1d6c524","text":"THINGY.fig embeds 1,222 unique images (1,389 references) across its pages: 291 event photos, 324 stickers, 250 textures, 171 illustrations, 57 partner logos, 31 phone screenshots, 8 posters, 6 icons; descriptions were written by a small model from contact sheets, so treat them as hints","kind":"source","home":"CONTENT_SYSTEM","tags":["assets","figma","thingy"],"src":"figdump:images:THINGY.fig","conf":0.85,"ts":1791466548.2850418}
+{"op":"claim","id":"cd6a6995d","text":"AQ working-file asset library has a large family of hand-made black ink marks on light grey: dry-brush strokes, tapered swipes, zigzag and hatch scribbles, loose hand-drawn ovals and rings, rough rectangles, splatter and spray; roughly 300 in the 'Hand drawings' and 'Spray' frames. They are flat single-colour marks, meant to be dropped over photos and posters as overlays","kind":"design","home":"TASTE","tags":["ink-mark","overlay","library"],"src":"figdump:images:THINGY.fig","conf":0.75,"ts":1791466548.4010735}
+{"op":"claim","id":"c23395ac0","text":"AQ working-file texture library: masking-tape strips (about 350 references in the 'tape' frame), crumpled brown tape and film cut-outs, and crumpled clear plastic film with white crease highlights, all photographed on light grey; used as realistic physical-material overlays that hold things down, which fits the engine's rule that tape must be holding something","kind":"design","home":"TASTE","tags":["tape","texture","library"],"src":"figdump:images:THINGY.fig","conf":0.75,"ts":1791466548.5401442}
+{"op":"claim","id":"c519f33c9","text":"A second sticker family in the working files is glossy 3D-rendered, emoji-like objects: gift box with red bow, Christmas tree, icy snowflake, pink bow, Santa hat, popcorn bucket, money bag, shopping cart, silver mirror disco ball, silver star balloons, push-pin, instant-photo frames. It is a festive-party set and is a different look from the flat white-outlined Paradox stickers","kind":"design","home":"TASTE","tags":["sticker","3d","festive","library"],"src":"figdump:images:THINGY.fig","conf":0.7,"ts":1791466548.643254}
+{"op":"claim","id":"c86c2caa1","text":"Sports are drawn in the working files as white or cream line-art and cut-out silhouettes on solid colour: athlete mid-stride, a figure kicking a football, a cricket batter, a diving fielder, a pickleball paddle; the set matches Paradox's cricket, football and pickleball events","kind":"design","home":"VISUAL_DNA","tags":["sports","silhouette","paradox"],"src":"figdump:images:THINGY.fig","conf":0.7,"ts":1791466548.7490098}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"v2.png","ts":1791466608.5287354}
+{"op":"retire","ref":"c0eb4852b","why":"retired","ts":1791466703.7396805}
+{"op":"claim","id":"ce9343493","text":"Still unread from the events dump: Paradox 4.0.fig images on pages other than the 224 catalogued in asset_catalog_paradox4.json, and the Frame and PDF exports that were viewed only as contact sheets; THINGY.fig's 1,222 images are catalogued in asset_catalog_thingy.json. Image descriptions came from a small model and are hints to verify","kind":"gap","home":"GAPS","tags":["assets","figma","ingest"],"src":"figdump:images","conf":0.8,"ts":1791466712.1405387}
+{"op":"use","ref":"ce9343493","ctx":"query","ts":1791466748.333846}
+{"op":"use","ref":"cbb339573","ctx":"query","ts":1791466748.338374}
+{"op":"use","ref":"c7e84d23b","ctx":"query","ts":1791466748.340373}
+{"op":"use","ref":"c0d4de143","ctx":"query","ts":1791466748.3423731}
+{"op":"use","ref":"cba5534d7","ctx":"query","ts":1791466748.3443718}
+{"op":"use","ref":"c694e340b","ctx":"query","ts":1791466748.3463726}
+{"op":"use","ref":"cbc9962e5","ctx":"query","ts":1791466748.3513732}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"v2.png","ts":1791466769.009491}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"v2.png","ts":1795946740.3847647}
+{"op":"use","ref":"c483856fc","ctx":"query","ts":1796056415.8194017}
+{"op":"use","ref":"ccc53b801","ctx":"query","ts":1796056415.8214524}
+{"op":"use","ref":"c8fb8b3db","ctx":"query","ts":1796056415.822995}
+{"op":"use","ref":"c483856fc","ctx":"query","ts":1796056421.2183971}
+{"op":"use","ref":"c8fb8b3db","ctx":"query","ts":1796056421.2266173}
+{"op":"use","ref":"ccc53b801","ctx":"query","ts":1796056421.2281408}
+{"op":"claim","id":"c7a8e6038","text":"Starry Night 3.0 (2026) gets its own new visual identity, not AQ house style and not Disco Diwali branding; first deliverable is an announcement poster; no event details confirmed yet as of 2026-11-30","kind":"decision","home":"EVENTS","tags":["starry_night","identity"],"src":"","conf":0.7,"ts":1796056460.1367238}
+{"op":"claim","id":"c79e603f9","text":"Starry Night 3.0 wordmark (owner draft, engine/assets/starry_night/wordmark_v0.webp): 'starry night 3.0' stacked on two lines on black; mixes white blackletter lowercase (s,a,g,t) with rough white hand-marker caps (N,Y) and candy-cane red/white diagonal-stripe glitter letters (t,R,R,i,h,3.0); a yellow star dots the i; '3.0' stacked vertically at the end of line 2","kind":"design","home":"EVENTS","tags":["starry_night","wordmark"],"src":"","conf":0.7,"ts":1796056566.5711715}
+{"op":"claim","id":"c21f4de3b","text":"Starry Night 3.0 identity direction from the wordmark: black ground, white + candy-cane red, one yellow star accent; Christmas meets blackletter/street-grunge","kind":"design","home":"EVENTS","tags":["starry_night","palette"],"src":"","conf":0.7,"ts":1796056568.797023}
+{"op":"claim","id":"ca0aa7dd0","text":"Starry Night 3.0 inspo favourites (owner, 2026-11-30): dark grounds, grainy/stippled-gradient ornaments (baubles, stars, gifts, bulbs), snow speckle, white chalk loops and hand-drawn snowflakes, type either huge or tiny; recorded in brain/STARRY_NIGHT.md","kind":"pref","home":"STARRY_NIGHT","tags":["starry_night","inspo"],"src":"","conf":0.7,"ts":1796056598.3927453}
+{"op":"gate","rules":["collisions","off_canvas","under_filled_quadrants"],"ctx":"v1_crystal.png","ts":1796056813.8534687}
+{"op":"gate","rules":["collisions"],"ctx":"v2_lights.png","ts":1796056818.0724666}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"v3_pile.png","ts":1796056820.5385647}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"v4_bento.png","ts":1796056822.8908918}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"v5_hohoho.png","ts":1796056835.8269372}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"v6_candy.png","ts":1796056837.6088893}
+{"op":"gate","rules":["collisions","off_canvas","under_filled_quadrants"],"ctx":"v1_crystal.png","ts":1796056917.0490472}
+{"op":"gate","rules":["collisions"],"ctx":"v2_lights.png","ts":1796056919.7683718}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"v3_pile.png","ts":1796056921.4513948}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"v4_bento.png","ts":1796056923.224914}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"v5_hohoho.png","ts":1796056924.5591605}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"v6_candy.png","ts":1796056926.007548}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"a_night.png","ts":1796057344.843532}
+{"op":"gate","rules":["collisions","off_canvas","under_filled_quadrants"],"ctx":"b_crystal.png","ts":1796057352.4059105}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"c_lights.png","ts":1796057358.3749657}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"d_pile.png","ts":1796057363.2374728}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"e_candy.png","ts":1796057370.903172}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"f_knit.png","ts":1796057377.4149952}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"g_hohoho.png","ts":1796057384.550442}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"h_bento.png","ts":1796057389.7008932}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"a_night.png","ts":1796057458.1203096}
+{"op":"gate","rules":["collisions","off_canvas","under_filled_quadrants"],"ctx":"b_crystal.png","ts":1796057464.253332}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"c_lights.png","ts":1796057469.7940617}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"d_pile.png","ts":1796057474.1664581}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"e_candy.png","ts":1796057480.2143133}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"f_knit.png","ts":1796057485.1821244}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"g_hohoho.png","ts":1796057491.0331128}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"h_bento.png","ts":1796057495.920512}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"f_knit.png","ts":1796057531.1324298}
+{"op":"claim","id":"c526a308d","text":"Owner allowed Starry Night 3.0 logo edits (2026-11-30): rebuild with fresh fonts keeping the vibe; the lockup is the hero with many elements around it; posters are built in DD-style layers (bg pattern, styled elements, everything else)","kind":"decision","home":"STARRY_NIGHT","tags":["starry_night","wordmark","layers"],"src":"","conf":0.7,"ts":1796057558.6902437}
+{"op":"claim","id":"c11c802c3","text":"Gate rule 'under_filled_quadrants' keeps firing (5+ times in 30 days): the default that produces it is wrong. Encode the fix upstream per CLAUDE.md section 8.","kind":"gap","home":"GAPS","tags":["rule-pressure","under_filled_quadrants"],"src":"auto","conf":0.9,"ts":1796057561.5251765}
+{"op":"claim","id":"cc68a9258","text":"Gate rule 'collisions' keeps firing (5+ times in 30 days): the default that produces it is wrong. Encode the fix upstream per CLAUDE.md section 8.","kind":"gap","home":"GAPS","tags":["rule-pressure","collisions"],"src":"auto","conf":0.9,"ts":1796057561.5261784}
+{"op":"claim","id":"cc753ebb9","text":"Starry Night 3.0 hero lettering uses Old English Text MT + Ink Free (Windows system fonts), loaded from C:/Windows/Fonts at render, never committed to the public repo","kind":"rule","home":"STARRY_NIGHT","tags":["starry_night","fonts","licence"],"src":"","conf":0.7,"ts":1796057562.649681}
+{"op":"supersede","old":"cc68a9258","new":"c11c802c3","ts":1796057564.9160135}
+{"op":"reinforce","ref":"c11c802c3","ts":1796057564.9170141}
+{"op":"claim","id":"cbbd6cab2","text":"Starry Night 3.0 owner feedback (2026-11-30) on the 8 variations: likes direction of a_night but wants more happening and better craft; likes the crystal prism tree element (b_crystal); likes the soft blurry grainy elements of d_pile; wants our OWN element set drawn from winter iconography","kind":"pref","home":"STARRY_NIGHT","tags":["starry_night","feedback"],"src":"","conf":0.7,"ts":1796058217.437168}
+{"op":"gate","rules":["collisions"],"ctx":"announce_v2.png","ts":1796058515.5072916}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"announce_v2.png","ts":1796058564.4833536}
+{"op":"claim","id":"c506a301c","text":"Starry Night 3.0 element style (owner, 2026-11-30, inspo_6_bauble_pile): flat matte colour objects shaded ONLY by sprayed stipple: dark speckle on the shadow side that oversprays past the silhouette, a speckled white highlight, cream scalloped caps with thin gold rings; no smooth gradients, no gloss","kind":"design","home":"STARRY_NIGHT","tags":["starry_night","elements","style"],"src":"","conf":0.7,"ts":1796058683.6738625}
+{"op":"claim","id":"cbfdaf7cc","text":"Starry Night 3.0 hero element direction (owner, 2026-11-30, 'a sexy beautiful hero element'): a pixel/voxel Christmas tree in dark teal with bright pops (yellow, red, cyan, magenta), glitch scanline streaks, holographic crystal gem ornaments, a holo star, an orbiting light ring. Reference is AI-generated (watermarked): direction only, drawn procedurally by us","kind":"design","home":"STARRY_NIGHT","tags":["starry_night","hero","tree"],"src":"","conf":0.7,"ts":1796058714.219886}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"pile.png","ts":1796058797.0390582}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"hero.png","ts":1796058804.6445284}
+{"op":"claim","id":"c85e6f8d7","text":"Starry Night 3.0 hero option (owner inspo_8, 2026-11-30): a giant open gift box on black with patterned numerals (stripes, polka dots) bursting out, ribbon swirls, scattered stars; for us the numerals are 3.0 in candy patterns","kind":"design","home":"STARRY_NIGHT","tags":["starry_night","hero","gift"],"src":"","conf":0.7,"ts":1796058953.4068089}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"pile.png","ts":1796059017.9987974}
+{"op":"gate","rules":["collisions"],"ctx":"hero.png","ts":1796059024.0182824}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"pile.png","ts":1796059124.9645772}
+{"op":"gate","rules":["collisions"],"ctx":"hero.png","ts":1796059140.9872718}
+{"op":"claim","id":"c538d523c","text":"Spray-stipple technique for Starry Night: stipple density must follow a gradient's alpha via a noise threshold (feComposite arithmetic SourceAlpha minus noise, steep alpha ramp, flood); a fixed-density dot mask reads as a smooth gradient","kind":"rule","home":"STARRY_NIGHT","tags":["starry_night","technique"],"src":"","conf":0.7,"ts":1796059239.7953756}
+{"op":"use","ref":"cd763ff6d","ctx":"query","ts":1796530821.146734}
+{"op":"use","ref":"c1fceaac5","ctx":"query","ts":1796530821.146734}
+{"op":"use","ref":"c3944356c","ctx":"query","ts":1796530821.1505408}
+{"op":"use","ref":"c214b3e6e","ctx":"query","ts":1796530821.1515398}
+{"op":"use","ref":"c94e54fb6","ctx":"query","ts":1796530821.1525414}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"p4_v1.png","ts":1796531068.4317439}
+{"op":"gate","rules":["double_rotation"],"ctx":"p3_v1.png","ts":1796531163.4395158}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"p4_v2.png","ts":1796531248.8205302}
+{"op":"gate","rules":["collisions","invisible_craft"],"ctx":"p1_v1.png","ts":1796531249.9713078}
+{"op":"gate","rules":["double_rotation"],"ctx":"p3_v2.png","ts":1796531292.9871275}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"p4_v2.png","ts":1796531347.1229699}
+{"op":"gate","rules":["collisions"],"ctx":"p1_v2.png","ts":1796531836.3995006}
+{"op":"gate","rules":["collisions"],"ctx":"p1_v2.png","ts":1796532000.4485242}
+{"op":"gate","rules":["collisions"],"ctx":"p1_v2.png","ts":1796532056.466368}
+{"op":"gate","rules":["double_rotation"],"ctx":"p3_v1.png","ts":1796532356.018321}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"v2.png","ts":1796534859.9871018}
+{"op":"gate","rules":["collisions"],"ctx":"p5_v1.png","ts":1796534920.5837467}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796535067.6332433}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796535121.7830446}
+{"op":"gate","rules":["collisions"],"ctx":"p5_v2.png","ts":1796535146.1888468}
+{"op":"gate","rules":["undefined_css_vars","under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796535192.6886425}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796535259.1015816}
+{"op":"gate","rules":["off_canvas","under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796535332.5230443}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796535364.9826548}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796535406.6039522}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796535441.6931236}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796535523.835703}
+{"op":"gate","rules":["under_filled_quadrants","unreadable_text"],"ctx":"p7_v1.png","ts":1796543485.6737223}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"p7_v2.png","ts":1796563109.9873135}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"p8_v1.png","ts":1796563146.4478126}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"p8_v2.png","ts":1796563243.5276232}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"p8_v3.png","ts":1796563262.1892657}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"p8_v4.png","ts":1796563282.4901814}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563314.9161239}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563317.0486145}
+{"op":"gate","rules":["undefined_css_vars","under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563320.2748122}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563321.6758268}
+{"op":"gate","rules":["off_canvas","under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563323.0199442}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563324.3367782}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563325.6902}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563327.0425203}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563328.6961112}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"v2.png","ts":1796563341.455848}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563443.9742446}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563445.3232138}
+{"op":"gate","rules":["undefined_css_vars","under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563447.5950818}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563448.8827333}
+{"op":"gate","rules":["off_canvas","under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563450.160513}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563451.438207}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563452.6976075}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563453.9957404}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563455.3952184}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"v2.png","ts":1796563459.5000389}

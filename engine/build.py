@@ -20,9 +20,28 @@ def _colw(W): return (W-2*M - GUT*(COLS-1))/COLS
 def colspan(W,n): return n*_colw(W)+(n-1)*GUT
 
 # ---------- optional element helpers (used only when a spec asks for them) ----------
-def logo(dark=False, x=M, y=56):
-    sh = "filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));" if dark else ""
-    return f'<img src="{core.LOGO}" style="position:absolute;top:{rhythm.snap(y)}px;left:{x}px;height:32px;z-index:20;{sh}">'
+def _logo_y(y, story):
+    # on a story the profile bar covers the top 220px (core.STORY_SAFE): the wordmark sat
+    # under it at the default y=56 and a builder had to move it by hand (round 3, 2026-12-06)
+    return core.STORY_SAFE[0] + 24 if (story and y == 56) else y
+
+def logo(dark=False, x=M, y=56, story=False):
+    y = _logo_y(y, story)
+    # rule (CLAUDE.md section 9, encoded 2026-12-06): on a dark or photo ground the wordmark
+    # sits in a CREAM PILL. dark=True used to add only a drop-shadow, so every dark-ground
+    # build hand-rolled the pill and had to read logo.png's pixel ratio to size it.
+    if dark:
+        return (f'<div data-tag="logo" style="position:absolute;top:{rhythm.snap(y)-10}px;left:{x}px;'
+                f'padding:10px 18px;background:{core.CREAM};border-radius:999px;z-index:20;line-height:0">'
+                f'<img src="{core.LOGO}" style="height:32px"></div>')
+    return f'<img data-tag="logo" src="{core.LOGO}" style="position:absolute;top:{rhythm.snap(y)}px;left:{x}px;height:32px;z-index:20">'
+
+LOGO_RATIO = 1332 / 225      # logo.png's own aspect: width of the wordmark = height * this
+def logo_box(dark=False, x=M, y=56, h=32, story=False):
+    """The (x, y, w, h) logo() actually occupies, so nobody measures logo.png by hand again."""
+    y = _logo_y(y, story)
+    w = round(h * LOGO_RATIO)
+    return (x, rhythm.snap(y) - 10, w + 36, h + 20) if dark else (x, rhythm.snap(y), w, h)
 
 def eyebrow(txt, color, y):
     return (f'<div class="measure" data-tag="eyebrow" style="position:absolute;top:{rhythm.snap(y)}px;left:{M}px;'
@@ -199,22 +218,30 @@ async def render(html, out_png, W, H, elements=None, color_pairs=None, page_bg=N
         # §6 claimed this one call was the whole gate. An agent found it by reading
         # this source after its own manual scans caught things `render()` had just
         # reported clean (session 10f, agent g1).
-        layout.preflight(W, H, elements, html=html, color_pairs=color_pairs,
-                         page_bg=page_bg, core=core, expect_hero=expect_hero,
-                         collision_ignore=collision_ignore, containers=containers,
-                         text_pairs=text_pairs, cascade_stacks=cascade_stacks,
-                         reading_order=reading_order, contains=contains,
-                         occlusion=occlusion, bleed_tags=(bleed_tags or ()),
-                         auto_nudge=auto_nudge)
+        _pf = layout.preflight(W, H, elements, html=html, color_pairs=color_pairs,
+                               page_bg=page_bg, core=core, expect_hero=expect_hero,
+                               collision_ignore=collision_ignore, containers=containers,
+                               text_pairs=text_pairs, cascade_stacks=cascade_stacks,
+                               reading_order=reading_order, contains=contains,
+                               occlusion=occlusion, bleed_tags=(bleed_tags or ()),
+                               auto_nudge=auto_nudge)
+        # LEARNING SIGNAL: which gate rules fired. brainweb turns a rule that keeps firing
+        # into an open gap ("the upstream default is wrong"). Never raises; see brainweb.log_gate.
+        try:
+            _load("brainweb").log_gate([k for k, v in (_pf or {}).items() if k != "clean" and v],
+                                       ctx=name)
+        except Exception:
+            pass
     # The DOM audit and the screenshot both need this html LOADED in a browser.
     # They now share one page load instead of cold-starting a browser each.
     return await _shoot(html, out_png, W, H, name, elements=elements,
                         collision_ignore=collision_ignore, bleed_tags=bleed_tags,
                         crop_tags=crop_tags, text_declared=text_pairs is not None,
-                        margin=margin)
+                        margin=margin, containers=containers)
 
 async def _shoot(html, out_png, W, H, name, elements=None, collision_ignore=(),
-                 bleed_tags=None, crop_tags=(), text_declared=True, margin=None):
+                 bleed_tags=None, crop_tags=(), text_declared=True, margin=None,
+                 containers=()):
     """Load once → settle → audit that same DOM → screenshot it. Uses the open
     session's page when there is one; otherwise opens a private session for this
     single call so standalone scripts behave exactly as they always did."""
@@ -270,8 +297,11 @@ async def _shoot(html, out_png, W, H, name, elements=None, collision_ignore=(),
         # When the caller declared an element list, check it against reality. This
         # is CLAUDE.md §10's "stale bbox" row, whose guard until now was the word
         # "discipline".
+        for tag, txt, y0, y1 in flaws.get("story_unsafe", []):
+            print(f"[{name}] ⚠ (advisory) STORY UNSAFE ZONE: '{txt}' ({tag}) spans y{y0}-{y1}; "
+                  f"Instagram covers the top {core.STORY_SAFE[0]}px and bottom {core.STORY_SAFE[1]}px")
         if elements:
-            rec = reconcile.reconcile_boxes(flaws["boxes"], elements, canvas=(W, H))
+            rec = reconcile.reconcile_boxes(flaws["boxes"], elements, canvas=(W, H), containers=containers)
             for line in reconcile.format_reconcile(rec):
                 print(f"[{name}] ⚠ (advisory) {line}")
         if flaws["clipped"] or flaws["spilling"]:

@@ -1,6 +1,20 @@
+---
+status: superseded
+superseded_by: ENGINE_STATE
+updated: 2026-10-08
+---
+
 # AQ SOCIAL DESIGN ENGINE
 
+> [!warning] Superseded 2026-10-08: replaced by [[ENGINE_STATE]]. Its creative rules (the principle, layers, rhythm and framing, colour, technique menu, design registers, eye-candy modes, relational rule, preview step) are now under "Creative doctrine (moved from ENGINE.md)" in [[ENGINE_STATE]]. This body is kept as a historical snapshot. Edit the copy in ENGINE_STATE, not here.
+
+> [!warning] Stale: this doc predates the current `engine/` layout. `## FILES` names `pieces.py`, which is not in `engine/`
+> as of 2026-10-08, and omits `engine.py`, `archetypes.py`, `layout.py`, `vision.py`, `dispatch.py` and others. The current
+> module list is in the repo manual `CLAUDE.md` §11 (outside this brain). The current encoded state is in [[ENGINE_STATE]].
+
 Generates AquaTerra social collateral: **posters, carousels, stories** for @ngo.aquaterra. Audience: students 14–19, Kolkata. Voice: chaotic-good friend group, never boring NGO.
+
+> [!note] Resolved 2026-10-08: the 14–19 band is sourced. `aq-master-brief.md` (AQ Content dump) line 70 says "Teenagers and students aged 14–19, primarily in Kolkata"; `AquaTerra_Customers.md` line 7 says "Students (14–19), with a clear skew toward grades 9–12". [[VOICE]] §4 still governs the register.
 
 This folder **is** the generator. The samples you've seen came out of these files. Editing these files changes what gets generated — there is no separate "summary." Keep them current.
 
@@ -28,14 +42,16 @@ When building a piece, you DECIDE per layer what to include and what to leave ou
 7 accents, FREE rotation per piece (not category-locked — that's the website's rule, not social's). One accent leads per piece; teal #0E7C86 is the 7th, canon. Ink text on lemon/sky/mint-bright; white on the rest. No gradients. ~90% cream+ink / accents for the rest.
 
 ## VOICE (see brand memory for full banned list)
+
+> [!note] Resolved 2026-10-08: "brand memory" points to [[VOICE]] §9 (the do-not-say list). The AQ-specific banned list is sourced in [[AQ_FACTS]] §12.
 Lowercase, dry, Hinglish ok, honest-as-warmth, never preachy. Soft CTAs only. No em dashes. No emojis on graphics (use ★/doodles). First names/handles only. ≥1 real fingerprint per piece.
-**Full system (lane x audience x channel x intent, extends this single-register summary to every AQ surface): `VOICE.md`. Node map: `CONTENT_SYSTEM.md` §6.**
+**Full system (lane x audience x channel x intent, extends this single-register summary to every AQ surface): [[VOICE]]. Node map: [[CONTENT_SYSTEM]] §6.**
 
 ## PIPELINE (every piece)
 `author a spec` → `html_from_spec` → **`render()` runs `audit.py` (overlap + margin gate)** → if issues, fix placement (use `measure_free()` to find REAL gaps) → re-audit → ship. Never ship with overlaps. Intended overlaps (chip-on-photo) are whitelisted in audit.py.
 
 
-## EXPANDED TECHNIQUE MENU (from board teardown — see INSPIRATION.md for the full breakdown)
+## EXPANDED TECHNIQUE MENU (from board teardown — see [[INSPIRATION]] for the full breakdown)
 All OPTIONAL, per-piece. Pick a few that serve the piece; never all.
 - FRAMING: object-as-frame · map/diagram-as-layout · off-frame/bleed type (override safe-margin on purpose) · torn-paper note · signpost-pole · rounded-card container · two-zone color split.
 - BACKGROUNDS (never flat): photo-bg+scrim · halftone everywhere · organic blobs edge-to-edge · pattern blocks (checkerboard/grid) · line-doodles drawn into the air · risograph grain · floating primary geometric shapes.
@@ -85,6 +101,8 @@ Every dense piece = 4–5 stacked layers, and the BACKGROUND is never plain:
 Background-layer shapes/marks may sit BEHIND text (low z-index, not audited). Foreground doodles/chips/bubbles MUST dodge text (tagged .measure, audited). NEXT ENGINE UPGRADE: auto-place fillers in measured free zones so density isn't manual whack-a-mole.
 
 ## FILES
+
+> [!warning] Stale: this list is a snapshot from before the current `engine/` layout. See the note at the top of this file.
 - `core.py` — tokens, fonts, real assets, sizes. The raw materials.
 - `build.py` — the generator vocabulary + render/audit gate + measure_free.
 - `rhythm.py` — optional even-cadence engine + `snap()`.
@@ -92,7 +110,7 @@ Background-layer shapes/marks may sit BEHIND text (low z-index, not audited). Fo
 - `audit.py` — overlap + margin auditor (the gate); whitelists intended overlaps.
 - `pieces.py` — the authored piece specs (each a small function). ADD new piece types here.
 - `assets/` — fonts, real logo, real photos.
-- `DECISIONS.md` — running log of every standing ruling. Read it before generating.
+- [[DECISIONS]] — running log of every standing ruling. Read it before generating.
 
 ## LAYER 4.5 — EYE CANDY (BRAND-NATIVE richness — adaptive, never imported)
 CRITICAL: eye candy must be expressed through AQ's OWN visual language, NOT generic design tricks. AQ is FLAT bold color + THICK ink outlines + cream/ink base + hand-drawn energy + print texture. Chrome gradients, glossy speculars, glassmorphism, soft blurred shadows, 3D-extrude-with-light = WRONG, they break AQ's identity. Do NOT use them.

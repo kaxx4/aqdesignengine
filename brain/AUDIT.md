@@ -1,5 +1,7 @@
 # SELF-AUDIT — my generations vs inspiration (honest gap analysis)
 
+> [!warning] Historical: an early self-audit, dated 2026-07-14 by file date. Its three "systemic gaps" (no hero objects, flat layering, decorative shapes) are not marked closed in later notes. Check [[DECISIONS]] and [[VISUAL_DNA]] before acting on them.
+
 ## What's working (keep)
 - Type scale now bold, fills frame ✓
 - Snarky chips carry voice + fill space ✓

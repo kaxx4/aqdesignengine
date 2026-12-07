@@ -9,10 +9,12 @@ by `A[i]`), used as PUNCTUATION only (~30% of the piece, never a flooded field):
 `--e` Eina lowercase (body) · `--s` Instrument Serif italic (≤1 accent word per piece) · `--m`
 JetBrains Mono (labels/eyebrows/footer). Headlines UPPERCASE, body lowercase, numbers can be heroes.
 
-**Doodles** (`engine/doodles.py`, call via the `doodle()` helper): `star sparkle circle ring
+**Doodles** (`engine/doodles.py`, call only via `dd.stamp(kind, colour, rot=, style=)`, never `PACK` entries by hand): `star sparkle circle ring
 thumbsup heart arrow squiggle zigzag burst plus lightning spiral dots speech cross globe leaf paw
 tree`. Most take `(fill, rot, style="clean"|"rough", seed)`; `globe` takes no `fill`. Vary SIZES
 (mix 60px and 160px, not all ~90px) and place only in measured free zones.
+
+> [!note] Resolved 2026-10-08: `dd.stamp()` is the one supported entry point, per [[Stroke-drawn doodles silently discard the requested colour]] and [[Doodles - chips]]. Verified: `engine/doodles.py` line 108 defines `stamp()`. The older `doodle()` helper pattern is retired.
 
 **Real photos** (`core.PHOTOS`, base64-embedded — the ONLY real imagery): `food` (food
 distribution), `edu` (education Sundarban), `diwali` (fundraising), `xmas` (Christmas Khidirpur).
@@ -22,6 +24,8 @@ distribution), `edu` (education Sundarban), `diwali` (fundraising), `xmas` (Chri
 
 **Logo** — `core.LOGO`, the real colored wordmark, top-left every slide (a pill on dark/photo
 backgrounds; NEVER white-inverted).
+
+> [!note] Resolved 2026-10-08: owner ruling, Manual 09 wins. A pill IS ALLOWED on dark/photo backgrounds. [[Logo]] and [[Engine]] layer 5 said "NO pill" before the ruling; both are updated, and the old rule is kept there as history. Code today draws no pill (`engine/build.py` `logo()` is bare, with a drop-shadow on dark).
 
 **Real-assets-only rule (hard):** never fabricate stats, UI screenshots, QR codes, or stock/photo
 imagery. If a reference used a fake asset, substitute a real AQ photo, a flat SVG illustration, or a
