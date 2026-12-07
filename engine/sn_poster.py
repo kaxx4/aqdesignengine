@@ -64,13 +64,13 @@ BLOCK = (26, 71, 1036, 783)                  # the title block's ink box in feed
 BLOCK_C = ((BLOCK[0] + BLOCK[2]) / 2, (BLOCK[1] + BLOCK[3]) / 2)
 
 
-def title(dx=0, dy=0, k=1.0, deco=True, z=8):
+def title(dx=0, dy=0, k=1.0, deco=True, z=8, tree=True):
     """'starry' over 'Night 3.0' (the owner's exports, star and 3.0 included), with the tree and snowman to
     the left of Night. Laid out in feed coordinates exactly as the poster, then moved by (dx, dy) and scaled
     by k about the block's top centre, so every kind keeps the same lockup relationship."""
     parts = [img("lockup_starry.png", 80, 71, w=764, z=1), img("lockup_night.png", 297, 398, w=739, z=2)]
     if deco:
-        parts += [img("tree.png", 26, 432, h=344, z=1), img("snowman.png", 200, 611, h=165, z=3)]
+        parts += ([img("tree.png", 26, 432, h=344, z=1)] if tree else []) + [img("snowman.png", 200, 611, h=165, z=3)]
     return (f'<div style="position:absolute;left:0;top:0;width:{W}px;height:800px;z-index:{z};'
             f'transform-origin:540px 71px;transform:translate({dx}px,{dy}px) scale({k})">{"".join(parts)}</div>')
 
@@ -177,11 +177,11 @@ def stars(Wd, Ht):
     return (f'<img src="{_url("stars_overlay.png")}" style="position:absolute;left:0;top:0;width:{Wd}px;height:{Ht}px;object-fit:cover;z-index:1">')
 
 
-def lights_top(Wd, dy=0):
+def lights_top(Wd, dy=0, center=True):
     """The owner's garland across the top: three copies of the lights cluster, turned so the wire runs along
     the edge and into the top-right corner."""
     return (img("lights.png", -95, -120 + dy, w=330, rot=78, z=4)
-            + img("lights.png", 430, -190 + dy, w=360, rot=-96, z=4)
+            + (img("lights.png", 430, -190 + dy, w=360, rot=-96, z=4) if center else "")   # the top-centre cluster sits behind a small logo
             + img("lights.png", Wd - 250, -70 + dy, w=360, rot=12, z=4)
             + img("lights.png", Wd - 200, 170 + dy, w=300, rot=104, z=4))
 
@@ -238,16 +238,16 @@ import datetime as _dt
 EVENT_DAY = _dt.date(2026, 12, 28)          # FACTS["date"] as a date, for the countdown
 
 
-def link_pill(cy, text="LINK IN BIO", z=14):
+def link_pill(cy, text="LINK IN BIO", z=14, arrow="right", w=380):
     """A 'link in bio' pill in the footer pill's language: translucent dark glass, thin gold keyline, NeutralFace bold."""
     h = 62
-    return (f'<div style="position:absolute;left:{W // 2 - 190}px;top:{cy - h // 2}px;width:380px;height:{h}px;box-sizing:border-box;'
+    return (f'<div style="position:absolute;left:{W // 2 - w // 2}px;top:{cy - h // 2}px;width:{w}px;height:{h}px;box-sizing:border-box;'
             f'display:flex;align-items:center;justify-content:center;gap:14px;border-radius:999px;'
             f'background:rgba(120,112,138,.55);border:2px solid #C9A24B;font-family:NF;font-weight:700;font-size:30px;'
             f'letter-spacing:{TRACK};color:#fff;line-height:1;z-index:{z}">'
             f'<span>{_html.escape(text)}</span>'
             f'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" '
-            f'stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>')
+            f'stroke-linejoin="round"><path d="{'M12 5v14M6 13l6 6 6-6' if arrow == 'down' else 'M5 12h14M13 6l6 6-6 6'}"/></svg></div>')
 
 
 def _heart_after(size=40, gap=10):
@@ -265,6 +265,15 @@ def announce(F=FACTS):
         line(F["soon"], 868, 780, bold=True),
         line(F["more"], 933, round(649 * len(F["more"]) / 24)),
         link_pill(1008))
+
+
+def wa_poster(F=FACTS):
+    """WhatsApp share poster: the teaser feed poster with a LINK BELOW pill (a WhatsApp forward has no bio; the link goes in the message under the image)."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(),
+        line(F["soon"], 868, 780, bold=True),
+        line(F["more"], 933, round(649 * len(F["more"]) / 24)),
+        link_pill(1008, "LINK BELOW", arrow="down"))
 
 
 def save_the_date(F=FACTS):
@@ -330,6 +339,16 @@ def sold_out(F=FACTS):
         line(F["cause"], 1018, 330, bold=True), _heart_after(34, 8))
 
 
+def group_full(F=FACTS, n=1):
+    """WhatsApp 'group N is full' poster: the Disco Diwali sold-out beat (small group tag, huge IS FULL, a wink line, details to follow) in the Starry Night kit."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(),
+        line(f"GROUP {n}", 828, 250, bold=True),
+        line("IS FULL", 928, 600, bold=True),
+        line("THAT WAS FAST. YOU DID THIS.", 1038, 600, bold=True),
+        line(F["more"], 1090, 400))
+
+
 def story(F=FACTS):
     """9:16, in the teaser state of the announcement (owner, 2026-12-04): title pushed down below the lights, the
     bold 'ticket sales open soon' and 'more details to follow' with air round them, the band ~1420-1680 left clear
@@ -356,7 +375,8 @@ def wa_dp(F=FACTS):
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
-         "details": details, "venue": venue, "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
+         "details": details, "venue": venue, "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
+         "wa_poster": wa_poster, "group_full": group_full}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
