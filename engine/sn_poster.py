@@ -87,12 +87,12 @@ def _fontface():
 TRACK = "-0.02em"   # owner: tighter than NeutralFace's default
 
 
-def line(text, cy, width, bold=False, z=12):
+def line(text, cy, width, bold=False, z=12, rich=None):
     """One centred info line, fitted in the browser to `width` px of ink (data-fit), centred on cy."""
     wgt = 700 if bold else 400
     return (f'<div class="fit" data-w="{width}" data-cy="{cy}" style="position:absolute;left:0;width:{W}px;text-align:center;'
             f'font-family:NF;font-weight:{wgt};letter-spacing:{TRACK};color:#fff;white-space:nowrap;line-height:1;z-index:{z}">'
-            f'{_html.escape(text)}</div>')
+            f'{rich if rich is not None else _html.escape(text)}</div>')
 
 
 def heart(x, y, s, z=12):
@@ -330,7 +330,8 @@ def phase1(F=FACTS, price="RS 600", opens="8TH DECEMBER"):
     return Wd, Ht, _frame(Wd, Ht, title(),
         line("PHASE 1 TICKETS", 890, 640, bold=True),
         line(price, 968, 170 * len(price) / 3.2, bold=True),
-        line(f"ON SALE {opens}", 1036, 520))
+        line(f"ON SALE {opens}", 1036, 520,
+             rich=f'ON SALE <b style="font-weight:700">{_html.escape(opens.split(" ")[0])}</b> {_html.escape(" ".join(opens.split(" ")[1:]))}'))
 
 
 def sold_out(F=FACTS):
