@@ -1,8 +1,7 @@
 # 4. Workflow A - Fresh Generation
 
 1. **Choose INTENT** — what the piece is for + the ONE feeling it should carry.
-2. **Choose an ARCHETYPE** that serves it. Fully self-correcting today: `number_hero`,
-   `radial_orbit`, `giant_type`. Also registered: `stacked_zones`. (More are pending — see §12.)
+2. **Choose an ARCHETYPE** that serves it. Fully self-correcting today (all four are in the `engine.py` ARCHETYPES dispatch): `number_hero`, `radial_orbit`, `giant_type`, `stacked_zones` (corrected 2026-10-08). More are pending — see §12.
 3. **Provide CONTENT** (a dict) + an accent index (0–6, indexes `core.ACCENTS`). This dict is your
    ONLY hand-input. See `generate.py`'s `JOBS` list for real, copyable examples per archetype.
 4. **Call** `engine.generate(name, archetype, content, accent_idx)`. The engine then, BY RULE:
@@ -13,6 +12,8 @@
    do not hand-edit the PNG or the one output.
 
 To run: edit `JOBS` in `generate.py`, then `python generate.py` from the repo root.
+
+> [!note] Resolved 2026-10-08: `stacked_zones` is wired and self-correcting (density 0-2). Code: `engine/engine.py` line 21 (`ARCHETYPE_PROFILES`) and line 287 (`ARCHETYPES`), with the shared `generate()` loop. This page's earlier "registered only" line was wrong.
 
 ### The encoded self-correction loop (do not hand-tune)
 - `sparse` / `dead-quadrant` + fill < floor → escalate `density` (bigger hero, accent blocks, band,

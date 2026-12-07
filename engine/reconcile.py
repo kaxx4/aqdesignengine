@@ -103,7 +103,18 @@ _MEASURE_JS = """els => els.map(e => {
                // plainly visible in the render. Every photo_ink piece in the
                // corpus cries wolf without this (found building DISPATCH).
                if ((s.mixBlendMode || "normal") !== "normal") return false;
-               if (s.backgroundImage && s.backgroundImage !== "none") return true;
+               // A LINE TEXTURE IS MOSTLY HOLES. tex.grid_lines()/stripes() are gradients
+               // that run to transparent between 2px rules; treating any background-image
+               // as solid called a whole teal panel 'buried' under its own grid, and named
+               // the logo as the culprit (persona run round 3). A gradient with see-through
+               // stops only blocks if the element ALSO has an opaque colour fill. Solid
+               // patterns (checkerboard) have no clear stop and still block.
+               if (s.backgroundImage && s.backgroundImage !== "none") {
+                 const bi = s.backgroundImage;
+                 const holes = /gradient\(/.test(bi) && !/url\(/.test(bi) &&
+                               /(transparent|rgba\([^)]*,\s*0(\.0+)?\))/.test(bi);
+                 if (!holes) return true;
+               }
                const m = (s.backgroundColor || "").match(/rgba?\\(([^)]+)\\)/);
                if (!m) return false;
                const p = m[1].split(",").map(parseFloat);
@@ -146,6 +157,12 @@ _MEASURE_JS = """els => els.map(e => {
              if (p.length >= 4 && p[3] < 0.9) return null;   // not an opaque fill
              if ((cs2.backgroundImage || "none") !== "none") return null;
              if (r.width < 4 || r.height < 4) return null;
+             // A FULL-BLEED BACKDROP IS THE GROUND, not a shape lost on it. Every AQ
+             // page opens with `position:absolute;inset:0;background:<bg>`, which is
+             // the field itself and trivially equals the page behind it. The static
+             // scan this replaced had exactly this exemption; leaving it out made the
+             // check fire on all eight slides of the first real piece built with it.
+             if (r.width >= innerWidth - 2 && r.height >= innerHeight - 2) return null;
              // AN EDGE MAKES IT VISIBLE. The AQ craft layer is a thick ink outline
              // and a hard offset shadow (section 9), and a paper card on the cream
              // page is MEANT to read by its edge rather than its fill — that is the
@@ -167,6 +184,11 @@ _MEASURE_JS = """els => els.map(e => {
                if (t === e) { past = true; continue; }
                if (!past) continue;                          // above us; not the backing
                if (e.contains(t)) continue;                  // our own child
+               // A PHOTO IS A BACKING SURFACE. An <img> has no background colour, so the
+               // walk stepped through it to the page ground and called the cream logo
+               // pill on a full-bleed photo invisible (persona run round 3). Colour
+               // distance cannot judge a picture: stop, say nothing.
+               if (/^(img|video|canvas|svg|picture)$/i.test(t.tagName)) return null;
                const s3 = getComputedStyle(t);
                if ((s3.backgroundImage || "none") !== "none") return null;
                const m3 = (s3.backgroundColor || "").match(/rgba?\\(([^)]+)\\)/);
@@ -253,12 +275,23 @@ async def measure_dom(page, W, H, margin=64, bleed_tags=("num", "bleed", "hero-b
     els = await page.eval_on_selector_all(_SEL, _MEASURE_JS)
     _buried_raw = []
     out = {"clipped": [], "spilling": [], "off_canvas": [], "boxes": [],
-           "buried_text": [], "invisible_fill": []}
+           "buried_text": [], "invisible_fill": [], "story_unsafe": []}
+    _safe = (220, 280)                     # fallback; core.STORY_SAFE is the source of truth
+    try:
+        _safe = load("core").STORY_SAFE
+    except Exception:
+        pass
     for e in els:
         if e["cw"] == 0 and e["ch"] == 0:
             continue                                   # not laid out; nothing to say
         out["boxes"].append((e["tag"], e["x"], e["y"],
                              max(e["w"], e["sw"]), max(e["h"], e["sh"])))
+        # STORY SAFE ZONE (advisory): own text on a story canvas inside Instagram's UI bands.
+        if H >= 1800 and e["w"] > 0 and (e["tag"] == "logo" or
+                                          (e.get("ownText") and (e.get("txt") or "").strip())):
+            top, bot = _safe
+            if e["y"] < top or e["y"] + e["h"] > H - bot:
+                out["story_unsafe"].append((e["tag"], e["txt"][:24], e["y"], e["y"] + e["h"]))
         over_x = e["sw"] > e["cw"] + 4
         over_y = e["sh"] > e["ch"] + 4
         if over_x or over_y:
@@ -411,7 +444,7 @@ async def measure_dom(page, W, H, margin=64, bleed_tags=("num", "bleed", "hero-b
     return out
 
 
-def reconcile_boxes(measured, declared, tol=16, min_size=60, canvas=None):
+def reconcile_boxes(measured, declared, tol=16, min_size=60, canvas=None, containers=()):
     """Compare what the gate was TOLD against what the browser actually drew.
 
     THE BUG THIS ENCODES. CLAUDE.md §10 lists "stale bbox tuple hides a real
@@ -448,6 +481,13 @@ def reconcile_boxes(measured, declared, tol=16, min_size=60, canvas=None):
             continue                                  # chips/labels: too small to matter here
         if cw and w >= cw - 2 and h >= ch - 2:
             continue                                  # the page ground itself
+        # rule (2026-12-06, persona run): text NESTED in a declared container is accounted
+        # for by that container. The house style recommends nesting; reporting every child
+        # as UNTRACKED (14 lines on one story) punished exactly that. Only DECLARED
+        # containers count: a doodle dropped inside a headline's box is still reported.
+        if any(d[0] in containers and d[1] - tol <= x and d[2] - tol <= y
+               and x + w <= d[1] + d[3] + tol and y + h <= d[2] + d[4] + tol for d in dec):
+            continue
         best, bestd = None, 1e9
         for d in dec:
             dist = abs(d[1] - x) + abs(d[2] - y)

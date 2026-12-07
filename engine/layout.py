@@ -37,7 +37,7 @@ def cluster_positions(n, cx, cy, min_r, max_r, overlap_frac=0.35, rng=None):
         px, py, pr = x, y, r
     return out
 
-def quadrant_fill_check(W, H, elements, min_frac=0.55):
+def quadrant_fill_check(W, H, elements, min_frac=0.55, y0=0, y1=None):
     """
     LOCAL overlap (one badge pile, one photo stack) must not be paid for by
     starving the REST of the canvas — that's the v2/v3 bespoke_87525f70 regression:
@@ -51,8 +51,12 @@ def quadrant_fill_check(W, H, elements, min_frac=0.55):
     presence check (crude bbox-overlap area, not pixel-exact — good enough to
     catch "nothing was placed here at all").
     """
-    hw, hh = W / 2, H / 2
-    quads = [(0, 0, hw, hh), (hw, 0, W, hh), (0, hh, hw, H), (hw, hh, W, H)]
+    # y0/y1: judge only this band. On a story the top 220 / bottom 280 are covered by
+    # Instagram's UI and MUST stay empty, so counting them reported mandated emptiness as
+    # a dead half on every story (persona run round 3, 2026-12-06).
+    y1 = H if y1 is None else y1
+    hw, hh = W / 2, (y0 + y1) / 2
+    quads = [(0, y0, hw, hh), (hw, y0, W, hh), (0, hh, hw, y1), (hw, hh, W, y1)]
     under = []
     for qi, (qx0, qy0, qx1, qy1) in enumerate(quads):
         qarea = (qx1 - qx0) * (qy1 - qy0)
@@ -607,8 +611,8 @@ def text_contrast_check(text_pairs, page_bg=None, core=None):
     says "can it be read".
 
     text_pairs: (label, text_color, surface_color[, size_px[, bold]]).
-      size_px/bold default to 16/True — the WCAG large-text relief (3.0:1) only
-      applies at >=24px bold, so anything unstated is held to the 4.5:1 floor.
+      size_px/bold default to 16/True — the large-text relief (3.0:1) applies at
+      >=24px any weight (core.is_large), so anything unstated is held to the 4.5:1 floor.
       Colours may be '#hex' or 'var(--token)'; unresolvable ones are SKIPPED, never
       guessed — same contract as invisible_color_check.
     page_bg: default surface for 2-tuples.
@@ -631,7 +635,7 @@ def text_contrast_check(text_pairs, page_bg=None, core=None):
             continue
         if _to_rgb(th) is None or _to_rgb(sh) is None:
             continue
-        floor = core.AA_LARGE if (bool(bold) and size >= 24) else core.AA_NORMAL
+        floor = core.AA_LARGE if core.is_large(size, bold) else core.AA_NORMAL
         ratio = core.contrast(th, sh)
         if ratio < floor:
             out.append((lbl, th, sh, round(ratio, 2), floor, core.text_on(sh)))
@@ -1214,7 +1218,12 @@ def preflight(W, H, elements, html=None, color_pairs=None, page_bg=None, core=No
     r['off_canvas'] = bounds_check(W, H, [e[-4:] for e in _checked])
     r['collisions'] = collision_check(elements, ignore_pairs=collision_ignore,
                                       containers=containers)
-    r['under_filled_quadrants'] = quadrant_fill_check(W, H, plain, min_frac=quad_min_frac)  # advisory
+    _band = (0, H)
+    if H >= 1800:
+        _st, _sb = getattr(core, "STORY_SAFE", (220, 280)) if core else (220, 280)
+        _band = (_st, H - _sb)
+    r['under_filled_quadrants'] = quadrant_fill_check(W, H, plain, min_frac=quad_min_frac,
+                                                      y0=_band[0], y1=_band[1])  # advisory
     if html is not None:
         r['undefined_css_vars'] = css_var_check(html, core)
         r['broken_img_src'] = img_src_check(html)

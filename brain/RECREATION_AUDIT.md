@@ -1707,7 +1707,7 @@ band) present and matching the reference's proportions. No further iteration nee
 complete: every sample has a full pre-code composition description, a rebuilt/verified script
 using engine/core.py+build.py+doodles.py+layout.py directly, a rendered PNG actually viewed and
 checked item-by-item against its composition description, and an iteration where gaps were
-found. brain/RECREATION_PROGRESS.md rows 1-44 all show "revisit-done" (or the original "done"
+found. [[RECREATION_PROGRESS]] rows 1-44 all show "revisit-done" (or the original "done"
 for samples 1/40 which were already covered pre-window and re-confirmed in this pass where
 touched). Stopping condition met.
 
@@ -1773,7 +1773,7 @@ purple/magenta, pink. Nothing photographic — all flat vector icon/type work.
 
 # SHOWCASE RUN — 2026-07-25 (15 posters, new tooling)
 
-First run under `brain/RECREATION_PROTOCOL.md` using `engine/compare.py` (structural measurement)
+First run under [[RECREATION_PROTOCOL]] using `engine/compare.py` (structural measurement)
 and `engine/shapes.py` (parametric silhouettes + uniform sticker treatment).
 Outputs: `out/showcase5/`. Scripts: `scratchpad/gen_showcase5{,b,c}.py`.
 Acceptance is score <=0.16 with no blocking critique — **none reached acceptance yet**; all are
@@ -1902,7 +1902,7 @@ Slug / output: `out/versions/110a5730e3710b/`
 
 **MOCKUP.** The reference is three overlapping phone screenshots of a fictional app
 ("Sociosphere") on a pale lavender backdrop (#F1E9FF-ish). Per CLAUDE.md §5 step 0 and
-RECREATION_PROTOCOL.md, picked the ONE screen worth recreating — the front-centre, tallest
+[[RECREATION_PROTOCOL]], picked the ONE screen worth recreating — the front-centre, tallest
 phone (the other two are the same app at different scroll states, mostly occluded) — and
 cropped it before measuring or scoring: `compare.crop(ref, 0.345, 0.088, 0.678, 1.0)` ->
 `scratchpad/crops/110a5730_mid.png` (246x895). `compare.geometry()` on the crop: content
@@ -2454,7 +2454,7 @@ in the reference; the only accent-shaped opportunity is that one warm-red illust
 The mechanism worth stealing: an almost monochrome dark-ground piece where EVERY object gets
 identical treatment (cream fill + ink outline, no variation), which is what lets seven completely
 unrelated objects (2 stickers + 5 pills) read as one designed "sticker pack" rather than a mess -
-directly the uniform-sticker-treatment lesson in RECREATION_PROTOCOL.md.
+directly the uniform-sticker-treatment lesson in [[RECREATION_PROTOCOL]].
 
 ### AQ ADAPTATION (acceptable substitutions, declared up front)
 - Reference is a personal designer's business-card/portfolio piece; the literal name
@@ -2593,7 +2593,7 @@ high-contrast centred line (~6% of canvas height) where the reference's footer i
 LOW-CONTRAST wash running up into the pile's bottom row at ~18% of canvas height. Both are real
 — confirmed again here by re-measuring the reference from scratch (see friction5/f2514b.md for
 the complete account) — and this is now the source example cited in
-`brain/RECREATION_PROTOCOL.md`'s "WHEN THE REGION ROWS ARE LYING TO YOU" section.
+[[RECREATION_PROTOCOL]]'s "WHEN THE REGION ROWS ARE LYING TO YOU" section.
 
 **Re-measurement (step 0, redone).** `compare.geometry` reconfirmed the original numbers
 unchanged (content bbox, centroid, coverage all identical — this is a static reference image).
@@ -2651,7 +2651,7 @@ score-vs-eye tension the protocol already documents for v3-vs-v4 and v6-vs-v7 in
 sample's own earlier log, three paragraphs up). v13 is kept over v6 because the arrangement
 defect it fixes — sorting into bands instead of interleaving, and a 3x-undersized, high-contrast,
 centred footer instead of a full-bleed low-contrast one running through the pile — is exactly the
-"looks right vs. is measured right" gap `RECREATION_PROTOCOL.md`'s own decision table cannot
+"looks right vs. is measured right" gap [[RECREATION_PROTOCOL]]'s own decision table cannot
 detect on its own (region over/under-fill rows have no vocabulary for "sorted into bands"; only
 looking, plus a written three-question checklist, catches it). See `scratchpad/friction5/f2514b.md`
 for the full friction report, including whether the protocol's own new guidance would have caught
@@ -2724,7 +2724,7 @@ matching-algorithm artifact, not a missing element, by inspecting both palettes 
 script's side.
 
 **Final disposition: `v5`, score 0.243, 5 real iterations (v6 was a discarded regression).**
-This is ABOVE `RECREATION_PROTOCOL.md`'s 0.16 accept line. Recorded as `attempted`, not
+This is ABOVE [[RECREATION_PROTOCOL]]'s 0.16 accept line. Recorded as `attempted`, not
 `done`, via `runqueue.py record` — not `fail`/parked, because this is a real poster (not a
 mockup) and the mechanism is faithful. Looking gate: PASSED. Every item on the step-1
 checklist is present and correctly proportioned — cream ground, the full-bleed wavy ribbon
@@ -2792,7 +2792,7 @@ axes, a deliberate extension beyond the reference's literal 4-row crop - see the
 below); avatar circle spanning the full pill height, flush left, present on all ~37 pills;
 single-line dark-ink caption to the right of the avatar present on all; uniform ink-outline +
 hard-shadow card treatment present and consistent across every pill (the "uniformity is the
-unifier" rule from RECREATION_PROTOCOL.md); real-assets substitution (flat accent circle + one
+unifier" rule from [[RECREATION_PROTOCOL]]); real-assets substitution (flat accent circle + one
 AQ doodle per avatar, cycling heart/star/thumbsup/plus/speech/sparkle, in place of the
 reference's fabricated stock headshots) present; AQ-voice caption substitution present,
 including one real, qualified figure ("126 and counting."); the recipe's OPTIONAL pinned
@@ -2959,7 +2959,7 @@ this was done by binary-search-by-eye against the raw pixels, not a formula:
    This deliberately EXCLUDES the status bar (9:41 / signal / wifi / battery) as mockup
    presentation chrome, not app design, and keeps the back-arrow + progress bar as the first
    real design element (they sit directly above the note and read as part of its screen).
-4. This is a REAL RULE GAP: there is nothing in CLAUDE.md or RECREATION_PROTOCOL.md that says
+4. This is a REAL RULE GAP: there is nothing in CLAUDE.md or [[RECREATION_PROTOCOL]] that says
    "scan pixel rows for the bezel boundary" or "trim below the notch" - an agent has to
    improvise numpy pixel-scanning from scratch every time. A `compare.find_bezel(path)` helper
    that returns a candidate interior box (find the largest near-uniform light rectangle inside a
@@ -3229,7 +3229,7 @@ reached.
 
 **Looking gate: PASSES.** All ~19 sticker elements present, individually legible,
 overlapping/interleaved (not sorted into bands — checked explicitly per the "three
-questions" in RECREATION_PROTOCOL.md), the sentence reads in order, the wordmark sits in
+questions" in [[RECREATION_PROTOCOL]]), the sentence reads in order, the wordmark sits in
 a clear gap below the ring, and the reference's large empty bottom strip is preserved.
 Remaining residual: `MISSING COLOUR orange/warm rgb(160,96,0)` (7% of reference content)
 never fully resolved — the derived brown got close (`#9E4A06` = rgb(158,74,6), R within 2,
@@ -3247,7 +3247,7 @@ Full gate-stack friction, API surprises, and where score vs. eye disagreed are i
 
 ## cfec9bd415fff2 — resumed convergence pass (session, 2026-09-21)
 
-Prior state: `brain/RECREATION_PROGRESS.md` row 37 marked this `revisit-done` from session 8
+Prior state: [[RECREATION_PROGRESS]] row 37 marked this `revisit-done` from session 8
 (v1->v3, pre-`compare.py`, pre-`runqueue.py`). `brain/RECREATION_QUEUE.json` separately carried
 this slug at `score: 0.27, iters: 2, note: "showcase5f; small-text rule validated - detail
 0.88-1.29 all five"` — that note describes a DIFFERENT build entirely
