@@ -61,3 +61,11 @@ engine/assets/sponsorship/
 training_samples/sponsorship_deck/
 scratchpad/sponsorship_private/
 out/decks/
+
+# Starry Night venue and event photos supplied by the owner (public repo): kept local
+engine/assets/starry_night/photos/
+
+# brainweb: raw context dumps + private claims never leave this machine (repo is PUBLIC)
+brain/_private/
+brain/web/*.bad
+brain/web/ledger.jsonl.bad

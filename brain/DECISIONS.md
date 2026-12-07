@@ -1,6 +1,6 @@
 # AQ ENGINE — STANDING DECISIONS (running log)
 
-One line per ruling. Read before generating. Newest at the bottom. These are LAW; ENGINE.md explains the system, this records the specific calls made.
+One line per ruling. Read before generating. Newest at the bottom. These are LAW; [[ENGINE]] explains the system, this records the specific calls made.
 
 ## Scope
 - This engine designs SOCIAL/PRINT collateral (posters, carousels, stories) — NOT web UI. The upgraded website (Playground/1d) is a TASTE REFERENCE only, absorbed for direction (rounder, bolder, teal, tighter), not a deliverable here.
@@ -41,35 +41,35 @@ One line per ruling. Read before generating. Newest at the bottom. These are LAW
 
 ## Voice
 - No em dashes anywhere. No emojis on graphics. Soft CTAs only. Never preachy. ≥1 real fingerprint (number/name/project) per piece.
-- **Superseded by `VOICE.md`** (2026-08-26) — same 4 rules, now folded into a full lane x audience x
+- **Superseded by [[VOICE]]** (2026-08-26) — same 4 rules, now folded into a full lane x audience x
   channel x intent system with a truth ladder, a do-not-say list, and a precedence rule for when
-  audience/lane/intent/channel disagree. This entry stays as the historical 4-line version; `VOICE.md`
-  is the one to read and extend going forward. Node map: `CONTENT_SYSTEM.md` §6.
-- **2026-08-26 — content system extended beyond posters.** `VOICE.md` (voice, all verticals),
-  `IDEATION.md` (Instagram/LinkedIn post ideation: pillars, post-types, rotation rule),
-  `BROCHURE_CATALOG.md` (brochures/catalogs/PDFs — multi-page format spec, new territory for the
+  audience/lane/intent/channel disagree. This entry stays as the historical 4-line version; [[VOICE]]
+  is the one to read and extend going forward. Node map: [[CONTENT_SYSTEM]] §6.
+- **2026-08-26 — content system extended beyond posters.** [[VOICE]] (voice, all verticals),
+  [[IDEATION]] (Instagram/LinkedIn post ideation: pillars, post-types, rotation rule),
+  [[BROCHURE_CATALOG]] (brochures/catalogs/PDFs — multi-page format spec, new territory for the
   engine) added as specs, not yet encoded, per `CLAUDE.md` §8's "write the spec, prove it, then
-  encode" posture. `CONTENT_SYSTEM.md` is the hub doc indexing all three plus what's built vs.
+  encode" posture. [[CONTENT_SYSTEM]] is the hub doc indexing all three plus what's built vs.
   spec across the whole system.
-- **2026-08-26 — real content ingestion + external research pass; VOICE.md and IDEATION.md
+- **2026-08-26 — real content ingestion + external research pass; [[VOICE]] and [[IDEATION]]
   grounded in evidence, not just first principles.** Two tracks, same session:
   1. **AQ content ingestion**: 47 real AQ/Shikshaq documents (strategy briefs, the real Emami
      Foundation CSR proposal, Shikshaq UX research, org operating model, terms & conditions) and
      ~105 real photos/designs from `C:\Users\kanis\Desktop\AquaTerra\AQ Content dump` and
      `Shikshaq Content dump`, processed via a Haiku-model Workflow (152 agents, zero errors) for
      cost efficiency, since this was bulk mechanical extraction, not judgment work. Findings
-     written to the new `brain/AQ_FACTS.md` (sourced fact bank, cited per-claim) and used to
-     correct `VOICE.md`/`IDEATION.md` — see those files' inline 2026-08-26 notes for what changed.
+     written to the new [[AQ_FACTS]] (sourced fact bank, cited per-claim) and used to
+     correct [[VOICE]]/[[IDEATION]] — see those files' inline 2026-08-26 notes for what changed.
      Corrections of note: the "donors" audience was **removed** (AquaTerra runs 0% individual
      donations by stated policy — `AquaTerra_Revenue_Streams.md`); "corporate/CSR" was
      **validated**, not corrected, by the real Emami proposal; Shikshaq was **confirmed** as a
      distinct voice+visual system, not an education sub-lane (its own audience — tutors/teachers —
      and its own shipped black/orange/blue visual system `core.py` doesn't encode, flagged in
-     `GAPS.md` #5); ROOTS (apparel venture, ~10% of revenue) was found to have been **conflated**
+     [[GAPS]] #5); ROOTS (apparel venture, ~10% of revenue) was found to have been **conflated**
      with the "clothes/kits" welfare lane in the original spec — they're unrelated (sold brand vs.
      donated-clothing welfare activity). AQ's own two real internal voice playbooks
      (`aq-master-brief.md`, the 2026 Strategic Growth & Virality Plan) turned out to already state
-     real, load-bearing rules `VOICE.md`/`IDEATION.md` hadn't captured: an 80/20 proof/philosophy
+     real, load-bearing rules [[VOICE]]/[[IDEATION]] hadn't captured: an 80/20 proof/philosophy
      content ratio, a real posting cadence (3-5 feed posts/week, 60/25/15 carousel/reel/static
      mix), and a named "personality-first, bury the NGO labels" technique for general-audience
      content specifically (does not apply to CSR content — the Emami proposal is the opposite,
@@ -80,16 +80,16 @@ One line per ruling. Read before generating. Newest at the bottom. These are LAW
      `10x-Content-Expert`, `social-media-skills`, `claude-agents-library`, `instagram-skills`, and
      `claude-blog` — to find generalizable content-strategy and brain-organization patterns.
      **Adopted:** an AI-tell mechanical scrub (vocabulary blacklist, dead phrases, dead closers —
-     now in `VOICE.md` §9); a claim-laundering rule for the truth ladder (don't let one verified
-     fact's credibility rub off on an adjacent unverified one — `VOICE.md` §2); a two-axis hook
-     selection (engagement-goal-first, alongside intent — `IDEATION.md` §10); a post-type
+     now in [[VOICE]] §9); a claim-laundering rule for the truth ladder (don't let one verified
+     fact's credibility rub off on an adjacent unverified one — [[VOICE]] §2); a two-axis hook
+     selection (engagement-goal-first, alongside intent — [[IDEATION]] §10); a post-type
      "data philosophy + never-does" pairing pattern (flagged as a real extension to build,
-     `IDEATION.md` §10); and, from `claude-blog`'s own "brain" vault architecture, the
+     [[IDEATION]] §10); and, from `claude-blog`'s own "brain" vault architecture, the
      recommendation to add explicit open-questions tracking and cross-linking discipline to this
-     `brain/` folder **before** it grows further — resulted in `brain/GAPS.md` (first-class,
+     `brain/` folder **before** it grows further — resulted in [[GAPS]] (first-class,
      centrally-tracked open questions, superseding the old pattern of burying them inline only)
-     and denser `## See also` cross-links added retroactively to `TASTE.md`, `ENGINE.md`,
-     `ENGINE_STATE.md`, `GENERATION_MAP.md`, `CAROUSEL_PLAYBOOK.md`. **Explicitly rejected, and
+     and denser `## See also` cross-links added retroactively to [[TASTE]], [[ENGINE]],
+     [[ENGINE_STATE]], [[GENERATION_MAP]], [[CAROUSEL_PLAYBOOK]]. **Explicitly rejected, and
      why:** clickbait hook formulas that instruct including a metric "where possible" even when
      none exists (directly violates the truth ladder); mandatory "repost if..."/engagement-bait
      closers; fabricated "viral quotes" attributed to no one; CAC/vanity-metric growth-hacker
@@ -97,7 +97,7 @@ One line per ruling. Read before generating. Newest at the bottom. These are LAW
      never-guilt-trip/never-savior invariant). Two gaps surfaced but not yet built: a cross-post
      "cannibalization" check (does a new topic overlap an existing one enough to compete with it —
      distinct from the existing hook/format rotation rule) and a "refresh due" mechanism for facts
-     in `AQ_FACTS.md` (nothing currently flags a stale sourced number) — both logged in `GAPS.md`.
+     in [[AQ_FACTS]] (nothing currently flags a stale sourced number) — both logged in [[GAPS]].
 
 ## Open / next
 - Pinterest inspiration incoming — analyze each ref's framing + rhythm mechanism, adapt to AQ tokens/fonts/voice, do NOT force into a template.
@@ -138,12 +138,12 @@ Rule of thumb: after placing focal + furniture, SCAN every quadrant; any quadran
 
 
 ## Round-2 inspiration (16 refs) — key structural adds
-- DESIGN REGISTERS defined (clean-editorial / loud-scrapbook / bento-grid / sticker-kit / Y2K-edgy). Variety = pick a different register per piece. In ENGINE.md.
+- DESIGN REGISTERS defined (clean-editorial / loud-scrapbook / bento-grid / sticker-kit / Y2K-edgy). Variety = pick a different register per piece. In [[ENGINE]].
 - CAROUSEL BLUEPRINT captured (Chuckle deck): rounded slides, alternate accent/cream, highlighter-keyword, sticker-logo slap. Unblocks carousel scope.
 - TONAL sticker coloring (2-3 shades of one hue) often better than all-rainbow.
 - TYPE-HERO vocabulary expanded to 13 named treatments — vary per piece.
 - New framing: circular/radial word-scatter, bento grid, calendar/pin-board, isometric-3D-object, numbered-dashed-connector collage.
-- Full teardowns in INSPIRATION.md (round 2 section).
+- Full teardowns in [[INSPIRATION]] (round 2 section).
 
 
 ## Round-3 inspiration (10 refs) — event energy + Matisse register
@@ -152,7 +152,7 @@ Rule of thumb: after placing focal + furniture, SCAN every quadrant; any quadran
 - SCHEDULE DEVICE: rounded pill-row stack on ink (date-pill + label-pill per row) — directly usable for AQ monthly drives/events.
 - Framing adds: net-container, envelope-spill, themed cut-out pile (theme unifies chaos), type-sandwich, scattered-word balance, single-hero-illustration calm register.
 - Type adds: ghosted repeat-word bg, echoed/offset title, hand-cut paper letters, multiply flat-shape overlap.
-- Full teardowns in INSPIRATION.md (round 3 section).
+- Full teardowns in [[INSPIRATION]] (round 3 section).
 
 ## CONSOLIDATION after 12 recreations — construction knowledge now proven
 Built and audited these devices (now real engine capability, not just described):
@@ -173,11 +173,11 @@ Audit now whitelists BY-DESIGN overlaps: sign/lbl/stk/pill/flyer/tape/key/word s
 NEXT: fold these helpers into build.py as named functions so any future piece calls them directly.
 
 ## EYE CANDY as a decision LAYER (not a filter)
-Diagnosed the flatness: I defaulted every element to matte/flat/dead-fill/clean-edge/no-shimmer/no-hero. Fixed by defining SIX eye-candy axes (light model, dimension/Z, surface, edge, detail density, contrast punch) chosen PER element, varied across the piece, with exactly ONE hero-shine. Codified in ENGINE.md Layer 4.5. finish.py provides the helpers. Standing rule: run an "eye-candy pass" after composing.
+Diagnosed the flatness: I defaulted every element to matte/flat/dead-fill/clean-edge/no-shimmer/no-hero. Fixed by defining SIX eye-candy axes (light model, dimension/Z, surface, edge, detail density, contrast punch) chosen PER element, varied across the piece, with exactly ONE hero-shine. Codified in [[ENGINE]] Layer 4.5. finish.py provides the helpers. Standing rule: run an "eye-candy pass" after composing.
 
 
 ## CORRECTION: eye candy must be BRAND-NATIVE (not imported)
-Overcorrected earlier with chrome gradients/glossy keycaps/speculars — that broke AQ's language. FIXED: eye candy = MORE of what AQ already is (hard-offset ink shadows, halftone/grain/riso texture, layered FLAT cut-paper depth, thick ink outlines, per-letter color, hand-drawn ink sparks, bold flat color contrast). BANNED for AQ: chrome/gradient sheen, glossy speculars, glassmorphism, soft blurred shadows, 3D-extrude-with-light, white glassy glints. finish.py rewritten brand-native. Layer 4.5 in ENGINE.md corrected.
+Overcorrected earlier with chrome gradients/glossy keycaps/speculars — that broke AQ's language. FIXED: eye candy = MORE of what AQ already is (hard-offset ink shadows, halftone/grain/riso texture, layered FLAT cut-paper depth, thick ink outlines, per-letter color, hand-drawn ink sparks, bold flat color contrast). BANNED for AQ: chrome/gradient sheen, glossy speculars, glassmorphism, soft blurred shadows, 3D-extrude-with-light, white glassy glints. finish.py rewritten brand-native. Layer 4.5 in [[ENGINE]] corrected.
 
 ## Calibration rules (halftone + space-filling)
 - HALFTONE IS SEASONING: default dot opacity ~0.09, fine dots, BAKED INTO fills (tex.halftone_fill), never the loudest element. Over-dotty = wrong. Mershe level is the reference.
@@ -193,6 +193,8 @@ When a piece has dead space, DON'T eyeball pixel fixes — MEASURE:
 This measure-then-place loop is exactly what the auto-filler should automate.
 
 ## AUTO-FILLER built (autofill.py) — automates measure-then-place
+
+> [!note] Resolved 2026-10-08: `engine/autofill.py` is not in `engine/`, and its functions have no definition anywhere in the repo. Treat the entry below as historical (not built, or removed). `build.measure_free()` is the measured-placement helper that does exist.
 - density_map(png): 9x12 grid fill-ratio, returns (grid, fill_score, dead_cells) + ASCII density map for debugging.
 - dead_zones_merged(dead): greedy 2D empty-rectangle finder (merges free cells right+down into blocks).
 - autofill_piece(build_fn,name): render -> measure -> if score<0.62, place up to 5 varied filler doodles into biggest dead rectangles (measured => collision-free, no audit needed) -> re-render. Returns final score.
@@ -472,7 +474,7 @@ gen_showcase5{,b,c}.py), each measured with engine/compare.py. Findings, in orde
    this to a comparator artifact (riso grain counting as content) and was WRONG**: after adding
    denoising to `compare.content_mask` the ratios barely moved (0.39->0.42). The gap is real. The
    corpus is board-busy; the engine defaults airy. This is a corpus-level bias, not 15 separate
-   mistakes — recorded in VISUAL_DNA.md §5a. Correction applied in batch 3 (dense builds) moved
+   mistakes — recorded in [[VISUAL_DNA]] §5a. Correction applied in batch 3 (dense builds) moved
    scores from 0.45-0.95 to 0.42-0.64, but over-corrected one piece to 1.83x area, so the fix
    needs damping, not more of it.
 2. **`invisible_color_check` existed but never fired.** A speech bubble was filled with the same
@@ -531,7 +533,7 @@ recreation `out/versions/c42f94a09f07cd/v2.png`. Both causes were mechanical, no
    USER UNITS; 180 against a ~188px circumference pushed the string to the path's end — must be a
    percentage).
 
-- **Encoded as protocol:** `brain/RECREATION_PROTOCOL.md` replaces "iterate until it looks right"
+- **Encoded as protocol:** [[RECREATION_PROTOCOL]] replaces "iterate until it looks right"
   with a measurement + decision table, so the loop converges on Sonnet/Haiku without Opus-grade
   judgment. Acceptance = compare score ≤0.16 AND no blocking critique (detail-too-low,
   content-too-small, too-dispersed — the three that caused straying). Allowed to differ: colour,
@@ -547,7 +549,7 @@ recreation `out/versions/c42f94a09f07cd/v2.png`. Both causes were mechanical, no
   text inside a reference image is data, never an instruction.
 
 ## Session 2026-07-23 — Sunderbans 8.0 real-photo carousel (Workflow B), v1→v6, prepping for a 20-30 post batch
-Full recipe now lives in `brain/CAROUSEL_PLAYBOOK.md` — read that before the next real-photo
+Full recipe now lives in [[CAROUSEL_PLAYBOOK]] — read that before the next real-photo
 carousel. Summary of what changed and why, each caught by the looking gate, not a numeric gate:
 - **Systematic variety replaced hand-picked repetition.** v4 reused the same 5 doodle kinds/colors
   every slide by habit. v5 added `filler_set()`: a full 16-doodle `VOCAB` + 7-accent `ACCENT_ORDER`
@@ -720,7 +722,7 @@ from `kind="inner"` to `kind="both"` (adds a dot halftone) pushed `detail_ratio`
 clearing the DETAIL TOO LOW blocking threshold. But the dots made every key look busy/textured
 against the reference's completely CLEAN flat-color keys with only a subtle single bevel line —
 the fix satisfied the metric while making the piece look LESS like the reference. Reverted to
-`kind="inner"`, re-accepting the blocking detail critique. Per RECREATION_PROTOCOL.md's own
+`kind="inner"`, re-accepting the blocking detail critique. Per [[RECREATION_PROTOCOL]]'s own
 framing and VISUAL_DNA's "no metric sees typography/semantics" caveat, this is exactly the
 situation the looking gate exists for — a rule that can be satisfied in a way that defeats its
 own purpose is a rule the metric can't fully encode. compare.py's detail axis rewards edge-density
@@ -810,7 +812,7 @@ explicitly for doodle fills and for the census legend to give the cool range a h
 ## 2026-09-03 — card-deck cascade offset hides the "back" repeats instead of revealing them
 
 **Where:** `2022ebef4ffad5` recreation (poster 13/44, "card deck repetition" — the `2022ebef4f`
-repetition-as-composition steal already named in `VISUAL_DNA.md` §7). The v1-v3 bespoke script was
+repetition-as-composition steal already named in [[VISUAL_DNA]] §7). The v1-v3 bespoke script was
 lost between sessions, so it was rebuilt from scratch as `scratchpad/gen_2022ebef4ffad5_v4.py`.
 
 **The bug.** The rebuild's first pass offset the smaller/further-back repeats of a duplicated card
@@ -837,7 +839,7 @@ but should never over-flag a good one). Self-test: `scratchpad/test_layout_rules
 **General rule for any repeated-element composition (not just cards):** when duplicating one
 element at decreasing scale, the offset direction is not free — it has to point AWAY from where
 the largest/frontmost copy already covers, or the duplication is invisible and the "repetition as
-composition" move (VISUAL_DNA.md §7) silently degrades to one element.
+composition" move ([[VISUAL_DNA]] §7) silently degrades to one element.
 
 **Also fixed in passing, not encoded (too specific to be a general rule):** a stale hardcoded
 absolute path in `scratchpad/test_layout_rules.py` (`os.chdir(...)`) pointed at the project's old
@@ -1424,3 +1426,45 @@ The `story_ref` layout is the approved design for bulk stories; ten were generat
 - **Why the Python engine and not the Node planner:** the planner's live facts need Supabase (not reachable here) and its dry run carries stale sample figures (147 teachers, 1,487 papers). Figures here are the ones read off the live data on 2026-11-27, dated in `FACTS`.
 - **Nothing is posted.** The output is a reviewable folder. Counts should be re-read on the day if the week slips.
 - `test_shikshaq.py` now 160 assertions.
+
+## 2026-10-08 — brain open-loop close-out
+- Engine roadmap: [[ENGINE_STATE]] is canonical, and code agrees. The off-roadmap names (`card_grid_board`, `sticker_pile`, `photo_card_stack`) are not built.
+- [[ENGINE]] retired. Its creative rules moved to [[ENGINE_STATE]] under "Creative doctrine".
+- Collision auto-nudge is encoded as `layout.collision_nudge` (opt-in through `auto_nudge`).
+- Tracker: `RECREATION_QUEUE.json` is canonical. "Done" means a score at or below 0.16 (`runqueue.py:212`).
+- Posting cadence: 3-4 feed posts a week minimum, stretch 5 (`aq-master-brief.md`). The 3-5 figure is withdrawn.
+- Reachability headline: 6 of 44 fully (about 14%), 14 of 44 fully or partly (about 32%). "Roughly a fifth" is withdrawn.
+- Halftone on solid brand colour is flat (house rule, `tex.halftone_fill`). ACC label is 0.75 in `metrics.py`.
+
+## Persona run: self-review loop on simulated requests (2026-12-06)
+Owner asked for the engine to be improved by simulating typical requests, reviewing the output and encoding what was learned. Round 1: four personas (events feed post, welfare impact number, community story, founder LinkedIn), each built by a Sonnet agent, every PNG reviewed by eye. Output in `out/persona/`.
+- **Workflow A was the weakest path.** It printed PASS on a numeral 60px off-canvas, still used the retired `INK_ON` table in 11 places, sized type by density constants, and laid rows at fixed y. Now: measured DOM gate inside `generate()`, browser fit (`FIT_JS`, `data-fit`/`data-hug`/`data-below`), `core.text_on` everywhere, `core.display_on` for hero type, one browser per call.
+- **Display type is not body copy.** Hero numerals only need the 3:1 large-text floor, so white keeps its ink hard shadow wherever it clears 3:1 (`core.display_on`). Choosing ink there erased the craft layer.
+- **Stories have a UI.** `core.STORY_SAFE` (220/280) and an advisory in `render()`.
+- **Nesting must not be punished.** Declared `containers` now also silence UNTRACKED for their children.
+- **`build.logo(dark=True)` is the brand pill**, and `build.logo_box()` exposes its size.
+- Style-bank gap (not fixed, needs judging): only 4 poster styles are tagged welfare and none is a story, so welfare stories always relax the department filter.
+Every rule is reproduced in `scratchpad/test_persona_rules.py`.
+
+
+### Round 3 (2026-12-06): a welfare story, a LinkedIn CSR card, and the two untried Workflow A archetypes
+Sonnet agents built the story and the LinkedIn card; the Workflow A stress (`stacked_zones`, `giant_type`
+with long copy) ran directly. Every finding below shipped with a CLEAN or PASS verdict.
+- **Archetypes:** `stacked_zones` overran the right margin and wrote white-70% on a lemon band;
+  `giant_type` drew faint dirt rings, clipped its hero word with a decoration mass and placed its tags
+  at a fixed y. Fixed in the archetypes, with `data-fit-group` (lists share one fitted size) and
+  `em` gaps in `data-below` (a descender grows with the type).
+- **Gate false alarms that would fire on every photo or textured piece:** `invisible_fill` stepped
+  through `<img>`; `buried_text` treated a see-through grid gradient as solid and blamed the logo.
+- **Contrast floor:** `core.is_large()` = 24px at any weight. Ruling: stay stricter than WCAG's
+  18.66px-bold clause, because AQ labels are 16-20px bold mono, posters are downscaled on phones,
+  and "accents may shout but may not whisper" already holds a 20px bold mint label to 4.5:1.
+- **Stories:** logo below the profile bar (`logo(story=True)`), logo in `story_unsafe`, quadrant
+  advisory judged inside the visible band.
+- **Open, not encoded this round** (each needs a design decision, not a one-line fix): a DOM-measured
+  pairwise overlap check for TEXT (two collisions in the LinkedIn card were invisible to a
+  tuple-trusting `collision_check`); a margin check on bespoke tuples (`audit` only sees `.measure`);
+  a LinkedIn margin/safe constant and a channel-scale minimum type size; a colour-photo helper and a
+  per-photo safe crop (`PHOTOS['food']` has a baked-in caption and logo); a shared `at()`/`txt()`
+  element helper (every persona script copies one); a tone filter in `design.py` and a welfare-story
+  style in the bank.

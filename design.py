@@ -20,6 +20,12 @@ build — because the looking gate (CLAUDE.md section 3) still has to run on a r
 and nothing here can do that for you.
 """
 import argparse, importlib.util, os, sys
+# The brief prints ⚠ glyphs; a Windows console (cp1252) raised UnicodeEncodeError on the first
+# one, so design.py only ran with PYTHONIOENCODING=utf-8 set (persona run round 3, 2026-12-06).
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINE = os.path.join(HERE, "engine")

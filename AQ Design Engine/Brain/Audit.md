@@ -1,5 +1,7 @@
 # SELF-AUDIT — my generations vs inspiration (honest gap analysis)
 
+> [!warning] Superseded 2026-10-08: this gap analysis is undated, so which of the three gaps are still open cannot be verified from the vault. The current status is in [[Home]] ("Open conflicts and gaps", audit 2026-10-08). The dated build arc is in [[Session Log]]. Kept for reference.
+
 ## What's working (keep)
 - Type scale now bold, fills frame ✓
 - Snarky chips carry voice + fill space ✓

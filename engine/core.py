@@ -81,7 +81,18 @@ def contrast(a, b):
     return (l1 + 0.05) / (l2 + 0.05)
 
 AA_NORMAL = 4.5   # body/label text — the floor that matters for posters
-AA_LARGE  = 3.0   # >=24px bold display type
+AA_LARGE  = 3.0   # large text: >=24px at ANY weight (see is_large)
+
+def is_large(size_px, bold=True):
+    """Large text for the 3:1 relief: >=24px (18pt) at ANY weight. The engine used to grant
+    it only at >=24px BOLD, so a 150px regular-weight Instrument Serif accent word (the
+    serif's ONLY brand use, and never bold) was held to 4.5:1 and hard-failed at 3.78:1
+    (persona run round 3, 2026-12-06).
+    DELIBERATELY STRICTER than WCAG's second clause (>=18.66px bold): AQ's labels are bold
+    mono at 16-20px, posters are shrunk on a phone, and the brand rule 'accents may shout
+    but may not whisper' holds a 20px bold mint label to 4.5:1 (test_layout_rules).
+    `bold` is kept in the signature so callers state it; it no longer changes the answer."""
+    return size_px >= 24
 
 def text_on(fill_hex, large=False):
     """Correct text colour for type placed ON `fill_hex`, DECIDED BY MEASUREMENT.
@@ -93,6 +104,21 @@ def text_on(fill_hex, large=False):
         return INK                      # unknown/gradient/var() -> safest default
     ci, cw = contrast(INK, fill_hex), contrast(PAPER, fill_hex)
     return INK if ci >= cw else PAPER
+
+def display_on(fill_hex):
+    """(text colour, hard-shadow colour) for DISPLAY type (>=96px heroes) set ON `fill_hex`.
+
+    text_on() picks the single highest-contrast colour, which is right for body copy and
+    wrong for a hero numeral: on mint it returns ink (4.55:1 vs white's 4.35:1), and ink type
+    under the house's ink hard shadow merges into one smeared blob, so the craft layer
+    vanishes (persona run, 2026-12-06). Display type only needs the 3:1 large-text floor, so
+    white wins wherever it clears 3:1 and keeps its ink shadow; where it cannot (lemon, sky),
+    ink is used and the shadow flips to cream so it still reads as an offset."""
+    if isinstance(fill_hex, str) and fill_hex.startswith("#") and contrast(PAPER, fill_hex) >= 3.0:
+        # an INK shadow on an ink/near-ink slab is invisible (round 2: "2,500+ KG" on black);
+        # there the offset has to be the light partner to read at all.
+        return PAPER, (INK if contrast(INK, fill_hex) >= 1.6 else CREAM)
+    return INK, CREAM
 
 def text_on_passes(fill_hex, large=False):
     """True when the BEST available text colour on `fill_hex` clears the AA floor.
@@ -106,6 +132,11 @@ def text_on_passes(fill_hex, large=False):
 INK   = "#0A0A0A"
 PAPER = "#FFFFFF"
 CREAM = "#F4EFE0"
+# Instagram draws its own UI over a story: the profile/progress bar across the top and the
+# reply bar + link sticker across the bottom. Type there is covered on a real phone.
+# (top px, bottom px) on the 1080x1920 canvas. Encoded 2026-12-06 after a persona run put
+# the whole call to action under the reply bar and every gate printed CLEAN.
+STORY_SAFE = (220, 280)
 
 # ── Accent ink variants ──────────────────────────────────────────────────────
 # MEASURED FACT: not one of the seven accents clears 4.5:1 as TEXT on the cream
@@ -182,7 +213,7 @@ def on_ground(accent_hex, ground, size_px=16, bold=True):
     ground = ground or CREAM
     if not isinstance(ground, str) or not ground.startswith("#"):
         return accent_hex               # var()/gradient — never guess (same as text_on)
-    floor = AA_LARGE if (bool(bold) and size_px >= 24) else AA_NORMAL
+    floor = AA_LARGE if is_large(size_px, bold) else AA_NORMAL
     if contrast(accent_hex, ground) >= floor:
         return accent_hex               # accents may shout
     # Which way is there room to move? Ask the ground, don't assume.
@@ -196,7 +227,7 @@ def on_ground(accent_hex, ground, size_px=16, bold=True):
 def on_cream(accent_hex, size_px=16, bold=True, ground=None):
     """The accent value that is ACTUALLY LEGIBLE as type on the page ground.
 
-    WCAG splits at "large text" (>=24px bold, or >=18.66px bold): the floor drops
+    At "large text" (>=24px, any weight; see is_large) the floor drops
     from 4.5:1 to 3.0:1. That split matters here, because it is the difference
     between the two true statements:
       * a 500px mint numeral on cream is 3.78:1 -> PASSES as display type, and a

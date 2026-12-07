@@ -3,6 +3,8 @@
 This engine was built through an iterative session reconstructing reference posters, measuring the
 gap to their metrics, and encoding fixes as rules. The learnings below are WHY the rules exist.
 
+> [!note] Which governs (2026-10-08): this file is the evidence trail (the feedback and the reasons for each rule). [[TASTE]] governs the decision cascade and the taste tests. Where a learning here conflicts with an encoded rule, the code and [[ENGINE_STATE]] govern. The pipeline section below is a snapshot; the current stages are in [[ENGINE_STATE]] (PIPELINE STAGES).
+
 ## User reactions that shaped the engine (the real signal)
 - "underdelivering in eye candiness" → flat output; eye candy must be brand-native.
 - gloss/chrome/glass → REJECTED, "broke the design language". BANNED for AQ.

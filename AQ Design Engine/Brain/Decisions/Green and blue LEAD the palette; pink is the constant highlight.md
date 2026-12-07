@@ -38,7 +38,7 @@ reaching for — this makes the through-line a *fixed* colour rather than a deri
 
 ## The ~30% rule still holds
 
-Accents remain punctuation, not flooded fields ([[09 Brand Constants]]). Leading with green/blue
+Accents remain punctuation, not flooded fields ([[09 Brand Constants and Vocabulary|09 Brand Constants]]). Leading with green/blue
 changes *which* accents, not *how much* accent.
 
 ## See also
