@@ -316,6 +316,16 @@ def venue(F=FACTS):
         img("icon_card_calendar.png", 540, 505, w=478, rot=3, z=14, extra=GIFT_EDGE))
 
 
+def plotting(F=FACTS):
+    """Teaser meme (owner, 2026-12-07): the skeleton in the Santa hat, hands steepled, 'plotting to get Starry Night tickets'.
+    Title shrunk to the top, the photo in a perforated stamp (photo is 600x600, kept square), the caption under it, the footer pill below."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-15, k=.5),
+        stamp(os.path.join(PHOTOS, "skeleton_santa.jpg"), 540, 700, 360, 360, -3, focus="50% 40%", pad=44, clip=(14, 10, 20)),
+        line("PLOTTING TO GET", 975, 520),
+        line("STARRY NIGHT TICKETS", 1042, 760, bold=True))
+
+
 def tickets_open(F=FACTS):
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
@@ -356,7 +366,7 @@ def wa_dp(F=FACTS):
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
-         "details": details, "venue": venue, "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
+         "details": details, "venue": venue, "plotting": plotting, "tickets_open": tickets_open, "sold_out": sold_out, "story": story, "wa_dp": wa_dp}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
