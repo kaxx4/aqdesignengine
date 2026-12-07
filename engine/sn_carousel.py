@@ -111,9 +111,8 @@ def wa_details(F=sn.FACTS):
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.24, dy=-16, deco=False),
         line("MONDAY", 278, 300), line("28 DECEMBER", 362, 860, bold=True),
         line(f"2026  \u00b7  {F['time']}", 440, 600, bold=True), mp,
-        line("60, CHOWRINGHEE", 838, 700, bold=True), line("BANQUETS", 906, 460, bold=True),
-        line("60, CHOWRINGHEE ROAD, BISHOP LEFROY RD,", 972, 640), line("KOLKATA, WEST BENGAL 700020", 1006, 430),
-        line("ON THE ROOFTOP", 1054, 330, bold=True))
+        line("60, CHOWRINGHEE", 872, 760, bold=True), line("BANQUETS", 950, 500, bold=True),
+        line("ON THE ROOFTOP", 1030, 360, bold=True))
 
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
