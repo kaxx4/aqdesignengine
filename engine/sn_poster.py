@@ -317,14 +317,12 @@ def venue(F=FACTS):
 
 
 def _caption(pad, iw, ih, lines, size=44):
-    """Type ON the photo (owner, 2026-12-07: 'text to be added to the picture, and bigger'): a black scrim rising from the photo's
-    foot, then centred NeutralFace lines (regular, then bold) inside it. Lives inside the stamp so it tilts with the photo."""
+    """Type ON the photo (owner, 2026-12-07: 'text to be added to the picture, and bigger'): plain white centred NeutralFace lines (regular, then bold) inside it. Lives inside the stamp so it tilts with the photo."""
     n = len(lines); h = round(n * size * 1.18 + 70)
     rows = "".join(f'<div style="font-weight:{700 if b else 400}">{_html.escape(t)}</div>' for t, b in lines)
-    return (f'<div style="position:absolute;left:{pad}px;top:{pad + ih - h - 40}px;width:{iw}px;height:{h + 40}px;'
-            f'background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.78) 38%,rgba(0,0,0,.86))"></div>'
+    return (
             f'<div style="position:absolute;left:{pad}px;top:{pad + ih - n * size * 1.18 - 26:.0f}px;width:{iw}px;text-align:center;'
-            f'font-family:NF;font-size:{size}px;line-height:1.18;letter-spacing:{TRACK};color:#fff;white-space:nowrap">{rows}</div>')
+            f'font-family:NF;font-size:{size}px;line-height:1.18;letter-spacing:{TRACK};color:#fff;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.55)">{rows}</div>')
 
 
 def meme(photo, lines, size, focus="50% 50%", rot=-3, clipspec=(14, 10, 20)):
