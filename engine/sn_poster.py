@@ -87,10 +87,10 @@ def _fontface():
 TRACK = "-0.02em"   # owner: tighter than NeutralFace's default
 
 
-def line(text, cy, width, bold=False, z=12):
+def line(text, cy, width, bold=False, z=12, cx=540):
     """One centred info line, fitted in the browser to `width` px of ink (data-fit), centred on cy."""
     wgt = 700 if bold else 400
-    return (f'<div class="fit" data-w="{width}" data-cy="{cy}" style="position:absolute;left:0;width:{W}px;text-align:center;'
+    return (f'<div class="fit" data-w="{width}" data-cy="{cy}" style="position:absolute;left:{cx - W // 2}px;width:{W}px;text-align:center;'
             f'font-family:NF;font-weight:{wgt};letter-spacing:{TRACK};color:#fff;white-space:nowrap;line-height:1;z-index:{z}">'
             f'{_html.escape(text)}</div>')
 
