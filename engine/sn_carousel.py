@@ -148,8 +148,8 @@ def theme_launch(T=None, F=None):
     a, b = T["name"]
     L = lambda *x, **k: line(*x, cx=R, **k)
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
-        ring, L("THEME", 510, 160), L(a, 586, 270, bold=True), L(b, 670, 390, bold=True),
-        L("DRESS CODE", 770, 190), L("WHITE AND RED", 818, 340, bold=True),
+        ring, L(a, 536, 270, bold=True), L(b, 620, 390, bold=True), L("EDITION", 696, 230),
+        L("DRESS CODE", 790, 190), L("WHITE AND RED", 838, 340, bold=True),
         line(f"{F['weekday']}, 28 DECEMBER  \u00b7  {F['time']}", 984, 740, bold=True),
         line(F["venue_short"], 1028, 560), line("ROOFTOP, UNDER THE SKY", 1068, 440, bold=True))
 
