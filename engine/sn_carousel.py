@@ -150,7 +150,7 @@ def theme_launch(T=None, F=None, dress=None):
     if dress:
         return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
             line(f"{a} {b} EDITION", 326, 520, bold=True), ring,
-            L("DRESS CODE", 600, 230), L(dress, 672, 380, bold=True),
+            L("DRESS CODE", 600, 230, bold=True), L(dress, 672, 380, bold=True),
             line(f"{F['weekday']}, 28 DECEMBER  \u00b7  {F['time']}", 1000, 740, bold=True),
             line(F["venue_short"], 1042, 560), line("ROOFTOP, UNDER THE SKY", 1080, 440, bold=True))
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
