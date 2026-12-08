@@ -150,7 +150,8 @@ def theme_launch(T=None, F=None, dress=None):
     if dress:
         return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
             line(f"{a} {b} EDITION", 326, 520, bold=True), ring,
-            L("DRESS CODE", 616, 230, bold=True), L(dress, 688, 380, bold=True),
+            line("DRESS CODE", 600, 270, bold=True, cx=822),
+            line(dress, 690, 450, bold=True, cx=822).replace("RED", '<span style="color:#FF3B3B">RED</span>', 1),   # RED in red, the rest white
             line(f"{F['weekday']}, 28 DECEMBER  \u00b7  {F['time']}", 978, 740, bold=True),
             line(F["venue_short"], 1020, 560), line("ROOFTOP, UNDER THE SKY", 1058, 440, bold=True))
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
@@ -166,7 +167,7 @@ GROUP = {"name": ("WINTER", "WHIMSICAL"), "photo": None}
 
 def theme_dress():
     """theme_launch with a group photo and the dress code line (owner, 2026-12-08)."""
-    return theme_launch(GROUP, dress="RED AND WHITE")
+    return theme_launch(GROUP, dress="RED & WHITE")
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress})
