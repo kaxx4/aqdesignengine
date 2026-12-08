@@ -131,7 +131,7 @@ THEME = {"name": ("WINTER", "WHIMSICAL"), "photo": None}   # photo: (file in sn.
 
 def theme_launch(T=None, F=None):
     """THEME LAUNCH poster (owner, 2026-12-08), from a red Christmas 'snow-globe' inspo: the photo in a tilted round window on
-    the left (gold keyline and glow), the theme name and dress code on the right, the event details along the bottom. ADAPTATIONS: red argyle ground -> the owner's black + stars; script title ->
+    the left (gold keyline and glow), the theme name on the right, the event details along the bottom. ADAPTATIONS: red argyle ground -> the owner's black + stars; script title ->
     NeutralFace (the only face); the inspo's gingerbread man, cats and ribbon are not in the kit, not redrawn."""
     T = T or THEME
     F = dict(F or sn.FACTS, weekday="MONDAY")
@@ -148,8 +148,7 @@ def theme_launch(T=None, F=None):
     a, b = T["name"]
     L = lambda *x, **k: line(*x, cx=R, **k)
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
-        ring, L(a, 536, 270, bold=True), L(b, 620, 390, bold=True), L("EDITION", 696, 230),
-        L("DRESS CODE", 790, 190), L("WHITE AND RED", 838, 340, bold=True),
+        ring, L(a, 552, 270, bold=True), L(b, 636, 390, bold=True), L("EDITION", 716, 240, bold=True),
         line(f"{F['weekday']}, 28 DECEMBER  \u00b7  {F['time']}", 984, 740, bold=True),
         line(F["venue_short"], 1028, 560), line("ROOFTOP, UNDER THE SKY", 1068, 440, bold=True))
 
