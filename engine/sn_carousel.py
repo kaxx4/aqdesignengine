@@ -148,7 +148,7 @@ def theme_launch(T=None):
     a, b = T["name"]
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
         line("THEME", 336, 190), ring,
-        img("holly.png", 150, 215, w=150, rot=-14, z=11), img("holly.png", 735, 225, w=140, rot=14, z=11, flip=True),
+        img("lights.png", 120, 130, w=240, rot=40, z=11), img("lights.png", 700, 90, w=240, rot=-120, z=11),
         img("tree.png", 24, top + 300, h=260, z=11), img("snowman.png", Wd - 250, top + 360, h=150, z=11),
         line(a, 988, 300, bold=True), line(b, 1066, 520, bold=True))
 
