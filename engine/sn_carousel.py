@@ -135,7 +135,7 @@ def theme_launch(T=None, F=None, dress=None):
     NeutralFace (the only face); the inspo's gingerbread man, cats and ribbon are not in the kit, not redrawn."""
     T = T or THEME
     F = dict(F or sn.FACTS, weekday="MONDAY")
-    Wd, Ht = SIZES["feed"]; d = 570; px, top = 22, 336; R = 846          # R: centre x of the right column
+    Wd, Ht = SIZES["feed"]; d = 570; px, top = 22, 372 if dress else 336; R = 846          # R: centre x of the right column
     ph = T["photo"]
     inner = ""
     if ph:
@@ -149,11 +149,10 @@ def theme_launch(T=None, F=None, dress=None):
     L = lambda *x, **k: line(*x, cx=R, **k)
     if dress:
         return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
-            ring, img("candy_cane.png", 650, 372, h=100, rot=-18, z=11),
-            L(a, 520, 270, bold=True), L(b, 604, 390, bold=True), L("EDITION", 684, 240, bold=True),
-            L("DRESS CODE", 790, 190), L(dress, 838, 340, bold=True),
-            line(f"{F['weekday']}, 28 DECEMBER  \u00b7  {F['time']}", 984, 740, bold=True),
-            line(F["venue_short"], 1028, 560), line("ROOFTOP, UNDER THE SKY", 1068, 440, bold=True))
+            line(f"{a} {b} EDITION", 326, 520, bold=True), ring,
+            L("DRESS CODE", 600, 230), L(dress, 672, 380, bold=True),
+            line(f"{F['weekday']}, 28 DECEMBER  \u00b7  {F['time']}", 1000, 740, bold=True),
+            line(F["venue_short"], 1042, 560), line("ROOFTOP, UNDER THE SKY", 1080, 440, bold=True))
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
         ring, img("candy_cane.png", 650, 395, h=110, rot=-18, z=11),
         img("holly.png", 650, 790, w=110, rot=-10, z=11), img("holly.png", 905, 780, w=115, rot=12, z=11, flip=True),
