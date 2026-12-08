@@ -129,7 +129,7 @@ def story_details(F=sn.FACTS):
 THEME = {"name": ("WINTER", "WHIMSICAL"), "photo": None}   # photo: (file in sn.PHOTOS, "cx% cy%" focus) or None; never committed
 
 
-def theme_launch(T=None, F=None):
+def theme_launch(T=None, F=None, dress=None):
     """THEME LAUNCH poster (owner, 2026-12-08), from a red Christmas 'snow-globe' inspo: the photo in a tilted round window on
     the left (gold keyline and glow), the theme name on the right, the event details along the bottom. ADAPTATIONS: red argyle ground -> the owner's black + stars; script title ->
     NeutralFace (the only face); the inspo's gingerbread man, cats and ribbon are not in the kit, not redrawn."""
@@ -147,6 +147,13 @@ def theme_launch(T=None, F=None):
         "box-shadow:0 0 0 12px rgba(201,162,75,.18),0 0 70px 14px rgba(255,214,120,.28)", z=10)
     a, b = T["name"]
     L = lambda *x, **k: line(*x, cx=R, **k)
+    if dress:
+        return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
+            ring, img("candy_cane.png", 650, 372, h=100, rot=-18, z=11),
+            L(a, 520, 270, bold=True), L(b, 604, 390, bold=True), L("EDITION", 684, 240, bold=True),
+            L("DRESS CODE", 790, 190), L(dress, 838, 340, bold=True),
+            line(f"{F['weekday']}, 28 DECEMBER  \u00b7  {F['time']}", 984, 740, bold=True),
+            line(F["venue_short"], 1028, 560), line("ROOFTOP, UNDER THE SKY", 1068, 440, bold=True))
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
         ring, img("candy_cane.png", 650, 395, h=110, rot=-18, z=11),
         img("holly.png", 650, 790, w=110, rot=-10, z=11), img("holly.png", 905, 780, w=115, rot=12, z=11, flip=True),
@@ -154,8 +161,16 @@ def theme_launch(T=None, F=None):
         line(f"{F['weekday']}, 28 DECEMBER  \u00b7  {F['time']}", 984, 740, bold=True),
         line(F["venue_short"], 1028, 560), line("ROOFTOP, UNDER THE SKY", 1068, 440, bold=True))
 
+
+GROUP = {"name": ("WINTER", "WHIMSICAL"), "photo": None}
+
+
+def theme_dress():
+    """theme_launch with a group photo and the dress code line (owner, 2026-12-08)."""
+    return theme_launch(GROUP, dress="WHITE AND RED")
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress})
 
 if __name__ == "__main__":
     import sys, asyncio
