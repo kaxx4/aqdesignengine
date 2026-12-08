@@ -385,53 +385,25 @@ def _info_row(icon, text, cy, size=30, z=12):
             f'<img src="{_url(icon)}" style="position:static;height:{ih}px;width:{iw:.0f}px"><span>{_html.escape(text)}</span></div>')
 
 
-def _charity_badge(x=34, y=34):
-    """Top-left badge (the Disco Diwali payment poster's ALL FOR CHARITY / LIVE / AQUATERRA tile), built from the kit's own LIVE and AQUATERRA marks."""
-    w, h = 170, 150
-    return (f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:20px;background:#141414;'
-            f'border:2px solid #C9A24B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;z-index:30">'
-            f'<div style="font-family:NF;font-weight:700;font-size:17px;line-height:1.05;letter-spacing:{TRACK};color:#E9E9E9;text-align:center">ALL FOR<br>CHARITY '
-            f'<img src="{_url("footer_heart.png")}" style="display:inline-block;position:static;height:15px;width:auto;vertical-align:-1px"></div>'
-            f'<img src="{_url("footer_live.png")}" style="position:static;height:50px;width:auto">'
-            f'<img src="{_url("footer_aq.png")}" style="position:static;height:24px;width:auto"></div>')
-
-
-def _corner_gifts(Ht, Wd=W):
-    """The gift pile split into two corner clusters (canes behind, holly on top) so the small title can sit between them at the foot, as the Disco Diwali payment poster seats its logo."""
-    b = Ht
-    return "".join([
-        img("candy_cane.png", 30, b - 215, h=210, rot=-8, z=20),
-        img("gift_2.png", -70, b - 120, w=240, rot=-4, z=21, extra=GIFT_EDGE),
-        img("gift_3.png", 80, b - 160, w=240, rot=3, z=22, extra=GIFT_EDGE),
-        img("holly.png", 130, b - 195, w=120, rot=-12, z=24),
-        img("candy_cane.png", Wd - 230, b - 215, h=220, rot=8, z=20),
-        img("gift_2.png", Wd - 330, b - 160, w=240, rot=4, z=21, extra=GIFT_EDGE),
-        img("gift_1.png", Wd - 200, b - 135, w=270, rot=-6, z=22, extra=GIFT_EDGE),
-        img("holly.png", Wd - 290, b - 195, w=120, rot=10, z=24),
-    ])
-
-
 def early_bird_pay(F=FACTS, price="RS. 650", slots=60, payee="TERRAROOTS"):
-    """Early bird PAYMENT QR poster, laid out like the owner's Disco Diwali payment poster (2026-12-08: "this is what i want"): a giant SCAN TO PAY,
-    a small label beside a giant gold price, a big white QR card, the payee under it, date / venue / time rows with icons, the title small at the
-    foot between two corner gift clusters, the charity badge top-left. Feed 1080x1350 (also the WhatsApp size).
+    """Early bird PAYMENT QR poster, in the standard Starry Night frame (owner, 2026-12-08: the Disco Diwali payment poster was given only as the
+    reference for the INFORMATION: SCAN TO PAY, early bird + slots, price, QR, payee, date / venue / time; "don't change anything in the footer",
+    keep the gift boxes, use the same Starry Night branding). So the frame is `_frame`'s: stars, lights (top-centre cluster dropped, owner), the full
+    gift pile and the footer strip untouched; the title is small at the top so the QR can be large. Feed 1080x1350 (also the WhatsApp size).
     The QR is the owner's merchant code (kit/qr_early_bird.png, rebuilt module-for-module, decodes to the identical payload)."""
     Wd, Ht = SIZES["feed"]
     label = ('<span style="display:inline-block;font-size:.30em;line-height:1.08;text-align:right;vertical-align:middle;margin-right:.35em">'
              f'EARLY BIRD<br>{slots} SLOTS</span>')
-    gold = f'<span style="color:{GOLD};text-shadow:0 0 34px rgba(240,192,74,.55)">{_html.escape(price)}</span>'
-    k = .28
-    return Wd, Ht, "".join([stars(Wd, Ht),
-        img("lights.png", Wd - 250, -70, w=360, rot=12, z=4), img("lights.png", Wd - 200, 170, w=300, rot=104, z=4),
-        _charity_badge(),
-        line("SCAN TO PAY", 246, 760, bold=True),
-        line("", 366, 720, bold=True, rich=label + gold),
-        _qr_card(Wd // 2, 436, size=520),
-        line(f"PAYMENT SHOWS AS: {payee}", 986, 620, bold=True),
-        _info_row("icon_calendar.png", F["date"] + " " + F["year"], 1028),
-        _info_row("icon_pin.png", F["venue_short"] + " (ON THE ROOFTOP)", 1064),
-        _info_row("icon_clock.png", F["time"], 1100),
-        title(dy=1140 - 71 - 6, k=k), _corner_gifts(Ht, Wd)])
+    gold = f'<span style="color:{GOLD};text-shadow:0 0 28px rgba(240,192,74,.5)">{_html.escape(price)}</span>'
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, center=False), title(dy=-6, k=.3),
+        line("SCAN TO PAY", 336, 520, bold=True),
+        line("", 428, 600, bold=True, rich=label + gold),
+        _qr_card(Wd // 2, 492, size=420, pad=19),
+        line(f"PAYMENT SHOWS AS: {payee}", 940, 520, bold=True),
+        _info_row("icon_calendar.png", F["date"] + " " + F["year"], 984, size=26),
+        _info_row("icon_pin.png", F["venue_short"] + " (ON THE ROOFTOP)", 1018, size=26),
+        _info_row("icon_clock.png", F["time"], 1052, size=26),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 
 def sold_out(F=FACTS):
