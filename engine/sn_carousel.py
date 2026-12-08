@@ -196,9 +196,9 @@ def dj_reveal_story():
     Wd, Ht = SIZES["story"]
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False),
         sn.stamp(os.path.join(sn.PHOTOS, "dj_santa.jpg"), 540, 872, 570, 570, -3, focus="50% 40%", pad=38, z=10, paper="#FFFFFF"),
-        line("DJ REVEAL SOON", 1275, 780, bold=True),
-        line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", 1346, 740, bold=True),
-        line("60, CHOWRINGHEE BANQUETS", 1394, 540),
+        line("DJ REVEAL SOON", 1299, 780, bold=True),
+        line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", 1370, 740, bold=True),
+        line("60, CHOWRINGHEE BANQUETS", 1416, 540),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
