@@ -379,6 +379,9 @@ GOLD = "#F0C04A"      # the bright gold of the kit's starburst; the card keyline
 def _info_row(icon, text, cy, size=30, z=12):
     """One info row: a kit icon then NeutralFace regular text, the pair centred on the canvas (the Disco Diwali payment poster's date / venue / time block)."""
     ih = size + 6
+    if icon is None:      # a continuation line with no icon
+        return (f'<div style="position:absolute;left:0;width:{W}px;top:{cy - ih // 2}px;height:{ih}px;display:flex;align-items:center;justify-content:center;'
+                f'font-family:NF;font-weight:400;font-size:{size}px;letter-spacing:{TRACK};color:#fff;white-space:nowrap;line-height:1;z-index:{z}">{_html.escape(text)}</div>')
     iw = ih * _asset_size(icon)[0] / _asset_size(icon)[1]
     return (f'<div style="position:absolute;left:0;width:{W}px;top:{cy - ih // 2}px;height:{ih}px;display:flex;align-items:center;justify-content:center;gap:12px;'
             f'font-family:NF;font-weight:400;font-size:{size}px;letter-spacing:{TRACK};color:#fff;white-space:nowrap;line-height:1;z-index:{z}">'
@@ -396,10 +399,11 @@ def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS"):
         line(f"EARLY BIRD \u00b7 {slots} SLOTS", 342, 640, bold=True),
         line(f"{price} PER SLOT", 402, 480, bold=True),
         _qr_card(Wd // 2, 438, size=480, pad=20),
-        line(payee, 948, 230, bold=True),
-        _info_row("icon_calendar.png", F["date"] + " " + F["year"], 992, size=26),
-        _info_row("icon_pin.png", F["venue_short"] + " (ON THE ROOFTOP)", 1028, size=26),
-        _info_row("icon_clock.png", F["time"], 1064, size=26),
+        line(payee, 944, 230, bold=True),
+        _info_row("icon_calendar.png", F["date"] + " " + F["year"], 982, size=26),
+        _info_row("icon_pin.png", F["venue_short"], 1014, size=26),
+        _info_row(None, "ON THE ROOFTOP, UNDER THE SKY", 1044, size=26),
+        _info_row("icon_clock.png", F["time"], 1076, size=26),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 
