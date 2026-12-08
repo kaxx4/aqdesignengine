@@ -710,3 +710,6 @@
 {"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563453.9957404}
 {"op":"gate","rules":["under_filled_quadrants"],"ctx":"_aq_overlap.png","ts":1796563455.3952184}
 {"op":"gate","rules":["under_filled_quadrants"],"ctx":"v2.png","ts":1796563459.5000389}
+{"op":"claim","id":"c783f4754","text":"Gate rule 'off_canvas' keeps firing (5+ times in 30 days): the default that produces it is wrong. Encode the fix upstream per CLAUDE.md section 8.","kind":"gap","home":"GAPS","tags":["rule-pressure","off_canvas"],"src":"auto","conf":0.9,"ts":1796736434.9704177}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"hamper_card_5x7_v1.png","ts":1796736499.4568222}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"hamper_card_5x7_v2.png","ts":1796736512.9137456}
