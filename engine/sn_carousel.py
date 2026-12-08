@@ -129,13 +129,14 @@ def story_details(F=sn.FACTS):
 THEME = {"name": ("WINTER", "WHIMSICAL"), "photo": None}   # photo: (file in sn.PHOTOS, "cx% cy%" focus) or None; never committed
 
 
-def theme_launch(T=None):
+def theme_launch(T=None, F=None):
+    F = dict(F or sn.FACTS, weekday="MONDAY")
     """THEME LAUNCH poster (owner, 2026-12-08), from a red Christmas 'snow-globe' inspo: the photo in a round window with
     a gold keyline and glow, the theme name in NeutralFace, the owner's kit tree, snowman and canes as ornaments.
     ADAPTATIONS: red argyle ground -> the owner's black + stars; script title -> NeutralFace (the only face); the
     inspo's gingerbread man, cats and ribbon are not in the kit and are not redrawn."""
     T = T or THEME
-    Wd, Ht = SIZES["feed"]; d = 570; cx, top = 540, 362
+    Wd, Ht = SIZES["feed"]; d = 470; cx, top = 540, 370
     ph = T["photo"]
     inner = ""
     if ph:
@@ -149,8 +150,9 @@ def theme_launch(T=None):
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
         line("THEME", 336, 190), ring,
         img("lights.png", 150, -160, w=330, rot=-96, z=4), img("lights.png", 640, -170, w=330, rot=-96, z=4),
-        img("tree.png", 24, top + 300, h=260, z=11), img("snowman.png", Wd - 250, top + 360, h=150, z=11),
-        line(a, 998, 280, bold=True), line(b, 1070, 490, bold=True))
+        img("tree.png", 24, top + 240, h=240, z=11), img("snowman.png", Wd - 250, top + 300, h=140, z=11),
+        line(a, 900, 250, bold=True), line(b, 968, 440, bold=True),
+        line(f"{F['weekday']}, 28 DECEMBER  \u00b7  {F['time']}", 1034, 760, bold=True), line(F["venue"], 1080, 760))
 
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
