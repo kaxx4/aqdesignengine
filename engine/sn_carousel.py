@@ -168,8 +168,30 @@ def theme_dress():
     """theme_launch with a group photo and the dress code line (owner, 2026-12-08)."""
     return theme_launch(GROUP, dress="RED & WHITE")
 
+def banner(text, cy, rot=-14, h=150, size=88, z=40, fill="#C8102E"):
+    """A diagonal sash across the lockup (the 'SOLD OUT' story, owner reference 2026-12-08): flat red band with a gold keyline
+    top and bottom, NeutralFace bold white, hard shadow. Spans past both edges so the tilt never shows its ends."""
+    bw = 1700
+    return (f'<div style="position:absolute;left:{(W - bw) // 2}px;top:{cy - h // 2}px;width:{bw}px;height:{h}px;z-index:{z};'
+            f'transform:rotate({rot}deg);background:{fill};border-top:4px solid #C9A24B;border-bottom:4px solid #C9A24B;box-sizing:border-box;'
+            f'box-shadow:0 14px 0 rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;'
+            f'font-family:NF;font-weight:700;font-size:{size}px;letter-spacing:{sn.TRACK};color:#fff;line-height:1;white-space:nowrap">{text}</div>')
+
+
+def story_early_sold(F=sn.FACTS):
+    """Story: the 'SOLD OUT' sash for the early-bird tickets (owner reference 2026-12-08). No price is shown: none has been given.
+    Details sit above the band kept clear for Instagram's link sticker."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=230, k=1.0), banner("EARLY BIRD SOLD OUT", 672, rot=-11),
+        line("MONDAY, 28 DECEMBER", 1150, 820, bold=True),
+        line(F["time"], 1222, 400, bold=True),
+        line(F["venue_short"], 1290, 700),
+        line("THAT WAS FAST. YOU DID THIS.", 1362, 700, bold=True),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold})
 
 if __name__ == "__main__":
     import sys, asyncio
