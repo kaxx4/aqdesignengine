@@ -732,3 +732,6 @@
 {"op":"use","ref":"c85e6f8d7","ctx":"query","ts":1796717640.9580832}
 {"op":"use","ref":"c538d523c","ctx":"query","ts":1796717640.9580963}
 {"op":"use","ref":"c526a308d","ctx":"query","ts":1796717640.9581091}
+{"op":"gate","rules":["missing_hero","under_filled_quadrants"],"ctx":"hamper_card_7x5_landscape_v3.png","ts":1796737485.1632793}
+{"op":"gate","rules":["missing_hero","under_filled_quadrants"],"ctx":"hamper_card_7x5_landscape_v3.png","ts":1796737489.076512}
+{"op":"gate","rules":["missing_hero","under_filled_quadrants"],"ctx":"hamper_card_7x5_landscape_v4.png","ts":1796737497.0609245}
