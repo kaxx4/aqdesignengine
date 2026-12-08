@@ -185,7 +185,7 @@ def dj_reveal():
     lockup, the line below it. Date, time and venue sit under the line (owner: keep location details). No lineup."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.34, dy=-4, deco=False),
-        img("santa_dj.png", 180, 296, w=720, z=10, extra="filter:drop-shadow(0 18px 0 rgba(0,0,0,.45));"),
+        sn.stamp(os.path.join(sn.PHOTOS, "dj_santa.jpg"), 540, 640, 520, 520, -3, focus="50% 40%", pad=34, z=10, paper="#FFFFFF"),   # owner photo, kept out of the repo like the theme photos
         line("DJ REVEAL SOON", 985, 620, bold=True),
         line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", 1042, 620, bold=True),
         line("60, CHOWRINGHEE BANQUETS", 1080, 440))
