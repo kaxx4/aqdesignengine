@@ -176,5 +176,45 @@ async def main(keys, scale=2):
         await br.close()
 
 
+
+
+# ══ PHOTO EDITION (owner, 2026-12-08): "keep the layout same, i like the first one, use photos in the bg, add the link pill" ══
+# s01's classic stack over a real Starry Night photo (Dec 2024 set, kept git-ignored in engine/assets/starry_night/photos/),
+# with the link-in-bio pill just above the clear link-sticker band. 10 photos, one layout.
+PHOTO_JOBS = [  # (file, focus, dim)
+    ("dj24_01.jpg", "50% 40%", .24), ("dj24_02.jpg", "50% 45%", .24), ("dj24_03.jpg", "55% 40%", .24), ("dj24_04.jpg", "50% 40%", .24),
+    ("dj24_05.jpg", "50% 40%", .24), ("dj24_06.jpg", "50% 40%", .24), ("dj24_07.jpg", "50% 40%", .24), ("dj24_08.jpg", "60% 40%", .24),
+    ("dj24_09.jpg", "50% 50%", .24), ("dj24_10.jpg", "50% 50%", .24)]
+
+
+def photo_story(i):
+    name, focus, dim = PHOTO_JOBS[i]
+    body = [sn.photo_bg(Wd, Ht, name, focus, dim), sn.stars(Wd, Ht), sn.lights_top(Wd), sn.title(dy=90, k=.84),
+            t(F["date"], 905, 92), t(f'{F["time"]} &middot; {F["year"]}', 983, 50, bold=False),
+            t(VENUE, 1043, 44, bold=False), rule(1091),
+            t("EARLY BIRD TICKETS", 1148, 56), t(f'{EB["price"]} <span style="font-weight:400">{EB["unit"]}</span>', 1228, 96),
+            on_sale(42, 1296), sn.link_pill(1380), sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)]
+    return "".join(body)
+
+
+async def main_photo(keys=None, scale=1):
+    from playwright.async_api import async_playwright
+    out_dir = os.path.join(OUT, "photo"); os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True)
+    async with async_playwright() as pw:
+        br = await pw.chromium.launch(args=["--allow-file-access-from-files", "--no-sandbox"], executable_path=os.environ.get("CHR"))
+        pg = await br.new_page(device_scale_factor=scale)
+        for i in (keys if keys is not None else range(len(PHOTO_JOBS))):
+            hp = os.path.join(out_dir, "_html", f"p{i + 1:02d}.html")
+            open(hp, "w", encoding="utf-8").write(sn.page(Wd, Ht, photo_story(i)))
+            await pg.set_viewport_size({"width": Wd, "height": Ht}); await pg.goto("file:///" + hp)
+            await pg.wait_for_function("window.__ready===1"); await pg.wait_for_timeout(500)
+            out = os.path.join(out_dir, f"p{i + 1:02d}_photo.png")
+            await pg.screenshot(path=out, clip={"x": 0, "y": 0, "width": Wd, "height": Ht}); print("saved", out)
+        await br.close()
+
+
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1:] or list(STORIES), scale=int(os.environ.get("SCALE", "1"))))
+    if sys.argv[1:2] == ["photo"]:
+        asyncio.run(main_photo(scale=int(os.environ.get("SCALE", "1"))))
+    else:
+        asyncio.run(main(sys.argv[1:] or list(STORIES), scale=int(os.environ.get("SCALE", "1"))))
