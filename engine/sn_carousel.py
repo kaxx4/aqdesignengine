@@ -180,9 +180,18 @@ def story_early_sold(F=sn.FACTS):
         line(F["venue_short"], 1450, 600),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
+def dj_reveal():
+    """'DJ REVEAL SOON' teaser (owner, 2026-12-08): the owner's Santa-at-the-decks cut-out (kit/santa_dj.png) as the hero under the small
+    lockup, the line below it. No lineup, no date: neither was asked for."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.34, dy=-4, deco=False),
+        img("santa_dj.png", 190, 318, w=700, z=10, extra="filter:drop-shadow(0 18px 0 rgba(0,0,0,.45));"),
+        line("DJ REVEAL SOON", 1050, 900, bold=True))
+
+
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "dj_reveal": dj_reveal})
 
 if __name__ == "__main__":
     import sys, asyncio
