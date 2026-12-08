@@ -172,12 +172,12 @@ def story_early_sold(F=sn.FACTS):
     """Story: the owner's 'SOLD OUT' sash (kit/sold_out_banner.png, 2026-12-08) across the early-bird story. No price is shown: none has been given.
     The logo is shrunk and lifted so the sash, which is thick, lands below it; details sit above the band kept clear for Instagram's link sticker."""
     Wd, Ht = SIZES["story"]
-    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.72, deco=False),
-        img("sold_out_banner.png", -30, 510, w=1140, z=40, extra="filter:drop-shadow(0 14px 0 rgba(0,0,0,.5));"),
-        line("EARLY BIRD", 1262, 520, bold=True),
-        line("MONDAY, 28 DECEMBER", 1330, 800, bold=True),
-        line(F["time"], 1390, 340, bold=True),
-        line(F["venue_short"], 1442, 600),
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=100, k=.85, deco=False),
+        img("sold_out_banner.png", -30, 572, w=1140, z=40, extra="filter:drop-shadow(0 14px 0 rgba(0,0,0,.5));"),
+        line("EARLY BIRD", 1198, 560, bold=True),
+        line("MONDAY, 28 DECEMBER", 1334, 800, bold=True),
+        line(F["time"], 1394, 340, bold=True),
+        line(F["venue_short"], 1450, 600),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
