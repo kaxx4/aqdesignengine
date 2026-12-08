@@ -148,7 +148,9 @@ def theme_launch(T=None, F=None):
     a, b = T["name"]
     L = lambda *x, **k: line(*x, cx=R, **k)
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
-        ring, L(a, 552, 270, bold=True), L(b, 636, 390, bold=True), L("EDITION", 716, 240, bold=True),
+        ring, img("candy_cane.png", 650, 395, h=110, rot=-18, z=11), img("starburst_gold.png", 945, 420, w=72, z=11),
+        img("holly.png", 650, 790, w=110, rot=-10, z=11), img("gift_1.png", 890, 775, w=125, rot=6, z=11, extra=sn.GIFT_EDGE),
+        L(a, 552, 270, bold=True), L(b, 636, 390, bold=True), L("EDITION", 716, 240, bold=True),
         line(f"{F['weekday']}, 28 DECEMBER  \u00b7  {F['time']}", 984, 740, bold=True),
         line(F["venue_short"], 1028, 560), line("ROOFTOP, UNDER THE SKY", 1068, 440, bold=True))
 
