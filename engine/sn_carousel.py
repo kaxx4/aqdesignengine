@@ -148,12 +148,14 @@ def theme_launch(T=None, F=None, dress=None):
     a, b = T["name"]
     L = lambda *x, **k: line(*x, cx=R, **k)
     if dress:
+        rw, rh, rx, ry = 760, 560, 160, 376
+        frame = _box(rx, ry, rw, rh, inner,
+            "border-radius:30px;overflow:hidden;box-sizing:border-box;border:7px solid #C9A24B;background:#111;transform:rotate(-3deg);"
+            "box-shadow:0 0 0 12px rgba(201,162,75,.18),0 0 70px 14px rgba(255,214,120,.28)", z=10)
         return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
-            line(f"{a} {b} EDITION", 326, 520, bold=True), ring,
-            line("DRESS CODE", 600, 270, bold=True, cx=822),
-            line(dress, 690, 450, bold=True, cx=822).replace("RED", '<span style="color:#FF3B3B">RED</span>', 1),   # RED in red, the rest white
-            line(f"{F['weekday']}, 28 DECEMBER  \u00b7  {F['time']}", 978, 740, bold=True),
-            line(F["venue_short"], 1020, 560), line("ROOFTOP, UNDER THE SKY", 1058, 440, bold=True))
+            line(f"{a} {b} EDITION", 326, 520, bold=True), frame,
+            line("DRESS CODE", 992, 270, bold=True),
+            line(dress, 1062, 520, bold=True).replace("RED", '<span style="color:#FF3B3B">RED</span>', 1))   # RED in red, the rest white
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
         ring, img("candy_cane.png", 650, 395, h=110, rot=-18, z=11),
         img("holly.png", 650, 790, w=110, rot=-10, z=11), img("holly.png", 905, 780, w=115, rot=12, z=11, flip=True),
