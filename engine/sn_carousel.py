@@ -130,13 +130,12 @@ THEME = {"name": ("WINTER", "WHIMSICAL"), "photo": None}   # photo: (file in sn.
 
 
 def theme_launch(T=None, F=None):
-    """THEME LAUNCH poster (owner, 2026-12-08), from a red Christmas 'snow-globe' inspo: the photo in a round window on
-    the left (gold keyline and glow), the theme name and the event details stacked on the right, the owner's kit
-    tree and snowman as ornaments. ADAPTATIONS: red argyle ground -> the owner's black + stars; script title ->
+    """THEME LAUNCH poster (owner, 2026-12-08), from a red Christmas 'snow-globe' inspo: the photo in a tilted round window on
+    the left (gold keyline and glow), the theme name on the right, the event details along the bottom. ADAPTATIONS: red argyle ground -> the owner's black + stars; script title ->
     NeutralFace (the only face); the inspo's gingerbread man, cats and ribbon are not in the kit, not redrawn."""
     T = T or THEME
     F = dict(F or sn.FACTS, weekday="MONDAY")
-    Wd, Ht = SIZES["feed"]; d = 600; px, top = 14, 332; R = 842          # R: centre x of the right column
+    Wd, Ht = SIZES["feed"]; d = 570; px, top = 22, 336; R = 846          # R: centre x of the right column
     ph = T["photo"]
     inner = ""
     if ph:
@@ -144,16 +143,14 @@ def theme_launch(T=None, F=None):
         inner = (f'<img src="{src}" style="position:absolute;left:50%;top:50%;width:{ph[2] if len(ph) > 2 else 150}%;height:auto;'
                  f'transform:translate(-{ph[1].split()[0]},-{ph[1].split()[1]})">')
     ring = _box(px, top, d, d, inner,
-        "border-radius:50%;overflow:hidden;box-sizing:border-box;border:7px solid #C9A24B;background:#111;"
+        "border-radius:50%;overflow:hidden;box-sizing:border-box;border:7px solid #C9A24B;background:#111;transform:rotate(-7deg);"
         "box-shadow:0 0 0 12px rgba(201,162,75,.18),0 0 70px 14px rgba(255,214,120,.28)", z=10)
     a, b = T["name"]
     L = lambda *x, **k: line(*x, cx=R, **k)
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
-        ring, img("tree.png", 40, 950, h=150, z=11), img("snowman.png", 925, 1000, h=100, z=11),
-        L("THEME", 450, 150), L(a, 516, 230, bold=True), L(b, 582, 380, bold=True),
-        L(F["weekday"] + ", 28 DECEMBER", 672, 380, bold=True), L(F["time"], 718, 280, bold=True),
-        L("60, CHOWRINGHEE", 788, 330), L("BANQUETS", 832, 220),
-        L("ROOFTOP,", 894, 210, bold=True), L("UNDER THE SKY", 938, 290, bold=True))
+        ring, L("THEME", 540, 160), L(a, 616, 270, bold=True), L(b, 700, 390, bold=True),
+        line(f"{F['weekday']}, 28 DECEMBER  \u00b7  {F['time']}", 984, 740, bold=True),
+        line(F["venue_short"], 1028, 560), line("ROOFTOP, UNDER THE SKY", 1068, 440, bold=True))
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch})
