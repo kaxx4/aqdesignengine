@@ -126,9 +126,34 @@ def story_details(F=sn.FACTS):
         line(F["soon"], 1290, 620, bold=True),
         link_pill(1376), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
+THEME = {"name": ("WINTER", "WHIMSICAL"), "photo": None}   # photo: (file in sn.PHOTOS, "cx% cy%" focus) or None; never committed
+
+
+def theme_launch(T=None):
+    """THEME LAUNCH poster (owner, 2026-12-08), from a red Christmas 'snow-globe' inspo: the photo in a round window with
+    a gold keyline and glow, the theme name in NeutralFace, the owner's kit tree, snowman and canes as ornaments.
+    ADAPTATIONS: red argyle ground -> the owner's black + stars; script title -> NeutralFace (the only face); the
+    inspo's gingerbread man, cats and ribbon are not in the kit and are not redrawn."""
+    T = T or THEME
+    Wd, Ht = SIZES["feed"]; d = 500; cx, top = 540, 392
+    ph = T["photo"]
+    inner = ""
+    if ph:
+        src = "file:///" + os.path.join(sn.PHOTOS, ph[0]).replace(chr(92), "/")
+        inner = (f'<img src="{src}" style="position:absolute;left:50%;top:50%;width:{ph[2] if len(ph) > 2 else 150}%;height:auto;'
+                 f'transform:translate(-{ph[1].split()[0]},-{ph[1].split()[1]})">')
+    ring = _box(cx - d // 2, top, d, d, inner,
+        "border-radius:50%;overflow:hidden;box-sizing:border-box;border:7px solid #C9A24B;background:#111;"
+        "box-shadow:0 0 0 12px rgba(201,162,75,.18),0 0 70px 14px rgba(255,214,120,.28)", z=10)
+    a, b = T["name"]
+    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
+        line("THEME LAUNCH", 358, 330), ring,
+        img("tree.png", 24, top + 230, h=290, z=11), img("snowman.png", Wd - 250, top + 310, h=165, z=11),
+        line(a, 946, 400, bold=True), line(b, 1052, 680, bold=True))
+
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch})
 
 if __name__ == "__main__":
     import sys, asyncio
