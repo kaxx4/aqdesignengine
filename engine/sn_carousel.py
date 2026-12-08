@@ -135,7 +135,7 @@ def theme_launch(T=None):
     ADAPTATIONS: red argyle ground -> the owner's black + stars; script title -> NeutralFace (the only face); the
     inspo's gingerbread man, cats and ribbon are not in the kit and are not redrawn."""
     T = T or THEME
-    Wd, Ht = SIZES["feed"]; d = 590; cx, top = 540, 362
+    Wd, Ht = SIZES["feed"]; d = 570; cx, top = 540, 362
     ph = T["photo"]
     inner = ""
     if ph:
@@ -150,7 +150,7 @@ def theme_launch(T=None):
         line("THEME", 336, 190), ring,
         img("lights.png", 150, -160, w=330, rot=-96, z=4), img("lights.png", 640, -170, w=330, rot=-96, z=4),
         img("tree.png", 24, top + 300, h=260, z=11), img("snowman.png", Wd - 250, top + 360, h=150, z=11),
-        line(a, 988, 300, bold=True), line(b, 1066, 520, bold=True))
+        line(a, 998, 280, bold=True), line(b, 1070, 490, bold=True))
 
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
