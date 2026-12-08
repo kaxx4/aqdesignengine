@@ -181,10 +181,10 @@ async def main(keys, scale=2):
 # ══ PHOTO EDITION (owner, 2026-12-08): "keep the layout same, i like the first one, use photos in the bg, add the link pill" ══
 # s01's classic stack over a real Starry Night photo (Dec 2024 set, kept git-ignored in engine/assets/starry_night/photos/),
 # with the link-in-bio pill just above the clear link-sticker band. 10 photos, one layout.
-PHOTO_JOBS = [  # (file, focus, dim)
-    ("dj24_01.jpg", "50% 40%", .24), ("dj24_02.jpg", "50% 45%", .24), ("dj24_03.jpg", "55% 40%", .24), ("dj24_04.jpg", "50% 40%", .24),
-    ("dj24_05.jpg", "50% 40%", .24), ("dj24_06.jpg", "50% 40%", .24), ("dj24_07.jpg", "50% 40%", .24), ("dj24_08.jpg", "60% 40%", .24),
-    ("dj24_09.jpg", "50% 50%", .24), ("dj24_10.jpg", "50% 50%", .24)]
+PHOTO_JOBS = [  # (file, focus, dim): a mix on purpose: crowd, dance, portrait, tinsel, food, stalls, decor, one DJ
+    ("bg_01.jpg", "50% 50%", .34), ("bg_02.jpg", "50% 50%", .34), ("bg_03.jpg", "50% 50%", .34), ("bg_04.jpg", "50% 50%", .34),
+    ("bg_05.jpg", "50% 50%", .50), ("bg_06.jpg", "50% 50%", .40), ("bg_07.jpg", "50% 50%", .44), ("bg_08.jpg", "50% 50%", .36),
+    ("bg_09.jpg", "50% 50%", .44), ("bg_10.jpg", "50% 50%", .30)]
 
 
 def photo_story(i):
