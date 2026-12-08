@@ -191,9 +191,20 @@ def dj_reveal():
         line("60, CHOWRINGHEE BANQUETS", 1080, 440))
 
 
+def dj_reveal_story():
+    """Story cut of the DJ reveal poster: the same photo stamp, headline and details, with the band ~1420-1680 kept clear for Instagram's link sticker."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False),
+        sn.stamp(os.path.join(sn.PHOTOS, "dj_santa.jpg"), 540, 872, 570, 570, -3, focus="50% 40%", pad=38, z=10, paper="#FFFFFF"),
+        line("DJ REVEAL SOON", 1275, 780, bold=True),
+        line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", 1346, 740, bold=True),
+        line("60, CHOWRINGHEE BANQUETS", 1394, 540),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "dj_reveal": dj_reveal})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story})
 
 if __name__ == "__main__":
     import sys, asyncio
