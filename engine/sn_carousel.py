@@ -166,7 +166,7 @@ GROUP = {"name": ("WINTER", "WHIMSICAL"), "photo": None}
 
 def theme_dress():
     """theme_launch with a group photo and the dress code line (owner, 2026-12-08)."""
-    return theme_launch(GROUP, dress="WHITE AND RED")
+    return theme_launch(GROUP, dress="RED AND WHITE")
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress})
