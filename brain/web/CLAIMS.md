@@ -14,8 +14,13 @@
 - `c214b3e6e` **fact** · w0.90 · AquaTerra started with 10 volunteers planting trees and grew to a team of 1,000 people focused on connecting with those who need support. #figma #history #origin #team #th_06
 - `c1fceaac5` **fact** · w0.90 · Clothes Collection Drive: 4 months, 145 volunteers, 40+ locations, 2,500+ kg collected; promotes sustainable reuse and addresses basic living needs. #figma #numbers #project #th_06 #welfare
 - `cd763ff6d` **fact** · w0.90 · Plantation Drive: 30+ drives, 4,000+ saplings planted across Kolkata; promotes environmental sustainability and long-term ecological responsibility. #environment #figma #numbers #project #th_06
+<<<<<<< HEAD
 - `cbc9962e5` **fact** · w0.89 · Paradox 2026 features 10 events over 6 days. #duration #event_count #figma #p4_01
 - `cba5534d7` **event** · w0.89 · Paradox 2026 includes 10 competitive events: Cricket, Shark Tank, Basketball, IPL Auction, Pickleball, Dance, MUN, FIFA, Best Manager, Photography. #events #figma #p4_02 #paradox #structure
+=======
+- `cbc9962e5` **fact** · w0.88 · Paradox 2026 features 10 events over 6 days. #duration #event_count #figma #p4_01
+- `cba5534d7` **event** · w0.88 · Paradox 2026 includes 10 competitive events: Cricket, Shark Tank, Basketball, IPL Auction, Pickleball, Dance, MUN, FIFA, Best Manager, Photography. #events #figma #p4_02 #paradox #structure
+>>>>>>> origin/main
 - `c2cbb338c` **fact** · w0.72 · PARADOX annual fest: 3 editions, 3,000+ participants, 12 events. #event #festival #figma #numbers #th_06
 - `c2d4e469f` **event** · w0.72 · Paradox 4.0 runs 1st to 6th June, 2026 in Kolkata, India. #dates #figma #location #p4_01
 - `c3dd6a30d` **fact** · w0.72 · Paradox 2026 runs 1st-6th June with 10 ways to win and prize money distributed across all 10 events for winners and runners-up. #dates #figma #p4_02 #paradox #prizes #structure
@@ -145,6 +150,7 @@
 - `c7b2a05da` **fact** · w0.63 · Sponsors are offered 80G certificates for contributions, and the decks state CSR registration approval is in process #80g #csr #sponsors
 - `c53083501` **event** · w0.63 · Paradox 2026 after-party ('Disco after party @ Sunset') is on 6 June 2026, 5-9 PM, at 60 Chowringhee, expecting 500+ attendees, targeting school (classes 9-12) and college students, with food and sales stalls #2026 #after-party #paradox
 - `c79db11b9` **event** · w0.63 · Disco Diwali 2026 is tentatively in the 2nd week of November 2026, expects 600+ attendees, and targets school students (classes 6-12) and college students #2026 #disco-diwali
+<<<<<<< HEAD
 - `c459ba63d` **fact** · w0.60 · Dream Deck event at Paradox 2026 involved participants creating their own 'super team'. #Dream-Deck #event #figma #p4_08
 - `c2063cb14` **fact** · w0.60 · The Sponsorship Tiers slide is a tree: Disco Diwali, then Powered By or Title Sponsor and Co Sponsor, with Associate Sponsor and Media Sponsor under Co Sponsor, and Hydration, Cafe and Fashion sponsors below #sponsorship #structure
 - `c5f1bed2c` **fact** · w0.60 · Disco Diwali sponsorship structure: title sponsor, co-sponsor, associate sponsor, plus partner slots for education, fashion, cafe, media and hydration, and in-kind partners for media, food, gifts and stationery; 12 individually sponsorable events (cricket, table tennis, HR, MUN, photography, dance, Hyrox, esports, IPL auction, Shark Tank, basketball, pickleball) #sponsorship #structure
@@ -160,6 +166,23 @@
 - `c046cae3f` **fact** · w0.48 · Audience reach quoted in the Disco Diwali and stalls decks: 1.2K+ students, 4.8K+ Instagram followers, 1.5M+ impressions on Instagram; the later run-pitch deck says 1.5K+ students and 5K+ followers #deck #instagram #reach
 - `c3db4487a` **fact** · w0.48 · Stats from the last event per the Paradox 2026 stalls deck: 4.5L+ raised from tickets, 650+ student attendees, 18 food and product stalls, 250+ student organizing team #deck #paradox #stats
 - `cbbe3916c` **fact** · w0.48 · Paradox deck stats: 9.5L+ funds raised at the last Paradox, 12 competitive events, 300+ student organizing team, 750+ student participants, 15 food stalls and counters (Disco Diwali pitch deck, 2026) #deck #paradox #stats
+=======
+- `c459ba63d` **fact** · w0.59 · Dream Deck event at Paradox 2026 involved participants creating their own 'super team'. #Dream-Deck #event #figma #p4_08
+- `c2063cb14` **fact** · w0.59 · The Sponsorship Tiers slide is a tree: Disco Diwali, then Powered By or Title Sponsor and Co Sponsor, with Associate Sponsor and Media Sponsor under Co Sponsor, and Hydration, Cafe and Fashion sponsors below #sponsorship #structure
+- `c5f1bed2c` **fact** · w0.59 · Disco Diwali sponsorship structure: title sponsor, co-sponsor, associate sponsor, plus partner slots for education, fashion, cafe, media and hydration, and in-kind partners for media, food, gifts and stationery; 12 individually sponsorable events (cricket, table tennis, HR, MUN, photography, dance, Hyrox, esports, IPL auction, Shark Tank, basketball, pickleball) #sponsorship #structure
+- `c46c72eb6` **fact** · w0.59 · AQ community students come from DBPC, La Martiniere for Boys, La Martiniere for Girls, South City International, Loreto, Modern High and other leading Kolkata schools #audience #schools
+- `ca5283996` **fact** · w0.55 · Pickle Jam is an event featuring badminton/racquet sports at Paradox 2026. #Pickle-Jam #event #figma #p4_08
+- `cfde7b4f5` **fact** · w0.55 · 5th anniversary party theme: Summer sunset experience with multiple activity zones and entertainment. #anniversary #concept #figma #p4_02 #theme
+- `c474d594b` **fact** · w0.55 · AQ has run 10+ welfare drives in a single day with different themes #drives #welfare *(not yet folded into the doc)*
+- `c5982ffba` **fact** · w0.51 · Named past events from the Disco Diwali deck's track-record slides (footfall / funds raised): The Starry Night at Sky Turf, DJ Saif Side, 550+ / 3 lakhs; Disco Diwali at Orbit Crystal, 350+ / 1.7 lakhs (poster reads 27th October, Sunday); Paradox (first poster art) 1000+ / 8.9 lakhs; The AQ Punjabi Night, 8 June 2025, 60 Chowringhee, DJ Omar, 400+ / 2.2 lakhs; Starry Night 2.0 'Scarlet and Snow edition', 26th December, Sky Turf, DJ Rajiv, 550+ / 6.7 lakhs; Paradox 2025 (sports at 11:11, VS Arena and Battleground; business event at Desi Lane Esplanade) 1000+, with its party at 60 Chowringhee Banquet 500+ / 4.3 lakhs, DJ Amay. Years on two posters are not legible in the thumbnails #deck #events #track-record
+- `c96688407` **fact** · w0.47 · Past partners shown as logos on the sponsor decks include mPokket, OSHEA Herbals, Poshan, Realmark, Pizza Hut, Subway, Red Bull, Raymond, Heritage Carpets, Desi Lane, Citi Style, Salsawala Studios, Magik Lighting, Popski, Police, 91.9 Friends FM, Premier Metals, Navin Classes, Media Box, Calcutta Cacophony and others; names read from small logos so verify before quoting #logos #partners
+- `ca17271dc` **fact** · w0.47 · The sponsor decks' Social Media Presence slide shows an Instagram profile screenshot: 697 posts, 5,019 followers, 20 following (small print, read from a thumbnail) #deck #instagram #stats
+- `c48e283c7` **fact** · w0.47 · Key impact metrics in the newest slides: 5K+ saplings planted, 1600+ doctor checkups in Sunderbans, 3000+ dogs fed across Kolkata, 15K+ bananas distributed in the most recent campaign, 4000+ kids reached across workshops, 2.5 tons of clothes collected. Older decks said 2000+ dogs and 3500+ kids #deck #impact
+- `c467c445b` **fact** · w0.47 · Org stats in the newest deck (run pitch): 5+ years of welfare activity, 550+ societal welfare projects, 1.5K+ active student volunteers, fundraisers that raised Rs 15 lakh+ for welfare, official workshops with 25+ schools and colleges across Kolkata. Older decks said 4+ years, 1.3K+ volunteers and Rs 10 lakh+ #deck #org-stats
+- `c046cae3f` **fact** · w0.47 · Audience reach quoted in the Disco Diwali and stalls decks: 1.2K+ students, 4.8K+ Instagram followers, 1.5M+ impressions on Instagram; the later run-pitch deck says 1.5K+ students and 5K+ followers #deck #instagram #reach
+- `c3db4487a` **fact** · w0.47 · Stats from the last event per the Paradox 2026 stalls deck: 4.5L+ raised from tickets, 650+ student attendees, 18 food and product stalls, 250+ student organizing team #deck #paradox #stats
+- `cbbe3916c` **fact** · w0.47 · Paradox deck stats: 9.5L+ funds raised at the last Paradox, 12 competitive events, 300+ student organizing team, 750+ student participants, 15 food stalls and counters (Disco Diwali pitch deck, 2026) #deck #paradox #stats
+>>>>>>> origin/main
 
 ## [[BROCHURE_CATALOG]]
 
@@ -178,7 +201,11 @@
 - `c445cc70c` **design** · w0.63 · Instagram story frames for Paradox events are 1080x1920 pixels; feed posts are 1080x1350 pixels. #Instagram #canvas #dimensions #figma #p4_08
 - `c584410aa` **design** · w0.63 · The certificate frame includes 'winner' and 'runner-up' badge labels for award recognition. #awards #badging #figma #labels #p4_06
 - `c2b9142c6` **design** · w0.63 · Social media formats used for the event include Instagram feed posters (1080×1350), Instagram stories (1080×1920), WhatsApp posters (1080×1350), and a profile picture size (595×842). #canvas_sizes #figma #p4_04 #social_media #surface_types
+<<<<<<< HEAD
 - `c8d00e994` **design** · w0.60 · Sponsor-deck component vocabulary: heavy uppercase display headlines; flat rounded pill chips carrying a big number, a tiny caption and an emoji or icon, in indigo or mint; rounded cards on colour slides with icon, label and small caption; a tilted black sticker-label over a party photo ('Aquaterra', 'Demographics'); logo-wall grids for partners; poster pairs joined by arrows for the track record; dark-overlay party photos behind title slides; rotated frames for welfare workshop photos #components #design #sponsor-deck
+=======
+- `c8d00e994` **design** · w0.59 · Sponsor-deck component vocabulary: heavy uppercase display headlines; flat rounded pill chips carrying a big number, a tiny caption and an emoji or icon, in indigo or mint; rounded cards on colour slides with icon, label and small caption; a tilted black sticker-label over a party photo ('Aquaterra', 'Demographics'); logo-wall grids for partners; poster pairs joined by arrows for the track record; dark-overlay party photos behind title slides; rotated frames for welfare workshop photos #components #design #sponsor-deck
+>>>>>>> origin/main
 
 ## [[CONTENT_SYSTEM]]
 
@@ -215,7 +242,11 @@
 - `c27a759d5` **gap** · w0.67 · Shikshaq figures conflict between frames: 130+ tuition teachers onboarded versus 500+ teachers and 130+ past papers. Confirm which is current #drift #shikshaq *(not yet folded into the doc)*
 - `c8fceaba5` **gap** · w0.67 · Paradox 2026 figures differ between draft frames in Paradox 4.0.fig: dates (1-6 June, 3-7 June, 1st week of June), event count (10, 12 or 15), expected reach (450+, 800+, 1000+, 1200+ students). The 1-6 June, 10-event version appears in the final-looking design frames. Confirm the current numbers before quoting #drift #paradox *(not yet folded into the doc)*
 - `cc8127179` **gap** · w0.63 · Paradox 3.0 (June 2025) is recorded elsewhere in the brain as 300 attendees, but the sponsor decks give Paradox 2025 a footfall of 1000+ and a 500+ party at 60 Chowringhee Banquet; reconcile which figure applies to which event #drift #paradox *(not yet folded into the doc)*
+<<<<<<< HEAD
 - `c0de1c16c` **gap** · w0.56 · Cross-check the yearly project counts 52/64/80/92/112 (sum 400) against welfare_projects_rows.csv, which is not in the repo #projects #verify *(not yet folded into the doc)*
+=======
+- `c0de1c16c` **gap** · w0.55 · Cross-check the yearly project counts 52/64/80/92/112 (sum 400) against welfare_projects_rows.csv, which is not in the repo #projects #verify *(not yet folded into the doc)*
+>>>>>>> origin/main
 
 ## [[IDEATION]]
 
@@ -229,7 +260,11 @@
 - `c0f11c811` **decision** · w0.75 · DECISION (user, 2026-10-08): palette is canon BY SURFACE. Instagram and poster work uses the engine tokens (cream #F4EFE0, outlines, hard shadows, accent set). Sponsor decks use the deck palette and flat style (indigo #5764FF, mint #2BD685, black, off-white #FFF9F4, orange-red #F94101; no outlines or hard shadows). Do not mix the two on one piece #canon #palette #sponsor *(not yet folded into the doc)*
 - `c59a34564` **decision** · w0.71 · DECISION (user, 2026-10-08): past partner and stall-vendor names stay in public claims because they already appear on published sponsor decks; prices, contacts and terms stay private #partners #privacy *(not yet folded into the doc)*
 - `cba4d7fe0` **decision** · w0.71 · The sponsor-deck flat style (no ink outlines, no hard shadows, indigo/mint/orange-red palette) is an official sponsorship-surface style, separate from the poster craft layer #canon #sponsor #style *(not yet folded into the doc)*
+<<<<<<< HEAD
 - `c92d8aa21` **fact** · w0.56 · Instagram insight screenshots and profile screenshots were used inside the sponsor decks as social proof; they are real screenshots of AQ accounts, not mockups #screenshots #sponsor *(not yet folded into the doc)*
+=======
+- `c92d8aa21` **fact** · w0.55 · Instagram insight screenshots and profile screenshots were used inside the sponsor decks as social proof; they are real screenshots of AQ accounts, not mockups #screenshots #sponsor *(not yet folded into the doc)*
+>>>>>>> origin/main
 
 ## [[STARRY_NIGHT]]
 
@@ -272,21 +307,25 @@
 - `c5edaeb73` **design** · w0.63 · Instagram story format (Paradox frames): 1080×1920 pixels, fonts Neutral Face and Sigmar One. #dimensions #figma #fonts #instagram-story #p4_02
 - `c5550e0a4` **design** · w0.63 · Typography for Paradox frames uses Barlow, Neutral Face, Sigmar One, and Stretch Pro fonts. #figma #fonts #p4_01 #typography
 - `c98c2bd1e` **design** · w0.63 · Sticker palette in the Paradox 4.0 workboard is saturated primaries and pinks: blue, yellow, pink or magenta, red, green, purple; the set pairs near-duplicate variants (with and without sunglasses, pink and red carton) so a poster can pick a colourway #palette #paradox #sticker *(not yet folded into the doc)*
-- `c23395ac0` **design** · w0.60 · AQ working-file texture library: masking-tape strips (about 350 references in the 'tape' frame), crumpled brown tape and film cut-outs, and crumpled clear plastic film with white crease highlights, all photographed on light grey; used as realistic physical-material overlays that hold things down, which fits the engine's rule that tape must be holding something #library #tape #texture *(not yet folded into the doc)*
-- `cd6a6995d` **design** · w0.60 · AQ working-file asset library has a large family of hand-made black ink marks on light grey: dry-brush strokes, tapered swipes, zigzag and hatch scribbles, loose hand-drawn ovals and rings, rough rectangles, splatter and spray; roughly 300 in the 'Hand drawings' and 'Spray' frames. They are flat single-colour marks, meant to be dropped over photos and posters as overlays #ink-mark #library #overlay *(not yet folded into the doc)*
-- `c52971488` **design** · w0.60 · A second decoration family in the workboard is hand-drawn black ink marks with rough textured strokes: concentric ovals, spirals, crosshatch bands, starburst spokes, rough squares and circles, wavy crown lines, bold hand-lettered numerals; they are flat single-colour and read as brush or marker, not vector-clean #ink-mark #paradox #vocabulary *(not yet folded into the doc)*
-- `c519f33c9` **design** · w0.56 · A second sticker family in the working files is glossy 3D-rendered, emoji-like objects: gift box with red bow, Christmas tree, icy snowflake, pink bow, Santa hat, popcorn bucket, money bag, shopping cart, silver mirror disco ball, silver star balloons, push-pin, instant-photo frames. It is a festive-party set and is a different look from the flat white-outlined Paradox stickers #3d #festive #library #sticker *(not yet folded into the doc)*
+- `c23395ac0` **design** · w0.59 · AQ working-file texture library: masking-tape strips (about 350 references in the 'tape' frame), crumpled brown tape and film cut-outs, and crumpled clear plastic film with white crease highlights, all photographed on light grey; used as realistic physical-material overlays that hold things down, which fits the engine's rule that tape must be holding something #library #tape #texture *(not yet folded into the doc)*
+- `cd6a6995d` **design** · w0.59 · AQ working-file asset library has a large family of hand-made black ink marks on light grey: dry-brush strokes, tapered swipes, zigzag and hatch scribbles, loose hand-drawn ovals and rings, rough rectangles, splatter and spray; roughly 300 in the 'Hand drawings' and 'Spray' frames. They are flat single-colour marks, meant to be dropped over photos and posters as overlays #ink-mark #library #overlay *(not yet folded into the doc)*
+- `c52971488` **design** · w0.59 · A second decoration family in the workboard is hand-drawn black ink marks with rough textured strokes: concentric ovals, spirals, crosshatch bands, starburst spokes, rough squares and circles, wavy crown lines, bold hand-lettered numerals; they are flat single-colour and read as brush or marker, not vector-clean #ink-mark #paradox #vocabulary *(not yet folded into the doc)*
+- `c519f33c9` **design** · w0.55 · A second sticker family in the working files is glossy 3D-rendered, emoji-like objects: gift box with red bow, Christmas tree, icy snowflake, pink bow, Santa hat, popcorn bucket, money bag, shopping cart, silver mirror disco ball, silver star balloons, push-pin, instant-photo frames. It is a festive-party set and is a different look from the flat white-outlined Paradox stickers #3d #festive #library #sticker *(not yet folded into the doc)*
 
 ## [[VISUAL_DNA]]
 
-- `c86c2caa1` **design** · w0.56 · Sports are drawn in the working files as white or cream line-art and cut-out silhouettes on solid colour: athlete mid-stride, a figure kicking a football, a cricket batter, a diving fielder, a pickleball paddle; the set matches Paradox's cricket, football and pickleball events #paradox #silhouette #sports *(not yet folded into the doc)*
-- `c5948c6a5` **design** · w0.56 · Event posters in the Paradox 4.0 file are mostly vertical with a single dominant treatment each: neon green and purple music poster, blue checkerboard background, large numeral on blue with white type, black-and-white photo cut-out with magenta geometry, green starburst museum-style poster, globe with palm trees and stars for Summer Sunset #event #paradox #posters *(not yet folded into the doc)*
+- `c86c2caa1` **design** · w0.55 · Sports are drawn in the working files as white or cream line-art and cut-out silhouettes on solid colour: athlete mid-stride, a figure kicking a football, a cricket batter, a diving fielder, a pickleball paddle; the set matches Paradox's cricket, football and pickleball events #paradox #silhouette #sports *(not yet folded into the doc)*
+- `c5948c6a5` **design** · w0.55 · Event posters in the Paradox 4.0 file are mostly vertical with a single dominant treatment each: neon green and purple music poster, blue checkerboard background, large numeral on blue with white type, black-and-white photo cut-out with magenta geometry, green starburst museum-style poster, globe with palm trees and stars for Summer Sunset #event #paradox #posters *(not yet folded into the doc)*
 
 ## [[VOICE]]
 
 - `c3944356c` **voice** · w0.90 · Recruitment messaging emphasizes 'Join the BEST in town' and 'Host Thousands!' to attract event volunteers. #copy #figma #recruitment #th_06
 - `cd4511ce2` **voice** · w0.81 · Copy says the thing plainly and narratively; do not try to be cool or use clipped mood lines or performative asides #copy #dispatch
+<<<<<<< HEAD
 - `ce0e06157` **rule** · w0.78 · Never guilt-trip, never savior-frame, never fabricate a number on any AQ surface #ethics #voice
+=======
+- `ce0e06157` **rule** · w0.77 · Never guilt-trip, never savior-frame, never fabricate a number on any AQ surface #ethics #voice
+>>>>>>> origin/main
 - `cc2ac4412` **decision** · w0.67 · DECISION (user, 2026-10-08): net proceeds from events fund welfare projects directly; copy may say so. This does NOT settle whether AQ accepts direct donations (one frame says no donations are accepted, Paradox copy offers an 80G donation route); that stays open until the user clarifies #copy #donations *(not yet folded into the doc)*
 - `ccdf8eb17` **voice** · w0.63 · Tagline 'Travis couldn't so we did (our passes resell better)' used in poster series for Scarlet & Snow event. #event-copy #figma #scarlet-snow #tagline #th_12
 - `c5122778a` **design** · w0.63 · DISCO DIWALI met gala edition is the promotional theme/edition name for the event poster series. #branding #campaign #figma #tagline #th_08
@@ -335,5 +374,10 @@
 - `c5a735b97` **voice** · w0.63 · Paradox 2026 tagline: win big or go home, but don't stay at home. #figma #p4_02 #paradox #tagline #tone
 - `c45d903e7` **voice** · w0.63 · Sponsor pitch angle 'why this fits you': a unique audience (a hard-to-reach youth demographic with indirect reach into parent and family networks), brand awareness (placement across signage, content and take-home merchandise that lasts beyond the event), and a welfare motive (all proceeds are directed to charity) #pitch #sponsors
 - `cdad1cc65` **voice** · w0.63 · Sponsor pitch angle 'what makes AquaTerra different': WELFARE (net proceeds directly fund projects and campaigns), VISIBILITY (a night in front of thousands of Kolkata's most engaged students), STUDENT RUN (every event planned and run entirely by student volunteers) #pitch #sponsors
+<<<<<<< HEAD
 - `c5f436853` **voice** · w0.60 · AQ's Instagram event announcements use a casual, Hindi-mixed tone ('kal', 'bhai', emojis) appealing to youth audiences. #Instagram #audience #figma #language #p4_08 #tone
 - `cc5dac8a5` **voice** · w0.56 · Event messaging emphasizes EDM culture, social engagement, and brand partnerships; voice is casual, youth-focused, playful. #audience #brand-voice #figma #th_08 #tone
+=======
+- `c5f436853` **voice** · w0.59 · AQ's Instagram event announcements use a casual, Hindi-mixed tone ('kal', 'bhai', emojis) appealing to youth audiences. #Instagram #audience #figma #language #p4_08 #tone
+- `cc5dac8a5` **voice** · w0.55 · Event messaging emphasizes EDM culture, social engagement, and brand partnerships; voice is casual, youth-focused, playful. #audience #brand-voice #figma #th_08 #tone
+>>>>>>> origin/main
