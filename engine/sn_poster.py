@@ -364,6 +364,27 @@ def early_bird_story(F=FACTS, price="RS 650", opens="8TH DECEMBER", time="6 PM")
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
+def _qr_card(cx, top, size=330, pad=20):
+    """The payment QR on a white card with the kit's gold keyline. The QR (kit/qr_early_bird.png) is the owner's HDFC SmartHub
+    merchant code rebuilt module-for-module from their screenshot (61x61 grid, 4-module quiet zone) and decodes to the identical payload.
+    It must stay pure black on white, so it sits OUTSIDE the difference-blend layer's reach only by being large and high-contrast; verified by decode after render."""
+    return (f'<div style="position:absolute;left:{cx - size // 2}px;top:{top}px;width:{size}px;height:{size}px;box-sizing:border-box;'
+            f'padding:{pad}px;background:#fff;border:5px solid #C9A24B;border-radius:30px;z-index:14">'
+            f'<img src="{_url("qr_early_bird.png")}" style="position:static;width:100%;height:100%;image-rendering:pixelated;display:block"></div>')
+
+
+def early_bird_pay(F=FACTS, price="RS 650", opens="8TH DECEMBER", slots=60):
+    """Early bird PAYMENT QR poster (owner, 2026-12-08): early bird on 8th December, 60 slots open, Rs 650 a slot, pay by scanning the
+    owner's own merchant QR. Feed 1080x1350, also the WhatsApp size. Title shrunk to the top so the price and the code carry."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-6, k=.5),
+        line(f"EARLY BIRD \u00b7 {opens}", 462, 720, bold=True),
+        line(f"{price} PER SLOT", 534, 560, bold=True),
+        _qr_card(Wd // 2, 580),
+        line("SCAN & PAY", 954, 330, bold=True),
+        line(f"{slots} SLOTS OPEN", 1014, 430))
+
+
 def sold_out(F=FACTS):
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
@@ -408,7 +429,7 @@ def wa_dp(F=FACTS):
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
-         "early_bird_story": early_bird_story, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
+         "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
          "wa_poster": wa_poster, "group_full": group_full}
 
 
