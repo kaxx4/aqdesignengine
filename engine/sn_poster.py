@@ -385,24 +385,21 @@ def _info_row(icon, text, cy, size=30, z=12):
             f'<img src="{_url(icon)}" style="position:static;height:{ih}px;width:{iw:.0f}px"><span>{_html.escape(text)}</span></div>')
 
 
-def early_bird_pay(F=FACTS, price="RS. 650", slots=60, payee="TERRAROOTS"):
+def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS"):
     """Early bird PAYMENT QR poster, in the standard Starry Night frame (owner, 2026-12-08: the Disco Diwali payment poster was given only as the
     reference for the INFORMATION: SCAN TO PAY, early bird + slots, price, QR, payee, date / venue / time; "don't change anything in the footer",
     keep the gift boxes, use the same Starry Night branding). So the frame is `_frame`'s: stars, lights (top-centre cluster dropped, owner), the full
     gift pile and the footer strip untouched; the title is small at the top so the QR can be large. Feed 1080x1350 (also the WhatsApp size).
     The QR is the owner's merchant code (kit/qr_early_bird.png, rebuilt module-for-module, decodes to the identical payload)."""
     Wd, Ht = SIZES["feed"]
-    label = ('<span style="display:inline-block;font-size:.30em;line-height:1.08;text-align:right;vertical-align:middle;margin-right:.35em">'
-             f'EARLY BIRD<br>{slots} SLOTS</span>')
-    gold = f'<span style="color:{GOLD};text-shadow:0 0 28px rgba(240,192,74,.5)">{_html.escape(price)}</span>'
-    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, center=False), title(dy=-6, k=.3),
-        line("SCAN TO PAY", 336, 520, bold=True),
-        line("", 428, 600, bold=True, rich=label + gold),
-        _qr_card(Wd // 2, 492, size=420, pad=19),
-        line(f"PAYMENT SHOWS AS: {payee}", 940, 520, bold=True),
-        _info_row("icon_calendar.png", F["date"] + " " + F["year"], 984, size=26),
-        _info_row("icon_pin.png", F["venue_short"] + " (ON THE ROOFTOP)", 1018, size=26),
-        _info_row("icon_clock.png", F["time"], 1052, size=26),
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, center=False), title(dy=-6, k=.32),
+        line(f"EARLY BIRD \u00b7 {slots} SLOTS", 342, 640, bold=True),
+        line(f"{price} PER SLOT", 402, 480, bold=True),
+        _qr_card(Wd // 2, 438, size=480, pad=20),
+        line(payee, 948, 230, bold=True),
+        _info_row("icon_calendar.png", F["date"] + " " + F["year"], 992, size=26),
+        _info_row("icon_pin.png", F["venue_short"] + " (ON THE ROOFTOP)", 1028, size=26),
+        _info_row("icon_clock.png", F["time"], 1064, size=26),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 
