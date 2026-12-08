@@ -87,10 +87,10 @@ def _fontface():
 TRACK = "-0.02em"   # owner: tighter than NeutralFace's default
 
 
-def line(text, cy, width, bold=False, z=12, rich=None):
+def line(text, cy, width, bold=False, z=12, rich=None, cx=540):
     """One centred info line, fitted in the browser to `width` px of ink (data-fit), centred on cy."""
     wgt = 700 if bold else 400
-    return (f'<div class="fit" data-w="{width}" data-cy="{cy}" style="position:absolute;left:0;width:{W}px;text-align:center;'
+    return (f'<div class="fit" data-w="{width}" data-cy="{cy}" style="position:absolute;left:{cx - W // 2}px;width:{W}px;text-align:center;'
             f'font-family:NF;font-weight:{wgt};letter-spacing:{TRACK};color:#fff;white-space:nowrap;line-height:1;z-index:{z}">'
             f'{rich if rich is not None else _html.escape(text)}</div>')
 
@@ -159,14 +159,14 @@ def paperclip(x, y, rot):
             f'<path d="M20 78V22a13 13 0 0 1 26 0v66a20 20 0 0 1-40 0V30" stroke="#8d8d8d" stroke-width="1.5"/></svg>')
 
 
-def stamp(photo, cx, cy, iw, ih, rot, focus="50% 50%", pad=58, clip=None, z=10):
+def stamp(photo, cx, cy, iw, ih, rot, focus="50% 50%", pad=58, clip=None, z=10, paper=None):
     """A photo (absolute path) in a perforated stamp, centred on (cx, cy), inner photo iw x ih, tilted `rot` degrees.
     clip=(rot, dx, dy) adds a paperclip near the top-right corner, nudged by (dx, dy)."""
     w, h = iw + 2 * pad, ih + 2 * pad; m = _stamp_mask(w, h); x, y = cx - w / 2, cy - h / 2
     ph = "file:///" + photo.replace("\\", "/")
     out = (f'<div style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w}px;height:{h}px;z-index:{z};transform:rotate({rot}deg);'
            f'filter:drop-shadow(0 0 22px rgba(201,162,75,.45)) drop-shadow(5px 8px 0 rgba(0,0,0,.6))">'
-           f'<div style="width:{w}px;height:{h}px;background:{STAMP_CREAM};-webkit-mask:url(\'{m}\');mask:url(\'{m}\')"></div>'
+           f'<div style="width:{w}px;height:{h}px;background:{paper or STAMP_CREAM};-webkit-mask:url(\'{m}\');mask:url(\'{m}\')"></div>'
            f'<img src="{ph}" style="position:absolute;left:{pad}px;top:{pad}px;width:{iw}px;height:{ih}px;object-fit:cover;object-position:{focus}"></div>')
     if clip:
         out += paperclip(x + w - 150 + clip[1], y - 70 + clip[2], clip[0])
@@ -364,6 +364,49 @@ def early_bird_story(F=FACTS, price="RS 650", opens="8TH DECEMBER", time="6 PM")
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
+def _qr_card(cx, top, size=600, pad=22):
+    """The payment QR on a white card with the kit's gold keyline. The QR (kit/qr_early_bird.png) is the owner's HDFC SmartHub
+    merchant code rebuilt module-for-module from their screenshot (61x61 grid, 4-module quiet zone) and decodes to the identical payload.
+    Pure black on white; verified by decode after render."""
+    return (f'<div style="position:absolute;left:{cx - size // 2}px;top:{top}px;width:{size}px;height:{size}px;box-sizing:border-box;'
+            f'padding:{pad}px;background:#fff;border:6px solid #C9A24B;border-radius:34px;z-index:14">'
+            f'<img src="{_url("qr_early_bird.png")}" style="position:static;width:100%;height:100%;image-rendering:pixelated;display:block"></div>')
+
+
+GOLD = "#F0C04A"      # the bright gold of the kit's starburst; the card keyline stays #C9A24B
+
+
+def _info_row(icon, text, cy, size=30, z=12):
+    """One info row: a kit icon then NeutralFace regular text, the pair centred on the canvas (the Disco Diwali payment poster's date / venue / time block)."""
+    ih = size + 6
+    if icon is None:      # a continuation line with no icon
+        return (f'<div style="position:absolute;left:0;width:{W}px;top:{cy - ih // 2}px;height:{ih}px;display:flex;align-items:center;justify-content:center;'
+                f'font-family:NF;font-weight:400;font-size:{size}px;letter-spacing:{TRACK};color:#fff;white-space:nowrap;line-height:1;z-index:{z}">{_html.escape(text)}</div>')
+    iw = ih * _asset_size(icon)[0] / _asset_size(icon)[1]
+    return (f'<div style="position:absolute;left:0;width:{W}px;top:{cy - ih // 2}px;height:{ih}px;display:flex;align-items:center;justify-content:center;gap:12px;'
+            f'font-family:NF;font-weight:400;font-size:{size}px;letter-spacing:{TRACK};color:#fff;white-space:nowrap;line-height:1;z-index:{z}">'
+            f'<img src="{_url(icon)}" style="position:static;height:{ih}px;width:{iw:.0f}px"><span>{_html.escape(text)}</span></div>')
+
+
+def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS"):
+    """Early bird PAYMENT QR poster, in the standard Starry Night frame (owner, 2026-12-08: the Disco Diwali payment poster was given only as the
+    reference for the INFORMATION: SCAN TO PAY, early bird + slots, price, QR, payee, date / venue / time; "don't change anything in the footer",
+    keep the gift boxes, use the same Starry Night branding). So the frame is `_frame`'s: stars, lights (top-centre cluster dropped, owner), the full
+    gift pile and the footer strip untouched; the title is small at the top so the QR can be large. Feed 1080x1350 (also the WhatsApp size).
+    The QR is the owner's merchant code (kit/qr_early_bird.png, rebuilt module-for-module, decodes to the identical payload)."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, center=False), title(dy=-6, k=.32),
+        line(f"EARLY BIRD \u00b7 {slots} SLOTS", 342, 640, bold=True),
+        line(f"{price} PER SLOT", 402, 480, bold=True),
+        _qr_card(Wd // 2, 438, size=480, pad=20),
+        line(payee, 944, 230, bold=True),
+        _info_row("icon_calendar.png", F["date"] + " " + F["year"], 982, size=26),
+        _info_row("icon_pin.png", F["venue_short"], 1014, size=26),
+        _info_row(None, "ON THE ROOFTOP, UNDER THE SKY", 1044, size=26),
+        _info_row("icon_clock.png", F["time"], 1076, size=26),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+
+
 def sold_out(F=FACTS):
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
@@ -424,7 +467,7 @@ def throwback(F=FACTS, photo="../photos/throwback_cheque.png"):
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
-         "early_bird_story": early_bird_story, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
+         "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
          "wa_poster": wa_poster, "group_full": group_full, "throwback": throwback}
 
 
