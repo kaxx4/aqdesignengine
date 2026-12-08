@@ -316,12 +316,15 @@ def details(F=FACTS):
         _col("icon_pin.png", 880, 205, 680, F["venue_short"].rsplit(" ", 1)[0], F["venue_short"].rsplit(" ", 1)[1]))
 
 
+VENUE_PHOTO = ("venue_disco_ball.jpg", "54% 50%")   # (file in PHOTOS, object-position); owner swapped the banquet courtyard for the disco ball, 2026-12-06
+
+
 def venue(F=FACTS):
     """Where and when, with the real place: the owner's photo of the courtyard in a stamp, and the owner's Google Calendar
     screenshot (MON 28, 4 to 9 PM, 60 Chowringhee Banquets) redrawn as a kit-style card lying across the stamp's edge."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(dy=-15, k=.52),
-        stamp(os.path.join(PHOTOS, "venue_60_chowringhee.jpg"), 300, 790, 380, 480, -4, focus="50% 42%", clip=(-12, -330, 40)),
+        stamp(os.path.join(PHOTOS, VENUE_PHOTO[0]), 300, 790, 380, 480, -4, focus=VENUE_PHOTO[1], clip=(-12, -330, 40)),
         img("icon_card_calendar.png", 540, 505, w=478, rot=3, z=14, extra=GIFT_EDGE))
 
 
