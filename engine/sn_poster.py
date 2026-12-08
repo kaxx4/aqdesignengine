@@ -364,7 +364,7 @@ def early_bird_story(F=FACTS, price="RS 650", opens="8TH DECEMBER", time="6 PM")
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
-def _qr_card(cx, top, size=520, pad=22):
+def _qr_card(cx, top, size=600, pad=22):
     """The payment QR on a white card with the kit's gold keyline. The QR (kit/qr_early_bird.png) is the owner's HDFC SmartHub
     merchant code rebuilt module-for-module from their screenshot (61x61 grid, 4-module quiet zone) and decodes to the identical payload.
     Pure black on white; verified by decode after render."""
@@ -373,16 +373,16 @@ def _qr_card(cx, top, size=520, pad=22):
             f'<img src="{_url("qr_early_bird.png")}" style="position:static;width:100%;height:100%;image-rendering:pixelated;display:block"></div>')
 
 
-def early_bird_pay(F=FACTS, price="RS 650", opens="8TH DECEMBER", slots=60):
-    """Early bird PAYMENT QR poster (owner, 2026-12-08): early bird on 8th December, 60 slots open, Rs 650 a slot, pay by scanning the
-    owner's own merchant QR. Feed 1080x1350, also the WhatsApp size. The QR is the hero (owner: "must be prominent"), so the title is
+def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS"):
+    """Early bird PAYMENT QR poster (owner, 2026-12-08): early bird, 60 slots open (owner 2026-12-08: no date on the poster; the bank/merchant name TERRAROOTS under the code is what the payer sees once paid), Rs 650 a slot, pay by scanning the
+    owner's own merchant QR. Feed 1080x1350, also the WhatsApp size. The QR is the hero (owner: "must be prominent", then larger again), so the title is
     shrunk to k=.4 and the top-centre light cluster is dropped (owner: "remove the plant at the centre on the top")."""
     Wd, Ht = SIZES["feed"]
-    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, center=False), title(dy=-6, k=.4),
-        line(f"EARLY BIRD \u00b7 {opens}", 392, 660, bold=True),
-        line(f"{price} PER SLOT", 456, 520, bold=True),
-        _qr_card(Wd // 2, 498),
-        line(f"SCAN & PAY  /  {slots} SLOTS OPEN", 1056, 640, bold=True),
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, center=False), title(dy=-6, k=.32),
+        line(f"EARLY BIRD \u00b7 {slots} SLOTS", 342, 640, bold=True),
+        line(f"{price} PER SLOT", 402, 480, bold=True),
+        _qr_card(Wd // 2, 440),
+        line(f"PAYMENT SHOWS AS: {payee}", 1072, 700, bold=True),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 
