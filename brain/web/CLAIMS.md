@@ -7,9 +7,9 @@
 
 ## [[AQ_FACTS]]
 
+- `c483856fc` **event** · w1.11 · Starry Night 2.0 event is on 26th December 2025 at Sky Turf, Karnani Estate between 5 and 9 PM. #date #event #figma #th_04 #venue
 - `ccc53b801` **fact** · w0.96 · 80G tax certification offered as sponsor benefit at Starry Night 2025 (all sponsorship tiers receive this); emphasizes charitable status. #certification #figma #p4_13 #tax
 - `c8fb8b3db` **fact** · w0.96 · Premier Metals confirmed as Associate Sponsor for multiple AQ events (Paradox 2025, Starry Night 2025); past partner of record. #figma #p4_13 #partner #sponsor
-- `c483856fc` **event** · w0.96 · Starry Night 2.0 event is on 26th December 2025 at Sky Turf, Karnani Estate between 5 and 9 PM. #date #event #figma #th_04 #venue
 - `c94e54fb6` **fact** · w0.90 · Pather Sathi: continuous Sunday education program (2.5 years), 160 volunteers, 65+ children, providing books, stationery, and learning support. #education #figma #numbers #project #th_06
 - `c214b3e6e` **fact** · w0.90 · AquaTerra started with 10 volunteers planting trees and grew to a team of 1,000 people focused on connecting with those who need support. #figma #history #origin #team #th_06
 - `c1fceaac5` **fact** · w0.90 · Clothes Collection Drive: 4 months, 145 volunteers, 40+ locations, 2,500+ kg collected; promotes sustainable reuse and addresses basic living needs. #figma #numbers #project #th_06 #welfare
@@ -200,15 +200,15 @@
 
 ## [[EVENTS]]
 
+- `c79e603f9` **design** · w0.86 · Starry Night 3.0 wordmark (owner draft, engine/assets/starry_night/wordmark_v0.webp): 'starry night 3.0' stacked on two lines on black; mixes white blackletter lowercase (s,a,g,t) with rough white hand-marker caps (N,Y) and candy-cane red/white diagonal-stripe glitter letters (t,R,R,i,h,3.0); a yellow star dots the i; '3.0' stacked vertically at the end of line 2 #starry_night #wordmark *(not yet folded into the doc)*
 - `c21f4de3b` **design** · w0.68 · Starry Night 3.0 identity direction from the wordmark: black ground, white + candy-cane red, one yellow star accent; Christmas meets blackletter/street-grunge #palette #starry_night *(not yet folded into the doc)*
-- `c79e603f9` **design** · w0.68 · Starry Night 3.0 wordmark (owner draft, engine/assets/starry_night/wordmark_v0.webp): 'starry night 3.0' stacked on two lines on black; mixes white blackletter lowercase (s,a,g,t) with rough white hand-marker caps (N,Y) and candy-cane red/white diagonal-stripe glitter letters (t,R,R,i,h,3.0); a yellow star dots the i; '3.0' stacked vertically at the end of line 2 #starry_night #wordmark *(not yet folded into the doc)*
 - `c7a8e6038` **decision** · w0.68 · Starry Night 3.0 (2026) gets its own new visual identity, not AQ house style and not Disco Diwali branding; first deliverable is an announcement poster; no event details confirmed yet as of 2026-11-30 #identity #starry_night *(not yet folded into the doc)*
 
 ## [[GAPS]]
 
+- `c783f4754` **gap** · w1.21 · Gate rule 'off_canvas' keeps firing (5+ times in 30 days): the default that produces it is wrong. Encode the fix upstream per CLAUDE.md section 8. #off_canvas #rule-pressure *(not yet folded into the doc)*
 - `c11c802c3` **gap** · w1.18 · Gate rule 'under_filled_quadrants' keeps firing (5+ times in 30 days): the default that produces it is wrong. Encode the fix upstream per CLAUDE.md section 8. #rule-pressure #under_filled_quadrants *(not yet folded into the doc)*
 - `c694e340b` **gap** · w0.94 · Several Haiku-extracted event claims conflated frames from different events (Disco Diwali 2025 on 22 October and the Scarlet and Snow edition on 26 December reuse template frames). Event-to-sponsor and event-to-DJ mappings from the working file need a human check #drift #events #review *(not yet folded into the doc)*
-- `c783f4754` **gap** · w0.90 · Gate rule 'off_canvas' keeps firing (5+ times in 30 days): the default that produces it is wrong. Encode the fix upstream per CLAUDE.md section 8. #off_canvas #rule-pressure *(not yet folded into the doc)*
 - `c74e829ce` **gap** · w0.76 · A design frame says AquaTerra does not accept any donations, while Paradox copy offers a donation route with an 80G receipt. Clarify the donations policy before it is used in any copy #donations #policy *(not yet folded into the doc)*
 - `ce9343493` **gap** · w0.72 · Still unread from the events dump: Paradox 4.0.fig images on pages other than the 224 catalogued in asset_catalog_paradox4.json, and the Frame and PDF exports that were viewed only as contact sheets; THINGY.fig's 1,222 images are catalogued in asset_catalog_thingy.json. Image descriptions came from a small model and are hints to verify #assets #figma #ingest *(not yet folded into the doc)*
 - `c99209ce9` **gap** · w0.71 · Event stats drift across the sponsor decks: volunteers 1.3K+ vs 1.5K+, years 4+ vs 5+, fundraised 10 lakh+ vs 15 lakh+, dogs fed 2000+ vs 3000+, kids reached 3500+ vs 4000+, projects 550+ vs 500+, Paradox 8 vs 10 vs 12 events. Decide which deck is the source of truth and date each figure #drift #stats *(not yet folded into the doc)*
@@ -233,14 +233,14 @@
 
 ## [[STARRY_NIGHT]]
 
-- `c538d523c` **rule** · w0.68 · Spray-stipple technique for Starry Night: stipple density must follow a gradient's alpha via a noise threshold (feComposite arithmetic SourceAlpha minus noise, steep alpha ramp, flood); a fixed-density dot mask reads as a smooth gradient #starry_night #technique *(not yet folded into the doc)*
-- `c85e6f8d7` **design** · w0.68 · Starry Night 3.0 hero option (owner inspo_8, 2026-11-30): a giant open gift box on black with patterned numerals (stripes, polka dots) bursting out, ribbon swirls, scattered stars; for us the numerals are 3.0 in candy patterns #gift #hero #starry_night *(not yet folded into the doc)*
+- `c526a308d` **decision** · w0.86 · Owner allowed Starry Night 3.0 logo edits (2026-11-30): rebuild with fresh fonts keeping the vibe; the lockup is the hero with many elements around it; posters are built in DD-style layers (bg pattern, styled elements, everything else) #layers #starry_night #wordmark *(not yet folded into the doc)*
+- `c538d523c` **rule** · w0.86 · Spray-stipple technique for Starry Night: stipple density must follow a gradient's alpha via a noise threshold (feComposite arithmetic SourceAlpha minus noise, steep alpha ramp, flood); a fixed-density dot mask reads as a smooth gradient #starry_night #technique *(not yet folded into the doc)*
+- `c85e6f8d7` **design** · w0.86 · Starry Night 3.0 hero option (owner inspo_8, 2026-11-30): a giant open gift box on black with patterned numerals (stripes, polka dots) bursting out, ribbon swirls, scattered stars; for us the numerals are 3.0 in candy patterns #gift #hero #starry_night *(not yet folded into the doc)*
+- `cbbd6cab2` **pref** · w0.86 · Starry Night 3.0 owner feedback (2026-11-30) on the 8 variations: likes direction of a_night but wants more happening and better craft; likes the crystal prism tree element (b_crystal); likes the soft blurry grainy elements of d_pile; wants our OWN element set drawn from winter iconography #feedback #starry_night *(not yet folded into the doc)*
+- `cc753ebb9` **rule** · w0.86 · Starry Night 3.0 hero lettering uses Old English Text MT + Ink Free (Windows system fonts), loaded from C:/Windows/Fonts at render, never committed to the public repo #fonts #licence #starry_night *(not yet folded into the doc)*
+- `ca0aa7dd0` **pref** · w0.86 · Starry Night 3.0 inspo favourites (owner, 2026-11-30): dark grounds, grainy/stippled-gradient ornaments (baubles, stars, gifts, bulbs), snow speckle, white chalk loops and hand-drawn snowflakes, type either huge or tiny; recorded in brain/STARRY_NIGHT.md #inspo #starry_night *(not yet folded into the doc)*
 - `cbfdaf7cc` **design** · w0.68 · Starry Night 3.0 hero element direction (owner, 2026-11-30, 'a sexy beautiful hero element'): a pixel/voxel Christmas tree in dark teal with bright pops (yellow, red, cyan, magenta), glitch scanline streaks, holographic crystal gem ornaments, a holo star, an orbiting light ring. Reference is AI-generated (watermarked): direction only, drawn procedurally by us #hero #starry_night #tree *(not yet folded into the doc)*
 - `c506a301c` **design** · w0.68 · Starry Night 3.0 element style (owner, 2026-11-30, inspo_6_bauble_pile): flat matte colour objects shaded ONLY by sprayed stipple: dark speckle on the shadow side that oversprays past the silhouette, a speckled white highlight, cream scalloped caps with thin gold rings; no smooth gradients, no gloss #elements #starry_night #style *(not yet folded into the doc)*
-- `cbbd6cab2` **pref** · w0.68 · Starry Night 3.0 owner feedback (2026-11-30) on the 8 variations: likes direction of a_night but wants more happening and better craft; likes the crystal prism tree element (b_crystal); likes the soft blurry grainy elements of d_pile; wants our OWN element set drawn from winter iconography #feedback #starry_night *(not yet folded into the doc)*
-- `cc753ebb9` **rule** · w0.68 · Starry Night 3.0 hero lettering uses Old English Text MT + Ink Free (Windows system fonts), loaded from C:/Windows/Fonts at render, never committed to the public repo #fonts #licence #starry_night *(not yet folded into the doc)*
-- `c526a308d` **decision** · w0.68 · Owner allowed Starry Night 3.0 logo edits (2026-11-30): rebuild with fresh fonts keeping the vibe; the lockup is the hero with many elements around it; posters are built in DD-style layers (bg pattern, styled elements, everything else) #layers #starry_night #wordmark *(not yet folded into the doc)*
-- `ca0aa7dd0` **pref** · w0.68 · Starry Night 3.0 inspo favourites (owner, 2026-11-30): dark grounds, grainy/stippled-gradient ornaments (baubles, stars, gifts, bulbs), snow speckle, white chalk loops and hand-drawn snowflakes, type either huge or tiny; recorded in brain/STARRY_NIGHT.md #inspo #starry_night *(not yet folded into the doc)*
 
 ## [[TASTE]]
 

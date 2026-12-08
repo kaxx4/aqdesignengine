@@ -715,3 +715,20 @@
 {"op":"gate","rules":["under_filled_quadrants"],"ctx":"hamper_card_5x7_v2.png","ts":1796736512.9137456}
 {"op":"gate","rules":["under_filled_quadrants"],"ctx":"hamper_card_7x5_landscape_v1.png","ts":1796736593.89176}
 {"op":"gate","rules":["under_filled_quadrants"],"ctx":"hamper_card_7x5_landscape_v2.png","ts":1796736601.5969164}
+{"op":"use","ref":"ca0aa7dd0","ctx":"query","ts":1796713934.1088889}
+{"op":"use","ref":"c79e603f9","ctx":"query","ts":1796713934.1093752}
+{"op":"use","ref":"cc753ebb9","ctx":"query","ts":1796713934.1094046}
+{"op":"use","ref":"cbbd6cab2","ctx":"query","ts":1796713934.1094217}
+{"op":"use","ref":"c483856fc","ctx":"query","ts":1796713934.1094353}
+{"op":"use","ref":"c85e6f8d7","ctx":"query","ts":1796713934.1094487}
+{"op":"use","ref":"c538d523c","ctx":"query","ts":1796713934.1094608}
+{"op":"use","ref":"c526a308d","ctx":"query","ts":1796713934.1094723}
+{"op":"claim","id":"c783f4754","text":"Gate rule 'off_canvas' keeps firing (5+ times in 30 days): the default that produces it is wrong. Encode the fix upstream per CLAUDE.md section 8.","kind":"gap","home":"GAPS","tags":["rule-pressure","off_canvas"],"src":"auto","conf":0.9,"ts":1796717640.7683332}
+{"op":"use","ref":"ca0aa7dd0","ctx":"query","ts":1796717640.9578462}
+{"op":"use","ref":"c79e603f9","ctx":"query","ts":1796717640.9580019}
+{"op":"use","ref":"cc753ebb9","ctx":"query","ts":1796717640.9580321}
+{"op":"use","ref":"cbbd6cab2","ctx":"query","ts":1796717640.9580517}
+{"op":"use","ref":"c483856fc","ctx":"query","ts":1796717640.9580677}
+{"op":"use","ref":"c85e6f8d7","ctx":"query","ts":1796717640.9580832}
+{"op":"use","ref":"c538d523c","ctx":"query","ts":1796717640.9580963}
+{"op":"use","ref":"c526a308d","ctx":"query","ts":1796717640.9581091}
