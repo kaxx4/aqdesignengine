@@ -159,14 +159,14 @@ def paperclip(x, y, rot):
             f'<path d="M20 78V22a13 13 0 0 1 26 0v66a20 20 0 0 1-40 0V30" stroke="#8d8d8d" stroke-width="1.5"/></svg>')
 
 
-def stamp(photo, cx, cy, iw, ih, rot, focus="50% 50%", pad=58, clip=None, z=10):
+def stamp(photo, cx, cy, iw, ih, rot, focus="50% 50%", pad=58, clip=None, z=10, paper=None):
     """A photo (absolute path) in a perforated stamp, centred on (cx, cy), inner photo iw x ih, tilted `rot` degrees.
     clip=(rot, dx, dy) adds a paperclip near the top-right corner, nudged by (dx, dy)."""
     w, h = iw + 2 * pad, ih + 2 * pad; m = _stamp_mask(w, h); x, y = cx - w / 2, cy - h / 2
     ph = "file:///" + photo.replace("\\", "/")
     out = (f'<div style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w}px;height:{h}px;z-index:{z};transform:rotate({rot}deg);'
            f'filter:drop-shadow(0 0 22px rgba(201,162,75,.45)) drop-shadow(5px 8px 0 rgba(0,0,0,.6))">'
-           f'<div style="width:{w}px;height:{h}px;background:{STAMP_CREAM};-webkit-mask:url(\'{m}\');mask:url(\'{m}\')"></div>'
+           f'<div style="width:{w}px;height:{h}px;background:{paper or STAMP_CREAM};-webkit-mask:url(\'{m}\');mask:url(\'{m}\')"></div>'
            f'<img src="{ph}" style="position:absolute;left:{pad}px;top:{pad}px;width:{iw}px;height:{ih}px;object-fit:cover;object-position:{focus}"></div>')
     if clip:
         out += paperclip(x + w - 150 + clip[1], y - 70 + clip[2], clip[0])
