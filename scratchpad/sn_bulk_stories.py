@@ -188,7 +188,7 @@ PHOTO_JOBS = [  # (file, focus, dim): a mix on purpose: crowd, dance, portrait, 
 
 
 PHASE1 = {"label": "PHASE 1 TICKETS", "price": "RS 750", "opens": "11TH DECEMBER", "time": "6 PM"}   # owner, 2026-12-10
-PHASE1_JOBS = [("ph1_%02d.jpg" % n, "50% 50%", d) for n, d in enumerate([.34, .50, .30, .34, .40, .44, .34, .30, .36, .50], 1)]
+PHASE1_JOBS = [("ph1_%02d.jpg" % n, "50% 50%", d) for n, d in enumerate([.34, .50, .30, .34, .40, .44, .34, .44, .46, .52], 1)]
 
 
 def photo_story(i, tk=None, jobs=None):
