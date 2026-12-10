@@ -221,6 +221,8 @@ def dj_reveal_story(photo="dj_santa.jpg", focus="50% 40%", head="DJ REVEAL SOON"
 
 def diy_shades(): return dj_reveal("shades.jpg", "50% 50%", "DIY SUNGLASSES", "BLING YOUR OWN SHADES")
 def diy_shades_story(): return dj_reveal_story("shades.jpg", "50% 50%", "DIY SUNGLASSES", "BLING YOUR OWN SHADES")
+def pain_sim(): return dj_reveal("pain_sim.jpg", "50% 50%", "PERIOD PAIN SIMULATOR", "TRY IT BEFORE YOU JUDGE IT")
+def pain_sim_story(): return dj_reveal_story("pain_sim.jpg", "50% 50%", "PERIOD PAIN SIMULATOR", "TRY IT BEFORE YOU JUDGE IT")
 def dj_nandu(): return dj_reveal("nandu.jpg", "50% 45%", "NANDU JI", "KEEPING AN EYE ON THE FUN")
 def dj_nandu_story(): return dj_reveal_story("nandu.jpg", "50% 45%", "NANDU JI", "KEEPING AN EYE ON THE FUN")
 
@@ -241,7 +243,7 @@ def gossip(): return _gossip(*SIZES["feed"], 610, 705, 900, 520, False)
 def gossip_story(): return _gossip(*SIZES["story"], 880, 990, 900, 520, True)
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
 if __name__ == "__main__":
     import sys, asyncio
