@@ -407,27 +407,46 @@ def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS"):
         gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 
-def phase1(F=FACTS, price="RS 750", day="11TH", month="DECEMBER", time="6 PM"):
+def _phase_lines(price, day, month, time, head, extra, story):
+    """The three loud lines (head, date, price), PER SPOT, and an optional extra line (spot count), for feed or story."""
+    when = f"ON THE {day} {month}" + (f", {time}" if time else "")
+    if story:
+        dy = -40 if extra else 0
+        out = [line(head, 820 + dy, 940, bold=True), line(when, 965 + dy, 900, bold=True),
+               line(price, 1168 + dy, 960, bold=True), line("PER SPOT", 1332 + dy, 360, bold=True)]
+        if extra:
+            out.append(line(extra, 1396, 300, bold=True))
+        return out
+    dy = -18 if extra else 0
+    out = [line(head, 494 + dy, 840, bold=True), line(when, 622 + dy, 860, bold=True),
+           line(price, 816 + dy, 940, bold=True), line("PER SPOT", 976 + dy, 330, bold=True)]
+    if extra:
+        out.append(line(extra, 1052, 280, bold=True))
+    return out
+
+
+def phase1(F=FACTS, price="RS 750", day="11TH", month="DECEMBER", time="6 PM", head="PHASE ONE", extra=None):
     """Phase 1 ticket sale (owner, 2026-12-10: Rs 750, on sale 11/12/2026, 6 PM), laid out like the owner's Disco Diwali phase-one poster:
-    PHASE ONE, the date and the price are the three loud lines, the logo steps back. Type only, in NeutralFace; none of that poster's ground,
-    ticket art or logo is used."""
+    the headline, the date and the price are the three loud lines, the logo steps back. Type only, in NeutralFace; none of that poster's ground,
+    ticket art or logo is used. The photo ground, when wanted, is BG_PHOTO."""
     Wd, Ht = SIZES["feed"]
-    return Wd, Ht, _frame(Wd, Ht, title(dy=-30, k=.4, deco=False, tree=False),
-        line("PHASE ONE", 494, 840, bold=True),
-        line(f"ON THE {day} {month}, {time}", 622, 860, bold=True),
-        line(price, 816, 940, bold=True),
-        line("PER SPOT", 976, 330, bold=True))
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-30, k=.4, deco=False, tree=False), *_phase_lines(price, day, month, time, head, extra, False))
 
 
-def phase1_story(F=FACTS, price="RS 750", day="11TH", month="DECEMBER", time="6 PM"):
-    """9:16 cut: same three loud lines, the band ~1420-1680 left clear for Instagram's link sticker."""
+def phase1_story(F=FACTS, price="RS 750", day="11TH", month="DECEMBER", time="6 PM", head="PHASE ONE", extra=None):
+    """9:16 cut: same lines, the band ~1420-1680 left clear for Instagram's link sticker."""
     Wd, Ht = SIZES["story"]
     return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=60, k=.68, deco=False, tree=False),
-        line("PHASE ONE", 820, 940, bold=True),
-        line(f"ON THE {day} {month}, {time}", 965, 900, bold=True),
-        line(price, 1168, 960, bold=True),
-        line("PER SPOT", 1332, 360, bold=True),
-        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+        *_phase_lines(price, day, month, time, head, extra, True), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+
+def community_phase(F=FACTS):
+    """Community phase (owner, 2026-12-10: Rs 700, 11th December, 50 spots). No sale time was given, so none is shown."""
+    return phase1(F, price="RS 700", time="", head="COMMUNITY PHASE", extra="50 SPOTS")
+
+
+def community_phase_story(F=FACTS):
+    return phase1_story(F, price="RS 700", time="", head="COMMUNITY PHASE", extra="50 SPOTS")
 
 
 def sold_out(F=FACTS):
@@ -474,7 +493,7 @@ def wa_dp(F=FACTS):
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
-         "early_bird_story": early_bird_story, "phase1": phase1, "phase1_story": phase1_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
+         "early_bird_story": early_bird_story, "phase1": phase1, "phase1_story": phase1_story, "community_phase": community_phase, "community_phase_story": community_phase_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
          "wa_poster": wa_poster, "group_full": group_full}
 
 
