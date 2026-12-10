@@ -168,43 +168,120 @@ def theme_dress():
     """theme_launch with a group photo and the dress code line (owner, 2026-12-08)."""
     return theme_launch(GROUP, dress="RED & WHITE")
 
-def story_early_sold(F=sn.FACTS):
+def story_early_sold(F=sn.FACTS, label="EARLY BIRD", label_cy=1198):
     """Story: the owner's 'SOLD OUT' sash (kit/sold_out_banner.png, 2026-12-08) across the early-bird story. No price is shown: none has been given.
     The logo is shrunk and lifted so the sash, which is thick, lands below it; details sit above the band kept clear for Instagram's link sticker."""
     Wd, Ht = SIZES["story"]
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=100, k=.85, deco=False),
         img("sold_out_banner.png", -30, 572, w=1140, z=40, extra="filter:drop-shadow(0 14px 0 rgba(0,0,0,.5));"),
-        line("EARLY BIRD", 1198, 560, bold=True),
+        line(label, label_cy, 560, bold=True),
         line("MONDAY, 28 DECEMBER", 1334, 800, bold=True),
         line(F["time"], 1394, 340, bold=True),
         line(F["venue_short"], 1450, 600),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
-def dj_reveal():
+def story_phase1_sold(F=sn.FACTS):
+    """Phase 1 SOLD OUT story (owner, 2026-12-10): the early-bird sold-out layout with the owner's sash and a PHASE 1 label."""
+    return story_early_sold(F, label="PHASE 1", label_cy=1250)
+
+
+def phase1_sold(F=sn.FACTS):
+    """Phase 1 SOLD OUT feed poster: the same sash across the lockup and the label, scaled to the 1080x1350 frame."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=-52, k=.46, deco=False),
+        img("sold_out_banner.png", -30, 262, w=1140, z=40, extra="filter:drop-shadow(0 12px 0 rgba(0,0,0,.5));"),
+        line("PHASE 1", 948, 340, bold=True),
+        line("MONDAY, 28 DECEMBER", 1004, 540, bold=True),
+        line(F["time"], 1045, 230, bold=True),
+        line(F["venue_short"], 1082, 380),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+
+def dj_reveal(photo="dj_santa.jpg", focus="50% 40%", head="DJ REVEAL SOON", note=None, box=(520, 520)):
     """'DJ REVEAL SOON' teaser (owner, 2026-12-08): the owner's Santa-at-the-decks cut-out (kit/santa_dj.png) as the hero under the small
     lockup, the line below it. Date, time and venue sit under the line (owner: keep location details). No lineup."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.34, dy=-4, deco=False),
-        sn.stamp(os.path.join(sn.PHOTOS, "dj_santa.jpg"), 540, 624, 520, 520, -3, focus="50% 40%", pad=34, z=10, paper="#FFFFFF"),   # owner photo, kept out of the repo like the theme photos
-        line("DJ REVEAL SOON", 985, 620, bold=True),
-        line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", 1042, 620, bold=True),
-        line("60, CHOWRINGHEE BANQUETS", 1080, 440))
+        sn.stamp(os.path.join(sn.PHOTOS, photo), 540, 624, box[0], box[1], -3, focus=focus, pad=34, z=10, paper="#FFFFFF"),   # owner photo, kept out of the repo like the theme photos
+        line(head, 985, min(620, 56*len(head)), bold=True),
+        *([line(note, 1050, 460, bold=True)] if note else
+          [line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", 1042, 620, bold=True), line("60, CHOWRINGHEE BANQUETS", 1080, 440)]))
 
 
-def dj_reveal_story():
+def dj_reveal_story(photo="dj_santa.jpg", focus="50% 40%", head="DJ REVEAL SOON", note=None, box=(570, 570)):
     """Story cut of the DJ reveal poster: the same photo stamp, headline and details, with the band ~1420-1680 kept clear for Instagram's link sticker."""
     Wd, Ht = SIZES["story"]
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False),
-        sn.stamp(os.path.join(sn.PHOTOS, "dj_santa.jpg"), 540, 872, 570, 570, -3, focus="50% 40%", pad=38, z=10, paper="#FFFFFF"),
-        line("DJ REVEAL SOON", 1299, 780, bold=True),
-        line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", 1370, 740, bold=True),
-        line("60, CHOWRINGHEE BANQUETS", 1416, 540),
+        sn.stamp(os.path.join(sn.PHOTOS, photo), 540, 872, box[0], box[1], -3, focus=focus, pad=38, z=10, paper="#FFFFFF"),
+        line(head, 1299, min(780, 56*len(head)), bold=True),
+        *([line(note, 1376, 520, bold=True)] if note else
+          [line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", 1370, 740, bold=True), line("60, CHOWRINGHEE BANQUETS", 1416, 540)]),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
+def diy_shades(): return dj_reveal("shades.jpg", "50% 50%", "DIY SUNGLASSES", "BLING YOUR OWN SHADES")
+def diy_shades_story(): return dj_reveal_story("shades.jpg", "50% 50%", "DIY SUNGLASSES", "BLING YOUR OWN SHADES")
+def pain_sim(): return dj_reveal("pain_sim.jpg", "50% 50%", "PERIOD PAIN SIMULATOR", "TRY IT BEFORE YOU JUDGE IT")
+def pain_sim_story(): return dj_reveal_story("pain_sim.jpg", "50% 50%", "PERIOD PAIN SIMULATOR", "TRY IT BEFORE YOU JUDGE IT")
+def cravella(): return dj_reveal("cravella.jpg", "50% 50%", "CRAVE'LLA", "SWEET ENDINGS UNDER THE STARS", (610, 414))
+def cravella_story(): return dj_reveal_story("cravella.jpg", "50% 50%", "CRAVE'LLA", "SWEET ENDINGS UNDER THE STARS", (650, 441))
+def _badge(photo, cx, cy, d, z=10):
+    """A round brand badge placed as it is (circle-clipped, nothing redrawn), for a stall that supplies its own logo (owner, 2026-12-10)."""
+    u = "file:///" + os.path.join(sn.PHOTOS, photo).replace("\\", "/")
+    return (f'<div style="position:absolute;left:{cx - d // 2}px;top:{cy - d // 2}px;width:{d}px;height:{d}px;border-radius:50%;'
+            f'background:url({u}) center/cover;box-shadow:0 0 0 6px #fff,0 0 46px rgba(255,214,170,.28);z-index:{z}"></div>')
+
+def cravella_logo():
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.34, dy=-4, deco=False), _badge("cravella_logo.jpg", 540, 640, 540),
+        line("CRAVE\u2019LLA", 985, 520, bold=True),
+        line("SWEET ENDINGS UNDER THE STARS", 1050, 560))
+
+def cravella_logo_story():
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False), _badge("cravella_logo.jpg", 540, 900, 600),
+        line("CRAVE\u2019LLA", 1299, 560, bold=True),
+        line("SWEET ENDINGS UNDER THE STARS", 1370, 600), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+def badge_poster(photo, head, tag):
+    """A stall's own round logo placed as supplied, its name and one line below (owner, 2026-12-10)."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.34, dy=-4, deco=False), _badge(photo, 540, 640, 540),
+        line(head, 980, min(440, 60 * len(head)), bold=True), line(tag, 1054, 540))
+
+def badge_story(photo, head, tag):
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False), _badge(photo, 540, 900, 600),
+        line(head, 1294, min(470, 62 * len(head)), bold=True), line(tag, 1376, 580), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+def artily(): return badge_poster("artily_logo.jpg", "ARTILY", "SIPS CRAFTED BY HAND")
+def artily_story(): return badge_story("artily_logo.jpg", "ARTILY", "SIPS CRAFTED BY HAND")
+
+def touchup(): return dj_reveal("touchup.jpg", "50% 50%", "TOUCH UP STATION", "TOP UP YOUR SPARKLE", (540, 464))
+def touchup_story(): return dj_reveal_story("touchup.jpg", "50% 50%", "TOUCH UP STATION", "TOP UP YOUR SPARKLE", (600, 516))
+def charm(): return dj_reveal("charm.jpg", "50% 50%", "DIY BRACELET", "STRING YOUR OWN STARS", (540, 466))
+def charm_story(): return dj_reveal_story("charm.jpg", "50% 50%", "DIY BRACELET", "STRING YOUR OWN STARS", (600, 518))
+def dj_nandu(): return dj_reveal("nandu.jpg", "50% 45%", "NANDU JI", "KEEPING AN EYE ON THE FUN")
+def dj_nandu_story(): return dj_reveal_story("nandu.jpg", "50% 45%", "NANDU JI", "KEEPING AN EYE ON THE FUN")
+
+def _gossip(Wd, Ht, y1, y2, w1, w2, story):
+    """'Gossip' flash-screen teaser (owner, 2026-12-10): a black screen, one glowing yellow lowercase title and a white italic sign-off, in the manner of a TV title card.
+    The yellow line carries the event name, so the lockup is left out; lights, stars, candy-cane pile and footer strip stay."""
+    eina = "file:///" + os.path.join(sn.FONTS, "Eina01-Regular.ttf").replace("\\", "/")
+    css = f"<style>@font-face{{font-family:'EN';src:url('{eina}')}}</style>"
+    glow = "color:#FFD21E;text-shadow:0 0 6px rgba(255,200,0,.9),0 0 22px rgba(255,190,0,.55),0 0 54px rgba(255,170,0,.35);"
+    yel = (f'<div class="fit" data-w="{w1}" data-cy="{y1}" style="position:absolute;left:{540 - sn.W // 2}px;width:{sn.W}px;text-align:center;'
+           f'font-family:EN;font-weight:400;{glow}white-space:nowrap;line-height:1;z-index:12">spotted: starry night 3.0</div>')
+    sig = (f'<div class="fit" data-w="{w2}" data-cy="{y2}" style="position:absolute;left:{540 - sn.W // 2}px;width:{sn.W}px;text-align:center;'
+           f'font-family:NF;font-weight:700;font-style:italic;color:#fff;white-space:nowrap;line-height:1;z-index:12">You know you\u2019ll be there. XOXO...</div>')
+    parts = [css, stars(Wd, Ht), lights_top(Wd), yel, sig]
+    return Wd, Ht, "".join(parts + ([gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)] if story else [gift_pile(Ht, Wd), footer_strip(Ht, Wd)]))
+
+def gossip(): return _gossip(*SIZES["feed"], 610, 705, 900, 520, False)
+def gossip_story(): return _gossip(*SIZES["story"], 880, 990, 900, 520, True)
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
 if __name__ == "__main__":
     import sys, asyncio

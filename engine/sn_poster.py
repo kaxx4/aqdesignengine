@@ -332,14 +332,14 @@ def tickets_open(F=FACTS):
         line(f'{F["date"]}  /  {F["time"]}', 975, 560), line(F["venue"], 1022, 470))
 
 
-def early_bird(F=FACTS, price="RS 650", opens="8TH DECEMBER", time="6 PM"):
+def early_bird(F=FACTS, price="RS 650", opens="8TH DECEMBER", time="6 PM", head="EARLY BIRD TICKETS"):
     """Early bird ticket sale (owner, 2026-12-07: price 600rs per spot, changed to 650 the same day, date 8/12/2026, 6 PM; first called "phase 1", corrected to
     "early bird" the same day). The date and time are read as when the sale opens, since the event itself is FACTS["date"];
     price, sale date and time are arguments, not facts of the event."""
     Wd, Ht = SIZES["feed"]
-    sale = f"ON SALE {opens} \u00b7 {time}"
+    sale = f"ON SALE {opens}" + (f" \u00b7 {time}" if time else "")
     return Wd, Ht, _frame(Wd, Ht, title(),
-        line("EARLY BIRD TICKETS", 866, 720, bold=True),
+        line(head, 866, 720, bold=True),
         line(price, 940, 170 * len(price) / 3.2, bold=True),
         line("PER SPOT", 998, 200, bold=True),
         line(sale, 1052, 600, rich=_on_sale(opens, time)))
@@ -351,13 +351,13 @@ def _on_sale(opens, time=""):
     return f'ON SALE <b style="font-weight:700">{_html.escape(day)}</b> {_html.escape(rest)}{t}'
 
 
-def early_bird_story(F=FACTS, price="RS 650", opens="8TH DECEMBER", time="6 PM"):
+def early_bird_story(F=FACTS, price="RS 650", opens="8TH DECEMBER", time="6 PM", head="EARLY BIRD TICKETS"):
     """9:16 early bird story, laid out like story(): title below the lights, copy under it, the band ~1420-1680 left clear
     for Instagram's link sticker, footer pill lifted off the bottom edge. No link-in-bio pill: no link was given."""
     Wd, Ht = SIZES["story"]
-    sale = f"ON SALE {opens} \u00b7 {time}"
+    sale = f"ON SALE {opens}" + (f" \u00b7 {time}" if time else "")
     return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=230, k=1.0),
-        line("EARLY BIRD TICKETS", 1128, 860, bold=True),
+        line(head, 1128, 860, bold=True),
         line(price, 1232, 170 * len(price) / 3.2 * 1.2, bold=True),
         line("PER SPOT", 1306, 250, bold=True),
         line(sale, 1372, 720, rich=_on_sale(opens, time)),
@@ -407,6 +407,48 @@ def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS"):
         gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 
+def _phase_lines(price, day, month, time, head, extra, story):
+    """The three loud lines (head, date, price), PER SPOT, and an optional extra line (spot count), for feed or story."""
+    when = f"ON THE {day} {month}" + (f", {time}" if time else "")
+    if story:
+        dy = -40 if extra else 0
+        out = [line(head, 820 + dy, 940, bold=True), line(when, 965 + dy, 900, bold=True),
+               line(price, 1168 + dy, 960, bold=True), line("PER SPOT", 1332 + dy, 360, bold=True)]
+        if extra:
+            out.append(line(extra, 1396, 300, bold=True))
+        return out
+    dy = -18 if extra else 0
+    out = [line(head, 494 + dy, 840, bold=True), line(when, 622 + dy, 860, bold=True),
+           line(price, 816 + dy, 940, bold=True), line("PER SPOT", 976 + dy, 330, bold=True)]
+    if extra:
+        out.append(line(extra, 1052, 280, bold=True))
+    return out
+
+
+def phase1(F=FACTS, price="RS 750", day="11TH", month="DECEMBER", time="6 PM", head="PHASE ONE", extra=None):
+    """Phase 1 ticket sale (owner, 2026-12-10: Rs 750, on sale 11/12/2026, 6 PM), laid out like the owner's Disco Diwali phase-one poster:
+    the headline, the date and the price are the three loud lines, the logo steps back. Type only, in NeutralFace; none of that poster's ground,
+    ticket art or logo is used. The photo ground, when wanted, is BG_PHOTO."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-30, k=.4, deco=False, tree=False), *_phase_lines(price, day, month, time, head, extra, False))
+
+
+def phase1_story(F=FACTS, price="RS 750", day="11TH", month="DECEMBER", time="6 PM", head="PHASE ONE", extra=None):
+    """9:16 cut: same lines, the band ~1420-1680 left clear for Instagram's link sticker."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=60, k=.68, deco=False, tree=False),
+        *_phase_lines(price, day, month, time, head, extra, True), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+
+def community_phase(F=FACTS):
+    """Community phase (owner, 2026-12-10: Rs 700, 11th December, 50 spots). No sale time was given, so none is shown."""
+    return phase1(F, price="RS 700", time="", head="COMMUNITY PHASE", extra="50 SPOTS")
+
+
+def community_phase_story(F=FACTS):
+    return phase1_story(F, price="RS 700", time="", head="COMMUNITY PHASE", extra="50 SPOTS")
+
+
 def sold_out(F=FACTS):
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
@@ -451,7 +493,7 @@ def wa_dp(F=FACTS):
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
-         "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
+         "early_bird_story": early_bird_story, "phase1": phase1, "phase1_story": phase1_story, "community_phase": community_phase, "community_phase_story": community_phase_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
          "wa_poster": wa_poster, "group_full": group_full}
 
 
