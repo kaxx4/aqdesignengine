@@ -225,6 +225,22 @@ def pain_sim(): return dj_reveal("pain_sim.jpg", "50% 50%", "PERIOD PAIN SIMULAT
 def pain_sim_story(): return dj_reveal_story("pain_sim.jpg", "50% 50%", "PERIOD PAIN SIMULATOR", "TRY IT BEFORE YOU JUDGE IT")
 def cravella(): return dj_reveal("cravella.jpg", "50% 50%", "CRAVE'LLA", "SWEET ENDINGS UNDER THE STARS", (610, 414))
 def cravella_story(): return dj_reveal_story("cravella.jpg", "50% 50%", "CRAVE'LLA", "SWEET ENDINGS UNDER THE STARS", (650, 441))
+def _badge(photo, cx, cy, d, z=10):
+    """A round brand badge placed as it is (circle-clipped, nothing redrawn), for a stall that supplies its own logo (owner, 2026-12-10)."""
+    u = "file:///" + os.path.join(sn.PHOTOS, photo).replace("\\", "/")
+    return (f'<div style="position:absolute;left:{cx - d // 2}px;top:{cy - d // 2}px;width:{d}px;height:{d}px;border-radius:50%;'
+            f'background:url({u}) center/cover;box-shadow:0 0 0 6px #fff,0 0 46px rgba(255,214,170,.28);z-index:{z}"></div>')
+
+def cravella_logo():
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.34, dy=-4, deco=False), _badge("cravella_logo.jpg", 540, 640, 540),
+        line("SWEET ENDINGS UNDER THE STARS", 1000, 700, bold=True))
+
+def cravella_logo_story():
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False), _badge("cravella_logo.jpg", 540, 900, 600),
+        line("SWEET ENDINGS UNDER THE STARS", 1300, 760, bold=True), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
 def dj_nandu(): return dj_reveal("nandu.jpg", "50% 45%", "NANDU JI", "KEEPING AN EYE ON THE FUN")
 def dj_nandu_story(): return dj_reveal_story("nandu.jpg", "50% 45%", "NANDU JI", "KEEPING AN EYE ON THE FUN")
 
@@ -245,7 +261,7 @@ def gossip(): return _gossip(*SIZES["feed"], 610, 705, 900, 520, False)
 def gossip_story(): return _gossip(*SIZES["story"], 880, 990, 900, 520, True)
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
 if __name__ == "__main__":
     import sys, asyncio
