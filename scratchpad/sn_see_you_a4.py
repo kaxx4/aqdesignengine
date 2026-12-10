@@ -38,9 +38,9 @@ cut[..., 3] = (cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.8) * 255).astype
 peek = os.path.join(OUT, "nandu_peek.png")
 Image.fromarray(cut).crop(CROP).resize(((CROP[2] - CROP[0]) * 3, (CROP[3] - CROP[1]) * 3), Image.LANCZOS).save(peek)
 
-S = 1.9                                              # source px -> css px
+S = 1.6                                              # source px -> css px
 PW, PH = (CROP[2] - CROP[0]) * S, (CROP[3] - CROP[1]) * S
-CARD_CX, CARD_TOP, CARD = 540, 705, 440
+CARD_CX, CARD_TOP, CARD = 540, 650, 500
 TUCK = 26                                             # how far Nandu sinks behind the card's top edge
 left, top = CARD_CX - PW / 2, CARD_TOP + TUCK - PH
 cap_w = 124 * S; cap_h = cap_w * 781 / 1153
@@ -61,8 +61,8 @@ def qr_card(cx, top, size, pad=10):
 
 W, H = sn.SIZES["a4"]
 body = sn._frame(W, H, sn.title(dy=30, k=.38), peeker, qr_card(CARD_CX, CARD_TOP, CARD),
-    sn.line("", 1203, 880, rich=f'<span style="color:{sn.GOLD}">spotted: starry night 3.0</span>'),
-    sn.line("", 1256, 540, rich="<i>YOU KNOW YOU'LL BE THERE. XOXO...</i>"), holly=False, center_lights=False)
+    sn.line("", 1207, 880, rich=f'<span style="color:{sn.GOLD}">spotted: starry night 3.0</span>'),
+    sn.line("", 1259, 540, rich="<i>YOU KNOW YOU'LL BE THERE. XOXO...</i>"), holly=False, center_lights=False)
 
 async def main():
     from playwright.async_api import async_playwright
