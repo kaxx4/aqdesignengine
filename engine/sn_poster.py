@@ -452,7 +452,8 @@ def wa_dp(F=FACTS):
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
          "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay,
-         "phase1_pay": lambda: early_bird_pay(price="RS 750", slots=100, tier="PHASE 1"), "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
+         "phase1_pay": lambda: early_bird_pay(price="RS 750", slots=100, tier="PHASE 1"),
+         "community_pay": lambda: early_bird_pay(price="RS 700", slots=50, tier="COMMUNITY PHASE"), "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
          "wa_poster": wa_poster, "group_full": group_full}
 
 
