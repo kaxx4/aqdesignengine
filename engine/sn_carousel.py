@@ -234,12 +234,14 @@ def _badge(photo, cx, cy, d, z=10):
 def cravella_logo():
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.34, dy=-4, deco=False), _badge("cravella_logo.jpg", 540, 640, 540),
-        line("SWEET ENDINGS UNDER THE STARS", 1000, 700, bold=True))
+        line("CRAVE\u2019LLA", 985, 520, bold=True),
+        line("SWEET ENDINGS UNDER THE STARS", 1050, 560))
 
 def cravella_logo_story():
     Wd, Ht = SIZES["story"]
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False), _badge("cravella_logo.jpg", 540, 900, 600),
-        line("SWEET ENDINGS UNDER THE STARS", 1300, 760, bold=True), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+        line("CRAVE\u2019LLA", 1299, 560, bold=True),
+        line("SWEET ENDINGS UNDER THE STARS", 1370, 600), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 def dj_nandu(): return dj_reveal("nandu.jpg", "50% 45%", "NANDU JI", "KEEPING AN EYE ON THE FUN")
 def dj_nandu_story(): return dj_reveal_story("nandu.jpg", "50% 45%", "NANDU JI", "KEEPING AN EYE ON THE FUN")
