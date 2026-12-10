@@ -388,7 +388,7 @@ def _info_row(icon, text, cy, size=30, z=12):
             f'<img src="{_url(icon)}" style="position:static;height:{ih}px;width:{iw:.0f}px"><span>{_html.escape(text)}</span></div>')
 
 
-def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS"):
+def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS", tier="EARLY BIRD"):
     """Early bird PAYMENT QR poster, in the standard Starry Night frame (owner, 2026-12-08: the Disco Diwali payment poster was given only as the
     reference for the INFORMATION: SCAN TO PAY, early bird + slots, price, QR, payee, date / venue / time; "don't change anything in the footer",
     keep the gift boxes, use the same Starry Night branding). So the frame is `_frame`'s: stars, lights (top-centre cluster dropped, owner), the full
@@ -396,7 +396,7 @@ def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS"):
     The QR is the owner's merchant code (kit/qr_early_bird.png, rebuilt module-for-module, decodes to the identical payload)."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, center=False), title(dy=-6, k=.32),
-        line(f"EARLY BIRD \u00b7 {slots} SLOTS", 342, 640, bold=True),
+        line(f"{tier} \u00b7 {slots} SLOTS", 342, 640, bold=True),
         line(f"{price} PER SLOT", 402, 480, bold=True),
         _qr_card(Wd // 2, 438, size=480, pad=20),
         line(payee, 944, 230, bold=True),
@@ -451,7 +451,8 @@ def wa_dp(F=FACTS):
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
-         "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
+         "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay,
+         "phase1_pay": lambda: early_bird_pay(price="RS 750", slots=100, tier="PHASE 1"), "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
          "wa_poster": wa_poster, "group_full": group_full}
 
 
