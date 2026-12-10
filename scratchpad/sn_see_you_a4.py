@@ -60,7 +60,7 @@ def qr_card(cx, top, size, pad=10):
             f'<img src="file:///{QR}" style="position:static;width:100%;height:100%;image-rendering:pixelated;display:block"></div>')
 
 W, H = sn.SIZES["a4"]
-body = sn._frame(W, H, sn.title(dy=30, k=.38), peeker, qr_card(CARD_CX, CARD_TOP, CARD),
+body = sn._frame(W, H, sn.title(dy=60, k=.3), peeker, qr_card(CARD_CX, CARD_TOP, CARD),
     sn.line("", 1207, 880, rich=f'<span style="color:{sn.GOLD}">spotted: starry night 3.0</span>'),
     sn.line("", 1259, 540, rich="<i>YOU KNOW YOU'LL BE THERE. XOXO...</i>"), holly=False, center_lights=False)
 
