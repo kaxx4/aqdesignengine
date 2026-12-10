@@ -203,7 +203,7 @@ def dj_reveal(photo="dj_santa.jpg", focus="50% 40%", head="DJ REVEAL SOON"):
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.34, dy=-4, deco=False),
         sn.stamp(os.path.join(sn.PHOTOS, photo), 540, 624, 520, 520, -3, focus=focus, pad=34, z=10, paper="#FFFFFF"),   # owner photo, kept out of the repo like the theme photos
-        line(head, 985, 620, bold=True),
+        line(head, 985, min(620, 56*len(head)), bold=True),
         line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", 1042, 620, bold=True),
         line("60, CHOWRINGHEE BANQUETS", 1080, 440))
 
@@ -213,7 +213,7 @@ def dj_reveal_story(photo="dj_santa.jpg", focus="50% 40%", head="DJ REVEAL SOON"
     Wd, Ht = SIZES["story"]
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False),
         sn.stamp(os.path.join(sn.PHOTOS, photo), 540, 872, 570, 570, -3, focus=focus, pad=38, z=10, paper="#FFFFFF"),
-        line(head, 1299, 780, bold=True),
+        line(head, 1299, min(780, 56*len(head)), bold=True),
         line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", 1370, 740, bold=True),
         line("60, CHOWRINGHEE BANQUETS", 1416, 540),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
