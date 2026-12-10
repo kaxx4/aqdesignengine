@@ -29,11 +29,11 @@ def qr_card(cx, top, size, pad=10):
             f'<img src="file:///{QR}" style="position:static;width:100%;height:100%;image-rendering:pixelated;display:block"></div>')
 
 W, H = sn.SIZES["a4"]
-body = sn._frame(W, H, sn.title(dy=-5, k=.6),
+body = sn._frame(W, H, sn.title(dy=28, k=.48, tree=False),
     sn.stamp(crop, 345, 885, IW, IH, -4, pad=PAD, overlay=cap),
-    sn.line("", 690, 380, rich=f'<span style="color:{sn.GOLD}">spotted:<br>starry night<br>3.0</span>', cx=850),
-    sn.line("", 828, 380, rich="<i>YOU KNOW YOU'LL BE THERE. XOXO...</i>", cx=850),
-    qr_card(850, 880, 300))
+    sn.line("", 635, 380, rich=f'<span style="color:{sn.GOLD}">spotted:<br>starry night<br>3.0</span>', cx=850),
+    sn.line("", 765, 380, rich="<i>YOU KNOW YOU'LL BE THERE. XOXO...</i>", cx=850),
+    qr_card(866, 812, 376))
 
 async def main():
     from playwright.async_api import async_playwright
