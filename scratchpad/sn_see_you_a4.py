@@ -64,13 +64,14 @@ body = sn._frame(W, H, sn.title(dy=40, k=.3), peeker, qr_card(CARD_CX, CARD_TOP,
     sn.line("", 1207, 880, rich=f'<span style="color:{sn.GOLD}">spotted: starry night 3.0</span>'),
     sn.line("", 1259, 540, rich="<i>YOU KNOW YOU'LL BE THERE. XOXO...</i>"), holly=False, center_lights=False)
 
+PXW, TAG = (int(sys.argv[1]), sys.argv[2]) if len(sys.argv) > 2 else (2480, "a4")   # e.g. `... 3508 a3`: same 1:1.4142 layout, more pixels
 async def main():
     from playwright.async_api import async_playwright
     hp = os.path.join(OUT, "see_you_a4.html"); open(hp, "w", encoding="utf-8").write(sn.page(W, H, body))
     async with async_playwright() as pw:
         br = await pw.chromium.launch(args=["--allow-file-access-from-files", "--no-sandbox"], executable_path=os.environ.get("CHR"))
-        pg = await br.new_page(device_scale_factor=2480 / W, viewport={"width": W, "height": H})
+        pg = await br.new_page(device_scale_factor=PXW / W, viewport={"width": W, "height": H})
         await pg.goto("file:///" + hp); await pg.wait_for_function("window.__ready===1"); await pg.wait_for_timeout(500)
-        await pg.screenshot(path=os.path.join(OUT, "see_you_a4.png"), clip={"x": 0, "y": 0, "width": W, "height": H}); await br.close()
-    print("saved", os.path.join(OUT, "see_you_a4.png"))
+        await pg.screenshot(path=os.path.join(OUT, f"see_you_{TAG}.png"), clip={"x": 0, "y": 0, "width": W, "height": H}); await br.close()
+    print("saved", os.path.join(OUT, f"see_you_{TAG}.png"))
 asyncio.run(main())
