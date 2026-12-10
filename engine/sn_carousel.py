@@ -224,8 +224,24 @@ def diy_shades_story(): return dj_reveal_story("shades.jpg", "50% 50%", "DIY SUN
 def dj_nandu(): return dj_reveal("nandu.jpg", "50% 45%", "NANDU JI", "KEEPING AN EYE ON THE FUN")
 def dj_nandu_story(): return dj_reveal_story("nandu.jpg", "50% 45%", "NANDU JI", "KEEPING AN EYE ON THE FUN")
 
+def _gossip(Wd, Ht, y1, y2, w1, w2, story):
+    """'Gossip' flash-screen teaser (owner, 2026-12-10): a black screen, one glowing yellow lowercase title and a white italic sign-off, in the manner of a TV title card.
+    The yellow line carries the event name, so the lockup is left out; lights, stars, candy-cane pile and footer strip stay."""
+    eina = "file:///" + os.path.join(sn.FONTS, "Eina01-Regular.ttf").replace("\\", "/")
+    css = f"<style>@font-face{{font-family:'EN';src:url('{eina}')}}</style>"
+    glow = "color:#FFD21E;text-shadow:0 0 6px rgba(255,200,0,.9),0 0 22px rgba(255,190,0,.55),0 0 54px rgba(255,170,0,.35);"
+    yel = (f'<div class="fit" data-w="{w1}" data-cy="{y1}" style="position:absolute;left:{540 - sn.W // 2}px;width:{sn.W}px;text-align:center;'
+           f'font-family:EN;font-weight:400;{glow}white-space:nowrap;line-height:1;z-index:12">spotted: starry night 3.0</div>')
+    sig = (f'<div class="fit" data-w="{w2}" data-cy="{y2}" style="position:absolute;left:{540 - sn.W // 2}px;width:{sn.W}px;text-align:center;'
+           f'font-family:NF;font-weight:700;font-style:italic;color:#fff;white-space:nowrap;line-height:1;z-index:12">You know you\u2019ll be there. XOXO...</div>')
+    parts = [css, stars(Wd, Ht), lights_top(Wd), yel, sig]
+    return Wd, Ht, "".join(parts + ([gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)] if story else [gift_pile(Ht, Wd), footer_strip(Ht, Wd)]))
+
+def gossip(): return _gossip(*SIZES["feed"], 610, 705, 900, 520, False)
+def gossip_story(): return _gossip(*SIZES["story"], 880, 990, 900, 520, True)
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
 if __name__ == "__main__":
     import sys, asyncio
