@@ -33,7 +33,7 @@ body = sn._frame(W, H, sn.title(dy=28, k=.48),
     sn.stamp(crop, 345, 885, IW, IH, -4, pad=PAD, overlay=cap),
     sn.line("", 635, 380, rich=f'<span style="color:{sn.GOLD}">spotted:<br>starry night<br>3.0</span>', cx=850),
     sn.line("", 765, 380, rich="<i>YOU KNOW YOU'LL BE THERE. XOXO...</i>", cx=850),
-    qr_card(866, 812, 376), holly=False)
+    qr_card(866, 812, 376), holly=False, center_lights=False)
 
 async def main():
     from playwright.async_api import async_playwright

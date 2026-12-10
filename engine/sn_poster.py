@@ -254,8 +254,8 @@ def _heart_after(size=40, gap=10):
     return f'<div data-after="1" data-gap="{gap}" style="position:absolute;width:{size}px;height:{size}px;z-index:12">{heart(0, 0, size)}</div>'
 
 
-def _frame(Wd, Ht, *middle, pile=True, holly=True):
-    return "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), *middle] + ([gift_pile(Ht, Wd, holly), footer_strip(Ht, Wd)] if pile else []))
+def _frame(Wd, Ht, *middle, pile=True, holly=True, center_lights=True):
+    return "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd, center=center_lights), *middle] + ([gift_pile(Ht, Wd, holly), footer_strip(Ht, Wd)] if pile else []))
 
 
 def announce(F=FACTS):
