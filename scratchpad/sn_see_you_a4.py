@@ -14,10 +14,10 @@ CROP = (50, 110, 430, 598)                         # 380x488 source px, head hig
 crop = os.path.join(OUT, "nandu_crop.png")
 Image.open(SRC).crop(CROP).resize((760, 976), Image.LANCZOS).save(crop)
 
-PAD, IW, IH = 58, 460, 590
+PAD, IW, IH = 50, 380, 488
 f = IW / (CROP[2] - CROP[0])                       # source px -> stamp px
 head_cx, band_cy = (234 - CROP[0]) * f, (236 - CROP[1]) * f
-cap_w = 150; cap_h = cap_w * 781 / 1153
+cap_w = 150 * IW / 460; cap_h = cap_w * 781 / 1153
 bx, by = .389 * cap_w, .84 * cap_h                 # the cap band's centre inside the cap image
 cap = (f'<img src="{sn._url("santa_cap.png")}" style="position:absolute;left:{PAD + head_cx - bx:.0f}px;top:{PAD + band_cy - by:.0f}px;'
        f'width:{cap_w}px;height:{cap_h:.0f}px;transform:rotate(-7deg);transform-origin:{bx:.0f}px {by:.0f}px;z-index:5;{sn.GIFT_EDGE}">')
@@ -29,11 +29,11 @@ def qr_card(cx, top, size, pad=10):
             f'<img src="file:///{QR}" style="position:static;width:100%;height:100%;image-rendering:pixelated;display:block"></div>')
 
 W, H = sn.SIZES["a4"]
-body = sn._frame(W, H, sn.title(dy=28, k=.48),
-    sn.stamp(crop, 345, 885, IW, IH, -4, pad=PAD, overlay=cap),
-    sn.line("", 635, 380, rich=f'<span style="color:{sn.GOLD}">spotted:<br>starry night<br>3.0</span>', cx=850),
-    sn.line("", 765, 380, rich="<i>YOU KNOW YOU'LL BE THERE. XOXO...</i>", cx=850),
-    qr_card(866, 812, 376), holly=False, center_lights=False)
+body = sn._frame(W, H, sn.title(dy=30, k=.38),
+    sn.stamp(crop, 295, 850, IW, IH, -4, pad=PAD, overlay=cap),
+    sn.line("", 570, 440, rich=f'<span style="color:{sn.GOLD}">spotted:<br>starry night<br>3.0</span>', cx=822),
+    sn.line("", 708, 440, rich="<i>YOU KNOW YOU'LL BE THERE. XOXO...</i>", cx=822),
+    qr_card(822, 755, 460), holly=False, center_lights=False)
 
 async def main():
     from playwright.async_api import async_playwright
