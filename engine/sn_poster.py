@@ -407,13 +407,27 @@ def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS"):
         gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 
-def phase1(F=FACTS):
-    """Phase 1 ticket sale (owner, 2026-12-10: Rs 750, on sale 11/12/2026, 6 PM)."""
-    return early_bird(F, price="RS 750", opens="11TH DECEMBER", time="6 PM", head="PHASE 1 TICKETS")
+def phase1(F=FACTS, price="RS 750", day="11TH", month="DECEMBER", time="6 PM"):
+    """Phase 1 ticket sale (owner, 2026-12-10: Rs 750, on sale 11/12/2026, 6 PM), laid out like the owner's Disco Diwali phase-one poster:
+    PHASE ONE, the date and the price are the three loud lines, the logo steps back. Type only, in NeutralFace; none of that poster's ground,
+    ticket art or logo is used."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-30, k=.4, deco=False, tree=False),
+        line("PHASE ONE", 494, 840, bold=True),
+        line(f"ON THE {day} {month}, {time}", 622, 860, bold=True),
+        line(price, 816, 940, bold=True),
+        line("PER SPOT", 976, 330, bold=True))
 
 
-def phase1_story(F=FACTS):
-    return early_bird_story(F, price="RS 750", opens="11TH DECEMBER", time="6 PM", head="PHASE 1 TICKETS")
+def phase1_story(F=FACTS, price="RS 750", day="11TH", month="DECEMBER", time="6 PM"):
+    """9:16 cut: same three loud lines, the band ~1420-1680 left clear for Instagram's link sticker."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=60, k=.68, deco=False, tree=False),
+        line("PHASE ONE", 820, 940, bold=True),
+        line(f"ON THE {day} {month}, {time}", 965, 900, bold=True),
+        line(price, 1168, 960, bold=True),
+        line("PER SPOT", 1332, 360, bold=True),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
 def sold_out(F=FACTS):
