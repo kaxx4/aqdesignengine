@@ -196,7 +196,7 @@ def _outline(px=4, color="#FFFFFF"):
 GIFT_EDGE = _outline(4)   # owner, 2026-12-03: "give the gifts border"
 
 
-def gift_pile(Ht, Wd=W):
+def gift_pile(Ht, Wd=W, holly=True):
     """The pile bleeding off the bottom (reference: top of the pile at 82% of the height). Canes stand
     BEHIND the gifts, holly sits ON them."""
     b = Ht
@@ -210,9 +210,8 @@ def gift_pile(Ht, Wd=W):
         img("gift_1.png", 400, b - 210, w=300, rot=-3, z=22, extra=GIFT_EDGE),
         img("gift_2.png", 630, b - 195, w=310, rot=4, z=21, extra=GIFT_EDGE),
         img("gift_1.png", Wd - 200, b - 135, w=270, rot=-6, z=22, extra=GIFT_EDGE),
-        img("holly.png", 180, b - 240, w=150, rot=-12, z=24),
-        img("holly.png", Wd - 345, b - 225, w=150, rot=10, z=24),
-    ])
+    ] + ([img("holly.png", 180, b - 240, w=150, rot=-12, z=24),
+          img("holly.png", Wd - 345, b - 225, w=150, rot=10, z=24)] if holly else []))
 
 
 def footer_strip(Ht, Wd=W, text=None, bottom=14):
@@ -255,8 +254,8 @@ def _heart_after(size=40, gap=10):
     return f'<div data-after="1" data-gap="{gap}" style="position:absolute;width:{size}px;height:{size}px;z-index:12">{heart(0, 0, size)}</div>'
 
 
-def _frame(Wd, Ht, *middle, pile=True):
-    return "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), *middle] + ([gift_pile(Ht, Wd), footer_strip(Ht, Wd)] if pile else []))
+def _frame(Wd, Ht, *middle, pile=True, holly=True):
+    return "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), *middle] + ([gift_pile(Ht, Wd, holly), footer_strip(Ht, Wd)] if pile else []))
 
 
 def announce(F=FACTS):
