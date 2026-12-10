@@ -408,12 +408,12 @@ def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS"):
 
 
 def phase1(F=FACTS):
-    """Phase 1 ticket sale (owner, 2026-12-10: Rs 750, on sale 11/12/2026). No sale time was given, so none is shown."""
-    return early_bird(F, price="RS 750", opens="11TH DECEMBER", time="", head="PHASE 1 TICKETS")
+    """Phase 1 ticket sale (owner, 2026-12-10: Rs 750, on sale 11/12/2026, 6 PM)."""
+    return early_bird(F, price="RS 750", opens="11TH DECEMBER", time="6 PM", head="PHASE 1 TICKETS")
 
 
 def phase1_story(F=FACTS):
-    return early_bird_story(F, price="RS 750", opens="11TH DECEMBER", time="", head="PHASE 1 TICKETS")
+    return early_bird_story(F, price="RS 750", opens="11TH DECEMBER", time="6 PM", head="PHASE 1 TICKETS")
 
 
 def sold_out(F=FACTS):
