@@ -168,17 +168,34 @@ def theme_dress():
     """theme_launch with a group photo and the dress code line (owner, 2026-12-08)."""
     return theme_launch(GROUP, dress="RED & WHITE")
 
-def story_early_sold(F=sn.FACTS):
+def story_early_sold(F=sn.FACTS, label="EARLY BIRD", label_cy=1198):
     """Story: the owner's 'SOLD OUT' sash (kit/sold_out_banner.png, 2026-12-08) across the early-bird story. No price is shown: none has been given.
     The logo is shrunk and lifted so the sash, which is thick, lands below it; details sit above the band kept clear for Instagram's link sticker."""
     Wd, Ht = SIZES["story"]
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=100, k=.85, deco=False),
         img("sold_out_banner.png", -30, 572, w=1140, z=40, extra="filter:drop-shadow(0 14px 0 rgba(0,0,0,.5));"),
-        line("EARLY BIRD", 1198, 560, bold=True),
+        line(label, label_cy, 560, bold=True),
         line("MONDAY, 28 DECEMBER", 1334, 800, bold=True),
         line(F["time"], 1394, 340, bold=True),
         line(F["venue_short"], 1450, 600),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+def story_phase1_sold(F=sn.FACTS):
+    """Phase 1 SOLD OUT story (owner, 2026-12-10): the early-bird sold-out layout with the owner's sash and a PHASE 1 label."""
+    return story_early_sold(F, label="PHASE 1", label_cy=1250)
+
+
+def phase1_sold(F=sn.FACTS):
+    """Phase 1 SOLD OUT feed poster: the same sash across the lockup and the label, scaled to the 1080x1350 frame."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=-52, k=.46, deco=False),
+        img("sold_out_banner.png", -30, 262, w=1140, z=40, extra="filter:drop-shadow(0 12px 0 rgba(0,0,0,.5));"),
+        line("PHASE 1", 948, 340, bold=True),
+        line("MONDAY, 28 DECEMBER", 1004, 540, bold=True),
+        line(F["time"], 1045, 230, bold=True),
+        line(F["venue_short"], 1082, 380),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
 
 def dj_reveal():
     """'DJ REVEAL SOON' teaser (owner, 2026-12-08): the owner's Santa-at-the-decks cut-out (kit/santa_dj.png) as the hero under the small
@@ -204,7 +221,7 @@ def dj_reveal_story():
 
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story})
 
 if __name__ == "__main__":
     import sys, asyncio
