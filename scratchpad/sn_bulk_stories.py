@@ -187,34 +187,41 @@ PHOTO_JOBS = [  # (file, focus, dim): a mix on purpose: crowd, dance, portrait, 
     ("bg_09.jpg", "50% 50%", .44), ("bg_10.jpg", "50% 50%", .30)]
 
 
-def photo_story(i):
-    name, focus, dim = PHOTO_JOBS[i]
+PHASE1 = {"label": "PHASE 1 TICKETS", "price": "RS 750", "opens": "11TH DECEMBER", "time": "6 PM"}   # owner, 2026-12-10
+PHASE1_JOBS = [("ph1_%02d.jpg" % n, "50% 50%", d) for n, d in enumerate([.34, .50, .30, .34, .40, .44, .34, .44, .46, .52], 1)]
+
+
+def photo_story(i, tk=None, jobs=None):
+    tk = tk or {"label": "EARLY BIRD TICKETS", "price": EB["price"], "opens": EB["opens"], "time": EB["time"]}
+    name, focus, dim = (jobs or PHOTO_JOBS)[i]
     body = [sn.photo_bg(Wd, Ht, name, focus, dim), sn.stars(Wd, Ht), sn.lights_top(Wd), sn.title(dy=90, k=.84),
             t(F["date"], 905, 92), t(f'{F["time"]} &middot; {F["year"]}', 983, 50, bold=False),
             t(VENUE, 1043, 44, bold=False), rule(1091),
-            t("EARLY BIRD TICKETS", 1148, 56), t(f'{EB["price"]} <span style="font-weight:400">{EB["unit"]}</span>', 1228, 96),
-            on_sale(42, 1296), sn.link_pill(1380), sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)]
+            t(tk["label"], 1148, 56), t(f'{tk["price"]} <span style="font-weight:400">{EB["unit"]}</span>', 1228, 96),
+            t(f'ON SALE <b style="font-weight:700">{tk["opens"]}</b> &middot; <b style="font-weight:700">{tk["time"]}</b>', 1296, 42, bold=False), sn.link_pill(1380), sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)]
     return "".join(body)
 
 
-async def main_photo(keys=None, scale=1):
+async def main_photo(keys=None, scale=1, phase1=False):
     from playwright.async_api import async_playwright
-    out_dir = os.path.join(OUT, "photo"); os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True)
+    out_dir = os.path.join(OUT, "phase1" if phase1 else "photo"); os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True)
     async with async_playwright() as pw:
         br = await pw.chromium.launch(args=["--allow-file-access-from-files", "--no-sandbox"], executable_path=os.environ.get("CHR"))
         pg = await br.new_page(device_scale_factor=scale)
-        for i in (keys if keys is not None else range(len(PHOTO_JOBS))):
+        for i in (keys if keys is not None else range(10)):
             hp = os.path.join(out_dir, "_html", f"p{i + 1:02d}.html")
-            open(hp, "w", encoding="utf-8").write(sn.page(Wd, Ht, photo_story(i)))
+            open(hp, "w", encoding="utf-8").write(sn.page(Wd, Ht, photo_story(i, PHASE1, PHASE1_JOBS) if phase1 else photo_story(i)))
             await pg.set_viewport_size({"width": Wd, "height": Ht}); await pg.goto("file:///" + hp)
             await pg.wait_for_function("window.__ready===1"); await pg.wait_for_timeout(500)
-            out = os.path.join(out_dir, f"p{i + 1:02d}_photo.png")
+            out = os.path.join(out_dir, f"{'ph1' if phase1 else 'p'}{i + 1:02d}_photo.png")
             await pg.screenshot(path=out, clip={"x": 0, "y": 0, "width": Wd, "height": Ht}); print("saved", out)
         await br.close()
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["photo"]:
+    if sys.argv[1:2] == ["phase1"]:
+        asyncio.run(main_photo(scale=int(os.environ.get("SCALE", "1")), phase1=True))
+    elif sys.argv[1:2] == ["photo"]:
         asyncio.run(main_photo(scale=int(os.environ.get("SCALE", "1"))))
     else:
         asyncio.run(main(sys.argv[1:] or list(STORIES), scale=int(os.environ.get("SCALE", "1"))))
