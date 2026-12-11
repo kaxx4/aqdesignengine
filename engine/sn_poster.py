@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT = os.path.join(ROOT, "engine", "assets", "starry_night", "kit")
 FONTS = os.path.join(ROOT, "engine", "assets", "fonts")
 W = 1080
-SIZES = {"feed": (1080, 1350), "story": (1080, 1920), "square": (1080, 1080)}
+SIZES = {"feed": (1080, 1350), "story": (1080, 1920), "square": (1080, 1080), "a4": (1080, 1527)}   # a4: 1:1.4142; render at scale 2.2963 for 2480x3507 (A4 @300dpi)
 
 RED = "#E2303F"          # candy stripe red, sampled off the reference (217,66,81 under the noise layer)
 WHITE = "#FFFFFF"
@@ -159,15 +159,16 @@ def paperclip(x, y, rot):
             f'<path d="M20 78V22a13 13 0 0 1 26 0v66a20 20 0 0 1-40 0V30" stroke="#8d8d8d" stroke-width="1.5"/></svg>')
 
 
-def stamp(photo, cx, cy, iw, ih, rot, focus="50% 50%", pad=58, clip=None, z=10, paper=None):
+def stamp(photo, cx, cy, iw, ih, rot, focus="50% 50%", pad=58, clip=None, z=10, paper=None, overlay=""):
     """A photo (absolute path) in a perforated stamp, centred on (cx, cy), inner photo iw x ih, tilted `rot` degrees.
-    clip=(rot, dx, dy) adds a paperclip near the top-right corner, nudged by (dx, dy)."""
+    clip=(rot, dx, dy) adds a paperclip near the top-right corner, nudged by (dx, dy).
+    overlay: html drawn INSIDE the tilted stamp (so it turns with it), in coordinates of the stamp's own box (the photo starts at (pad, pad))."""
     w, h = iw + 2 * pad, ih + 2 * pad; m = _stamp_mask(w, h); x, y = cx - w / 2, cy - h / 2
     ph = "file:///" + photo.replace("\\", "/")
     out = (f'<div style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w}px;height:{h}px;z-index:{z};transform:rotate({rot}deg);'
            f'filter:drop-shadow(0 0 22px rgba(201,162,75,.45)) drop-shadow(5px 8px 0 rgba(0,0,0,.6))">'
            f'<div style="width:{w}px;height:{h}px;background:{paper or STAMP_CREAM};-webkit-mask:url(\'{m}\');mask:url(\'{m}\')"></div>'
-           f'<img src="{ph}" style="position:absolute;left:{pad}px;top:{pad}px;width:{iw}px;height:{ih}px;object-fit:cover;object-position:{focus}"></div>')
+           f'<img src="{ph}" style="position:absolute;left:{pad}px;top:{pad}px;width:{iw}px;height:{ih}px;object-fit:cover;object-position:{focus}">{overlay}</div>')
     if clip:
         out += paperclip(x + w - 150 + clip[1], y - 70 + clip[2], clip[0])
     return out
@@ -195,7 +196,7 @@ def _outline(px=4, color="#FFFFFF"):
 GIFT_EDGE = _outline(4)   # owner, 2026-12-03: "give the gifts border"
 
 
-def gift_pile(Ht, Wd=W):
+def gift_pile(Ht, Wd=W, holly=True):
     """The pile bleeding off the bottom (reference: top of the pile at 82% of the height). Canes stand
     BEHIND the gifts, holly sits ON them."""
     b = Ht
@@ -209,9 +210,8 @@ def gift_pile(Ht, Wd=W):
         img("gift_1.png", 400, b - 210, w=300, rot=-3, z=22, extra=GIFT_EDGE),
         img("gift_2.png", 630, b - 195, w=310, rot=4, z=21, extra=GIFT_EDGE),
         img("gift_1.png", Wd - 200, b - 135, w=270, rot=-6, z=22, extra=GIFT_EDGE),
-        img("holly.png", 180, b - 240, w=150, rot=-12, z=24),
-        img("holly.png", Wd - 345, b - 225, w=150, rot=10, z=24),
-    ])
+    ] + ([img("holly.png", 180, b - 240, w=150, rot=-12, z=24),
+          img("holly.png", Wd - 345, b - 225, w=150, rot=10, z=24)] if holly else []))
 
 
 def footer_strip(Ht, Wd=W, text=None, bottom=14):
@@ -254,8 +254,8 @@ def _heart_after(size=40, gap=10):
     return f'<div data-after="1" data-gap="{gap}" style="position:absolute;width:{size}px;height:{size}px;z-index:12">{heart(0, 0, size)}</div>'
 
 
-def _frame(Wd, Ht, *middle, pile=True):
-    return "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), *middle] + ([gift_pile(Ht, Wd), footer_strip(Ht, Wd)] if pile else []))
+def _frame(Wd, Ht, *middle, pile=True, holly=True, center_lights=True):
+    return "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd, center=center_lights), *middle] + ([gift_pile(Ht, Wd, holly), footer_strip(Ht, Wd)] if pile else []))
 
 
 def announce(F=FACTS):
