@@ -40,7 +40,8 @@ Image.fromarray(cut).crop(CROP).resize(((CROP[2] - CROP[0]) * 3, (CROP[3] - CROP
 
 S = 1.6                                              # source px -> css px
 PW, PH = (CROP[2] - CROP[0]) * S, (CROP[3] - CROP[1]) * S
-CARD_CX, CARD_TOP, CARD = 540, 618, 500
+CLEAN = len(sys.argv) > 3 and sys.argv[3] == "clean"      # A3 request: no Nandu, no tagline, so the QR takes the room
+CARD_CX, CARD_TOP, CARD = (540, 380, 660) if CLEAN else (540, 618, 500)
 TUCK = 26                                             # how far Nandu sinks behind the card's top edge
 left, top = CARD_CX - PW / 2, CARD_TOP + TUCK - PH
 cap_w = 124 * S; cap_h = cap_w * 781 / 1153
@@ -60,9 +61,9 @@ def qr_card(cx, top, size, pad=10):
             f'<img src="file:///{QR}" style="position:static;width:100%;height:100%;image-rendering:pixelated;display:block"></div>')
 
 W, H = sn.SIZES["a4"]
-body = sn._frame(W, H, sn.title(dy=40, k=.3), peeker, qr_card(CARD_CX, CARD_TOP, CARD),
-    sn.line("", 1207, 880, rich=f'<span style="color:{sn.GOLD}">spotted: starry night 3.0</span>'),
-    sn.line("", 1259, 540, rich="<i>YOU KNOW YOU'LL BE THERE. XOXO...</i>"), holly=False, center_lights=False)
+body = sn._frame(W, H, sn.title(dy=40, k=.3), "" if CLEAN else peeker, qr_card(CARD_CX, CARD_TOP, CARD),
+    sn.line("", 1140 if CLEAN else 1207, 880, rich=f'<span style="color:{sn.GOLD}">spotted: starry night 3.0</span>'),
+    "" if CLEAN else sn.line("", 1259, 540, rich="<i>YOU KNOW YOU'LL BE THERE. XOXO...</i>"), holly=False, center_lights=False)
 
 PXW, TAG = (int(sys.argv[1]), sys.argv[2]) if len(sys.argv) > 2 else (2480, "a4")   # e.g. `... 3508 a3`: same 1:1.4142 layout, more pixels
 async def main():
