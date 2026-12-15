@@ -288,7 +288,7 @@ def charm_tray(story=False):
 
 def charm_tray_story(): return charm_tray(True)
 
-def _bow(knot_y, w, z=20):
+def _bow(knot_y, w, z=20, bow=True):
     """A red satin bow with a ribbon running up from the knot (drawn here: the kit has no bow). Centred on the canvas; `knot_y` is the knot's centre."""
     sc = w / 600.0
     top = round(knot_y - (117 + 90) * sc)
@@ -306,6 +306,8 @@ def _bow(knot_y, w, z=20):
             '<path d="M120 62 C170 30 240 38 280 68" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>'
             '<path d="M480 62 C430 30 360 38 320 68" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>'
             '<path d="M284 -80 L284 90" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>')
+    if not bow:     # owner: 'remove the bow' -- the ribbon alone is the hanger
+        body = ('<rect x="280" y="-90" width="40" height="210" fill="url(#rb)"/><path d="M292 -80 L292 110" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>')
     return (f'<svg viewBox="0 -90 600 350" style="position:absolute;left:{540 - w // 2}px;top:{top}px;width:{w}px;height:{round(350 * sc)}px;z-index:{z};'
             f'filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))" xmlns="http://www.w3.org/2000/svg">{g}{body}</svg>')
 
@@ -333,10 +335,10 @@ def charm_bauble(story=False):
     """DIY bracelet charms, second inspo (owner, 2026-12-15): a glass ornament hung from a red bow on red, the real charm photo inside it."""
     Wd, Ht = SIZES["story" if story else "feed"]
     if story:
-        return Wd, Ht, "".join([_red(Wd, Ht), stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False), _bow(718, 640),
+        return Wd, Ht, "".join([_red(Wd, Ht), stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False), _bow(718, 640, bow=False),
             _bauble(540, 1075, 650, "charm_disc.jpg"),
             line("DIY BRACELET CHARMS", 1480, 900, bold=True), line("PICK A CHARM, TELL A STORY", 1552, 680), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
-    return Wd, Ht, "".join([_red(Wd, Ht), stars(Wd, Ht), lights_top(Wd), title(k=.34, dy=-4, deco=False), _bow(392, 480),
+    return Wd, Ht, "".join([_red(Wd, Ht), stars(Wd, Ht), lights_top(Wd), title(k=.34, dy=-4, deco=False), _bow(392, 480, bow=False),
         _bauble(540, 705, 520, "charm_disc.jpg"),
         line("DIY BRACELET CHARMS", 1022, 700, bold=True), line("PICK A CHARM, TELL A STORY", 1080, 520), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
