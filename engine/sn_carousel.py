@@ -335,11 +335,11 @@ def charm_bauble(story=False):
     """DIY bracelet charms, second inspo (owner, 2026-12-15): a glass ornament hung from a red bow on red, the real charm photo inside it."""
     Wd, Ht = SIZES["story" if story else "feed"]
     if story:
-        return Wd, Ht, "".join([_red(Wd, Ht), stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False), _bow(718, 640, bow=False),
-            _bauble(540, 1075, 650, "charm_disc.jpg"),
+        return Wd, Ht, "".join([_red(Wd, Ht), stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False), _bow(672, 640, z=6, bow=False),
+            _bauble(540, 1065, 720, "charm_disc.jpg"),
             line("DIY BRACELET CHARMS", 1480, 900, bold=True), line("PICK A CHARM, TELL A STORY", 1552, 680), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
-    return Wd, Ht, "".join([_red(Wd, Ht), stars(Wd, Ht), lights_top(Wd), title(k=.34, dy=-4, deco=False), _bow(392, 480, bow=False),
-        _bauble(540, 705, 520, "charm_disc.jpg"),
+    return Wd, Ht, "".join([_red(Wd, Ht), stars(Wd, Ht), lights_top(Wd), title(k=.34, dy=-4, deco=False), _bow(380, 480, z=6, bow=False),
+        _bauble(540, 690, 570, "charm_disc.jpg"),
         line("DIY BRACELET CHARMS", 1022, 700, bold=True), line("PICK A CHARM, TELL A STORY", 1080, 520), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 def charm_bauble_story(): return charm_bauble(True)
