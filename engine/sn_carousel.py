@@ -311,7 +311,7 @@ def _bow(knot_y, w, z=20, bow=True):
     return (f'<svg viewBox="0 -90 600 350" style="position:absolute;left:{540 - w // 2}px;top:{top}px;width:{w}px;height:{round(350 * sc)}px;z-index:{z};'
             f'filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))" xmlns="http://www.w3.org/2000/svg">{g}{body}</svg>')
 
-def _bauble(cx, cy, d, photo, z=10):
+def _bauble(cx, cy, d, photo, z=10, alpha=.55):
     """A glass ornament with a real photo inside it (drawn here): silver cap, sheen and rim light over the photo."""
     u = "file:///" + os.path.join(sn.PHOTOS, photo).replace("\\", "/")
     r = d // 2
@@ -323,7 +323,7 @@ def _bauble(cx, cy, d, photo, z=10):
         f'<div style="position:absolute;left:{cx - r}px;top:{cy - r}px;width:{d}px;height:{d}px;border-radius:50%;z-index:{z};'
         f'background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.6);box-sizing:border-box;box-shadow:0 0 70px rgba(255,200,190,.22),0 22px 40px rgba(0,0,0,.4)"></div>',
         f'<div style="position:absolute;left:{cx - inner // 2}px;top:{cy - inner // 2}px;width:{inner}px;height:{inner}px;border-radius:50%;z-index:{z + 1};'
-        f'background:url({u}) center/cover"></div>',
+        f'background:url({u}) center/cover;opacity:{alpha}"></div>',
         f'<div style="position:absolute;left:{cx - r}px;top:{cy - r}px;width:{d}px;height:{d}px;border-radius:50%;z-index:{z + 1};'
         f'background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.62) 0,rgba(255,255,255,.14) 15%,transparent 30%),'
         f'radial-gradient(circle at 50% 50%,transparent 66%,rgba(255,255,255,.2) 100%),radial-gradient(circle at 74% 80%,rgba(255,255,255,.28) 0,transparent 12%)"></div>'])
