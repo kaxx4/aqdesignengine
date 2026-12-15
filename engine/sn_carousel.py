@@ -337,16 +337,27 @@ def _red(Wd, Ht, photo=None, opacity=.4, black=False):
     u = "file:///" + os.path.join(sn.PHOTOS, photo).replace("\\", "/")
     return base + f'<img src="{u}" style="position:absolute;left:0;top:0;width:{Wd}px;height:{Ht}px;object-fit:cover;object-position:50% 55%;opacity:{opacity};z-index:0">'
 
-def charm_bauble(story=False):
-    """DIY bracelet charms, second inspo (owner, 2026-12-15): a glass ornament hung from a red bow on red, the real charm photo inside it."""
+def ornament_poster(story, bg, inner, head, tag, head_w=700, tag_w=520, sh=700, st=520):
+    """The ornament layout (owner, 2026-12-15): black ground, a transparent photo over it, the ribbon behind the lockup, a glass ornament with an
+    opaque photo at its centre, then the headline and one line. `sh`/`st` are the story widths."""
     Wd, Ht = SIZES["story" if story else "feed"]
     if story:
-        return Wd, Ht, "".join([_red(Wd, Ht, "charm.jpg", .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(dy=20, k=.6, deco=False), _bow(672, 640, z=6, bow=False),
-            _bauble(540, 1065, 720, "charm_disc.jpg"),
-            line("DIY BRACELET CHARMS", 1480, 900, bold=True), line("PICK A CHARM, TELL A STORY", 1552, 680), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
-    return Wd, Ht, "".join([_red(Wd, Ht, "charm.jpg", .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False), _bow(380, 480, z=6, bow=False),
-        _bauble(540, 690, 570, "charm_disc.jpg"),
-        line("DIY BRACELET CHARMS", 1022, 700, bold=True), line("PICK A CHARM, TELL A STORY", 1080, 520), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+        return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(dy=20, k=.6, deco=False), _bow(672, 640, z=6, bow=False),
+            _bauble(540, 1065, 720, inner),
+            line(head, 1480, sh, bold=True), line(tag, 1552, st), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+    return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False), _bow(380, 480, z=6, bow=False),
+        _bauble(540, 690, 570, inner),
+        line(head, 1022, head_w, bold=True), line(tag, 1080, tag_w), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+
+def charm_bauble(story=False):
+    """DIY bracelet charms on the ornament layout."""
+    return ornament_poster(story, "charm.jpg", "charm_disc.jpg", "DIY BRACELET CHARMS", "PICK A CHARM, TELL A STORY", 700, 520, 900, 680)
+
+def nandu_bauble(story=False):
+    """Nandu Ji on the ornament layout (owner, 2026-12-15: 'similarly make for nanduji')."""
+    return ornament_poster(story, "nandu.jpg", "nandu.jpg", "NANDU JI", "KEEPING AN EYE ON THE FUN", 400, 540, 520, 700)
+
+def nandu_bauble_story(): return nandu_bauble(True)
 
 def charm_bauble_story(): return charm_bauble(True)
 
@@ -370,7 +381,7 @@ def gossip(): return _gossip(*SIZES["feed"], 610, 705, 900, 520, False)
 def gossip_story(): return _gossip(*SIZES["story"], 880, 990, 900, 520, True)
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
 if __name__ == "__main__":
     import sys, asyncio
