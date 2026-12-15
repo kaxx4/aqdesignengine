@@ -328,9 +328,11 @@ def _bauble(cx, cy, d, photo, z=10, alpha=.55):
         f'background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.62) 0,rgba(255,255,255,.14) 15%,transparent 30%),'
         f'radial-gradient(circle at 50% 50%,transparent 66%,rgba(255,255,255,.2) 100%),radial-gradient(circle at 74% 80%,rgba(255,255,255,.28) 0,transparent 12%)"></div>'])
 
-def _red(Wd, Ht, photo=None, opacity=.4):
+def _red(Wd, Ht, photo=None, opacity=.4, black=False):
     """The red ground; with `photo`, a real photo laid over it at `opacity` (owner, 2026-12-15: the centre image becomes the background, made transparent)."""
     base = '<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 46%,#B30E1C 0,#8B0A14 45%,#4A0309 100%)"></div>'
+    if black:
+        base = '<div style="position:absolute;inset:0;z-index:0;background:#000"></div>'
     if not photo:
         return base
     u = "file:///" + os.path.join(sn.PHOTOS, photo).replace("\\", "/")
@@ -340,11 +342,11 @@ def charm_bauble(story=False):
     """DIY bracelet charms, second inspo (owner, 2026-12-15): a glass ornament hung from a red bow on red, the real charm photo inside it."""
     Wd, Ht = SIZES["story" if story else "feed"]
     if story:
-        return Wd, Ht, "".join([_red(Wd, Ht, "charm.jpg", .42), stars(Wd, Ht), lights_top(Wd, center=False), title(dy=20, k=.6, deco=False), _bow(672, 640, z=6, bow=False),
-            _bauble(540, 1065, 720, None),
+        return Wd, Ht, "".join([_red(Wd, Ht, "charm.jpg", .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(dy=20, k=.6, deco=False), _bow(672, 640, z=6, bow=False),
+            _bauble(540, 1065, 720, "charm_disc.jpg"),
             line("DIY BRACELET CHARMS", 1480, 900, bold=True), line("PICK A CHARM, TELL A STORY", 1552, 680), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
-    return Wd, Ht, "".join([_red(Wd, Ht, "charm.jpg", .42), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False), _bow(380, 480, z=6, bow=False),
-        _bauble(540, 690, 570, None),
+    return Wd, Ht, "".join([_red(Wd, Ht, "charm.jpg", .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False), _bow(380, 480, z=6, bow=False),
+        _bauble(540, 690, 570, "charm_disc.jpg"),
         line("DIY BRACELET CHARMS", 1022, 700, bold=True), line("PICK A CHARM, TELL A STORY", 1080, 520), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 def charm_bauble_story(): return charm_bauble(True)
