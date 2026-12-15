@@ -393,6 +393,7 @@ _ORN = {"pain_orn": ("pain_sim.jpg", "pain_sim.jpg", "PERIOD PAIN SIMULATOR", "T
         "matcha_orn": ("matcha.jpg", "matcha_disc.jpg", "MATCHA", "WHISK UP SOME MAGIC", 340, 520, 440, 640),
         "tiramisu_orn": ("tiramisu.jpg", "tiramisu_disc.jpg", "TIRAMISU", "A PICK-ME-UP UNDER THE STARS", 380, 560, 480, 700),
         "cookie_orn": ("cookie.jpg", "cookie_disc.jpg", "COOKIE TIN", "TRIPLE CHOCOLATE STRAWBERRY", 420, 600, 560, 720),
+        "hoodie_orn": ("hoodie.jpg", "hoodie_disc.jpg", "CUSTOM MERCH", "HOODIES + TSHIRTS, MADE FOR YOU", 520, 600, 640, 720),
         "mirror_orn": ("touchup.jpg", "touchup.jpg", "TOUCH UP MIRROR", "TOP UP YOUR SPARKLE", 560, 460, 820, 600)}
 def _orn(k, story): bg, inner, h, t, hw, tw, sh, st = _ORN[k]; return ornament_poster(story, bg, inner, h, t, hw, tw, sh, st)
 def _reg_orn():
