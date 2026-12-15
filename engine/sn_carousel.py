@@ -288,6 +288,60 @@ def charm_tray(story=False):
 
 def charm_tray_story(): return charm_tray(True)
 
+def _bow(knot_y, w, z=20):
+    """A red satin bow with a ribbon running up from the knot (drawn here: the kit has no bow). Centred on the canvas; `knot_y` is the knot's centre."""
+    sc = w / 600.0
+    top = round(knot_y - (117 + 90) * sc)
+    g = ('<defs><linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F03040"/><stop offset=".55" stop-color="#C8101F"/><stop offset="1" stop-color="#7E0610"/></linearGradient>'
+         '<linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A30C18"/><stop offset="1" stop-color="#5E040C"/></linearGradient></defs>')
+    L = ('M300 110 C250 20 110 0 70 60 C40 110 130 150 300 118 Z')
+    R = ('M300 110 C350 20 490 0 530 60 C560 110 470 150 300 118 Z')
+    li = 'M300 112 C240 62 150 46 108 76 C150 112 230 118 300 114 Z'
+    ri = 'M300 112 C360 62 450 46 492 76 C450 112 370 118 300 114 Z'
+    tl = 'M285 120 C255 160 210 200 156 232 L176 254 L204 238 L214 258 C252 230 286 190 306 130 Z'
+    tr = 'M315 120 C345 160 390 200 444 232 L424 254 L396 238 L386 258 C348 230 314 190 294 130 Z'
+    body = (f'<rect x="272" y="-90" width="56" height="196" fill="url(#rb)"/><path d="{tl}" fill="url(#rd)"/><path d="{tr}" fill="url(#rd)"/>'
+            f'<path d="{L}" fill="url(#rb)"/><path d="{R}" fill="url(#rb)"/><path d="{li}" fill="url(#rd)" opacity=".7"/><path d="{ri}" fill="url(#rd)" opacity=".7"/>'
+            '<rect x="268" y="90" width="64" height="54" rx="14" fill="url(#rb)"/>'
+            '<path d="M120 62 C170 30 240 38 280 68" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>'
+            '<path d="M480 62 C430 30 360 38 320 68" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>'
+            '<path d="M284 -80 L284 90" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>')
+    return (f'<svg viewBox="0 -90 600 350" style="position:absolute;left:{540 - w // 2}px;top:{top}px;width:{w}px;height:{round(350 * sc)}px;z-index:{z};'
+            f'filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))" xmlns="http://www.w3.org/2000/svg">{g}{body}</svg>')
+
+def _bauble(cx, cy, d, photo, z=10):
+    """A glass ornament with a real photo inside it (drawn here): silver cap, sheen and rim light over the photo."""
+    u = "file:///" + os.path.join(sn.PHOTOS, photo).replace("\\", "/")
+    r = d // 2
+    inner = round(d * .92)
+    cap_w = round(d * .17)
+    return "".join([
+        f'<div style="position:absolute;left:{cx - cap_w // 2}px;top:{cy - r - round(cap_w * .55)}px;width:{cap_w}px;height:{round(cap_w * .62)}px;border-radius:8px 8px 4px 4px;'
+        f'background:linear-gradient(90deg,#8E949B,#F4F6F8 35%,#B7BDC4 60%,#6E747B);z-index:{z + 2};box-shadow:0 4px 8px rgba(0,0,0,.4)"></div>',
+        f'<div style="position:absolute;left:{cx - r}px;top:{cy - r}px;width:{d}px;height:{d}px;border-radius:50%;z-index:{z};'
+        f'background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.6);box-sizing:border-box;box-shadow:0 0 70px rgba(255,200,190,.22),0 22px 40px rgba(0,0,0,.4)"></div>',
+        f'<div style="position:absolute;left:{cx - inner // 2}px;top:{cy - inner // 2}px;width:{inner}px;height:{inner}px;border-radius:50%;z-index:{z + 1};'
+        f'background:url({u}) center/cover"></div>',
+        f'<div style="position:absolute;left:{cx - r}px;top:{cy - r}px;width:{d}px;height:{d}px;border-radius:50%;z-index:{z + 1};'
+        f'background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.62) 0,rgba(255,255,255,.14) 15%,transparent 30%),'
+        f'radial-gradient(circle at 50% 50%,transparent 66%,rgba(255,255,255,.2) 100%),radial-gradient(circle at 74% 80%,rgba(255,255,255,.28) 0,transparent 12%)"></div>'])
+
+def _red(Wd, Ht):
+    return (f'<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 46%,#B30E1C 0,#8B0A14 45%,#4A0309 100%)"></div>')
+
+def charm_bauble(story=False):
+    """DIY bracelet charms, second inspo (owner, 2026-12-15): a glass ornament hung from a red bow on red, the real charm photo inside it."""
+    Wd, Ht = SIZES["story" if story else "feed"]
+    if story:
+        return Wd, Ht, "".join([_red(Wd, Ht), stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False), _bow(718, 640),
+            _bauble(540, 1075, 650, "charm_disc.jpg"),
+            line("DIY BRACELET CHARMS", 1480, 900, bold=True), line("PICK A CHARM, TELL A STORY", 1552, 680), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+    return Wd, Ht, "".join([_red(Wd, Ht), stars(Wd, Ht), lights_top(Wd), title(k=.34, dy=-4, deco=False), _bow(392, 480),
+        _bauble(540, 705, 520, "charm_disc.jpg"),
+        line("DIY BRACELET CHARMS", 1022, 700, bold=True), line("PICK A CHARM, TELL A STORY", 1080, 520), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+
+def charm_bauble_story(): return charm_bauble(True)
+
 def dj_nandu(): return dj_reveal("nandu.jpg", "50% 45%", "NANDU JI", "KEEPING AN EYE ON THE FUN")
 def dj_nandu_story(): return dj_reveal_story("nandu.jpg", "50% 45%", "NANDU JI", "KEEPING AN EYE ON THE FUN")
 
@@ -308,7 +362,7 @@ def gossip(): return _gossip(*SIZES["feed"], 610, 705, 900, 520, False)
 def gossip_story(): return _gossip(*SIZES["story"], 880, 990, 900, 520, True)
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
 if __name__ == "__main__":
     import sys, asyncio
