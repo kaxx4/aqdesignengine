@@ -265,25 +265,26 @@ def touchup_story(): return dj_reveal_story("touchup.jpg", "50% 50%", "TOUCH UP 
 def charm(): return dj_reveal("charm.jpg", "50% 50%", "DIY BRACELET", "STRING YOUR OWN STARS", (540, 466))
 def charm_story(): return dj_reveal_story("charm.jpg", "50% 50%", "DIY BRACELET", "STRING YOUR OWN STARS", (600, 518))
 def _velvet(Wd, Ht, w, top):
-    """The inspo photo at a smaller size on a flat velvet-red ground, its four edges faded into the ground so no frame shows."""
+    """The inspo photo on a flat velvet-red ground. Its LEFT and BOTTOM edges are the canvas edge (the arm comes in from off-canvas, so the hand is
+    attached to something); only its top and right edges fade into the ground (owner, 2026-12-15: 'fix the hand')."""
     h = round(w * 595 / 435)
     src = "file:///" + os.path.join(sn.PHOTOS, "santa_tray.jpg").replace("\\", "/")
-    fade = ("linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)")
+    fade = "linear-gradient(180deg,transparent,#000 12%),linear-gradient(270deg,transparent,#000 18%)"
     return (f'<div style="position:absolute;inset:0;background:rgb(84,3,6);z-index:0"></div>'
-            f'<img src="{src}" style="position:absolute;left:{(Wd - w) // 2}px;top:{top}px;width:{w}px;height:{h}px;z-index:1;'
+            f'<img src="{src}" style="position:absolute;left:0;top:{top}px;width:{w}px;height:{h}px;z-index:1;'
             f'-webkit-mask-image:{fade};-webkit-mask-composite:source-in;mask-image:{fade};mask-composite:intersect">')
 
 def charm_tray(story=False):
-    """DIY bracelet charms (owner inspo, 2026-12-15, then 'smaller hand and plate, bigger photo'): the gloved Santa hand presenting a tray, shown
-    small on a flat velvet ground, with a large round of real charms on the tray. The lockup and the two lines sit above it."""
+    """DIY bracelet charms (owner inspo, 2026-12-15): the gloved Santa hand presenting a tray on red velvet, a large round of real charms on the tray,
+    the lockup and two lines above."""
     Wd, Ht = SIZES["story" if story else "feed"]
     if story:
-        return Wd, Ht, "".join([_velvet(Wd, Ht, 700, 640), stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False),
-            line("DIY BRACELET CHARMS", 562, 780, bold=True), line("PICK A CHARM, TELL A STORY", 626, 560),
-            _badge("charm_disc.jpg", 560, 905, 460), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
-    return Wd, Ht, "".join([_velvet(Wd, Ht, 640, 470), stars(Wd, Ht), lights_top(Wd), title(k=.34, dy=-4, deco=False),
-        line("DIY BRACELET CHARMS", 340, 580, bold=True), line("PICK A CHARM, TELL A STORY", 400, 450),
-        _badge("charm_disc.jpg", 560, 678, 460), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+        return Wd, Ht, "".join([_velvet(Wd, Ht, 900, 570), stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False),
+            line("DIY BRACELET CHARMS", 562, 900, bold=True), line("PICK A CHARM, TELL A STORY", 636, 680),
+            _badge("charm_disc.jpg", 600, 945, 500), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+    return Wd, Ht, "".join([_velvet(Wd, Ht, 890, 250), stars(Wd, Ht), lights_top(Wd), title(k=.34, dy=-4, deco=False),
+        line("DIY BRACELET CHARMS", 344, 640, bold=True), line("PICK A CHARM, TELL A STORY", 408, 520),
+        _badge("charm_disc.jpg", 560, 650, 440), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 def charm_tray_story(): return charm_tray(True)
 
