@@ -384,8 +384,20 @@ def _gossip(Wd, Ht, y1, y2, w1, w2, story):
 def gossip(): return _gossip(*SIZES["feed"], 610, 705, 900, 520, False)
 def gossip_story(): return _gossip(*SIZES["story"], 880, 990, 900, 520, True)
 
+# the stall posters on the ornament layout (owner, 2026-12-15): one photo, one headline, one line each
+_ORN = {"pain_orn": ("pain_sim.jpg", "pain_sim.jpg", "PERIOD PAIN SIMULATOR", "TRY IT BEFORE YOU JUDGE IT", 520, 520, 880, 680),
+        "gossip_orn": (None, "gossip_disc.jpg", "GOSSIP GIRL", "SPOTTED: YOU, HAVING A GREAT TIME", 440, 540, 600, 760),
+        "shades_orn": ("shades.jpg", "shades.jpg", "DIY SUNGLASSES", "BLING YOUR OWN SHADES", 540, 480, 780, 640),
+        "mirror_orn": ("touchup.jpg", "touchup.jpg", "TOUCH UP MIRROR", "TOP UP YOUR SPARKLE", 560, 460, 820, 600)}
+def _orn(k, story): bg, inner, h, t, hw, tw, sh, st = _ORN[k]; return ornament_poster(story, bg, inner, h, t, hw, tw, sh, st)
+def _reg_orn():
+    for k in _ORN:
+        sn.KINDS[k] = (lambda k=k: _orn(k, False)); sn.KINDS[k + "_story"] = (lambda k=k: _orn(k, True))
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
+
+_reg_orn()
 
 if __name__ == "__main__":
     import sys, asyncio
