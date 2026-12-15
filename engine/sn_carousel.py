@@ -388,6 +388,7 @@ def gossip_story(): return _gossip(*SIZES["story"], 880, 990, 900, 520, True)
 _ORN = {"pain_orn": ("pain_sim.jpg", "pain_sim.jpg", "PERIOD PAIN SIMULATOR", "TRY IT BEFORE YOU JUDGE IT", 520, 520, 880, 680),
         "gossip_orn": (None, "gossip_disc.jpg", "GOSSIP GIRL", "SPOTTED: YOU, HAVING A GREAT TIME", 440, 540, 600, 760),
         "shades_orn": ("shades.jpg", "shades.jpg", "DIY SUNGLASSES", "BLING YOUR OWN SHADES", 540, 480, 780, 640),
+        "smores_orn": ("smores.jpg", "smores.jpg", "S'MORES STATION", "YOU'LL WANT S'MORE", 560, 480, 820, 640),
         "mirror_orn": ("touchup.jpg", "touchup.jpg", "TOUCH UP MIRROR", "TOP UP YOUR SPARKLE", 560, 460, 820, 600)}
 def _orn(k, story): bg, inner, h, t, hw, tw, sh, st = _ORN[k]; return ornament_poster(story, bg, inner, h, t, hw, tw, sh, st)
 def _reg_orn():
