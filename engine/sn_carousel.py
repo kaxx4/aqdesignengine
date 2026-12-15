@@ -12,7 +12,7 @@ Photos are never committed: set CAR_PHOTOS from a local folder (see the scratchp
 ground is the owner's pure black."""
 import os
 import sn_poster as sn
-from sn_poster import W, SIZES, line, title, stars, lights_top, gift_pile, footer_strip, link_pill, img
+from sn_poster import W, SIZES, line, title, stars, lights_top, gift_pile, footer_strip, link_pill, img, photo_bg
 
 CAR_PHOTOS = {"charity": None, "location": None}   # each: (file, focus) or None
 CAR_THUMBS = []    # PNG paths of slides 2-4, in order: the cards on slide 1 are literal copies of them
@@ -264,6 +264,20 @@ def touchup(): return dj_reveal("touchup.jpg", "50% 50%", "TOUCH UP STATION", "T
 def touchup_story(): return dj_reveal_story("touchup.jpg", "50% 50%", "TOUCH UP STATION", "TOP UP YOUR SPARKLE", (600, 516))
 def charm(): return dj_reveal("charm.jpg", "50% 50%", "DIY BRACELET", "STRING YOUR OWN STARS", (540, 466))
 def charm_story(): return dj_reveal_story("charm.jpg", "50% 50%", "DIY BRACELET", "STRING YOUR OWN STARS", (600, 518))
+def charm_tray(story=False):
+    """DIY bracelet charms (owner inspo, 2026-12-15): a gloved Santa hand presenting a tray on red velvet, with a round of real charms
+    offered on it. The inspo photo is the ground, the lockup and the lines sit in its empty velvet, the charm round sits on the tray."""
+    Wd, Ht = SIZES["story" if story else "feed"]
+    if story:
+        return Wd, Ht, "".join([photo_bg(Wd, Ht, "santa_tray.jpg", "50% 100%", .12), stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False),
+            line("DIY BRACELET CHARMS", 562, 780, bold=True), line("PICK A CHARM, TELL A STORY", 626, 560),
+            _badge("charm_disc.jpg", 560, 850, 300), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+    return Wd, Ht, "".join([photo_bg(Wd, Ht, "santa_tray.jpg", "50% 100%", .12), stars(Wd, Ht), lights_top(Wd), title(k=.34, dy=-4, deco=False),
+        line("DIY BRACELET CHARMS", 340, 580, bold=True), line("PICK A CHARM, TELL A STORY", 400, 450),
+        _badge("charm_disc.jpg", 566, 590, 290), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+
+def charm_tray_story(): return charm_tray(True)
+
 def dj_nandu(): return dj_reveal("nandu.jpg", "50% 45%", "NANDU JI", "KEEPING AN EYE ON THE FUN")
 def dj_nandu_story(): return dj_reveal_story("nandu.jpg", "50% 45%", "NANDU JI", "KEEPING AN EYE ON THE FUN")
 
@@ -284,7 +298,7 @@ def gossip(): return _gossip(*SIZES["feed"], 610, 705, 900, 520, False)
 def gossip_story(): return _gossip(*SIZES["story"], 880, 990, 900, 520, True)
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
 if __name__ == "__main__":
     import sys, asyncio
