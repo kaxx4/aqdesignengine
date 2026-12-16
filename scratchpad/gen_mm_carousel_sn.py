@@ -36,31 +36,33 @@ def strip(photos, cx, cy, fw, fh, rot, z=10, tp=True):
     fr = "".join(f'<div style="position:absolute;left:18px;top:{14 + i * (fh + 14)}px">{_img(pn, fw, fh, pos)}</div>' for i, (pn, pos) in enumerate(photos))
     return (f'<div style="position:absolute;left:{cx - w / 2:.0f}px;top:{cy - h / 2:.0f}px;width:{w}px;height:{h}px;background:{PAPER};'
             f'transform:rotate({rot}deg);z-index:{z};{GLOW}">{fr}{tape(w // 2 - 65, -16, -3) if tp else ""}</div>')
-base = lambda: [sp.stars(W, H), sp.lights_top(W, center=False)]
+K = 0.2   # the owner's lockup (starry over Night 3.0), exported assets as-is, scaled as one block to sit top centre
+def logo(): return sp.title(dx=-18 * K, dy=-41, k=K, deco=False, z=25)
+base = lambda: [sp.stars(W, H), sp.lights_top(W, center=False), logo()]
 slides = []
 # 1 COVER
-slides.append(base() + [word("MERRY", 235, 520, (1, 3)), word("MIRACLES", 392, 840, (0, 2, 5, 7)),
-    sp.img("tree.png", 36, 150, h=170, z=3), sp.img("snowman.png", 128, 232, h=88, z=3),
-    sp.line("DISTRIBUTION DRIVE · SALTLAKE", 495, 760, bold=False), sp.line("10TH DECEMBER 2026", 553, 640, bold=True),
-    st(32, 250, 880, 300, 330, -6, "50% 60%", clip=1), st(15, 540, 920, 300, 330, 4, "50% 50%", clip=1, z=11), strip([(3, "50% 45%"), (12, "50% 50%"), (17, "50% 55%")], 880, 880, 190, 120, 3, z=26),
+slides.append(base() + [word("MERRY", 240, 400, (1, 3)), word("MIRACLES", 345, 640, (0, 2, 5, 7)),
+    sp.img("tree.png", 36, 190, h=150, z=3), sp.img("snowman.png", 118, 262, h=78, z=3),
+    sp.line("DISTRIBUTION DRIVE · SALTLAKE", 440, 640, bold=False), sp.line("10TH DECEMBER 2026", 495, 540, bold=True),
+    st(32, 250, 830, 310, 340, -6, "50% 60%", clip=1), st(15, 550, 875, 310, 340, 4, "50% 50%", clip=1, z=11), strip([(3, "50% 45%"), (12, "50% 50%"), (17, "50% 55%")], 885, 830, 200, 130, 3, z=26),
     sp.gift_pile(H, W), footer()])
 # 2 WHAT WENT OUT
-slides.append(base() + [sp.line("WHAT WENT OUT", 215, 360, bold=False),
+slides.append(base() + [sp.line("WHAT WENT OUT", 232, 360, bold=False),
     word("SHAWLS.", 330, 560, (1, 4)), word("SOCKS.", 455, 480), word("MUFFLERS.", 580, 720, (0, 3, 6)), word("BLANKETS.", 705, 720, (2, 5, 8)),
     sp.line("+ ESSENTIAL TOILETRIES", 815, 640, bold=True),
     st(13, 290, 1070, 330, 320, -4, "50% 50%", clip=1), st(16, 770, 1090, 330, 320, 3, "50% 42%", clip=1, z=11)])
 # 3 PACKED BY HAND
-slides.append(base() + [word("PACKED", 250, 640, (0, 2, 4)), word("BY HAND", 392, 660),
-    sp.line("EVERY BUNDLE, MADE UP BY HAND", 495, 700, bold=False),
+slides.append(base() + [word("PACKED", 272, 640, (0, 2, 4)), word("BY HAND", 414, 660),
+    sp.line("EVERY BUNDLE, MADE UP BY HAND", 517, 700, bold=False),
     st(36, 290, 890, 380, 480, -4, "50% 40%", clip=1), st(35, 780, 950, 380, 480, 3, "50% 45%", clip=1, z=11)])
 # 4 EIGHT VOLUNTEERS
-slides.append(base() + [word("8", 330, 340, (0,), cx=290), word("VOLUNTEERS", 620, 500, cx=290),
+slides.append(base() + [word("8", 365, 340, (0,), cx=290), word("VOLUNTEERS", 620, 500, cx=290),
     sp.line("ONE EVENING IN", 705, 400, bold=False, cx=290), sp.line("SALTLAKE", 775, 470, bold=True, cx=290),
     sp.line("10TH DECEMBER 2026", 850, 440, bold=False, cx=290),
     sp.img("tree.png", 50, 915, h=170, z=3), sp.img("snowman.png", 142, 997, h=88, z=3),
     strip([(26, "50% 55%"), (18, "50% 55%"), (25, "50% 50%"), (31, "50% 55%")], 790, 600, 250, 200, 2), sp.gift_pile(H, W), footer()])
 # 5 THANK YOU
-slides.append(base() + [word("THANK YOU", 235, 760), sp.line("TO OUR 8", 350, 380, bold=False), word("VOLUNTEERS", 470, 900, (0, 2, 4, 6, 8)),
+slides.append(base() + [word("THANK YOU", 255, 760), sp.line("TO OUR 8", 370, 380, bold=False), word("VOLUNTEERS", 490, 900, (0, 2, 4, 6, 8)),
     st(22, 300, 810, 340, 360, -5, "50% 50%", clip=1), st(34, 760, 850, 340, 360, 4, "50% 50%", clip=1, z=11),
     sp.gift_pile(H, W), footer()])
 async def main():
