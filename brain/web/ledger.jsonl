@@ -727,3 +727,8 @@
 {"op":"use","ref":"c85e6f8d7","ctx":"query","ts":1796717640.9580832}
 {"op":"use","ref":"c538d523c","ctx":"query","ts":1796717640.9580963}
 {"op":"use","ref":"c526a308d","ctx":"query","ts":1796717640.9581091}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"v1.png","ts":1797339194.8542058}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"v1.png","ts":1797339200.5542753}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"v1.png","ts":1797339206.4184966}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"v1.png","ts":1797339220.9015865}
+{"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"v1.png","ts":1797339229.0879009}
