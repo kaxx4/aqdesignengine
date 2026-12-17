@@ -23,11 +23,11 @@ COBALT = sp.RED; CREAM = "#FFFFFF"
 PX, PY, PW, PH = 99, 135, 882, 1050          # the panel (inspo: ~12-88% wide, 10-92% tall)
 OX, OY, OW, OH = 160, 300, 760, 615          # the egg window
 def lines(txt_lines, x, y, size, lh=1.04, weight=700, color=CREAM, align="left", w=None, extra=""):
-    t = "<br>".join(f'<span style="background:#F0C04A;color:#0A0A0A;padding:2px 10px 0;margin-left:-10px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{l}</span>' for l in txt_lines)
+    t = "<br>".join(l for l in txt_lines)
     wid = f"width:{w}px;" if w else ""
     return (f'<div style="position:absolute;left:{x}px;top:{y}px;{wid}font-family:NF;font-weight:{weight};font-size:{size}px;line-height:{lh};'
             f'letter-spacing:{sp.TRACK};color:{color};text-align:{align};z-index:12;white-space:nowrap;{extra}">{t}</div>')
-def slide(photo, focus, top, stack, big, bgfocus="50% 50%", seed=1):
+def slide(photo, focus, top, stack, big, bgfocus="50% 50%", seed=1, bsize=100, zoom=1, zorg="50% 50%"):
     ph = f"file://{SRC}{photo:02d}.jpg"
     parts = [
         f'<img src="{ph}" style="position:absolute;left:-40px;top:-40px;width:{W + 80}px;height:{H + 80}px;object-fit:cover;object-position:{bgfocus};filter:blur(3px) saturate(.5) brightness(.35);z-index:0">',
@@ -35,21 +35,21 @@ def slide(photo, focus, top, stack, big, bgfocus="50% 50%", seed=1):
         sp.stars(W, H), "<div style=\"position:absolute;inset:0;z-index:2\">" + sp.lights_top(W, center=False) + "</div>",
         f'<div style="position:absolute;left:{PX}px;top:{PY}px;width:{PW}px;height:{PH}px;background:{COBALT};z-index:3;box-shadow:0 14px 40px rgba(0,0,0,.35)"></div>',
         f'<div style="position:absolute;left:{OX}px;top:{OY}px;width:{OW}px;height:{OH}px;z-index:4;overflow:hidden;border-radius:50% 50% 47% 53% / 44% 46% 54% 56%">'
-        f'<img src="{ph}" style="width:100%;height:100%;object-fit:cover;object-position:{focus};display:block"></div>',
+        f'<img src="{ph}" style="width:100%;height:100%;object-fit:cover;object-position:{focus};display:block;transform:scale({zoom});transform-origin:{zorg}"></div>',
         sp.title(dx=-18 * .15, dy=-57, k=.15, deco=False, z=25),
-        lines(top, 150, 168, 38, lh=1.06),
-        lines(stack, 150, 975, 33, lh=1.02),
-        f'<div style="position:absolute;right:{W - (PX + PW) + 50}px;top:{1128 - len(big) * 103}px;font-family:EINA;font-weight:600;font-size:92px;line-height:1.12;letter-spacing:-.03em;color:{CREAM};text-align:right;z-index:12;white-space:nowrap">{"<br>".join(f'<span style="background:#0A0A0A;padding:0 16px 8px;box-decoration-break:clone">{l}</span>' for l in big)}</div>',
+        lines(top, 150, 165, 46, lh=1.04),
+        lines(stack, 150, 1050 - len(stack) * 41, 40, lh=1.02),
+        f'<div style="position:absolute;left:150px;top:1065px;font-family:NF;font-weight:900;font-size:{bsize}px;line-height:.98;letter-spacing:{sp.TRACK};color:{CREAM};text-align:left;z-index:12;white-space:nowrap">{"<br>".join(l for l in big)}</div>',
         sp.footer_strip(H, W),
         spark(70, 330, 34, "#FFFFFF"), spark(1015, 700, 28, "#FFE27A"), spark(60, 1010, 24, "#FFE27A"), spark(1020, 1285, 40, "#FFFFFF"),
         sp.img("starburst_gold.png", 842, 215, w=110, z=13)]
     return parts
 S = [
-    slide(15, "50% 22%", ["10TH DECEMBER 2026", "DISTRIBUTION DRIVE", "SALTLAKE"], ["AQUATERRA", "PRESENTS:", "DAY 1"], ["merry", "miracles"]),
-    slide(13, "50% 30%", ["WHAT WENT OUT", "10TH DECEMBER", "SALTLAKE"], ["SHAWLS, SOCKS,", "MUFFLERS, BLANKETS", "AND ESSENTIAL"], ["toiletries"], seed=2),
-    slide(36, "50% 8%", ["MERRY MIRACLES", "DAY 1", "SALTLAKE"], ["EVERY BUNDLE,", "MADE UP", "BEFORE IT WENT OUT"], ["by hand"], seed=3),
-    slide(26, "50% 42%", ["10TH DECEMBER 2026", "ONE EVENING IN", "SALTLAKE"], ["DISTRIBUTION DRIVE", "MERRY MIRACLES", "DAY 1"], ["8", "volunteers"], seed=4),
-    slide(22, "50% 38%", ["THANK YOU", "TO OUR", "8 VOLUNTEERS"], ["MERRY MIRACLES", "DAY 1", "10TH DECEMBER"], ["thank you"], seed=5)]
+    slide(15, "50% 22%", ["10TH DECEMBER 2026", "DISTRIBUTION DRIVE", "SALTLAKE"], ["AQUATERRA", "PRESENTS:", "DAY 1"], ["MERRY MIRACLES"], bsize=80),
+    slide(13, "50% 30%", ["WHAT WENT OUT", "10TH DECEMBER", "SALTLAKE"], ["SHAWLS, SOCKS,", "MUFFLERS, BLANKETS", "AND ESSENTIAL"], ["TOILETRIES"], seed=2),
+    slide(36, "50% 70%", ["MERRY MIRACLES", "DAY 1", "SALTLAKE"], ["EVERY BUNDLE,", "MADE UP", "BEFORE IT WENT OUT"], ["BY HAND"], seed=3, zoom=1.55, zorg="50% 62%"),
+    slide(26, "50% 42%", ["10TH DECEMBER 2026", "ONE EVENING IN", "SALTLAKE"], ["DISTRIBUTION DRIVE", "MERRY MIRACLES", "DAY 1"], ["8 VOLUNTEERS"], seed=4),
+    slide(22, "50% 38%", ["THANK YOU", "TO OUR", "8 VOLUNTEERS"], ["MERRY MIRACLES", "DAY 1", "10TH DECEMBER"], ["THANK YOU"], seed=5)]
 async def main():
     from playwright.async_api import async_playwright
     od = "out/merry_miracles_day1_carousel_sn_panel"; os.makedirs(od, exist_ok=True); os.makedirs("out/versions/mm_day1", exist_ok=True)
