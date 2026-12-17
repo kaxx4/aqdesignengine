@@ -396,7 +396,20 @@ _ORN = {"pain_orn": ("pain_sim.jpg", "pain_sim.jpg", "PERIOD PAIN SIMULATOR", "T
         "hoodie_orn": ("hoodie.jpg", "hoodie_disc.jpg", "CUSTOM MERCH", "HOODIES + TSHIRTS, MADE FOR YOU", 520, 600, 640, 720),
         "mirror_orn": ("touchup.jpg", "touchup.jpg", "TOUCH UP MIRROR", "TOP UP YOUR SPARKLE", 560, 460, 820, 600)}
 _NO_RIBBON = {"hoodie_orn"}  # owner asked for the merch poster without the ribbon (2026-12-17)
-def _orn(k, story): bg, inner, h, t, hw, tw, sh, st = _ORN[k]; return ornament_poster(story, bg, inner, h, t, hw, tw, sh, st, ribbon=k not in _NO_RIBBON)
+def text_poster(story, bg, head, tag):
+    """Text-first variant of the ornament family (owner, 2026-12-17: no bulb, 'main focus on the text'): the photo as a dimmed ground, the
+    headline split over two huge lines, the one-liner under it. No ornament, cap or ribbon."""
+    Wd, Ht = SIZES["story" if story else "feed"]
+    a, b = head.split(" ", 1)
+    y0, gap, w1, wt, yt = (700, 230, 900, 780, 1170) if story else (470, 210, 860, 760, 900)
+    return Wd, Ht, "".join([_red(Wd, Ht, bg, .6, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(dy=20, k=.6, deco=False) if story else title(k=.34, dy=-4, deco=False),
+        line(a, y0, w1, bold=True), line(b, y0 + gap, w1, bold=True), line(tag, yt, wt),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52) if story else footer_strip(Ht, Wd)])
+_TEXT_ONLY = {"hoodie_orn"}
+def _orn(k, story):
+    if k in _TEXT_ONLY: return text_poster(story, _ORN[k][0], _ORN[k][2], _ORN[k][3])
+    bg, inner, h, t, hw, tw, sh, st = _ORN[k]
+    return ornament_poster(story, bg, inner, h, t, hw, tw, sh, st, ribbon=k not in _NO_RIBBON)
 def _reg_orn():
     for k in _ORN:
         sn.KINDS[k] = (lambda k=k: _orn(k, False)); sn.KINDS[k + "_story"] = (lambda k=k: _orn(k, True))
