@@ -479,6 +479,37 @@ def hc_car2():
     return ornament_bigtext(False, "hotchoc.jpg", "hotchoc_disc.jpg", "HOT CHOCOLATE STATION", "COLD HANDS, WARM HEARTS,|ENDLESS CHOCOLATE.")
 sn.KINDS.update({"hc_car1": hc_car1, "hc_car2": hc_car2, "hc_car3": hc_car3})
 
+# ── Borough Market by Rever Cafe carousel (owner, 2026-12-17) ────────────────────────────────────────
+def _card(photo, cx, cy, side, z=10):
+    """A brand tile placed as supplied (not circle-clipped: Rever's wordmark runs edge to edge), rounded, white edge."""
+    u = "file:///" + os.path.join(sn.PHOTOS, photo).replace("\\", "/")
+    return (f'<div style="position:absolute;left:{cx - side // 2}px;top:{cy - side // 2}px;width:{side}px;height:{side}px;border-radius:38px;'
+            f'background:url({u}) center/cover;box-shadow:0 0 0 6px #fff,0 0 60px rgba(255,60,60,.35);z-index:{z}"></div>')
+
+def _bm_ground(top=380, h=640):
+    return ('<div style="position:absolute;inset:0;background:#000;z-index:0"></div>'
+            f'<div style="position:absolute;left:0;top:{top}px;width:1080px;height:{h}px;background:radial-gradient(ellipse at 50% 50%,rgba(230,40,50,.42) 0,rgba(230,40,50,.12) 48%,transparent 72%);z-index:1"></div>')
+
+def bm_car1():
+    """Slide 1, the hook: 'A LITTLE LONDON, RIGHT HERE.' on black with a red glow, 'LONDON,' huge."""
+    Wd, Ht = SIZES["feed"]
+    red = 'style="color:#FF3B45;text-shadow:0 0 38px rgba(255,59,69,.75),0 0 90px rgba(255,59,69,.45)"'
+    return Wd, Ht, "".join([_bm_ground(430, 620), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("A LITTLE", 470, 520, bold=True), line("", 650, 960, bold=True, z=14, rich=f'<span {red}>LONDON,</span>'),
+        line("RIGHT HERE.", 835, 720, bold=True), line("SWIPE TO EXPLORE", 950, 400),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+
+def bm_car2():
+    """Slide 2: the ornament layout. No food photo was supplied, so the glass is empty and holds only the snow (a snow globe), no stand-in imagery."""
+    return ornament_bigtext(False, None, None, "BOROUGH MARKET", "YOUR FAVOURITE FOOD FINDS,|ALL IN ONE PLACE.")
+
+def bm_car3():
+    """Slide 3, the reveal: by Rever. The owner's tile, as supplied."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, "".join([_bm_ground(400, 700), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        _card("rever.jpg", 540, 640, 520), line("BY REVER", 1000, 520, bold=True), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+sn.KINDS.update({"bm_car1": bm_car1, "bm_car2": bm_car2, "bm_car3": bm_car3})
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
