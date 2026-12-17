@@ -428,7 +428,7 @@ def stall_call_story(F=FACTS):
     Same skeleton as story(): title below the lights, the ~1420-1680 link-sticker band left clear, footer pill lifted.
     The owner's copy had a sparkle emoji; the kit's own star replaces it (emoji glyphs are not in the brand fonts)."""
     Wd, Ht = SIZES["story"]
-    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=90, k=1.0),
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=210, k=.8),
         line("WE ARE LOOKING FOR", 990, 720, bold=True),
         line("CHARMS AND", 1090, 900, bold=True),
         line("NAILS / PRESS ONS", 1190, 960, bold=True),
