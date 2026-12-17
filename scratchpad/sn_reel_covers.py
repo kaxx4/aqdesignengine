@@ -1,0 +1,78 @@
+"""7 reel covers (1080x1920) in the STARRY NIGHT design language (brain/STARRY_NIGHT.md section 0).
+Built from engine/sn_poster.py and the owner's kit as it is: stars overlay, lights garland, the 'starry / Night 3.0'
+lockup with tree + snowman, the gift pile bleeding off the bottom, the footer strip, and the difference-blend noise layer on top.
+Only the photo layer is new: a full-width photo in the top ~1330px that fades to the black ground, so the title sits on black
+(the owner's poster is black-ground; a title on a busy photo is unreadable). Title at k=.72, inside the 4:5 grid-safe zone y 285..1635.
+Photos: the two supplied frames plus five DSLR frames chosen by eye for colour variety (blue, hands-up, green, shoulders, red).
+Adaptations: no info lines (a cover carries the title only; facts stay in sn_poster.FACTS). CONSENT: some frames show apparent minors, no record.
+Usage: python scratchpad/sn_reel_covers.py <dir of <id>.jpg DSLR frames> <outdir>"""
+import asyncio, base64, io, os, sys
+from PIL import Image
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "engine"))
+import sn_poster as sn
+
+W, H = 1080, 1920
+PH = 1330                       # photo band height; fades to black below ~880
+K = 0.72; TOP = 1050            # title scale and where its ink box starts
+SRC, OUT = sys.argv[1], sys.argv[2]
+PH_DIR = os.path.join(ROOT, "training_samples", "reel_cover_photos")
+# (file, focus x%, focus y%) set after looking at the first render
+SHOTS = [
+    (os.path.join(PH_DIR, "crowd_dance.jpg"), 50, 50),
+    (os.path.join(PH_DIR, "tree_gifts.jpg"), 50, 40),
+    (os.path.join(SRC, "1vrpa5I8t1GD_p6c_ADwoMSbfo75X7Igo.jpg"), 50, 30),
+    (os.path.join(SRC, "1M-xiJ9pNpEYqjzE1CIllD9UJVixXyJ7T.jpg"), 60, 50),
+    (os.path.join(SRC, "1PXQKWB_gjkXMjKbkDTqiOHJYKBwBRQmi.jpg"), 50, 50),
+    (os.path.join(SRC, "1biBm1KOeqdC-AC2bviK-2fNw78KO3jie.jpg"), 50, 30),
+    (os.path.join(SRC, "1pFeF_VPrwRX7i8nZ7lvpSAkX4PZS8hxU.jpg"), 58, 50),
+]
+if os.environ.get("FOCUS"):   # "i:x:y,i:x:y" overrides
+    for s in os.environ["FOCUS"].split(","):
+        i, x, y = s.split(":"); SHOTS[int(i)] = (SHOTS[int(i)][0], float(x), float(y))
+
+
+def band(path, fx, fy):
+    im = Image.open(path).convert("RGB"); w, h = im.size
+    s = max(W / w, PH / h); nw, nh = round(w * s), round(h * s)
+    im = im.resize((nw, nh), Image.LANCZOS)
+    x0 = round((nw - W) * fx / 100); y0 = round((nh - PH) * fy / 100)
+    im = im.crop((x0, y0, x0 + W, y0 + PH))
+    b = io.BytesIO(); im.save(b, "JPEG", quality=93)
+    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+
+
+def body(uri):
+    fade = "linear-gradient(to bottom,#000 0,#000 62%,transparent 94%)"
+    photo = (f'<div style="position:absolute;left:0;top:0;width:{W}px;height:{PH}px;z-index:0;'
+             f'-webkit-mask-image:{fade};mask-image:{fade}">'
+             f'<img src="{uri}" style="width:100%;height:100%;filter:brightness(.82) contrast(1.05)"></div>'
+             # a soft black top so the garland reads on any photo
+             f'<div style="position:absolute;left:0;top:0;width:{W}px;height:260px;z-index:2;'
+             f'background:linear-gradient(to bottom,rgba(0,0,0,.55),transparent)"></div>')
+    return "".join([photo, sn.stars(W, H), sn.lights_top(W), sn.title(dy=TOP - 71, k=K),
+                    sn.gift_pile(H, W), sn.footer_strip(H, W)])
+
+
+async def main():
+    from playwright.async_api import async_playwright
+    os.makedirs(os.path.join(OUT, "_html"), exist_ok=True)
+    async with async_playwright() as pw:
+        br = await pw.chromium.launch(args=["--allow-file-access-from-files"])
+        pg = await br.new_page(device_scale_factor=2)
+        await pg.set_viewport_size({"width": W, "height": H})
+        for i, (p, fx, fy) in enumerate(SHOTS, 1):
+            hp = os.path.join(OUT, "_html", f"sn_cover_{i}.html")
+            open(hp, "w", encoding="utf-8").write(sn.page(W, H, body(band(p, fx, fy))))
+            await pg.goto("file://" + hp); await pg.wait_for_function("window.__ready===1"); await pg.wait_for_timeout(500)
+            png = os.path.join(OUT, "_html", f"sn_cover_{i}.png")
+            await pg.screenshot(path=png, clip={"x": 0, "y": 0, "width": W, "height": H})
+            Image.open(png).convert("RGB").resize((W, H), Image.LANCZOS).save(os.path.join(OUT, f"sn_cover_{i}.jpg"), quality=95)
+            print("saved", i)
+        await br.close()
+    ims = [Image.open(os.path.join(OUT, f"sn_cover_{i}.jpg")).resize((360, 640)) for i in range(1, len(SHOTS) + 1)]
+    sheet = Image.new("RGB", (360 * 4 + 50, 640 * 2 + 30), (30, 30, 30))
+    for k, im in enumerate(ims): sheet.paste(im, (10 + (k % 4) * 370, 10 + (k // 4) * 650))
+    sheet.save(os.path.join(OUT, "sheet.jpg"), quality=88)
+
+asyncio.run(main())
