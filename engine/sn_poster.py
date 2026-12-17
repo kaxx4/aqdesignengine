@@ -436,7 +436,7 @@ def story(F=FACTS):
         link_pill(1376), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
-def wa_dp(F=FACTS, label=None):
+def wa_dp(F=FACTS, label=None, photo=None):
     """WhatsApp group DP: a square the app crops to a CIRCLE. The title shrunk to sit between the two borders the
     poster has (the garland along the top, the gift pile along the bottom), centred on the block's real centre
     (531, 427: tree to 3.0, starry top to Night bottom, 1010x712). Owner, 2026-12-03: "give the top and bottom
@@ -445,7 +445,7 @@ def wa_dp(F=FACTS, label=None):
     Wd, Ht = SIZES["square"]
     k = .62                                   # half-diagonal 618*.62 = 383, well inside r=540 and clear of both borders
     cy = 520
-    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, dy=95), gift_pile(Ht, Wd),
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *photo) if photo else ""), stars(Wd, Ht), lights_top(Wd, dy=95), gift_pile(Ht, Wd),
                             title(dx=(540 - BLOCK_C[0]) * k, dy=cy - 71 - (BLOCK_C[1] - 71) * k, k=k)]
                            + ([line(label, 783, 220, bold=True)] if label else []))
 
@@ -455,9 +455,15 @@ def wa_dp_stall(F=FACTS):
     return wa_dp(F, label="STALL")
 
 
+def wa_dp_stall_photo(F=FACTS):
+    """The stall DP over a real Starry Night 2.0 stall photo (a crochet-and-jewellery table, no faces), under a black
+    scrim so the title and STALL keep their contrast (owner, 2026-12-17: "use any photo of the stalls")."""
+    return wa_dp(F, label="STALL", photo=("stall_sn2_crochet_table.jpg", "50% 50%", .5))
+
+
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
-         "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall,
+         "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo,
          "wa_poster": wa_poster, "group_full": group_full}
 
 
