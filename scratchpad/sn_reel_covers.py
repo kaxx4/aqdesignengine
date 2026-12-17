@@ -1,4 +1,5 @@
-"""7 reel covers (1080x1920) in the STARRY NIGHT design language (brain/STARRY_NIGHT.md section 0).
+"""NO title lockup and NO footer pill (owner, 2026-12-17): photo runs nearly full height and fades into the gift pile.
+7 reel covers (1080x1920) in the STARRY NIGHT design language (brain/STARRY_NIGHT.md section 0).
 Built from engine/sn_poster.py and the owner's kit as it is: stars overlay, lights garland, the 'starry / Night 3.0'
 lockup with tree + snowman, the gift pile bleeding off the bottom, the footer strip, and the difference-blend noise layer on top.
 Only the photo layer is new: a full-width photo in the top ~1330px that fades to the black ground, so the title sits on black
@@ -13,7 +14,7 @@ sys.path.insert(0, os.path.join(ROOT, "engine"))
 import sn_poster as sn
 
 W, H = 1080, 1920
-PH = 1330                       # photo band height; fades to black below ~880
+PH = 1760                       # photo band height; fades to black below ~880
 K = 0.72; TOP = 1050            # title scale and where its ink box starts
 SRC, OUT = sys.argv[1], sys.argv[2]
 # (file, focus x%, focus y%) set after looking at the first render
@@ -22,7 +23,7 @@ SHOTS = [   # Drive folder "Starry nights 23/12/24" (the event's own DSLR + phon
     (os.path.join(SRC, "15OW6bf_tfSEfoOjtrM3egyERI1-zrje3.jpg"), 50, 35),   # fairy-light canopy
     (os.path.join(SRC, "1ZmrwXVkj6PnFlnqFEVCrmDGB5NajnzUd.jpg"), 50, 40),   # the tree at dusk
     (os.path.join(SRC, "1aqb7mosfdmmHoCbqbgrE1g5Th9E5P5vJ.jpg"), 50, 22),   # white boa by the tree
-    (os.path.join(SRC, "1S1IiV8D9SV5ZUwXaZejeJ5nUWBhqlMOY.jpg"), 50, 50),   # three friends, selfie
+    (os.path.join(SRC, "1JdzO52cAlfX4oPolb6Xi-JWZexsepqzZ.jpg"), 50, 40),   # two friends laughing by the tree
     (os.path.join(SRC, "1B1SshDp-_dEGyH8DyOcRm6d50TQ67LJk.jpg"), 50, 50),   # the crowd under the lights
     (os.path.join(SRC, "1PO804KVv6WiIQkh01J7a2TqiOrytg9i5.jpg"), 50, 30),   # hanging stars over the turf
 ]
@@ -42,15 +43,14 @@ def band(path, fx, fy):
 
 
 def body(uri):
-    fade = "linear-gradient(to bottom,#000 0,#000 62%,transparent 94%)"
+    fade = "linear-gradient(to bottom,#000 0,#000 78%,transparent 97%)"
     photo = (f'<div style="position:absolute;left:0;top:0;width:{W}px;height:{PH}px;z-index:0;'
              f'-webkit-mask-image:{fade};mask-image:{fade}">'
              f'<img src="{uri}" style="width:100%;height:100%;filter:brightness(.82) contrast(1.05)"></div>'
              # a soft black top so the garland reads on any photo
              f'<div style="position:absolute;left:0;top:0;width:{W}px;height:260px;z-index:2;'
              f'background:linear-gradient(to bottom,rgba(0,0,0,.55),transparent)"></div>')
-    return "".join([photo, sn.stars(W, H), sn.lights_top(W), sn.title(dy=TOP - 71, k=K),
-                    sn.gift_pile(H, W), sn.footer_strip(H, W)])
+    return "".join([photo, sn.stars(W, H), sn.lights_top(W), sn.gift_pile(H, W)])
 
 
 async def main():
