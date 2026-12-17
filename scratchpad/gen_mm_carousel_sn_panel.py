@@ -5,6 +5,7 @@ difference-blend noise layer. Real drive photos only; no volunteer names (headco
 ADAPTATIONS: big lowercase word is Eina SemiBold (NeutralFace is caps-only); the inspo's 'in collaboration with' line carries the
 cause line 'YOUR TICKET SUPPORTS CHILDREN'S EDUCATION AND WELFARE' + the AQUATERRA mark (kit/footer_aq.png)."""
 import asyncio, os, sys
+MODE = sys.argv[1] if len(sys.argv) > 1 else "card"   # card | nocard | nolights
 _r = os.path.abspath(__file__)
 while _r != os.path.dirname(_r) and not os.path.exists(os.path.join(_r, "CLAUDE.md")): _r = os.path.dirname(_r)
 os.chdir(_r); sys.path.insert(0, os.path.join(_r, "engine"))
@@ -30,11 +31,11 @@ def lines(txt_lines, x, y, size, lh=1.04, weight=700, color=CREAM, align="left",
 def slide(photo, focus, top, stack, big, bgfocus="50% 50%", seed=1, bsize=100, zoom=1, zorg="50% 50%"):
     ph = f"file://{SRC}{photo:02d}.jpg"
     parts = [
-        f'<img src="{ph}" style="position:absolute;left:-40px;top:-40px;width:{W + 80}px;height:{H + 80}px;object-fit:cover;object-position:{bgfocus};filter:blur(3px) saturate(.5) brightness(.35);z-index:0">',
+        f'<img src="{ph}" style="position:absolute;left:-40px;top:-40px;width:{W + 80}px;height:{H + 80}px;object-fit:cover;object-position:{bgfocus};filter:blur(3px) saturate(.5) brightness({.35 if MODE != 'nocard' else .18});z-index:0">',
         f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 85%,rgba(0,0,0,.4) 100%);z-index:1"></div>',
-        sp.stars(W, H), "<div style=\"position:absolute;inset:0;z-index:2\">" + sp.lights_top(W, center=False) + "</div>",
-        f'<div style="position:absolute;left:{PX}px;top:{PY}px;width:{PW}px;height:{PH}px;background:{COBALT};z-index:3;box-shadow:0 14px 40px rgba(0,0,0,.35)"></div>',
-        f'<div style="position:absolute;left:{OX}px;top:{OY}px;width:{OW}px;height:{OH}px;z-index:4;overflow:hidden;border-radius:50% 50% 47% 53% / 44% 46% 54% 56%">'
+        sp.stars(W, H), ("<div style=\"position:absolute;inset:0;z-index:2\">" + sp.lights_top(W, center=False) + "</div>") if MODE != "nolights" else "",
+        f'<div style="position:absolute;left:{PX}px;top:{PY}px;width:{PW}px;height:{PH}px;background:{COBALT if MODE != "nocard" else "transparent"};z-index:3;box-shadow:{"0 14px 40px rgba(0,0,0,.35)" if MODE != "nocard" else "none"}"></div>',
+        f'<div style="position:absolute;left:{OX}px;top:{OY}px;width:{OW}px;height:{OH}px;z-index:4;overflow:hidden;border-radius:50% 50% 47% 53% / 44% 46% 54% 56%;{'box-shadow:0 0 0 6px #F0C04A;' if MODE == 'nocard' else ''}">'
         f'<img src="{ph}" style="width:100%;height:100%;object-fit:cover;object-position:{focus};display:block;transform:scale({zoom});transform-origin:{zorg}"></div>',
         sp.title(dx=-18 * .15, dy=-57, k=.15, deco=False, z=25),
         lines(top, 150, 165, 46, lh=1.04),
@@ -52,7 +53,7 @@ S = [
     slide(22, "50% 38%", ["THANK YOU", "TO OUR", "8 VOLUNTEERS"], ["MERRY MIRACLES", "DAY 1", "10TH DECEMBER"], ["THANK YOU"], seed=5)]
 async def main():
     from playwright.async_api import async_playwright
-    od = "out/merry_miracles_day1_carousel_sn_panel"; os.makedirs(od, exist_ok=True); os.makedirs("out/versions/mm_day1", exist_ok=True)
+    od = "out/merry_miracles_day1_carousel_sn_panel" + {"card": "", "nocard": "_nocard", "nolights": "_nolights"}[MODE]; os.makedirs(od, exist_ok=True); os.makedirs("out/versions/mm_day1", exist_ok=True)
     async with async_playwright() as pw:
         br = await pw.chromium.launch(args=["--allow-file-access-from-files", "--no-sandbox"]); pg = await br.new_page(device_scale_factor=2)
         for i, parts in enumerate(S, 1):
