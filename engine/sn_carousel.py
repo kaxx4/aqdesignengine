@@ -471,8 +471,7 @@ def hc_car3():
     """Slide 3, the reveal: the stall is by Artily. Their own round badge, placed as supplied."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, "".join([_hc_ground(Wd, 400, 700), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
-        line("THIS HOT CHOCOLATE STATION IS BY", 410, 800, bold=True),
-        _badge("artily_logo.jpg", 540, 700, 420), line("ARTILY", 1010, 420, bold=True),
+        _badge("artily_logo.jpg", 540, 660, 480), line("BY ARTILY", 1000, 560, bold=True),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 def hc_car2():
