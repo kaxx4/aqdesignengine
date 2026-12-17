@@ -464,7 +464,7 @@ def hc_car1():
         stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
         line("YOUR PERSONAL CUP OF", 470, 860, bold=True),
         line("", 635, 960, bold=True, z=14, rich=f'<span {warm}>COMFORT.</span>'),
-        line("BY", 925, 110, bold=True, cx=335), _badge("artily_logo.jpg", 575, 925, 230), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+        line("SWIPE TO TRY IT", 752, 380), line("BY", 925, 110, bold=True, cx=335), _badge("artily_logo.jpg", 575, 925, 230), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 def hc_car2():
     """Slide 2: the ornament layout with the owner's hot chocolate photo (ground + inside the glass)."""
