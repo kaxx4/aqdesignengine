@@ -414,7 +414,7 @@ def text_poster(story, bg, head, tag):
     return Wd, Ht, "".join([_red(Wd, Ht, bg, .6, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(dy=20, k=.6, deco=False) if story else title(k=.34, dy=-4, deco=False),
         line(a, y0, w1, bold=True), line(b, y0 + gap, w1, bold=True), line(tag, yt, wt),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52) if story else footer_strip(Ht, Wd)])
-def ornament_bigtext(story, bg, inner, head, tag, extra=None, up=0, tag_bold=False):
+def ornament_bigtext(story, bg, inner, head, tag, extra=None, up=0, tag_bold=False, bgo=.42):
     """THE ornament layout (owner, 2026-12-17, applied to every stall poster): glass circle with the photo and snow inside it, no cap and no ribbon,
     the headline set big below it and one line under that. `extra` is an optional bold line between them (Nandu Ji's 'ON THE HOUSE')."""
     Wd, Ht = SIZES["story" if story else "feed"]
@@ -429,7 +429,7 @@ def ornament_bigtext(story, bg, inner, head, tag, extra=None, up=0, tag_bold=Fal
         lines = ([line(head, 938, round(hw * .86), bold=True), line(extra, 1012, 460, bold=True), line(tag, 1078, round(tw * .8))] if extra else
                  [line(head, 910, min(hw, 480), bold=True)] + [line(r, y, round(22 * len(r)), bold=True) for r, y in zip(two, (993, 1040, 1087))] if two and len(two) == 3 else
                  [line(head, 942, hw if len(head) > 9 else 470, bold=True), line(two[0], 1026, round(26.4 * len(two[0])), bold=True), line(two[1], 1068, round(26.4 * len(two[1])), bold=True)] if two else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
-    return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), t, c, *lines, gift_pile(Ht, Wd), f])
+    return Wd, Ht, "".join([_red(Wd, Ht, bg, bgo, black=True), stars(Wd, Ht), lights_top(Wd, center=False), t, c, *lines, gift_pile(Ht, Wd), f])
 _BIG_TEXT = set(_ORN)
 def _orn(k, story):
     if k in _BIG_TEXT: return ornament_bigtext(story, _ORN[k][0], _ORN[k][1], _ORN[k][2], _ORN[k][3])
@@ -527,6 +527,22 @@ def sm_car2():
     """Slide 2: the ornament layout with the owner's s'mores fire-bowl photo."""
     return ornament_bigtext(False, "smores.jpg", "smores.jpg", "S\u2019MORES", "TOASTED MARSHMALLOWS.|ZERO REGRETS.")
 sn.KINDS.update({"sm_car1": sm_car1, "sm_car2": sm_car2, "sm_car3": hc_car3})
+
+# ── Photobooth carousel (owner, 2026-12-17) ──────────────────────────────────────────────────────────
+def pb_car1():
+    """Slide 1, the hook: 'PROOF THAT WE WERE HERE.' on black with a flash-lavender glow, 'HERE.' huge."""
+    Wd, Ht = SIZES["feed"]
+    flash = 'style="color:#E4D9FF;text-shadow:0 0 36px rgba(170,140,255,.9),0 0 90px rgba(150,120,255,.55)"'
+    ground = ('<div style="position:absolute;inset:0;background:#000;z-index:0"></div><div style="position:absolute;left:0;top:430px;width:1080px;height:620px;'
+              'background:radial-gradient(ellipse at 50% 50%,rgba(150,110,255,.42) 0,rgba(150,110,255,.12) 48%,transparent 72%);z-index:1"></div>')
+    return Wd, Ht, "".join([ground, stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("PROOF THAT WE WERE", 520, 860, bold=True), line("", 690, 800, bold=True, z=14, rich=f'<span {flash}>HERE.</span>'),
+        line("SWIPE TO SEE", 870, 340), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+
+def pb_car2():
+    """Slide 2: the ornament layout with the owner's photobooth-strip photo."""
+    return ornament_bigtext(False, "photobooth.jpg", "photobooth.jpg", "PHOTOBOOTH", "BAD POSES, GOOD MEMORIES,|UNLIMITED RETAKES.", bgo=.2)
+sn.KINDS.update({"pb_car1": pb_car1, "pb_car2": pb_car2})
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
