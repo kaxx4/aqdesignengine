@@ -403,7 +403,7 @@ _ORN = {"pain_orn": ("pain_sim.jpg", "pain_sim.jpg", "PERIOD PAIN SIMULATOR", "T
         "tiramisu_orn": ("tiramisu.jpg", "tiramisu_disc.jpg", "TIRAMISU", "A PICK-ME-UP UNDER THE STARS", 380, 560, 480, 700),
         "cookie_orn": ("cookie.jpg", "cookie_disc.jpg", "COOKIE TIN", "TRIPLE CHOCOLATE STRAWBERRY", 420, 600, 560, 720),
         "hoodie_orn": ("hoodie.jpg", "hoodie_disc.jpg", "CUSTOM MERCH", "HOODIES + TSHIRTS, MADE FOR YOU", 520, 600, 640, 720),
-        "mirror_orn": ("touchup.jpg", "touchup.jpg", "TOUCH UP MIRROR", "TOP UP YOUR SPARKLE", 560, 460, 820, 600)}
+        "mirror_orn": ("mirror_tree.jpg", "mirror_tree_disc.jpg", "TOUCH UP STATION", "TOP UP YOUR SPARKLE", 560, 460, 820, 600)}
 _NO_RIBBON = {"hoodie_orn"}  # owner asked for the merch poster without the ribbon (2026-12-17)
 def text_poster(story, bg, head, tag):
     """Text-first variant of the ornament family (owner, 2026-12-17: no bulb, 'main focus on the text'): the photo as a dimmed ground, the
