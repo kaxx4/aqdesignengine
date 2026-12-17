@@ -337,7 +337,7 @@ def _red(Wd, Ht, photo=None, opacity=.4, black=False):
     u = "file:///" + os.path.join(sn.PHOTOS, photo).replace("\\", "/")
     return base + f'<img src="{u}" style="position:absolute;left:0;top:0;width:{Wd}px;height:{Ht}px;object-fit:cover;object-position:50% 55%;opacity:{opacity};z-index:0">'
 
-def ornament_poster(story, bg, inner, head, tag, head_w=700, tag_w=520, sh=700, st=520, extra=None):
+def ornament_poster(story, bg, inner, head, tag, head_w=700, tag_w=520, sh=700, st=520, extra=None, ribbon=True):
     """The ornament layout (owner, 2026-12-15): black ground, a transparent photo over it, the ribbon behind the lockup, a glass ornament with an
     opaque photo at its centre, then the headline and one line. `sh`/`st` are the story widths. `extra` is an optional bold line between the
     headline and the one-liner; with it the feed ornament rises 18px and the three lines tighten so they still clear the candy-cane pile."""
@@ -345,12 +345,12 @@ def ornament_poster(story, bg, inner, head, tag, head_w=700, tag_w=520, sh=700, 
     if story:
         lines = ([line(head, 1470, sh, bold=True), line(extra, 1546, 470, bold=True), line(tag, 1614, st)] if extra
                  else [line(head, 1480, sh, bold=True), line(tag, 1552, st)])
-        return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(dy=20, k=.6, deco=False), _bow(672, 640, z=6, bow=False),
+        return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(dy=20, k=.6, deco=False), (_bow(672, 640, z=6, bow=False) if ribbon else ''),
             _bauble(540, 1065, 720, inner), *lines, gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
     up = 18 if extra else 0
     lines = ([line(head, 984, round(head_w * .9), bold=True), line(extra, 1046, 330, bold=True), line(tag, 1090, round(tag_w * .84))] if extra
              else [line(head, 1022, head_w, bold=True), line(tag, 1080, tag_w)])
-    return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False), _bow(380 - up, 480, z=6, bow=False),
+    return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False), (_bow(380 - up, 480, z=6, bow=False) if ribbon else ''),
         _bauble(540, 690 - up, 570, inner), *lines, gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 def charm_bauble(story=False):
@@ -395,7 +395,8 @@ _ORN = {"pain_orn": ("pain_sim.jpg", "pain_sim.jpg", "PERIOD PAIN SIMULATOR", "T
         "cookie_orn": ("cookie.jpg", "cookie_disc.jpg", "COOKIE TIN", "TRIPLE CHOCOLATE STRAWBERRY", 420, 600, 560, 720),
         "hoodie_orn": ("hoodie.jpg", "hoodie_disc.jpg", "CUSTOM MERCH", "HOODIES + TSHIRTS, MADE FOR YOU", 520, 600, 640, 720),
         "mirror_orn": ("touchup.jpg", "touchup.jpg", "TOUCH UP MIRROR", "TOP UP YOUR SPARKLE", 560, 460, 820, 600)}
-def _orn(k, story): bg, inner, h, t, hw, tw, sh, st = _ORN[k]; return ornament_poster(story, bg, inner, h, t, hw, tw, sh, st)
+_NO_RIBBON = {"hoodie_orn"}  # owner asked for the merch poster without the ribbon (2026-12-17)
+def _orn(k, story): bg, inner, h, t, hw, tw, sh, st = _ORN[k]; return ornament_poster(story, bg, inner, h, t, hw, tw, sh, st, ribbon=k not in _NO_RIBBON)
 def _reg_orn():
     for k in _ORN:
         sn.KINDS[k] = (lambda k=k: _orn(k, False)); sn.KINDS[k + "_story"] = (lambda k=k: _orn(k, True))
