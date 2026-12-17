@@ -426,7 +426,7 @@ def ornament_bigtext(story, bg, inner, head, tag, extra=None, up=0, tag_bold=Fal
     else:
         c = _bauble(540, 625 - up, 560, inner, cap=False, snow=True); t, f = title(k=.34, dy=-4, deco=False), footer_strip(Ht, Wd)
         lines = ([line(head, 938, round(hw * .86), bold=True), line(extra, 1012, 460, bold=True), line(tag, 1078, round(tw * .8))] if extra else
-                 [line(head, 948, hw, bold=True), line(two[0], 1020, 450, bold=True), line(two[1], 1074, 700, bold=True)] if two else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
+                 [line(head, 948, hw, bold=True), line(two[0], 1022, 370, bold=True), line(two[1], 1068, 580, bold=True)] if two else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
     return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), t, c, *lines, gift_pile(Ht, Wd), f])
 _BIG_TEXT = set(_ORN)
 def _orn(k, story):
