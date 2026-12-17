@@ -311,7 +311,16 @@ def _bow(knot_y, w, z=20, bow=True):
     return (f'<svg viewBox="0 -90 600 350" style="position:absolute;left:{540 - w // 2}px;top:{top}px;width:{w}px;height:{round(350 * sc)}px;z-index:{z};'
             f'filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))" xmlns="http://www.w3.org/2000/svg">{g}{body}</svg>')
 
-def _bauble(cx, cy, d, photo, z=10, alpha=1.0, cap=True):
+def _snow(cx, cy, d, z, n=70, seed=7):
+    """Snowfall inside the glass: soft white flakes of mixed size, clipped to the circle, over the photo and under the glints."""
+    import random
+    rnd = random.Random(seed); r = d // 2; fl = []
+    for _ in range(n):
+        sz = rnd.choice([3, 4, 5, 6, 8, 10, 14]); x = rnd.uniform(0, d - sz); y = rnd.uniform(0, d - sz)
+        fl.append(f'<i style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{sz}px;height:{sz}px;border-radius:50%;background:#fff;opacity:{rnd.uniform(.55, .95):.2f};filter:blur({0 if sz < 6 else 1}px);box-shadow:0 0 {sz}px rgba(255,255,255,.7)"></i>')
+    return (f'<div style="position:absolute;left:{cx - r}px;top:{cy - r}px;width:{d}px;height:{d}px;border-radius:50%;overflow:hidden;z-index:{z + 1};pointer-events:none">' + "".join(fl) + '</div>')
+
+def _bauble(cx, cy, d, photo, z=10, alpha=1.0, cap=True, snow=False):
     """A glass ornament with a real photo inside it (drawn here): silver cap, sheen and rim light over the photo."""
     u = ("file:///" + os.path.join(sn.PHOTOS, photo).replace("\\", "/")) if photo else ""
     r = d // 2
@@ -325,7 +334,7 @@ def _bauble(cx, cy, d, photo, z=10, alpha=1.0, cap=True):
         f'<div style="position:absolute;left:{cx - inner // 2}px;top:{cy - inner // 2}px;width:{inner}px;height:{inner}px;border-radius:50%;z-index:{z + 1};'
         f'background:url({u}) center/cover;opacity:{alpha};box-sizing:border-box;border:6px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 0 2px rgba(0,0,0,.35)"></div>',
         f'<div style="position:absolute;left:{cx - r}px;top:{cy - r}px;width:{d}px;height:{d}px;border-radius:50%;z-index:{z + 1};'
-        f'background:radial-gradient(circle at 28% 20%,rgba(255,255,255,.5) 0,transparent 9%),radial-gradient(circle at 76% 82%,rgba(255,255,255,.3) 0,transparent 6%)"></div>'])   # two small glints only: the photo stays fully opaque
+        f'background:radial-gradient(circle at 28% 20%,rgba(255,255,255,.5) 0,transparent 9%),radial-gradient(circle at 76% 82%,rgba(255,255,255,.3) 0,transparent 6%)"></div>'] + ([_snow(cx, cy, round(d * .92), z)] if snow else []))   # two small glints only: the photo stays fully opaque
 
 def _red(Wd, Ht, photo=None, opacity=.4, black=False):
     """The red ground; with `photo`, a real photo laid over it at `opacity` (owner, 2026-12-15: the centre image becomes the background, made transparent)."""
@@ -409,10 +418,10 @@ def ornament_bigtext(story, bg, inner, head, tag):
     """Ornament family, text-first (owner, 2026-12-17): the glass circle and photo kept, no cap and no ribbon, the headline set big below it."""
     Wd, Ht = SIZES["story" if story else "feed"]
     if story:
-        c, lines = _bauble(540, 1000, 720, inner, cap=False), [line(head, 1445, 960, bold=True), line(tag, 1545, 760)]
+        c, lines = _bauble(540, 1000, 720, inner, cap=False, snow=True), [line(head, 1445, 960, bold=True), line(tag, 1545, 760)]
         t, f = title(dy=20, k=.6, deco=False), footer_strip(Ht, Wd, bottom=52)
     else:
-        c, lines = _bauble(540, 625, 560, inner, cap=False), [line(head, 975, 880, bold=True), line(tag, 1062, 680)]
+        c, lines = _bauble(540, 625, 560, inner, cap=False, snow=True), [line(head, 975, 880, bold=True), line(tag, 1062, 680)]
         t, f = title(k=.34, dy=-4, deco=False), footer_strip(Ht, Wd)
     return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), t, c, *lines, gift_pile(Ht, Wd), f])
 _BIG_TEXT = {"hoodie_orn"}
