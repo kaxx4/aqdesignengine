@@ -364,11 +364,11 @@ def ornament_poster(story, bg, inner, head, tag, head_w=700, tag_w=520, sh=700, 
 
 def charm_bauble(story=False):
     """DIY bracelet charms on the ornament layout."""
-    return ornament_poster(story, "charm.jpg", "charm_disc.jpg", "DIY BRACELET CHARMS", "PICK A CHARM, TELL A STORY", 700, 520, 900, 680)
+    return ornament_bigtext(story, "charm.jpg", "charm_disc.jpg", "DIY BRACELET CHARMS", "PICK A CHARM, TELL A STORY")
 
 def nandu_bauble(story=False):
     """Nandu Ji on the ornament layout (owner, 2026-12-15: 'similarly make for nanduji')."""
-    return ornament_poster(story, "nandu.jpg", "nandu.jpg", "NANDU JI", "KEEPING AN EYE ON THE FUN", 400, 540, 520, 700, extra="ON THE HOUSE")
+    return ornament_bigtext(story, "nandu.jpg", "nandu.jpg", "NANDU JI", "KEEPING AN EYE ON THE FUN", extra="ON THE HOUSE")
 
 def nandu_bauble_story(): return nandu_bauble(True)
 
@@ -414,17 +414,19 @@ def text_poster(story, bg, head, tag):
     return Wd, Ht, "".join([_red(Wd, Ht, bg, .6, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(dy=20, k=.6, deco=False) if story else title(k=.34, dy=-4, deco=False),
         line(a, y0, w1, bold=True), line(b, y0 + gap, w1, bold=True), line(tag, yt, wt),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52) if story else footer_strip(Ht, Wd)])
-def ornament_bigtext(story, bg, inner, head, tag):
-    """Ornament family, text-first (owner, 2026-12-17): the glass circle and photo kept, no cap and no ribbon, the headline set big below it."""
+def ornament_bigtext(story, bg, inner, head, tag, extra=None):
+    """THE ornament layout (owner, 2026-12-17, applied to every stall poster): glass circle with the photo and snow inside it, no cap and no ribbon,
+    the headline set big below it and one line under that. `extra` is an optional bold line between them (Nandu Ji's 'ON THE HOUSE')."""
     Wd, Ht = SIZES["story" if story else "feed"]
+    hw = min(880 if not story else 960, 78 * len(head)); tw = min(680 if not story else 760, 24 * len(tag))
     if story:
-        c, lines = _bauble(540, 1000, 720, inner, cap=False, snow=True), [line(head, 1445, 960, bold=True), line(tag, 1545, 760)]
-        t, f = title(dy=20, k=.6, deco=False), footer_strip(Ht, Wd, bottom=52)
+        c = _bauble(540, 1000, 720, inner, cap=False, snow=True); t, f = title(dy=20, k=.6, deco=False), footer_strip(Ht, Wd, bottom=52)
+        lines = ([line(head, 1415, hw, bold=True), line(extra, 1493, 400, bold=True), line(tag, 1562, tw)] if extra else [line(head, 1445, hw, bold=True), line(tag, 1545, tw)])
     else:
-        c, lines = _bauble(540, 625, 560, inner, cap=False, snow=True), [line(head, 975, 880, bold=True), line(tag, 1062, 680)]
-        t, f = title(k=.34, dy=-4, deco=False), footer_strip(Ht, Wd)
+        c = _bauble(540, 625, 560, inner, cap=False, snow=True); t, f = title(k=.34, dy=-4, deco=False), footer_strip(Ht, Wd)
+        lines = ([line(head, 950, round(hw * .92), bold=True), line(extra, 1012, 330, bold=True), line(tag, 1070, round(tw * .86))] if extra else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
     return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), t, c, *lines, gift_pile(Ht, Wd), f])
-_BIG_TEXT = {"hoodie_orn"}
+_BIG_TEXT = set(_ORN)
 def _orn(k, story):
     if k in _BIG_TEXT: return ornament_bigtext(story, _ORN[k][0], _ORN[k][1], _ORN[k][2], _ORN[k][3])
     bg, inner, h, t, hw, tw, sh, st = _ORN[k]
