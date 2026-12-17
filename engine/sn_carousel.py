@@ -311,14 +311,14 @@ def _bow(knot_y, w, z=20, bow=True):
     return (f'<svg viewBox="0 -90 600 350" style="position:absolute;left:{540 - w // 2}px;top:{top}px;width:{w}px;height:{round(350 * sc)}px;z-index:{z};'
             f'filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))" xmlns="http://www.w3.org/2000/svg">{g}{body}</svg>')
 
-def _bauble(cx, cy, d, photo, z=10, alpha=1.0):
+def _bauble(cx, cy, d, photo, z=10, alpha=1.0, cap=True):
     """A glass ornament with a real photo inside it (drawn here): silver cap, sheen and rim light over the photo."""
     u = ("file:///" + os.path.join(sn.PHOTOS, photo).replace("\\", "/")) if photo else ""
     r = d // 2
     inner = round(d * .92)
     cap_w = round(d * .17)
     return "".join([
-        f'<div style="position:absolute;left:{cx - cap_w // 2}px;top:{cy - r - round(cap_w * .55)}px;width:{cap_w}px;height:{round(cap_w * .62)}px;border-radius:8px 8px 4px 4px;'
+        "" if not cap else f'<div style="position:absolute;left:{cx - cap_w // 2}px;top:{cy - r - round(cap_w * .55)}px;width:{cap_w}px;height:{round(cap_w * .62)}px;border-radius:8px 8px 4px 4px;'
         f'background:linear-gradient(90deg,#8E949B,#F4F6F8 35%,#B7BDC4 60%,#6E747B);z-index:{z + 2};box-shadow:0 4px 8px rgba(0,0,0,.4)"></div>',
         f'<div style="position:absolute;left:{cx - r}px;top:{cy - r}px;width:{d}px;height:{d}px;border-radius:50%;z-index:{z};'
         f'background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.6);box-sizing:border-box;box-shadow:0 0 70px rgba(255,200,190,.22),0 22px 40px rgba(0,0,0,.4)"></div>',
@@ -405,9 +405,19 @@ def text_poster(story, bg, head, tag):
     return Wd, Ht, "".join([_red(Wd, Ht, bg, .6, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(dy=20, k=.6, deco=False) if story else title(k=.34, dy=-4, deco=False),
         line(a, y0, w1, bold=True), line(b, y0 + gap, w1, bold=True), line(tag, yt, wt),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52) if story else footer_strip(Ht, Wd)])
-_TEXT_ONLY = {"hoodie_orn"}
+def ornament_bigtext(story, bg, inner, head, tag):
+    """Ornament family, text-first (owner, 2026-12-17): the glass circle and photo kept, no cap and no ribbon, the headline set big below it."""
+    Wd, Ht = SIZES["story" if story else "feed"]
+    if story:
+        c, lines = _bauble(540, 1000, 720, inner, cap=False), [line(head, 1445, 960, bold=True), line(tag, 1545, 760)]
+        t, f = title(dy=20, k=.6, deco=False), footer_strip(Ht, Wd, bottom=52)
+    else:
+        c, lines = _bauble(540, 625, 560, inner, cap=False), [line(head, 975, 880, bold=True), line(tag, 1062, 680)]
+        t, f = title(k=.34, dy=-4, deco=False), footer_strip(Ht, Wd)
+    return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), t, c, *lines, gift_pile(Ht, Wd), f])
+_BIG_TEXT = {"hoodie_orn"}
 def _orn(k, story):
-    if k in _TEXT_ONLY: return text_poster(story, _ORN[k][0], _ORN[k][2], _ORN[k][3])
+    if k in _BIG_TEXT: return ornament_bigtext(story, _ORN[k][0], _ORN[k][1], _ORN[k][2], _ORN[k][3])
     bg, inner, h, t, hw, tw, sh, st = _ORN[k]
     return ornament_poster(story, bg, inner, h, t, hw, tw, sh, st, ribbon=k not in _NO_RIBBON)
 def _reg_orn():
