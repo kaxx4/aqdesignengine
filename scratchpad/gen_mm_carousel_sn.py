@@ -83,12 +83,11 @@ slides.append(base() + [word("PACKED", 272, 640, (0, 2, 4)), word("BY HAND", 414
     sp.line("EVERY BUNDLE, MADE UP BY HAND", 517, 700, bold=False),
     st(36, 290, 850, 340, 400, -4, "50% 40%", clip=1), st(35, 780, 880, 340, 400, 3, "50% 45%", clip=1, z=11),
     sp.gift_pile(H, W), sp.footer_strip(H, W)])
-# 4 EIGHT VOLUNTEERS
-slides.append(base() + [word("8", 365, 340, (0,), cx=290), word("VOLUNTEERS", 620, 500, cx=290),
-    sp.line("ONE EVENING IN", 705, 400, bold=False, cx=290), sp.line("SALTLAKE", 775, 470, bold=True, cx=290),
-    sp.line("10TH DECEMBER 2026", 850, 440, bold=False, cx=290),
-    sp.img("tree.png", 50, 915, h=170, z=3), sp.img("snowman.png", 142, 997, h=88, z=3),
-    strip([(26, "50% 55%"), (18, "50% 55%"), (25, "50% 50%"), (31, "50% 55%")], 790, 600, 250, 200, 2), sp.gift_pile(H, W), sp.footer_strip(H, W)])
+# 4 EIGHT VOLUNTEERS (no tree/snowman: the left column is rebalanced to the strip's height instead)
+slides.append(base() + [word("8", 410, 380, (0,), cx=290), word("VOLUNTEERS", 715, 540, cx=290),
+    sp.line("ONE EVENING IN", 805, 440, bold=False, cx=290), sp.line("SALTLAKE", 885, 500, bold=True, cx=290),
+    sp.line("10TH DECEMBER 2026", 965, 480, bold=False, cx=290),
+    strip([(26, "50% 55%"), (18, "50% 55%"), (25, "50% 50%"), (31, "50% 55%")], 790, 625, 250, 200, 2), sp.gift_pile(H, W), sp.footer_strip(H, W)])
 # 5 THANK YOU
 slides.append(base() + [word("THANK YOU", 255, 760), sp.line("TO OUR 8", 370, 380, bold=False), word("VOLUNTEERS", 490, 900, (0, 2, 4, 6, 8)),
     st(22, 300, 810, 340, 360, -5, "50% 50%", clip=1), st(34, 760, 850, 340, 360, 4, "50% 50%", clip=1, z=11),
@@ -98,7 +97,7 @@ EXTRA = [  # (snow seed, sparkle keep-outs, [(x, y, w, rot)] gold starbursts)
     (11, [LOGO_K, (140, 190, 950, 560), (30, 610, 1060, 1100), PILE, (20, 170, 270, 350)], [(735, 150, 120, 0)]),
     (22, [LOGO_K, (60, 190, 1020, 800), (40, 800, 1040, 1200), PILE], [(110, 400, 110, 0)]),
     (33, [LOGO_K, (180, 190, 900, 560), (60, 580, 1020, 1110), PILE], [(70, 300, 120, 0)]),
-    (44, [LOGO_K, (20, 150, 590, 900), (630, 130, 950, 1070), (40, 900, 270, 1100), PILE], [(430, 150, 110, 0)]),
+    (44, [LOGO_K, (20, 150, 590, 1010), (630, 150, 950, 1095), PILE], [(490, 190, 100, 0)]),
     (55, [LOGO_K, (80, 190, 1000, 590), (100, 620, 980, 1130), PILE], [(770, 320, 100, 0)])]
 for sl, (seed, keep, bursts) in zip(slides, EXTRA):
     sl += [snow(seed), sparkles(seed, keep + [(b[0], b[1], b[0] + b[2], b[1] + b[2]) for b in bursts])] + [burst(*b) for b in bursts]
