@@ -500,8 +500,8 @@ def bm_car1():
         gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 def bm_car2():
-    """Slide 2: the ornament layout. No food photo was supplied, so the glass is empty and holds only the snow (a snow globe), no stand-in imagery."""
-    return ornament_bigtext(False, None, None, "BOROUGH MARKET", "YOUR FAVOURITE FOOD FINDS,|ALL IN ONE PLACE.")
+    """Slide 2: the ornament layout with the owner's chocolate-dipped strawberry photo."""
+    return ornament_bigtext(False, "strawberry.jpg", "strawberry.jpg", "BOROUGH MARKET", "YOUR FAVOURITE FOOD FINDS,|ALL IN ONE PLACE.")
 
 def bm_car3():
     """Slide 3, the reveal: by Rever. The owner's tile, as supplied."""
