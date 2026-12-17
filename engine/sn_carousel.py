@@ -435,6 +435,22 @@ def _reg_orn():
     for k in _ORN:
         sn.KINDS[k] = (lambda k=k: _orn(k, False)); sn.KINDS[k + "_story"] = (lambda k=k: _orn(k, True))
 
+# ── Period Pain Simulator carousel (owner, 2026-12-17) ───────────────────────────────────────────────
+def pain_car1():
+    """Slide 1, the hook: 'WHAT IF YOU COULD FEEL THE CRAMPS?' over the dimmed stall photo, 'CRAMPS?' huge in candy red on a gold starburst."""
+    Wd, Ht = SIZES["feed"]
+    red = 'style="color:#FF3B45;text-shadow:0 0 38px rgba(255,59,69,.75),0 0 90px rgba(255,59,69,.45)"'
+    return Wd, Ht, "".join([photo_bg(Wd, Ht, "pain_sim.jpg", "50% 40%", dim=.78), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        img("starburst_gold.png", 560, 800, w=430, rot=-8, z=4, opacity=.95),
+        line("WHAT IF YOU", 410, 560, bold=True), line("COULD FEEL THE", 500, 760, bold=True),
+        line("", 700, 960, bold=True, z=14, rich=f'<span {red}>CRAMPS?</span>'),
+        line("SWIPE TO TRY IT", 975, 400, cx=330), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+
+def pain_car2():
+    """Slide 2: the Period Pain Simulator ornament poster with its one-liner swapped."""
+    return ornament_bigtext(False, "pain_sim.jpg", "pain_sim.jpg", "PERIOD PAIN SIMULATOR", "A LITTLE PAIN, A LOT MORE PERSPECTIVE")
+sn.KINDS.update({"pain_car1": pain_car1, "pain_car2": pain_car2})
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
