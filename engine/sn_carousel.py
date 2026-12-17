@@ -462,9 +462,9 @@ def hc_car1():
     return Wd, Ht, "".join(['<div style="position:absolute;inset:0;background:#000;z-index:0"></div><div style="position:absolute;left:0;top:380px;width:1080px;height:620px;'
         'background:radial-gradient(ellipse at 50% 50%,rgba(200,110,50,.50) 0,rgba(200,110,50,.14) 48%,transparent 72%);z-index:1"></div>',
         stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
-        line("HOT CHOCOLATE STATION", 400, 600), line("YOUR PERSONAL CUP OF", 485, 860, bold=True),
-        line("", 650, 960, bold=True, z=14, rich=f'<span {warm}>COMFORT.</span>'),
-        _badge("artily_logo.jpg", 540, 935, 230), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+        line("YOUR PERSONAL CUP OF", 470, 860, bold=True),
+        line("", 635, 960, bold=True, z=14, rich=f'<span {warm}>COMFORT.</span>'),
+        line("BY", 925, 110, bold=True, cx=335), _badge("artily_logo.jpg", 575, 925, 230), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 def hc_car2():
     """Slide 2: the ornament layout with the owner's hot chocolate photo (ground + inside the glass)."""
