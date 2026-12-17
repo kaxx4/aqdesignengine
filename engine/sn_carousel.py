@@ -544,6 +544,18 @@ def pb_car2():
     return ornament_bigtext(False, "photobooth.jpg", "photobooth.jpg", "PHOTOBOOTH", "BAD POSES, GOOD MEMORIES,|UNLIMITED RETAKES.", bgo=.2)
 sn.KINDS.update({"pb_car1": pb_car1, "pb_car2": pb_car2})
 
+# ── Nandu Ji carousel (owner, 2026-12-17) ────────────────────────────────────────────────────────────
+def nj_car1():
+    """Slide 1, the hook: "IT'S ABOUT TO GET SPICY." on black with a chilli-red glow, 'SPICY.' huge."""
+    Wd, Ht = SIZES["feed"]
+    chilli = 'style="color:#FF4A2E;text-shadow:0 0 36px rgba(255,70,40,.85),0 0 90px rgba(255,50,20,.5)"'
+    ground = ('<div style="position:absolute;inset:0;background:#000;z-index:0"></div><div style="position:absolute;left:0;top:430px;width:1080px;height:620px;'
+              'background:radial-gradient(ellipse at 50% 50%,rgba(255,60,30,.42) 0,rgba(255,60,30,.12) 48%,transparent 72%);z-index:1"></div>')
+    return Wd, Ht, "".join([ground, stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("IT\u2019S ABOUT TO GET", 520, 860, bold=True), line("", 700, 940, bold=True, z=14, rich=f'<span {chilli}>SPICY.</span>'),
+        line("SWIPE TO SEE", 885, 340), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+sn.KINDS.update({"nj_car1": nj_car1})
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
