@@ -625,40 +625,18 @@ def dh_car2():
     return ornament_bigtext(False, "hoodie.jpg", "hoodie_disc.jpg", "DIY HOODIE", "CREATE IT.|CUSTOMISE IT.|CLAIM IT.")
 
 def dh_car3():
-    """Slide 3, the reveal: by CRFTD and UNBASIC, set as type (no logos were supplied)."""
+    """Slide 3, the reveal: by Unbasic. The owner's logo as supplied, its black ground screened away so it sits on the glow."""
     Wd, Ht = SIZES["feed"]
-    return Wd, Ht, "".join([_glow("110,220,255", 420, 680, .34), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
-        line("BY", 470, 120, bold=True), line("CRFTD", 585, 640, bold=True), line("AND", 700, 190, bold=True), line("UNBASIC", 815, 860, bold=True),
-        gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+    u = "file:///" + os.path.join(sn.PHOTOS, "unbasic.jpg").replace("\\", "/")
+    logo = f'<img src="{u}" style="position:absolute;left:60px;top:500px;width:960px;z-index:10;mix-blend-mode:screen">'
+    return Wd, Ht, "".join([_glow_ground("255,110,190", 440, 600), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("BY", 470, 150, bold=True), logo, gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 sn.KINDS.update({"dh_car1": dh_car1, "dh_car2": dh_car2, "dh_car3": dh_car3})
 
 # ── DIY Hoodie by Unbasic carousel (owner, 2026-12-17) ───────────────────────────────────────────────
 def _glow_ground(rgb, top=430, h=620):
     return ('<div style="position:absolute;inset:0;background:#000;z-index:0"></div>'
             f'<div style="position:absolute;left:0;top:{top}px;width:1080px;height:{h}px;background:radial-gradient(ellipse at 50% 50%,rgba({rgb},.40) 0,rgba({rgb},.12) 48%,transparent 72%);z-index:1"></div>')
-
-def dh_car1():
-    """Slide 1, the hook: 'OFF THE RACK? NEVER HEARD OF HER.' on black with an electric-blue glow."""
-    Wd, Ht = SIZES["feed"]
-    blue = 'style="color:#7FD6FF;text-shadow:0 0 36px rgba(80,190,255,.9),0 0 90px rgba(60,170,255,.5)"'
-    return Wd, Ht, "".join([_glow_ground("70,180,255"), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
-        line("OFF THE RACK?", 520, 820, bold=True),
-        line("NEVER HEARD", 680, 900, bold=True, z=14, rich=f'<span {blue}>NEVER HEARD</span>'),
-        line("OF HER.", 810, 560, bold=True, z=14, rich=f'<span {blue}>OF HER.</span>'),
-        line("SWIPE TO SEE", 945, 340), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
-
-def dh_car2():
-    """Slide 2: the ornament layout with the hoodie image (the owner's supplied blank-hoodie mockup)."""
-    return ornament_bigtext(False, "hoodie.jpg", "hoodie_disc.jpg", "DIY HOODIE", "CREATE IT.|CUSTOMISE IT.|CLAIM IT.")
-
-def dh_car3():
-    """Slide 3, the reveal: by Unbasic. No logo was supplied, so the name is set in type only (no invented mark)."""
-    Wd, Ht = SIZES["feed"]
-    blue = 'style="color:#7FD6FF;text-shadow:0 0 36px rgba(80,190,255,.9),0 0 90px rgba(60,170,255,.5)"'
-    return Wd, Ht, "".join([_glow_ground("70,180,255", 440, 600), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
-        line("BY", 560, 170, bold=True), line("UNBASIC", 720, 900, bold=True, z=14, rich=f'<span {blue}>UNBASIC</span>'),
-        gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
-sn.KINDS.update({"dh_car1": dh_car1, "dh_car2": dh_car2, "dh_car3": dh_car3})
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
