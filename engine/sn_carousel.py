@@ -426,7 +426,7 @@ def ornament_bigtext(story, bg, inner, head, tag, extra=None, up=0, tag_bold=Fal
     else:
         c = _bauble(540, 625 - up, 560, inner, cap=False, snow=True); t, f = title(k=.34, dy=-4, deco=False), footer_strip(Ht, Wd)
         lines = ([line(head, 938, round(hw * .86), bold=True), line(extra, 1012, 460, bold=True), line(tag, 1078, round(tw * .8))] if extra else
-                 [line(head, 948, hw, bold=True), line(two[0], 1022, 370, bold=True), line(two[1], 1068, 580, bold=True)] if two else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
+                 [line(head, 948, hw, bold=True), line(two[0], 1022, round(26.4 * len(two[0])), bold=True), line(two[1], 1068, round(26.4 * len(two[1])), bold=True)] if two else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
     return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), t, c, *lines, gift_pile(Ht, Wd), f])
 _BIG_TEXT = set(_ORN)
 def _orn(k, story):
@@ -452,6 +452,24 @@ def pain_car2():
     """Slide 2: the Period Pain Simulator ornament poster with its one-liner swapped."""
     return ornament_bigtext(False, "pain_sim.jpg", "pain_sim.jpg", "PERIOD PAIN SIMULATOR", "A LITTLE PAIN,|A LOT MORE PERSPECTIVE")
 sn.KINDS.update({"pain_car1": pain_car1, "pain_car2": pain_car2})
+
+# ── Hot Chocolate Station by Artily carousel (owner, 2026-12-17) ─────────────────────────────────────
+def hc_car1():
+    """Slide 1, the hook: 'YOUR PERSONAL CUP OF COMFORT.' on black with a cocoa glow, 'COMFORT.' huge in warm cream, Artily's own badge below.
+    No photo was supplied, so there is no stand-in imagery (real assets only)."""
+    Wd, Ht = SIZES["feed"]
+    warm = 'style="color:#FFD7A3;text-shadow:0 0 36px rgba(255,170,90,.8),0 0 90px rgba(255,150,70,.45)"'
+    return Wd, Ht, "".join(['<div style="position:absolute;inset:0;background:#000;z-index:0"></div><div style="position:absolute;left:0;top:380px;width:1080px;height:620px;'
+        'background:radial-gradient(ellipse at 50% 50%,rgba(200,110,50,.50) 0,rgba(200,110,50,.14) 48%,transparent 72%);z-index:1"></div>',
+        stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("HOT CHOCOLATE STATION", 400, 600), line("YOUR PERSONAL CUP OF", 485, 860, bold=True),
+        line("", 650, 960, bold=True, z=14, rich=f'<span {warm}>COMFORT.</span>'),
+        _badge("artily_logo.jpg", 540, 935, 230), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+
+def hc_car2():
+    """Slide 2: the ornament layout with Artily's badge inside the glass."""
+    return ornament_bigtext(False, None, "artily_logo.jpg", "HOT CHOCOLATE STATION", "COLD HANDS, WARM HEARTS,|ENDLESS CHOCOLATE.")
+sn.KINDS.update({"hc_car1": hc_car1, "hc_car2": hc_car2})
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
