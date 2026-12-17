@@ -428,7 +428,7 @@ def ornament_bigtext(story, bg, inner, head, tag, extra=None, up=0, tag_bold=Fal
         c = _bauble(540, 625 - up, 560, inner, cap=False, snow=True); t, f = title(k=.34, dy=-4, deco=False), footer_strip(Ht, Wd)
         lines = ([line(head, 938, round(hw * .86), bold=True), line(extra, 1012, 460, bold=True), line(tag, 1078, round(tw * .8))] if extra else
                  [line(head, 910, min(hw, 480), bold=True)] + [line(r, y, round(22 * len(r)), bold=True) for r, y in zip(two, (993, 1040, 1087))] if two and len(two) == 3 else
-                 [line(head, 942, hw if len(head) > 9 else 470, bold=True), line(two[0], 1026, round(26.4 * len(two[0])), bold=True), line(two[1], 1068, round(26.4 * len(two[1])), bold=True)] if two else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
+                 [line(head, 942, hw if len(head) > 12 else (700 if len(head) > 9 else 470), bold=True), line(two[0], 1026, round(26.4 * len(two[0])), bold=True), line(two[1], 1068, round(26.4 * len(two[1])), bold=True)] if two else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
     return Wd, Ht, "".join([_red(Wd, Ht, bg, bgo, black=True), stars(Wd, Ht), lights_top(Wd, center=False), t, c, *lines, gift_pile(Ht, Wd), f])
 _BIG_TEXT = set(_ORN)
 def _orn(k, story):
@@ -555,6 +555,23 @@ def nj_car1():
         line("IT\u2019S ABOUT TO GET", 520, 860, bold=True), line("", 700, 940, bold=True, z=14, rich=f'<span {chilli}>SPICY.</span>'),
         line("SWIPE TO SEE", 885, 340), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 sn.KINDS.update({"nj_car1": nj_car1})
+
+# ── Gossip Girl carousel (owner, 2026-12-17) ─────────────────────────────────────────────────────────
+def gg_car1():
+    """Slide 1, the hook: 'XOXO. YOU KNOW YOU WANT TO.' on black, 'XOXO.' huge in the glowing yellow of the flash-screen teaser."""
+    Wd, Ht = SIZES["feed"]
+    yel = 'style="color:#FFE45C;text-shadow:0 0 34px rgba(255,220,40,.85),0 0 90px rgba(255,200,20,.5)"'
+    ground = ('<div style="position:absolute;inset:0;background:#000;z-index:0"></div><div style="position:absolute;left:0;top:400px;width:1080px;height:620px;'
+              'background:radial-gradient(ellipse at 50% 50%,rgba(255,210,40,.34) 0,rgba(255,210,40,.10) 48%,transparent 72%);z-index:1"></div>')
+    return Wd, Ht, "".join([ground, stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("", 560, 900, bold=True, z=14, rich=f'<span {yel}>XOXO.</span>'),
+        line("YOU KNOW YOU", 760, 640, bold=True), line("WANT TO.", 850, 440, bold=True), line("SWIPE TO SEE", 965, 340),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+
+def gg_car2():
+    """Slide 2: the ornament layout with the glowing 'spotted: you.' disc in the glass, on the plain black ground."""
+    return ornament_bigtext(False, None, "gossip_disc.jpg", "GOSSIP GIRL", "THE ONLY PLACE WHERE EVERYONE\u2019S|THE MAIN CHARACTER.")
+sn.KINDS.update({"gg_car1": gg_car1, "gg_car2": gg_car2})
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
