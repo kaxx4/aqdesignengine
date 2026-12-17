@@ -454,22 +454,31 @@ def pain_car2():
 sn.KINDS.update({"pain_car1": pain_car1, "pain_car2": pain_car2})
 
 # ── Hot Chocolate Station by Artily carousel (owner, 2026-12-17) ─────────────────────────────────────
+def _hc_ground(Wd, top=380, h=620):
+    return ('<div style="position:absolute;inset:0;background:#000;z-index:0"></div>'
+            f'<div style="position:absolute;left:0;top:{top}px;width:1080px;height:{h}px;background:radial-gradient(ellipse at 50% 50%,rgba(200,110,50,.50) 0,rgba(200,110,50,.14) 48%,transparent 72%);z-index:1"></div>')
+
 def hc_car1():
-    """Slide 1, the hook: 'YOUR PERSONAL CUP OF COMFORT.' on black with a cocoa glow, 'COMFORT.' huge in warm cream, Artily's own badge below.
-    No photo was supplied, so there is no stand-in imagery (real assets only)."""
+    """Slide 1, the hook: 'YOUR PERSONAL CUP OF COMFORT.' on black with a cocoa glow, 'COMFORT.' huge in warm cream. The brand is held back for slide 3 (the reveal)."""
     Wd, Ht = SIZES["feed"]
     warm = 'style="color:#FFD7A3;text-shadow:0 0 36px rgba(255,170,90,.8),0 0 90px rgba(255,150,70,.45)"'
-    return Wd, Ht, "".join(['<div style="position:absolute;inset:0;background:#000;z-index:0"></div><div style="position:absolute;left:0;top:380px;width:1080px;height:620px;'
-        'background:radial-gradient(ellipse at 50% 50%,rgba(200,110,50,.50) 0,rgba(200,110,50,.14) 48%,transparent 72%);z-index:1"></div>',
-        stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
-        line("YOUR PERSONAL CUP OF", 470, 860, bold=True),
-        line("", 635, 960, bold=True, z=14, rich=f'<span {warm}>COMFORT.</span>'),
-        line("BY", 848, 110, bold=True, cx=315), _badge("artily_logo.jpg", 540, 848, 230), line("SWIPE TO TRY IT", 1022, 380), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+    return Wd, Ht, "".join([_hc_ground(Wd, 440, 620), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("YOUR PERSONAL CUP OF", 545, 860, bold=True),
+        line("", 725, 960, bold=True, z=14, rich=f'<span {warm}>COMFORT.</span>'),
+        line("SWIPE TO TRY IT", 910, 380), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+
+def hc_car3():
+    """Slide 3, the reveal: the stall is by Artily. Their own round badge, placed as supplied."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, "".join([_hc_ground(Wd, 400, 700), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("THIS HOT CHOCOLATE STATION IS BY", 410, 800, bold=True),
+        _badge("artily_logo.jpg", 540, 700, 420), line("ARTILY", 1010, 420, bold=True),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 def hc_car2():
     """Slide 2: the ornament layout with the owner's hot chocolate photo (ground + inside the glass)."""
     return ornament_bigtext(False, "hotchoc.jpg", "hotchoc_disc.jpg", "HOT CHOCOLATE STATION", "COLD HANDS, WARM HEARTS,|ENDLESS CHOCOLATE.")
-sn.KINDS.update({"hc_car1": hc_car1, "hc_car2": hc_car2})
+sn.KINDS.update({"hc_car1": hc_car1, "hc_car2": hc_car2, "hc_car3": hc_car3})
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
