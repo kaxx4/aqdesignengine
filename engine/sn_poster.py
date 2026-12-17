@@ -428,13 +428,14 @@ def stall_call_story(F=FACTS):
     Same skeleton as story(): title below the lights, the ~1420-1680 link-sticker band left clear, footer pill lifted.
     The owner's copy had a sparkle emoji; the kit's own star replaces it (emoji glyphs are not in the brand fonts)."""
     Wd, Ht = SIZES["story"]
-    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=130, k=1.0),
-        line("WE ARE LOOKING FOR", 1040, 640),
-        line("CHARMS AND", 1132, 700, bold=True),
-        line("NAILS / PRESS ONS", 1222, 900, bold=True),
-        line("STALL AT STARRY NIGHTS", 1306, 700),
-        line("KNOW SOMEONE WHO MIGHT BE INTERESTED?", 1366, 800),
-        link_pill(1418, "DM US", arrow="right"), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=120, k=.7),
+        line("WE ARE LOOKING FOR", 790, 760),
+        line("CHARMS", 905, 860, bold=True),
+        line("AND NAILS /", 1030, 900, bold=True),
+        line("PRESS ONS", 1150, 860, bold=True),
+        line("STALL AT STARRY NIGHTS", 1245, 800),
+        line("KNOW SOMEONE WHO MIGHT BE INTERESTED?", 1310, 880),
+        link_pill(1410, "DM US", arrow="right"), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
 def group_full(F=FACTS, n=1):
