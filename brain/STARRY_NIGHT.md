@@ -141,3 +141,8 @@ box with patterned numerals bursting out: for us 3.0), and "a beautiful snow glo
   grain; the shadow gradient's centre must sit toward the light (.74, .22) or every ball gets a
   dark outline all round; the cap path's scallops must run back toward the start point.
 - Samples: `sample_outputs/starry_night/v3_spray_pile.jpg`, `v3_pixel_tree_hero.jpg`.
+
+## 10. Meme templates (owner, 2026-12-17)
+Template 1 = the perforated stamp (photo in a cream stamp with a paperclip, caption on a fade at the foot of the photo, gift pile, footer pill).
+Template 2 = `engine/sn_meme.py`: the meme is the poster. Photo edge to edge, caption in NeutralFace bold typed straight on the photo (white, hard ink outline, no panel or blur behind it), lights garland, small title above the footer pill, footer pill kept. No gift pile, no stamp, no stars, and the difference-noise layer OFF (it drew dark streaks on photos the owner rejected; `noise=True` restores it). Example: `scratchpad/sn_meme_template2_example.py`.
+Limit: a meme's old caption can only be erased cleanly on flat backgrounds; on busy art it leaves a faint smear, so start from a clean copy of the meme where one exists.
