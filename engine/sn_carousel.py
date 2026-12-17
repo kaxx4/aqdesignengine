@@ -421,10 +421,10 @@ def ornament_bigtext(story, bg, inner, head, tag, extra=None):
     hw = min(880 if not story else 960, 78 * len(head)); tw = min(680 if not story else 760, 24 * len(tag))
     if story:
         c = _bauble(540, 1000, 720, inner, cap=False, snow=True); t, f = title(dy=20, k=.6, deco=False), footer_strip(Ht, Wd, bottom=52)
-        lines = ([line(head, 1415, hw, bold=True), line(extra, 1493, 400, bold=True), line(tag, 1562, tw)] if extra else [line(head, 1445, hw, bold=True), line(tag, 1545, tw)])
+        lines = ([line(head, 1405, round(hw * .9), bold=True), line(extra, 1492, 580, bold=True), line(tag, 1566, round(tw * .9))] if extra else [line(head, 1445, hw, bold=True), line(tag, 1545, tw)])
     else:
         c = _bauble(540, 625, 560, inner, cap=False, snow=True); t, f = title(k=.34, dy=-4, deco=False), footer_strip(Ht, Wd)
-        lines = ([line(head, 950, round(hw * .92), bold=True), line(extra, 1012, 330, bold=True), line(tag, 1070, round(tw * .86))] if extra else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
+        lines = ([line(head, 938, round(hw * .86), bold=True), line(extra, 1012, 460, bold=True), line(tag, 1078, round(tw * .8))] if extra else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
     return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), t, c, *lines, gift_pile(Ht, Wd), f])
 _BIG_TEXT = set(_ORN)
 def _orn(k, story):
