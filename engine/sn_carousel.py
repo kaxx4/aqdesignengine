@@ -467,8 +467,8 @@ def hc_car1():
         _badge("artily_logo.jpg", 540, 935, 230), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 def hc_car2():
-    """Slide 2: the ornament layout with Artily's badge inside the glass."""
-    return ornament_bigtext(False, None, "artily_logo.jpg", "HOT CHOCOLATE STATION", "COLD HANDS, WARM HEARTS,|ENDLESS CHOCOLATE.")
+    """Slide 2: the ornament layout with the owner's hot chocolate photo (ground + inside the glass)."""
+    return ornament_bigtext(False, "hotchoc.jpg", "hotchoc_disc.jpg", "HOT CHOCOLATE STATION", "COLD HANDS, WARM HEARTS,|ENDLESS CHOCOLATE.")
 sn.KINDS.update({"hc_car1": hc_car1, "hc_car2": hc_car2})
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
