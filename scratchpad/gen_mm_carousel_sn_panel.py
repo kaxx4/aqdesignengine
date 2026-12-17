@@ -22,7 +22,7 @@ def spark(x, y, sz, col, rot=0, z=14):
             f'<path d="M12 0C12.9 7.4 16.6 11.1 24 12 16.6 12.9 12.9 16.6 12 24 11.1 16.6 7.4 12.9 0 12 7.4 11.1 11.1 7.4 12 0Z" fill="{col}"/></svg>')
 COBALT = sp.RED; CREAM = "#FFFFFF"
 PX, PY, PW, PH = 99, 135, 882, 1050          # the panel (inspo: ~12-88% wide, 10-92% tall)
-OX, OY, OW, OH = 160, 300, 760, 615          # the egg window
+OX, OY, OW, OH = (160, 300, 760, 615) if MODE != 'nocard' else (205, 372, 670, 520)          # the egg window
 def lines(txt_lines, x, y, size, lh=1.04, weight=700, color=CREAM, align="left", w=None, extra=""):
     t = "<br>".join(l for l in txt_lines)
     wid = f"width:{w}px;" if w else ""
@@ -38,7 +38,7 @@ def slide(photo, focus, top, stack, big, bgfocus="50% 50%", seed=1, bsize=100, z
         f'<div style="position:absolute;left:{OX}px;top:{OY}px;width:{OW}px;height:{OH}px;z-index:4;overflow:hidden;border-radius:50% 50% 47% 53% / 44% 46% 54% 56%;{'box-shadow:0 0 0 6px #F0C04A;' if MODE == 'nocard' else ''}">'
         f'<img src="{ph}" style="width:100%;height:100%;object-fit:cover;object-position:{focus};display:block;transform:scale({zoom});transform-origin:{zorg}"></div>',
         sp.title(dx=-18 * .15, dy=-57, k=.15, deco=False, z=25),
-        lines(top, 150, 165, 46, lh=1.04),
+        lines(top, 150, 165, 46 if MODE != 'nocard' else 60, lh=1.02),
         lines(stack, 150, 1050 - len(stack) * 41, 40, lh=1.02),
         f'<div style="position:absolute;left:150px;top:1065px;font-family:NF;font-weight:900;font-size:{bsize}px;line-height:.98;letter-spacing:{sp.TRACK};color:{CREAM};text-align:left;z-index:12;white-space:nowrap">{"<br>".join(l for l in big)}</div>',
         sp.footer_strip(H, W),
