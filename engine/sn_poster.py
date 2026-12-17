@@ -423,6 +423,20 @@ def sold_out_story(F=FACTS):
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])   # no cause line: the footer pill already carries it
 
 
+def stall_call_story(F=FACTS):
+    """9:16 vendor call (owner, 2026-12-17): we are looking for a charms and nails / press-ons stall; know someone, DM us.
+    Same skeleton as story(): title below the lights, the ~1420-1680 link-sticker band left clear, footer pill lifted.
+    The owner's copy had a sparkle emoji; the kit's own star replaces it (emoji glyphs are not in the brand fonts)."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=130, k=1.0),
+        line("WE ARE LOOKING FOR", 1040, 640),
+        line("CHARMS AND", 1132, 700, bold=True),
+        line("NAILS / PRESS ONS", 1222, 900, bold=True),
+        line("STALL AT STARRY NIGHTS", 1306, 700),
+        line("KNOW SOMEONE WHO MIGHT BE INTERESTED?", 1366, 800),
+        link_pill(1418, "DM US", arrow="right"), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+
 def group_full(F=FACTS, n=1):
     """WhatsApp 'group N is full' poster: the Disco Diwali sold-out beat (small group tag, huge IS FULL, a wink line, details to follow) in the Starry Night kit."""
     Wd, Ht = SIZES["feed"]
@@ -461,7 +475,7 @@ def wa_dp(F=FACTS):
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
          "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
-         "wa_poster": wa_poster, "group_full": group_full, "sold_out_story": sold_out_story}
+         "wa_poster": wa_poster, "group_full": group_full, "sold_out_story": sold_out_story, "stall_call_story": stall_call_story}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
