@@ -3,7 +3,7 @@ Built from engine/sn_poster.py and the owner's kit as it is: stars overlay, ligh
 lockup with tree + snowman, the gift pile bleeding off the bottom, the footer strip, and the difference-blend noise layer on top.
 Only the photo layer is new: a full-width photo in the top ~1330px that fades to the black ground, so the title sits on black
 (the owner's poster is black-ground; a title on a busy photo is unreadable). Title at k=.72, inside the 4:5 grid-safe zone y 285..1635.
-Photos: the two supplied frames plus five DSLR frames chosen by eye for colour variety (blue, hands-up, green, shoulders, red).
+Photos: seven frames from the Starry Night event folder (Drive "Starry nights 23/12/24"), chosen by eye for subject and light variety.
 Adaptations: no info lines (a cover carries the title only; facts stay in sn_poster.FACTS). CONSENT: some frames show apparent minors, no record.
 Usage: python scratchpad/sn_reel_covers.py <dir of <id>.jpg DSLR frames> <outdir>"""
 import asyncio, base64, io, os, sys
@@ -16,16 +16,15 @@ W, H = 1080, 1920
 PH = 1330                       # photo band height; fades to black below ~880
 K = 0.72; TOP = 1050            # title scale and where its ink box starts
 SRC, OUT = sys.argv[1], sys.argv[2]
-PH_DIR = os.path.join(ROOT, "training_samples", "reel_cover_photos")
 # (file, focus x%, focus y%) set after looking at the first render
-SHOTS = [
-    (os.path.join(PH_DIR, "crowd_dance.jpg"), 50, 50),
-    (os.path.join(PH_DIR, "tree_gifts.jpg"), 50, 40),
-    (os.path.join(SRC, "1vrpa5I8t1GD_p6c_ADwoMSbfo75X7Igo.jpg"), 50, 30),
-    (os.path.join(SRC, "1M-xiJ9pNpEYqjzE1CIllD9UJVixXyJ7T.jpg"), 60, 50),
-    (os.path.join(SRC, "1PXQKWB_gjkXMjKbkDTqiOHJYKBwBRQmi.jpg"), 50, 50),
-    (os.path.join(SRC, "1biBm1KOeqdC-AC2bviK-2fNw78KO3jie.jpg"), 50, 30),
-    (os.path.join(SRC, "1pFeF_VPrwRX7i8nZ7lvpSAkX4PZS8hxU.jpg"), 58, 50),
+SHOTS = [   # Drive folder "Starry nights 23/12/24" (the event's own DSLR + phone frames), chosen by eye
+    (os.path.join(SRC, "1EYEJ9pSYeiBc8_ZipT4kG_pDRjkgq-kv.jpg"), 62, 50),   # DJ in the varsity jacket
+    (os.path.join(SRC, "15OW6bf_tfSEfoOjtrM3egyERI1-zrje3.jpg"), 50, 35),   # fairy-light canopy
+    (os.path.join(SRC, "1ZmrwXVkj6PnFlnqFEVCrmDGB5NajnzUd.jpg"), 50, 40),   # the tree at dusk
+    (os.path.join(SRC, "1aqb7mosfdmmHoCbqbgrE1g5Th9E5P5vJ.jpg"), 50, 22),   # white boa by the tree
+    (os.path.join(SRC, "1S1IiV8D9SV5ZUwXaZejeJ5nUWBhqlMOY.jpg"), 50, 50),   # three friends, selfie
+    (os.path.join(SRC, "1B1SshDp-_dEGyH8DyOcRm6d50TQ67LJk.jpg"), 50, 50),   # the crowd under the lights
+    (os.path.join(SRC, "1PO804KVv6WiIQkh01J7a2TqiOrytg9i5.jpg"), 50, 30),   # hanging stars over the turf
 ]
 if os.environ.get("FOCUS"):   # "i:x:y,i:x:y" overrides
     for s in os.environ["FOCUS"].split(","):
