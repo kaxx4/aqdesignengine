@@ -590,6 +590,22 @@ def ds_car2():
     return ornament_bigtext(False, "shades.jpg", "shades.jpg", "DIY SUNGLASSES", "DESIGN THE PAIR|THAT SCREAMS YOU.", bgo=.3)
 sn.KINDS.update({"ds_car1": ds_car1, "ds_car2": ds_car2})
 
+# ── Touch-up Mirror carousel (owner, 2026-12-17) ─────────────────────────────────────────────────────
+def tm_car1():
+    """Slide 1, the hook: 'MIRROR, MIRROR, ONE MORE CHECK.' on black with a rose-gold glow, 'CHECK.' huge."""
+    Wd, Ht = SIZES["feed"]
+    rose = 'style="color:#FFC9B8;text-shadow:0 0 36px rgba(255,170,150,.85),0 0 90px rgba(255,150,130,.5)"'
+    ground = ('<div style="position:absolute;inset:0;background:#000;z-index:0"></div><div style="position:absolute;left:0;top:430px;width:1080px;height:620px;'
+              'background:radial-gradient(ellipse at 50% 50%,rgba(255,170,150,.40) 0,rgba(255,170,150,.12) 48%,transparent 72%);z-index:1"></div>')
+    return Wd, Ht, "".join([ground, stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("MIRROR, MIRROR, ONE MORE", 520, 900, bold=True), line("", 700, 860, bold=True, z=14, rich=f'<span {rose}>CHECK.</span>'),
+        line("SWIPE TO SEE", 885, 340), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+
+def tm_car2():
+    """Slide 2: the ornament layout with the owner's tree-and-mirror photo."""
+    return ornament_bigtext(False, "mirror_tree.jpg", "mirror_tree_disc.jpg", "TOUCH-UP MIRROR", "BECAUSE THE CAMERA|IS ALWAYS WATCHING.", bgo=.3)
+sn.KINDS.update({"tm_car1": tm_car1, "tm_car2": tm_car2})
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
