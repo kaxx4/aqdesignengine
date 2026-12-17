@@ -428,7 +428,7 @@ def ornament_bigtext(story, bg, inner, head, tag, extra=None, up=0, tag_bold=Fal
         c = _bauble(540, 625 - up, 560, inner, cap=False, snow=True); t, f = title(k=.34, dy=-4, deco=False), footer_strip(Ht, Wd)
         lines = ([line(head, 938, round(hw * .86), bold=True), line(extra, 1012, 460, bold=True), line(tag, 1078, round(tw * .8))] if extra else
                  [line(head, 910, min(hw, 480), bold=True)] + [line(r, y, round(22 * len(r)), bold=True) for r, y in zip(two, (993, 1040, 1087))] if two and len(two) == 3 else
-                 [line(head, 948, hw, bold=True), line(two[0], 1022, round(26.4 * len(two[0])), bold=True), line(two[1], 1068, round(26.4 * len(two[1])), bold=True)] if two else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
+                 [line(head, 942, hw if len(head) > 9 else 470, bold=True), line(two[0], 1026, round(26.4 * len(two[0])), bold=True), line(two[1], 1068, round(26.4 * len(two[1])), bold=True)] if two else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
     return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), t, c, *lines, gift_pile(Ht, Wd), f])
 _BIG_TEXT = set(_ORN)
 def _orn(k, story):
@@ -525,7 +525,7 @@ def sm_car1():
 
 def sm_car2():
     """Slide 2: the ornament layout with the owner's s'mores fire-bowl photo."""
-    return ornament_bigtext(False, "smores.jpg", "smores.jpg", "S\u2019MORES", "MELTED CHOCOLATE.|TOASTED MARSHMALLOWS.|ZERO REGRETS.")
+    return ornament_bigtext(False, "smores.jpg", "smores.jpg", "S\u2019MORES", "TOASTED MARSHMALLOWS.|ZERO REGRETS.")
 sn.KINDS.update({"sm_car1": sm_car1, "sm_car2": sm_car2, "sm_car3": hc_car3})
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
