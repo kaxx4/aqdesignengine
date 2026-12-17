@@ -414,17 +414,19 @@ def text_poster(story, bg, head, tag):
     return Wd, Ht, "".join([_red(Wd, Ht, bg, .6, black=True), stars(Wd, Ht), lights_top(Wd, center=False), title(dy=20, k=.6, deco=False) if story else title(k=.34, dy=-4, deco=False),
         line(a, y0, w1, bold=True), line(b, y0 + gap, w1, bold=True), line(tag, yt, wt),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52) if story else footer_strip(Ht, Wd)])
-def ornament_bigtext(story, bg, inner, head, tag, extra=None, up=0):
+def ornament_bigtext(story, bg, inner, head, tag, extra=None, up=0, tag_bold=False):
     """THE ornament layout (owner, 2026-12-17, applied to every stall poster): glass circle with the photo and snow inside it, no cap and no ribbon,
     the headline set big below it and one line under that. `extra` is an optional bold line between them (Nandu Ji's 'ON THE HOUSE')."""
     Wd, Ht = SIZES["story" if story else "feed"]
     hw = min(880 if not story else 960, 78 * len(head)); tw = min(680 if not story else 760, 24 * len(tag))
+    two = tag.split('|') if '|' in tag else None   # a one-liner set as two bold lines (owner, 2026-12-17: 'bold and visible')
     if story:
         c = _bauble(540, 1000 - up, 720, inner, cap=False, snow=True); t, f = title(dy=20, k=.6, deco=False), footer_strip(Ht, Wd, bottom=52)
         lines = ([line(head, 1405, round(hw * .9), bold=True), line(extra, 1492, 580, bold=True), line(tag, 1566, round(tw * .9))] if extra else [line(head, 1445, hw, bold=True), line(tag, 1545, tw)])
     else:
         c = _bauble(540, 625 - up, 560, inner, cap=False, snow=True); t, f = title(k=.34, dy=-4, deco=False), footer_strip(Ht, Wd)
-        lines = ([line(head, 938, round(hw * .86), bold=True), line(extra, 1012, 460, bold=True), line(tag, 1078, round(tw * .8))] if extra else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
+        lines = ([line(head, 938, round(hw * .86), bold=True), line(extra, 1012, 460, bold=True), line(tag, 1078, round(tw * .8))] if extra else
+                 [line(head, 948, hw, bold=True), line(two[0], 1020, 450, bold=True), line(two[1], 1074, 700, bold=True)] if two else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
     return Wd, Ht, "".join([_red(Wd, Ht, bg, .42, black=True), stars(Wd, Ht), lights_top(Wd, center=False), t, c, *lines, gift_pile(Ht, Wd), f])
 _BIG_TEXT = set(_ORN)
 def _orn(k, story):
@@ -437,10 +439,10 @@ def _reg_orn():
 
 # ── Period Pain Simulator carousel (owner, 2026-12-17) ───────────────────────────────────────────────
 def pain_car1():
-    """Slide 1, the hook: 'WHAT IF YOU COULD FEEL THE CRAMPS?' over the dimmed stall photo, 'CRAMPS?' huge in candy red on a gold starburst."""
+    """Slide 1, the hook: 'WHAT IF YOU COULD FEEL THE CRAMPS?' on a black ground with a deep red glow, 'CRAMPS?' huge in candy red on a gold starburst."""
     Wd, Ht = SIZES["feed"]
     red = 'style="color:#FF3B45;text-shadow:0 0 38px rgba(255,59,69,.75),0 0 90px rgba(255,59,69,.45)"'
-    return Wd, Ht, "".join([photo_bg(Wd, Ht, "pain_sim.jpg", "50% 40%", dim=.78), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+    return Wd, Ht, "".join([f'<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 85% 55% at 50% 50%,#6B0F1C 0,#2A050B 48%,#000 82%)"></div>', stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
         img("starburst_gold.png", 560, 800, w=430, rot=-8, z=4, opacity=.95),
         line("WHAT IF YOU", 410, 560, bold=True), line("COULD FEEL THE", 500, 760, bold=True),
         line("", 700, 960, bold=True, z=14, rich=f'<span {red}>CRAMPS?</span>'),
@@ -448,7 +450,7 @@ def pain_car1():
 
 def pain_car2():
     """Slide 2: the Period Pain Simulator ornament poster with its one-liner swapped."""
-    return ornament_bigtext(False, "pain_sim.jpg", "pain_sim.jpg", "PERIOD PAIN SIMULATOR", "A LITTLE PAIN, A LOT MORE PERSPECTIVE")
+    return ornament_bigtext(False, "pain_sim.jpg", "pain_sim.jpg", "PERIOD PAIN SIMULATOR", "A LITTLE PAIN,|A LOT MORE PERSPECTIVE")
 sn.KINDS.update({"pain_car1": pain_car1, "pain_car2": pain_car2})
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
