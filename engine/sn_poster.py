@@ -436,7 +436,7 @@ def story(F=FACTS):
         link_pill(1376), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
-def wa_dp(F=FACTS):
+def wa_dp(F=FACTS, label=None):
     """WhatsApp group DP: a square the app crops to a CIRCLE. The title shrunk to sit between the two borders the
     poster has (the garland along the top, the gift pile along the bottom), centred on the block's real centre
     (531, 427: tree to 3.0, starry top to Night bottom, 1010x712). Owner, 2026-12-03: "give the top and bottom
@@ -446,12 +446,18 @@ def wa_dp(F=FACTS):
     k = .62                                   # half-diagonal 618*.62 = 383, well inside r=540 and clear of both borders
     cy = 520
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, dy=95), gift_pile(Ht, Wd),
-                            title(dx=(540 - BLOCK_C[0]) * k, dy=cy - 71 - (BLOCK_C[1] - 71) * k, k=k)])
+                            title(dx=(540 - BLOCK_C[0]) * k, dy=cy - 71 - (BLOCK_C[1] - 71) * k, k=k)]
+                           + ([line(label, 783, 220, bold=True)] if label else []))
+
+
+def wa_dp_stall(F=FACTS):
+    """WhatsApp DP for the Starry Night stall: the group DP with a bold STALL line under the title (owner, 2026-12-17)."""
+    return wa_dp(F, label="STALL")
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
-         "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
+         "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall,
          "wa_poster": wa_poster, "group_full": group_full}
 
 
