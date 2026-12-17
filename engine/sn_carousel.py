@@ -638,6 +638,26 @@ def _glow_ground(rgb, top=430, h=620):
     return ('<div style="position:absolute;inset:0;background:#000;z-index:0"></div>'
             f'<div style="position:absolute;left:0;top:{top}px;width:1080px;height:{h}px;background:radial-gradient(ellipse at 50% 50%,rgba({rgb},.40) 0,rgba({rgb},.12) 48%,transparent 72%);z-index:1"></div>')
 
+# ── DIY Cotton Candy carousel (owner, 2026-12-17). Slide 2 waits for a real stall photo (real-assets rule). ──
+_CC = 'style="color:#FFB3DC;text-shadow:0 0 34px rgba(255,120,200,.85),0 0 90px rgba(255,110,190,.5)"'
+
+def cc_car1():
+    """Slide 1, the hook: 'SUGAR, SPIN, REPEAT.' on black with a candy-pink glow, 'REPEAT.' huge."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, "".join([_glow_ground("255,120,200", 440, 620), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("SUGAR, SPIN,", 520, 760, bold=True),
+        line("", 700, 940, bold=True, z=14, rich=f'<span {_CC}>REPEAT.</span>'),
+        line("SWIPE TO SPIN ONE", 905, 420), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+
+def cc_car3():
+    """Slide 3, the gift: it is Christmas season, so the stall is on the house."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, "".join([_glow_ground("255,120,200", 440, 620), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("SINCE IT'S CHRISTMAS SEASON,", 470, 860, bold=True), line("WE'RE KEEPING IT", 560, 640, bold=True),
+        line("", 690, 760, bold=True, z=14, rich=f'<span {_CC}>ON THE</span>'), line("", 850, 900, bold=True, z=14, rich=f'<span {_CC}>HOUSE.</span>'),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+sn.KINDS.update({"cc_car1": cc_car1, "cc_car3": cc_car3})
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
