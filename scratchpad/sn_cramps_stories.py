@@ -62,15 +62,23 @@ def hot_choc():
     return pain("hot_chocolate", ("HOT CHOCOLATE STATION", "COLD HANDS, WARM HEARTS,", "ENDLESS CHOCOLATE."), (820, 640, 520))
 
 
-def comfort():
+def comfort(top="YOUR PERSONAL CUP OF", word="COMFORT.", color="#FFD7A3", glowrgb="255,170,70"):
     glow = '<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 85% 30% at 50% 52%,rgba(120,60,10,.5),rgba(50,22,0,.2) 55%,transparent 80%)"></div>'
     amber = (f'<div class="fit" data-w="960" data-cy="1010" style="position:absolute;left:{540 - sn.W // 2}px;width:{sn.W}px;text-align:center;'
-             'font-family:NF;font-weight:700;letter-spacing:-0.03em;color:#FFD7A3;white-space:nowrap;line-height:1;z-index:12;'
-             'text-shadow:0 0 22px rgba(255,170,70,.8),0 0 60px rgba(255,140,40,.55),0 0 120px rgba(255,120,30,.4)">COMFORT.</div>')
+             f'font-family:NF;font-weight:700;letter-spacing:-0.03em;color:{color};white-space:nowrap;line-height:1;z-index:12;'
+             f'text-shadow:0 0 22px rgba({glowrgb},.85),0 0 60px rgba({glowrgb},.6),0 0 120px rgba({glowrgb},.45)">{word}</div>')
     return Wd, Ht, "".join([glow, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), head(),
-        sn.line("YOUR PERSONAL CUP OF", 770, 900, bold=True), amber,
+        sn.line(top, 770, 900, bold=True), amber,
         sn.line("SWIPE TO TRY IT", 1250, 440), sn.link_pill(1376, "LINK IN BIO"),
         sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
+
+
+def toasty():
+    return comfort("LET\u2019S GET A LITTLE", "TOASTY.", "#FF9A2E", "255,140,30")
+
+
+def smores():
+    return pain("smores", ("S\u2019MORES", "TOASTED MARSHMALLOWS.", "ZERO REGRETS."), (380, 640, 470))
 
 
 def artily():
@@ -83,8 +91,8 @@ def artily():
         sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
 
 
-sn.KINDS.update({"cramps_story_3": comfort, "cramps_story_4": hot_choc, "cramps_story_5": artily})
+sn.KINDS.update({"cramps_story_3": comfort, "cramps_story_4": hot_choc, "cramps_story_5": artily, "cramps_story_6": toasty, "cramps_story_7": smores})
 sn.KINDS.update({"cramps_story_1": cramps, "cramps_story_2": pain})
 if __name__ == "__main__":
     out = os.path.join(ROOT, "out", "starry_night", "cramps")
-    asyncio.run(sn.render(["cramps_story_3", "cramps_story_4", "cramps_story_5"], out_dir=out))
+    asyncio.run(sn.render(["cramps_story_6", "cramps_story_7"], out_dir=out))
