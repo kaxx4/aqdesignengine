@@ -113,13 +113,31 @@ def snowfall():
     return "".join(out)
 
 
+def slant_line(text, cy, width, skew=-12):
+    """Stall name in the slanted display treatment: NeutralFace bold sheared (skewX) about its own centre."""
+    return (f'<div class="fit" data-w="{width}" data-cy="{cy}" style="position:absolute;left:{540 - sn.W // 2}px;width:{sn.W}px;text-align:center;'
+            f'font-family:NF;font-weight:700;letter-spacing:-0.03em;color:#fff;white-space:nowrap;line-height:1;z-index:12;'
+            f'transform:skewX({skew}deg);transform-origin:50% 50%">{text}</div>')
+
+
+TF_JS = ('<script>(function(){var t=setInterval(function(){if(window.__ready===1){clearInterval(t);'
+         'document.querySelectorAll("[data-tf]").forEach(function(e){e.style.transform=e.dataset.tf;});}},30);})();</script>')
+
+
+def name_line(text, cy, width, tf="perspective(900px) rotateX(-24deg) scaleY(1.1)"):
+    """The stall name in the vendor slides' keystone warp: wider at the top than the bottom (measured off the owner's slides:
+    bottom edge ~89% of the top edge), so verticals fan out, left stems lean back and right stems lean forward.
+    Fitted flat first, then warped (the warp is applied after the fit measures the text)."""
+    return sn.line(text, cy, width, bold=True).replace('<div class="fit"', f'<div data-tf="{tf}" class="fit"', 1)
+
+
 def vendor(name, name_w, photo, desc, desc_w, glow="200,40,20"):
     src = "file:///" + os.path.join(sn.PHOTOS, photo + ".jpg").replace("\\", "/")
     d, cy = 480, 1000
     disc = (f'<div style="position:absolute;left:{540 - d // 2}px;top:{cy - d // 2}px;width:{d}px;height:{d}px;border-radius:50%;overflow:hidden;z-index:10;'
             f'box-shadow:0 0 90px 20px rgba({glow},.5)"><img src="{src}" style="width:100%;height:100%;object-fit:cover"></div>')
     return Wd, Ht, "".join([sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), sn.title(dx=9, dy=150 - 71, k=.34), snowfall(), disc,
-        red_line(name, 605, name_w), sn.line(desc, 1295, desc_w, bold=True), sn.link_pill(1376, "LINK IN BIO"),
+        name_line(name, 605, name_w), TF_JS, sn.line(desc, 1295, desc_w, bold=True), sn.link_pill(1376, "LINK IN BIO"),
         sn.footer_strip(Ht, Wd, bottom=52)])
 
 
