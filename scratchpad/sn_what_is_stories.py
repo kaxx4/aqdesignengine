@@ -40,12 +40,10 @@ def s3():
 
 def s4():
     return Wd, Ht, base(
-        sn.line("STARRY NIGHT 3.0", 790, 520),
-        sn.line(F["date"], 880, 740, bold=True),
-        sn.line(F["time"], 975, 480, bold=True),
-        sn.line(F["venue"], 1060, 820),
-        sn.line(F["soon"], 1220, 800, bold=True),
-        sn.link_pill(1340),
+        sn.line("STARRY NIGHT 3.0", 850, 520),
+        sn.line(F["date"], 940, 740, bold=True),
+        sn.line(F["time"], 1035, 480, bold=True),
+        sn.line(F["venue"], 1120, 820),
         bg=sn.photo_bg(Wd, Ht, "sn24_tree_c.jpg", "50% 35%", .46))
 
 sn.KINDS.update({"what_1": s1, "what_2": s2, "what_3": s3, "what_4": s4})
