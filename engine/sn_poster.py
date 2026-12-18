@@ -503,6 +503,22 @@ def wa_dp_team(F=FACTS):
     return wa_dp(F, label="TEAM", ground=TEAM_RED)
 
 
+def throwback(F=FACTS, photo="../photos/throwback_cheque.png"):
+    """'On this day, one year ago': a past-event photo in a white-edged frame under a shrunk title. The photo
+    asset is pre-cropped to drop the source's own baked-in logo and caption. Copy states no number for the past
+    event; the only fact used is the coming date, from FACTS."""
+    Wd, Ht = SIZES["feed"]
+    fw, fh = 640, 568
+    fx, fy = (Wd - fw) / 2, 522
+    frame = (f'<div style="position:absolute;left:{fx}px;top:{fy}px;width:{fw}px;height:{fh}px;z-index:10;transform:rotate(-2deg);'
+             f'border:10px solid #fff;box-sizing:content-box;margin:-10px 0 0 -10px;box-shadow:12px 12px 0 rgba(255,255,255,.18);overflow:hidden">'
+             f'<img src="{_url(photo)}" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>')
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-8, k=.6), frame,
+        line("ON THIS DAY, ONE YEAR AGO", 1140, 640, bold=True),
+        line(f'STARRY NIGHT 3.0  /  {F["date"]}', 1192, 600),
+        pile=False) + footer_strip(Ht, Wd)
+
+
 def welcome(F=FACTS):
     """A3 portrait (1:1.414) welcome poster: the owner's stack with the title at the top and WELCOME as the single bold
     line under it. Time, venue and date are left out on purpose (owner, 2026-12: a welcome poster carries no event
@@ -514,7 +530,7 @@ def welcome(F=FACTS):
 KINDS = {"welcome": welcome, "announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
          "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white, "wa_dp_team": wa_dp_team,
-         "wa_poster": wa_poster, "group_full": group_full}
+         "wa_poster": wa_poster, "group_full": group_full, "throwback": throwback}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
