@@ -670,11 +670,14 @@ sn.KINDS.update({"artily_orn": artily_orn, "artily_orn_story": artily_orn_story}
 # ── Artily 'frame' poster (owner, 2026-12-18): the perspective-frame layout of the supplied gig-poster reference
 #    (huge stretched side numerals, a receding title, a photo window), in the Starry Night kit. The side numerals read
 #    '3' and '0' (Starry Night 3.0). Palette: a candy red-orange field with ink type, so the type meets contrast on it.
-def _frame_poster(name, logo, label, contain=False):
+def _frame_poster(name, logo, label, contain=False, story=False):
     """name=None gives the logo-only variant (owner, 2026-12-18: 'use only the logos'): no heading, the logo circle large and centred."""
-    Wd, Ht = SIZES["feed"]
+    Wd, Ht = SIZES["story" if story else "feed"]
     ink = "#FFFFFF"
-    fx0, fy0, fx1, fy1 = (300, 596, 780, 1076) if name else (190, 300, 890, 1000)
+    if story:   # 1080x1920, type clear of Instagram's top 220 / bottom 280
+        fx0, fy0, fx1, fy1 = (260, 985, 820, 1545) if name else (140, 640, 940, 1440)
+    else:
+        fx0, fy0, fx1, fy1 = (300, 596, 780, 1076) if name else (190, 300, 890, 1000)
     def _px(pts): return ",".join(" ".join(c + "px" for c in pt.split()) for pt in pts.split(","))
     def poly(pts, col, z=1):
         return f'<div style="position:absolute;inset:0;background:{col};clip-path:polygon({_px(pts)});z-index:{z}"></div>'
@@ -685,7 +688,7 @@ def _frame_poster(name, logo, label, contain=False):
     import random
     rnd = random.Random(11); fl = []
     for _ in range(170):   # snowfall over the whole ground: soft flakes of mixed size, a few big and blurred for depth
-        sz = rnd.choice([3, 4, 5, 6, 8, 10, 14, 20]); x = rnd.uniform(0, Wd - sz); y = rnd.uniform(0, 1230)
+        sz = rnd.choice([3, 4, 5, 6, 8, 10, 14, 20]); x = rnd.uniform(0, Wd - sz); y = rnd.uniform(0, Ht - 120)
         fl.append(f'<i style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{sz}px;height:{sz}px;border-radius:50%;background:#fff;opacity:{rnd.uniform(.5, .95):.2f};'
                   f'filter:blur({0 if sz < 6 else (1 if sz < 14 else 3)}px);box-shadow:0 0 {sz}px rgba(255,255,255,.7)"></i>')
     snow = f'<div style="position:absolute;inset:0;z-index:4;pointer-events:none">{"".join(fl)}</div>'
@@ -695,15 +698,15 @@ def _frame_poster(name, logo, label, contain=False):
     ph = "file:///" + os.path.join(sn.PHOTOS, logo).replace("\\", "/")
     photo = (f'<div style="position:absolute;left:{fx0}px;top:{fy0}px;width:{fx1 - fx0}px;height:{fy1 - fy0}px;z-index:5;background:#000;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #fff,0 0 70px 14px rgba(232,65,47,.75)">'
              f'<img src="{ph}" style="width:100%;height:100%;object-fit:{"contain" if contain else "cover"};object-position:50% 50%"></div>')
-    head = (f'<div style="position:absolute;left:0;top:418px;width:1080px;text-align:center;font-family:NF;font-weight:700;font-size:{min(178, round(178 * 6.2 / len(name or 'x')))}px;line-height:1;color:{ink};'
+    head = (f'<div style="position:absolute;left:0;top:{700 if story else 418}px;width:1080px;text-align:center;font-family:NF;font-weight:700;font-size:{min(178, round(178 * 6.2 / len(name or 'x')))}px;line-height:1;color:{ink};'
             f'transform-origin:50% 100%;transform:perspective(520px) rotateX(-26deg) scaleX(1.12) scaleY(1.45);z-index:6;white-space:nowrap;letter-spacing:-0.02em">{name}</div>')
-    k = .3
-    lock = title(dx=9, dy=40 - 71, k=k, deco=True, z=8)
+    k = .42 if story else .3
+    lock = title(dx=9, dy=(250 if story else 40) - 71, k=k, deco=True, z=8)
     def t(txt, cy, w, cx, bold=True):
         return line(txt, cy, w, bold=bold, rich=f'<span style="color:{ink}">{txt}</span>', cx=cx)
-    info = "".join([t(label, 1158 if name else 1100, min(640, 27 * len(label)), 540)])
+    info = "".join([t(label, (1625 if name else 1530) if story else (1158 if name else 1100), min(640, 27 * len(label)), 540)])
     return Wd, Ht, "".join([field, stars(Wd, Ht), snow, sn.img("lights.png", Wd - 215, -60, w=300, rot=12, z=4) + sn.img("lights.png", -85, -60, w=300, rot=-12, z=4, flip=True), photo, head if name else '',
-        lock, info, footer_strip(Ht, Wd, bottom=22)])
+        lock, info, footer_strip(Ht, Wd, bottom=52 if story else 22)])
 
 def artily_frame(): return _frame_poster("ARTILY", "artily_logo.jpg", "FOOD AND BEVERAGE STALL")
 def artily_logo_frame(): return _frame_poster(None, "artily_logo.jpg", "FOOD AND BEVERAGE STALL")
@@ -716,6 +719,13 @@ def subway_frame(): return _frame_poster("SUBWAY", "subway.jpg", "FOOD STALL")
 def pizzahut_frame(): return _frame_poster("PIZZA HUT", "pizzahut.jpg", "FOOD STALL")
 def rever_frame(): return _frame_poster(None, "rever.jpg", "FOOD AND DESSERT STALL")
 sn.KINDS.update({"artily_frame": artily_frame, "artily_logo_frame": artily_logo_frame, "cravella_frame": cravella_frame, "meetcute_frame": meetcute_frame, "fuelup_frame": fuelup_frame, "unbasic_frame": unbasic_frame, "nandu_frame": nandu_frame, "rever_frame": rever_frame, "subway_frame": subway_frame, "pizzahut_frame": pizzahut_frame})
+
+_FRAMES = {"artily": ("ARTILY", "artily_logo.jpg", "FOOD AND BEVERAGE STALL", False), "artily_logo": (None, "artily_logo.jpg", "FOOD AND BEVERAGE STALL", False),
+           "cravella": (None, "cravella_logo.jpg", "DESSERT STALL", False), "meetcute": (None, "meetcute.jpg", "FOOD STALL", False),
+           "fuelup": (None, "fuelup.jpg", "FOOD STALL", False), "unbasic": (None, "unbasic.jpg", "DIY HOODIE AND T-SHIRT STALL", True),
+           "rever": (None, "rever.jpg", "FOOD AND DESSERT STALL", False), "subway": ("SUBWAY", "subway.jpg", "FOOD STALL", False),
+           "pizzahut": ("PIZZA HUT", "pizzahut.jpg", "FOOD STALL", False)}
+sn.KINDS.update({f"{k}_frame_story": (lambda a=v: _frame_poster(a[0], a[1], a[2], a[3], story=True)) for k, v in _FRAMES.items()})
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
