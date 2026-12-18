@@ -15,7 +15,7 @@ SPARK = "file:///" + os.path.join(ROOT, "out/starry_night/cramps/sparkle.png")
 def head():
     # small title, no tree/snowman, centred (block without deco spans x 80..1036 -> centre 558)
     k = .34
-    return sn.title(dx=(540 - 558) * 1.0, dy=232 - 71, k=k, deco=False)
+    return sn.title(dx=(540 - 558) * 1.0, dy=150 - 71, k=k, deco=False)
 
 
 def spark(x, y, s, rot=0, op=1):
