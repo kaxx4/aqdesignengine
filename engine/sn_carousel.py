@@ -688,13 +688,13 @@ def artily_frame():
     photo = (f'<div style="position:absolute;left:{fx0}px;top:{fy0}px;width:{fx1 - fx0}px;height:{fy1 - fy0}px;z-index:5;background:#000;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #fff,0 0 70px 14px rgba(232,65,47,.75)">'
              f'<img src="{ph}" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></div>')
     head = (f'<div style="position:absolute;left:0;top:418px;width:1080px;text-align:center;font-family:NF;font-weight:700;font-size:178px;line-height:1;color:{ink};'
-            f'transform-origin:50% 100%;transform:perspective(520px) rotateX(-26deg) scaleY(1.45);z-index:6;white-space:nowrap;letter-spacing:-0.02em">ARTILY</div>')
+            f'transform-origin:50% 100%;transform:perspective(520px) rotateX(-26deg) scaleX(1.12) scaleY(1.45);z-index:6;white-space:nowrap;letter-spacing:-0.02em">ARTILY</div>')
     k = .3
     lock = title(dx=9, dy=40 - 71, k=k, deco=True, z=8)
     def t(txt, cy, w, cx, bold=True):
         return line(txt, cy, w, bold=bold, rich=f'<span style="color:{ink}">{txt}</span>', cx=cx)
     info = "".join([t("FOOD AND BEVERAGE STALL", 1158, 620, 540)])
-    return Wd, Ht, "".join([field, stars(Wd, Ht), lights_top(Wd, center=False), photo, head,
+    return Wd, Ht, "".join([field, stars(Wd, Ht), sn.img("lights.png", -80, -105, w=270, rot=78, z=4) + sn.img("lights.png", Wd - 215, -60, w=300, rot=12, z=4), photo, head,
         lock, info, footer_strip(Ht, Wd, bottom=22)])
 sn.KINDS.update({"artily_frame": artily_frame})
 
