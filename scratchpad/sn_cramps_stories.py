@@ -33,9 +33,10 @@ def cramps():
     return Wd, Ht, "".join([glow, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), head(),
         sn.line("WHAT IF YOU", 650, 700, bold=True), sn.line("COULD FEEL THE", 770, 950, bold=True),
         red_line("CRAMPS?", 1010, 960),
-        sn.line("SWIPE TO TRY IT", 1500, 430, cx=330),
-        sn.img("starburst_gold.png", 610, 1290, w=400, rot=-4, z=10),
-        spark(585, 1385, 100, 8), spark(960, 1230, 70, 0), spark(1000, 1640 - 120, 110, 12), spark(770, 1250, 56, 0), spark(560, 1600, 70, 0, .9),
+        sn.line("SWIPE TO TRY IT", 1520, 400, cx=290),
+        sn.link_pill(1376, "LINK IN BIO"),
+        sn.img("starburst_gold.png", 640, 1450, w=380, rot=-4, z=10),
+        spark(520, 1560, 100, 8), spark(940, 1290, 70, 0), spark(990, 1620, 100, 12), spark(800, 1420, 50, 0), spark(560, 1480, 56, 0, .9),
         sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
 
 
@@ -44,15 +45,16 @@ def pain():
     bgsrc = src.replace("period_pain.jpg", "period_pain_bg.jpg")
     bg = (f'<img src="{bgsrc}" style="position:absolute;left:-120px;top:0;width:1320px;height:1920px;object-fit:cover;object-position:35% 50%;filter:blur(5px) brightness(.55) saturate(.9);z-index:0">'
           '<div style="position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35) 35%,rgba(0,0,0,.5) 75%,rgba(0,0,0,.7))"></div>')
-    d, cy = 740, 880
+    d, cy = 600, 745
     ring = (f'<div style="position:absolute;left:{540 - d // 2 - 52}px;top:{cy - d // 2 - 52}px;width:{d + 104}px;height:{d + 104}px;border-radius:50%;box-sizing:border-box;border:2px solid rgba(255,255,255,.55);z-index:9"></div>'
             f'<div style="position:absolute;left:{540 - d // 2 - 28}px;top:{cy - d // 2 - 28}px;width:{d + 56}px;height:{d + 56}px;border-radius:50%;background:#0b0905;z-index:9"></div>'
             f'<div style="position:absolute;left:{540 - d // 2}px;top:{cy - d // 2}px;width:{d}px;height:{d}px;border-radius:50%;box-sizing:border-box;border:6px solid #fff;overflow:hidden;z-index:10">'
             f'<img src="{src}" style="width:100%;height:100%;object-fit:cover;transform:none"></div>')
     snow = f'<img src="{sn._url("stars_overlay.png")}" style="position:absolute;left:0;top:0;width:{Wd}px;height:{Ht}px;object-fit:cover;z-index:11;opacity:.9">'
     return Wd, Ht, "".join([bg, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), head(), ring, snow,
-        sn.line("PERIOD PAIN SIMULATOR", 1400, 900, bold=True),
-        sn.line("A LITTLE PAIN,", 1492, 480, bold=True), sn.line("A LOT MORE PERSPECTIVE", 1560, 640, bold=True),
+        sn.line("PERIOD PAIN SIMULATOR", 1130, 820, bold=True),
+        sn.line("A LITTLE PAIN,", 1208, 440, bold=True), sn.line("A LOT MORE PERSPECTIVE", 1266, 590, bold=True),
+        sn.link_pill(1376, "LINK IN BIO"),
         sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
 
 
