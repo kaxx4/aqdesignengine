@@ -681,6 +681,13 @@ def artily_frame():
     field = "".join([
         poly("0 0,1080 0,1080 1350,0 1350", "#000000"),
         f'<div style="position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse 600px 560px at 540px {cy}px,rgba(232,65,47,.50) 0,rgba(232,65,47,.18) 45%,transparent 72%)"></div>'])
+    import random
+    rnd = random.Random(11); fl = []
+    for _ in range(170):   # snowfall over the whole ground: soft flakes of mixed size, a few big and blurred for depth
+        sz = rnd.choice([3, 4, 5, 6, 8, 10, 14, 20]); x = rnd.uniform(0, Wd - sz); y = rnd.uniform(0, 1230)
+        fl.append(f'<i style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{sz}px;height:{sz}px;border-radius:50%;background:#fff;opacity:{rnd.uniform(.5, .95):.2f};'
+                  f'filter:blur({0 if sz < 6 else (1 if sz < 14 else 3)}px);box-shadow:0 0 {sz}px rgba(255,255,255,.7)"></i>')
+    snow = f'<div style="position:absolute;inset:0;z-index:4;pointer-events:none">{"".join(fl)}</div>'
     def tall(ch, x, y, fs, sx):
         return (f'<div style="position:absolute;left:{x}px;top:{y}px;font-family:NF;font-weight:700;font-size:{fs}px;line-height:1;color:{ink};'
                 f'transform-origin:0 0;transform:scaleX({sx});z-index:6;white-space:nowrap">{ch}</div>')
@@ -694,7 +701,7 @@ def artily_frame():
     def t(txt, cy, w, cx, bold=True):
         return line(txt, cy, w, bold=bold, rich=f'<span style="color:{ink}">{txt}</span>', cx=cx)
     info = "".join([t("FOOD AND BEVERAGE STALL", 1158, 620, 540)])
-    return Wd, Ht, "".join([field, stars(Wd, Ht), sn.img("lights.png", Wd - 215, -60, w=300, rot=12, z=4) + sn.img("lights.png", -85, -60, w=300, rot=-12, z=4, flip=True), photo, head,
+    return Wd, Ht, "".join([field, stars(Wd, Ht), snow, sn.img("lights.png", Wd - 215, -60, w=300, rot=12, z=4) + sn.img("lights.png", -85, -60, w=300, rot=-12, z=4, flip=True), photo, head,
         lock, info, footer_strip(Ht, Wd, bottom=22)])
 sn.KINDS.update({"artily_frame": artily_frame})
 
