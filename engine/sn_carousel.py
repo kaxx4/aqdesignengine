@@ -428,7 +428,7 @@ def ornament_bigtext(story, bg, inner, head, tag, extra=None, up=0, tag_bold=Fal
         c = _bauble(540, 625 - up, 560, inner, cap=False, snow=True); t, f = title(k=.34, dy=-4, deco=False), footer_strip(Ht, Wd)
         lines = ([line(head, 938, round(hw * .86), bold=True), line(extra, 1012, 460, bold=True), line(tag, 1078, round(tw * .8))] if extra else
                  [line(head, 910, min(hw, 480), bold=True)] + [line(r, y, round(22 * len(r)), bold=True) for r, y in zip(two, (993, 1040, 1087))] if two and len(two) == 3 else
-                 [line(head, 942, hw if len(head) > 12 else (700 if len(head) > 9 else 470), bold=True), line(two[0], 1026, round(26.4 * len(two[0])), bold=True), line(two[1], 1068, round(26.4 * len(two[1])), bold=True)] if two else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
+                 [line(head, 942, hw if len(head) > 12 else (700 if len(head) > 9 else (470 if len(head) > 6 else 340)), bold=True), line(two[0], 1026, round(26.4 * len(two[0])), bold=True), line(two[1], 1068, round(26.4 * len(two[1])), bold=True)] if two else [line(head, 975, hw, bold=True), line(tag, 1062, tw)])
     return Wd, Ht, "".join([_red(Wd, Ht, bg, bgo, black=True), stars(Wd, Ht), lights_top(Wd, center=False), t, c, *lines, gift_pile(Ht, Wd), f])
 _BIG_TEXT = set(_ORN)
 def _orn(k, story):
@@ -748,12 +748,12 @@ def sushi_car1():
     Wd, Ht = SIZES["feed"]
     pink = 'style="color:#FF8FA3;text-shadow:0 0 34px rgba(255,80,110,.85),0 0 90px rgba(255,70,100,.5)"'
     return Wd, Ht, "".join([_glow_ground("255,70,100", 440, 620), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
-        line("A LITTLE SLICE", 520, 700, bold=True),
-        line("", 700, 960, bold=True, z=14, rich=f'<span {pink}>OF JAPAN.</span>'),
+        line("A LITTLE SLICE OF", 520, 780, bold=True),
+        line("", 700, 740, bold=True, z=14, rich=f'<span {pink}>JAPAN.</span>'),
         line("SWIPE TO ROLL IN", 905, 380), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 def sushi_car2():
     """Slide 2: the ornament layout with the owner's sushi photo."""
-    return ornament_bigtext(False, "sushi.jpg", "sushi_disc.jpg", "SUSHI", "GOOD THINGS COME IN|PERFECTLY ROLLED|PACKAGES.", bgo=.18, up=50)
+    return ornament_bigtext(False, "sushi.jpg", "sushi_disc.jpg", "SUSHI", "A WHOLE LOT OF FLAVOUR|IN ONE LITTLE ROLL.", bgo=.18)
 def sushi_car3(): return bm_car3()
 sn.KINDS.update({"sushi_car1": sushi_car1, "sushi_car2": sushi_car2, "sushi_car3": sushi_car3})
 
