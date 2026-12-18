@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT = os.path.join(ROOT, "engine", "assets", "starry_night", "kit")
 FONTS = os.path.join(ROOT, "engine", "assets", "fonts")
 W = 1080
-SIZES = {"feed": (1080, 1350), "story": (1080, 1920), "square": (1080, 1080)}
+SIZES = {"a3": (1080, 1527), "feed": (1080, 1350), "story": (1080, 1920), "square": (1080, 1080)}
 
 RED = "#E2303F"          # candy stripe red, sampled off the reference (217,66,81 under the noise layer)
 WHITE = "#FFFFFF"
@@ -519,7 +519,15 @@ def throwback(F=FACTS, photo="../photos/throwback_cheque.png"):
         pile=False) + footer_strip(Ht, Wd)
 
 
-KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
+def welcome(F=FACTS):
+    """A3 portrait (1:1.414) welcome poster: the owner's stack with the title at the top and WELCOME as the single bold
+    line under it. Time, venue and date are left out on purpose (owner, 2026-12: a welcome poster carries no event
+    details); the footer strip already carries the charity line."""
+    Wd, Ht = SIZES["a3"]
+    return Wd, Ht, _frame(Wd, Ht, title(dy=55), line("WELCOME", 1060, 640, bold=True))
+
+
+KINDS = {"welcome": welcome, "announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
          "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white, "wa_dp_team": wa_dp_team,
          "wa_poster": wa_poster, "group_full": group_full, "throwback": throwback}
