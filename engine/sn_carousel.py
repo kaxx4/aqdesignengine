@@ -706,6 +706,7 @@ def _frame_poster(name, logo, label, contain=False):
         lock, info, footer_strip(Ht, Wd, bottom=22)])
 
 def artily_frame(): return _frame_poster("ARTILY", "artily_logo.jpg", "FOOD AND BEVERAGE STALL")
+def artily_logo_frame(): return _frame_poster(None, "artily_logo.jpg", "FOOD AND BEVERAGE STALL")
 def cravella_frame(): return _frame_poster(None, "cravella_logo.jpg", "DESSERT STALL")
 def meetcute_frame(): return _frame_poster(None, "meetcute.jpg", "FOOD STALL")
 def fuelup_frame(): return _frame_poster(None, "fuelup.jpg", "FOOD STALL")
@@ -714,7 +715,7 @@ def nandu_frame(): return _frame_poster("NANDU JI", "nandu.jpg", "FOOD STALL")
 def subway_frame(): return _frame_poster("SUBWAY", "subway.jpg", "FOOD STALL")
 def pizzahut_frame(): return _frame_poster("PIZZA HUT", "pizzahut.jpg", "FOOD STALL")
 def rever_frame(): return _frame_poster(None, "rever.jpg", "FOOD AND DESSERT STALL")
-sn.KINDS.update({"artily_frame": artily_frame, "cravella_frame": cravella_frame, "meetcute_frame": meetcute_frame, "fuelup_frame": fuelup_frame, "unbasic_frame": unbasic_frame, "nandu_frame": nandu_frame, "rever_frame": rever_frame, "subway_frame": subway_frame, "pizzahut_frame": pizzahut_frame})
+sn.KINDS.update({"artily_frame": artily_frame, "artily_logo_frame": artily_logo_frame, "cravella_frame": cravella_frame, "meetcute_frame": meetcute_frame, "fuelup_frame": fuelup_frame, "unbasic_frame": unbasic_frame, "nandu_frame": nandu_frame, "rever_frame": rever_frame, "subway_frame": subway_frame, "pizzahut_frame": pizzahut_frame})
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
