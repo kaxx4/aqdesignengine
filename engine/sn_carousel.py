@@ -727,6 +727,18 @@ _FRAMES = {"artily": ("ARTILY", "artily_logo.jpg", "FOOD AND BEVERAGE STALL", Fa
            "pizzahut": ("PIZZA HUT", "pizzahut.jpg", "FOOD STALL", False)}
 sn.KINDS.update({f"{k}_frame_story": (lambda a=v: _frame_poster(a[0], a[1], a[2], a[3], story=True)) for k, v in _FRAMES.items()})
 
+# ── Dimsums carousel (owner, 2026-12-18). Slide 2 waits for a real dimsum photo (real-assets rule); slide 3 is Rever's tile. ──
+def dim_car1():
+    """Slide 1, the hook: 'LITTLE POCKETS OF HAPPINESS.' on black with a steamer-gold glow, 'HAPPINESS.' huge."""
+    Wd, Ht = SIZES["feed"]
+    gold = 'style="color:#FFD27A;text-shadow:0 0 34px rgba(255,180,70,.85),0 0 90px rgba(255,170,60,.5)"'
+    return Wd, Ht, "".join([_glow_ground("255,170,60", 440, 620), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("LITTLE POCKETS OF", 520, 760, bold=True),
+        line("", 700, 960, bold=True, z=14, rich=f'<span {gold}>HAPPINESS.</span>'),
+        line("SWIPE TO PEEK INSIDE", 905, 460), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+def dim_car3(): return bm_car3()
+sn.KINDS.update({"dim_car1": dim_car1, "dim_car3": dim_car3})
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
