@@ -35,7 +35,7 @@ def prep_photo(src, dst, crop=None, sharpen=True):
     return dst
 
 
-def template2(photo_png, rows, top, size=72, fade=True, lights=False):
+def template2(photo_png, rows, top, size=72, fade=True, lights=False, title_top=False):
     """HTML body for template 2. `photo_png` is the 1080x1350 file from prep_photo; `rows` are the caption lines (UPPERCASE)."""
     ph = f'<img src="file:///{photo_png}" style="position:absolute;left:0;top:0;width:{W_}px;height:{H_}px;z-index:0">'
     if fade:    # only a foot fade so the small title and the pill read; nothing behind the caption
@@ -44,13 +44,13 @@ def template2(photo_png, rows, top, size=72, fade=True, lights=False):
     txt = "".join(f'<div style="font-family:NF;font-weight:700;font-size:{size}px;letter-spacing:{sn.TRACK};line-height:1.12;color:#fff;'
                   f'text-align:center;white-space:nowrap;-webkit-text-stroke:8px #000;paint-order:stroke fill">{r}</div>' for r in rows)
     cap = f'<div style="position:absolute;left:0;width:{W_}px;top:{top}px;z-index:12">{txt}</div>'
-    return "".join([ph, (sn.lights_top(W_, center=False) if lights else ""), cap, sn.title(dy=1055 - 71, k=.24, z=14), sn.footer_strip(H_, W_, bottom=12)])
+    return "".join([ph, (sn.lights_top(W_, center=False) if lights else ""), cap, (sn.title(dy=-31, k=.2, z=14) if title_top else sn.title(dy=1055 - 71, k=.24, z=14)), sn.footer_strip(H_, W_, bottom=12)])
 
 
-def render_template2(photo, rows, top, out, size=72, crop=None, noise=False, lights=False):
+def render_template2(photo, rows, top, out, size=72, crop=None, noise=False, lights=False, title_top=False):
     tmp = os.path.join(tempfile.mkdtemp(), "p.png")
     prep_photo(photo, tmp, crop)
-    body = template2(tmp.replace("\\", "/"), rows, top, size, lights=lights)
+    body = template2(tmp.replace("\\", "/"), rows, top, size, lights=lights, title_top=title_top)
     name = "_t2_" + os.path.basename(out)
     sn.KINDS[name] = lambda: (W_, H_, body)
     orig = sn.page
@@ -69,7 +69,7 @@ def render_template2(photo, rows, top, out, size=72, crop=None, noise=False, lig
 ANSWER_COLOURS = {"BLUE": "#3DA9FC", "YELLOW": "#FFC700", "GREEN": "#00E5A0", "PINK": "#FF4D8C", "PURPLE": "#7E5BFF", "TOMATO": "#FF4D2E"}
 
 
-def eye_test(cutout_png, answers, title="EYE TEST", cut_h=660):
+def eye_test(cutout_png, answers, title="EYE TEST", cut_h=600, light=False):
     """Black Starry Night ground, stars, small title lockup on top, big headline, a cut-out hero, then colour-coded answer rows
     (a solid colour block with the colour word, then the verdict). `answers` = [(COLOUR WORD, text), ...]; the block takes the
     brand accent for the word and ink or white type by measured contrast. Footer pill kept. No lights, no noise layer."""
@@ -81,24 +81,31 @@ def eye_test(cutout_png, answers, title="EYE TEST", cut_h=660):
            f"@font-face{{font-family:'EN';src:url('{einab}');font-weight:700}}</style>")
     w, h = Image.open(cutout_png).size
     cw = round(cut_h * w / h)
-    hero_top = 318
+    hero_top = 318 if not light else 312
+    fg = "#0A0A0A" if light else "#fff"
     hero = (f'<img src="file:///{cutout_png}" style="position:absolute;left:{(W_-cw)//2}px;top:{hero_top}px;width:{cw}px;height:{cut_h}px;z-index:5;'
             f'filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))">')
-    head = (f'<div style="position:absolute;left:0;width:{W_}px;top:196px;text-align:center;z-index:6;font-family:NF;font-weight:700;font-size:112px;'
-            f'letter-spacing:{sn.TRACK};line-height:1;color:#fff">{title}</div>')
+    head = (f'<div style="position:absolute;left:0;width:{W_}px;top:{214 if light else 196}px;text-align:center;z-index:6;font-family:NF;font-weight:700;font-size:{84 if light else 112}px;'
+            f'letter-spacing:{sn.TRACK};line-height:1;color:{fg}">{title}</div>')
     rows = ""
     for i, (word, text) in enumerate(answers):
         fill = ANSWER_COLOURS[word]
         ink = core.text_on(fill)
-        rows += (f'<div style="display:flex;align-items:center;gap:22px;margin-top:{0 if i == 0 else 12}px">'
-                 f'<div style="font-family:NF;font-weight:400;font-size:40px;letter-spacing:{sn.TRACK};line-height:1;color:{ink};background:{fill};padding:12px 20px 8px;white-space:nowrap">{word}:</div>'
-                 f'<div style="font-family:EN;font-weight:400;font-size:36px;line-height:1.1;color:#fff;white-space:nowrap">{text}</div></div>')
-    block = f'<div style="position:absolute;left:96px;top:{hero_top + cut_h + 26}px;z-index:6">{rows}</div>'
-    return "".join([css, sn.stars(W_, H_), sn.title(dy=-31, k=.2, z=14), head, hero, block, sn.footer_strip(H_, W_, bottom=12)])
+        rows += (f'<div style="display:flex;align-items:center;gap:22px;margin-top:{0 if i == 0 else (16 if light else 12)}px">'
+                 f'<div style="font-family:NF;font-weight:400;font-size:{50 if light else 40}px;letter-spacing:{sn.TRACK};line-height:1;color:{ink};background:{fill};padding:12px 22px 9px;white-space:nowrap">{word}:</div>'
+                 f'<div style="font-family:EN;font-weight:400;font-size:{46 if light else 36}px;line-height:1.1;color:{fg};white-space:nowrap">{text}</div></div>')
+    block = f'<div style="position:absolute;left:{80 if light else 96}px;top:{hero_top + cut_h + (22 if light else 26)}px;z-index:6">{rows}</div>'
+    ground = plate = stars = ""
+    if light:   # white ground (owner, 2026-12-18); the title lockup is white, so it rides on an ink plate
+        ground = f'<div style="position:absolute;inset:0;background:#fff;z-index:0"></div>'
+        plate = f'<div style="position:absolute;left:{W_//2-150}px;top:26px;width:300px;height:166px;background:#0A0A0A;border-radius:30px;z-index:13"></div>'
+    else:
+        stars = sn.stars(W_, H_)
+    return "".join([css, ground, stars, plate, sn.title(dy=-31, k=.2, z=14), head, hero, block, sn.footer_strip(H_, W_, bottom=12)])
 
 
-def render_eye_test(cutout, answers, out, title="EYE TEST", noise=False):
-    body = eye_test(cutout.replace("\\", "/"), answers, title)
+def render_eye_test(cutout, answers, out, title="EYE TEST", noise=False, light=False):
+    body = eye_test(cutout.replace("\\", "/"), answers, title, light=light)
     name = "_eye_" + os.path.basename(out)
     sn.KINDS[name] = lambda: (W_, H_, body)
     orig = sn.page
