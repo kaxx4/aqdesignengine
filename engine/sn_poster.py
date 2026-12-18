@@ -461,7 +461,7 @@ def _ink_outline(html, px=5):
     return f'<div style="filter:{sh};position:absolute;inset:0;z-index:8">{html}</div>'
 
 
-def wa_dp(F=FACTS, label=None, photo=None, white=False):
+def wa_dp(F=FACTS, label=None, photo=None, white=False, ground=None):
     """WhatsApp group DP: a square the app crops to a CIRCLE. The title shrunk to sit between the two borders the
     poster has (the garland along the top, the gift pile along the bottom), centred on the block's real centre
     (531, 427: tree to 3.0, starry top to Night bottom, 1010x712). Owner, 2026-12-03: "give the top and bottom
@@ -470,7 +470,7 @@ def wa_dp(F=FACTS, label=None, photo=None, white=False):
     Wd, Ht = SIZES["square"]
     k = .62                                   # half-diagonal 618*.62 = 383, well inside r=540 and clear of both borders
     cy = 520
-    return Wd, Ht, "".join([('<div style="position:absolute;inset:0;background:#fff;z-index:0"></div>' if white else photo_bg(Wd, Ht, *photo) if photo else ""), stars(Wd, Ht), lights_top(Wd, dy=95), gift_pile(Ht, Wd, edge=_outline(4, "#0A0A0A") if white else None),
+    return Wd, Ht, "".join([('<div style="position:absolute;inset:0;background:#fff;z-index:0"></div>' if white else f'<div style="position:absolute;inset:0;background:{ground};z-index:0"></div>' if ground else photo_bg(Wd, Ht, *photo) if photo else ""), stars(Wd, Ht), lights_top(Wd, dy=95), gift_pile(Ht, Wd, edge=_outline(4, "#0A0A0A") if white else None),
                             title(dx=(540 - BLOCK_C[0]) * k, dy=cy - 71 - (BLOCK_C[1] - 71) * k, k=k, black=True) if white
                             else title(dx=(540 - BLOCK_C[0]) * k, dy=cy - 71 - (BLOCK_C[1] - 71) * k, k=k)]
                            + ([line(label, 783, 220, bold=True).replace("color:#fff", "color:#0A0A0A" if white else "color:#fff")] if label else []))
@@ -494,9 +494,18 @@ def wa_dp_stall_white(F=FACTS):
     return wa_dp(F, label="STALL", white=True)
 
 
+TEAM_RED = "#B5121B"     # candy red, deepened so the kit's red candy stripes and bulbs still read against it
+
+
+def wa_dp_team(F=FACTS):
+    """WhatsApp DP for the Starry Night team group: the group DP on a red ground (owner, 2026-12-18), with a
+    TEAM line under the title like the stall DP."""
+    return wa_dp(F, label="TEAM", ground=TEAM_RED)
+
+
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
-         "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white,
+         "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white, "wa_dp_team": wa_dp_team,
          "wa_poster": wa_poster, "group_full": group_full}
 
 
