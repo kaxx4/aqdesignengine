@@ -201,10 +201,10 @@ def gift_pile(Ht, Wd=W, edge=None):
     BEHIND the gifts, holly sits ON them."""
     b = Ht
     return "".join([
-        img("candy_cane.png", 30, b - 215, h=210, rot=-8, z=20),
-        img("candy_cane.png", 350, b - 250, h=185, rot=-4, z=20),
-        img("candy_cane.png", 548, b - 240, h=180, rot=6, z=20, flip=True),
-        img("candy_cane.png", Wd - 230, b - 215, h=220, rot=8, z=20),
+        img("candy_cane.png", 30, b - 215, h=210, rot=-8, z=20, extra=edge or ""),
+        img("candy_cane.png", 350, b - 250, h=185, rot=-4, z=20, extra=edge or ""),
+        img("candy_cane.png", 548, b - 240, h=180, rot=6, z=20, flip=True, extra=edge or ""),
+        img("candy_cane.png", Wd - 230, b - 215, h=220, rot=8, z=20, extra=edge or ""),
         img("gift_2.png", -70, b - 120, w=240, rot=-4, z=21, extra=edge or GIFT_EDGE),
         img("gift_3.png", 100, b - 185, w=320, rot=3, z=22, extra=edge or GIFT_EDGE),
         img("gift_1.png", 400, b - 210, w=300, rot=-3, z=22, extra=edge or GIFT_EDGE),
