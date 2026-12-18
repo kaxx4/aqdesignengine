@@ -662,6 +662,11 @@ def cc_car3():
         gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 sn.KINDS.update({"cc_car1": cc_car1, "cc_car2": cc_car2, "cc_car3": cc_car3})
 
+# ── Artily stall poster on the ornament layout (owner, 2026-12-18): the real Artily badge, 'FOOD AND BEVERAGE STALL' below ──
+def artily_orn(): return ornament_bigtext(False, None, "artily_logo.jpg", "ARTILY", "FOOD AND BEVERAGE STALL")
+def artily_orn_story(): return ornament_bigtext(True, None, "artily_logo.jpg", "ARTILY", "FOOD AND BEVERAGE STALL")
+sn.KINDS.update({"artily_orn": artily_orn, "artily_orn_story": artily_orn_story})
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
