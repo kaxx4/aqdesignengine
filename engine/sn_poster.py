@@ -456,9 +456,9 @@ def wa_dp_stall(F=FACTS):
 
 
 def wa_dp_stall_photo(F=FACTS):
-    """The stall DP over a real Starry Night 2.0 stall photo (a crochet-and-jewellery table, no faces), under a black
+    """The stall DP over the owner's Starry Night 2.0 star-lights photo (cropped above the crowd, no faces), under a black
     scrim so the title and STALL keep their contrast (owner, 2026-12-17: "use any photo of the stalls")."""
-    return wa_dp(F, label="STALL", photo=("stall_sn2_crochet_table.jpg", "50% 50%", .5))
+    return wa_dp(F, label="STALL", photo=("stall_sn2_star_lights.jpg", "50% 50%", .12))
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
