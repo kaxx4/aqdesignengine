@@ -104,6 +104,37 @@ def rever():
         sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
 
 
+def snowfall():
+    import random
+    rnd = random.Random(7); out = []
+    for i in range(34):
+        x, y, r = rnd.randint(20, 1060), rnd.randint(380, 1700), rnd.choice([4, 5, 6, 8, 10, 14, 18])
+        out.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:{r * 2}px;height:{r * 2}px;border-radius:50%;background:#fff;opacity:{rnd.choice([.45, .6, .8])};filter:blur({r / 5:.1f}px);z-index:11"></div>')
+    return "".join(out)
+
+
+def vendor(name, name_w, photo, desc, desc_w, glow="200,40,20"):
+    src = "file:///" + os.path.join(sn.PHOTOS, photo + ".jpg").replace("\\", "/")
+    d, cy = 480, 1000
+    disc = (f'<div style="position:absolute;left:{540 - d // 2}px;top:{cy - d // 2}px;width:{d}px;height:{d}px;border-radius:50%;overflow:hidden;z-index:10;'
+            f'box-shadow:0 0 90px 20px rgba({glow},.5)"><img src="{src}" style="width:100%;height:100%;object-fit:cover"></div>')
+    return Wd, Ht, "".join([sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), sn.title(dx=9, dy=150 - 71, k=.34), snowfall(), disc,
+        sn.line(name, 605, name_w, bold=True), sn.line(desc, 1295, desc_w, bold=True), sn.link_pill(1376, "LINK IN BIO"),
+        sn.footer_strip(Ht, Wd, bottom=52)])
+
+
+def cravella():
+    return vendor("CRAVE\u2019LLA", 940, "cravella", "DESSERT STALL", 330, "170,30,20")
+
+
+def artily_v():
+    return vendor("ARTILY", 900, "artily2", "FOOD AND BEVERAGE STALL", 560)
+
+
+def rever_v():
+    return vendor("REVER", 900, "rever2", "FOOD AND DESSERT STALL", 520)
+
+
 def artily():
     src = "file:///" + os.path.join(sn.PHOTOS, "artily.jpg").replace("\\", "/")
     d, cy = 640, 760
@@ -114,8 +145,8 @@ def artily():
         sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
 
 
-sn.KINDS.update({"cramps_story_3": comfort, "cramps_story_4": hot_choc, "cramps_story_5": artily, "cramps_story_6": toasty, "cramps_story_7": smores, "cramps_story_8": london, "cramps_story_9": borough, "cramps_story_10": rever})
+sn.KINDS.update({"cramps_story_3": comfort, "cramps_story_4": hot_choc, "cramps_story_5": artily, "cramps_story_6": toasty, "cramps_story_7": smores, "cramps_story_8": london, "cramps_story_9": borough, "cramps_story_10": rever, "cramps_story_11": cravella, "cramps_story_12": artily_v, "cramps_story_13": rever_v})
 sn.KINDS.update({"cramps_story_1": cramps, "cramps_story_2": pain})
 if __name__ == "__main__":
     out = os.path.join(ROOT, "out", "starry_night", "cramps")
-    asyncio.run(sn.render(["cramps_story_8", "cramps_story_9", "cramps_story_10"], out_dir=out))
+    asyncio.run(sn.render(["cramps_story_11", "cramps_story_12", "cramps_story_13"], out_dir=out))
