@@ -694,7 +694,7 @@ def artily_frame():
     def t(txt, cy, w, cx, bold=True):
         return line(txt, cy, w, bold=bold, rich=f'<span style="color:{ink}">{txt}</span>', cx=cx)
     info = "".join([t("FOOD AND BEVERAGE STALL", 1158, 620, 540)])
-    return Wd, Ht, "".join([field, stars(Wd, Ht), sn.img("lights.png", -80, -105, w=270, rot=78, z=4) + sn.img("lights.png", Wd + 80 - 270, -105, w=270, rot=-78, z=4, flip=True), photo, head,
+    return Wd, Ht, "".join([field, stars(Wd, Ht), sn.img("lights.png", Wd - 215, -60, w=300, rot=12, z=4) + sn.img("lights.png", -85, -60, w=300, rot=-12, z=4, flip=True), photo, head,
         lock, info, footer_strip(Ht, Wd, bottom=22)])
 sn.KINDS.update({"artily_frame": artily_frame})
 
