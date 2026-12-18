@@ -701,7 +701,7 @@ def artily_frame():
     lock = plate + title(dx=9, dy=40 - 71, k=k, deco=False, z=8)
     def t(txt, cy, w, cx, bold=True):
         return line(txt, cy, w, bold=bold, rich=f'<span style="color:{ink}">{txt}</span>', cx=cx)
-    info = "".join([t("FOOD AND", 1105, 440, 540), t("BEVERAGE STALL", 1170, 440, 540)])
+    info = "".join([t("FOOD AND BEVERAGE STALL", 1140, 620, 540)])
     return Wd, Ht, "".join([field, stars(Wd, Ht), photo, head,
         lock, info, footer_strip(Ht, Wd, bottom=22)])
 sn.KINDS.update({"artily_frame": artily_frame})
