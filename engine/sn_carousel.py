@@ -675,7 +675,7 @@ def _frame_poster(name, logo, label, contain=False, story=False):
     Wd, Ht = SIZES["story" if story else "feed"]
     ink = "#FFFFFF"
     if story:   # 1080x1920, type clear of Instagram's top 220 / bottom 280
-        fx0, fy0, fx1, fy1 = (260, 985, 820, 1545) if name else (140, 640, 940, 1440)
+        fx0, fy0, fx1, fy1 = (260, 920, 820, 1480) if name else (140, 640, 940, 1440)
     else:
         fx0, fy0, fx1, fy1 = (300, 596, 780, 1076) if name else (190, 300, 890, 1000)
     def _px(pts): return ",".join(" ".join(c + "px" for c in pt.split()) for pt in pts.split(","))
@@ -698,15 +698,15 @@ def _frame_poster(name, logo, label, contain=False, story=False):
     ph = "file:///" + os.path.join(sn.PHOTOS, logo).replace("\\", "/")
     photo = (f'<div style="position:absolute;left:{fx0}px;top:{fy0}px;width:{fx1 - fx0}px;height:{fy1 - fy0}px;z-index:5;background:#000;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #fff,0 0 70px 14px rgba(232,65,47,.75)">'
              f'<img src="{ph}" style="width:100%;height:100%;object-fit:{"contain" if contain else "cover"};object-position:50% 50%"></div>')
-    head = (f'<div style="position:absolute;left:0;top:{700 if story else 418}px;width:1080px;text-align:center;font-family:NF;font-weight:700;font-size:{min(178, round(178 * 6.2 / len(name or 'x')))}px;line-height:1;color:{ink};'
+    head = (f'<div style="position:absolute;left:0;top:{685 if story else 418}px;width:1080px;text-align:center;font-family:NF;font-weight:700;font-size:{min(178, round(178 * 6.2 / len(name or 'x')))}px;line-height:1;color:{ink};'
             f'transform-origin:50% 100%;transform:perspective(520px) rotateX(-26deg) scaleX(1.12) scaleY(1.45);z-index:6;white-space:nowrap;letter-spacing:-0.02em">{name}</div>')
     k = .42 if story else .3
     lock = title(dx=9, dy=(250 if story else 40) - 71, k=k, deco=True, z=8)
     def t(txt, cy, w, cx, bold=True):
         return line(txt, cy, w, bold=bold, rich=f'<span style="color:{ink}">{txt}</span>', cx=cx)
-    info = "".join([t(label, (1598 if name else 1530) if story else (1158 if name else 1100), min(640, 27 * len(label)), 540)])
+    info = "".join([t(label, (1535 if name else 1530) if story else (1158 if name else 1100), min(640, 27 * len(label)), 540)])
     return Wd, Ht, "".join([field, stars(Wd, Ht), snow, sn.img("lights.png", Wd - 215, -60, w=300, rot=12, z=4) + sn.img("lights.png", -85, -60, w=300, rot=-12, z=4, flip=True), photo, head if name else '',
-        lock, info, (link_pill(1690) if story else ''), footer_strip(Ht, Wd, bottom=52 if story else 22)])
+        lock, info, (link_pill(1628) if story else ''), footer_strip(Ht, Wd, bottom=52 if story else 22)])
 
 def artily_frame(): return _frame_poster("ARTILY", "artily_logo.jpg", "FOOD AND BEVERAGE STALL")
 def artily_logo_frame(): return _frame_poster(None, "artily_logo.jpg", "FOOD AND BEVERAGE STALL")
