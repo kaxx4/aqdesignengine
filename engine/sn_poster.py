@@ -436,7 +436,14 @@ def story(F=FACTS):
         link_pill(1376), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
-def wa_dp(F=FACTS, label=None, photo=None):
+def _ink_outline(html, px=5):
+    """White lettering needs an edge on a white ground: a hard ink outline traced round the title (the kit's own
+    white fill stays untouched)."""
+    sh = " ".join(f"drop-shadow({dx}px {dy}px 0 #0A0A0A)" for dx, dy in ((px, 0), (-px, 0), (0, px), (0, -px)))
+    return f'<div style="filter:{sh};position:absolute;inset:0;z-index:8">{html}</div>'
+
+
+def wa_dp(F=FACTS, label=None, photo=None, white=False):
     """WhatsApp group DP: a square the app crops to a CIRCLE. The title shrunk to sit between the two borders the
     poster has (the garland along the top, the gift pile along the bottom), centred on the block's real centre
     (531, 427: tree to 3.0, starry top to Night bottom, 1010x712). Owner, 2026-12-03: "give the top and bottom
@@ -445,9 +452,10 @@ def wa_dp(F=FACTS, label=None, photo=None):
     Wd, Ht = SIZES["square"]
     k = .62                                   # half-diagonal 618*.62 = 383, well inside r=540 and clear of both borders
     cy = 520
-    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *photo) if photo else ""), stars(Wd, Ht), lights_top(Wd, dy=95), gift_pile(Ht, Wd),
-                            title(dx=(540 - BLOCK_C[0]) * k, dy=cy - 71 - (BLOCK_C[1] - 71) * k, k=k)]
-                           + ([line(label, 783, 220, bold=True)] if label else []))
+    return Wd, Ht, "".join([('<div style="position:absolute;inset:0;background:#fff;z-index:0"></div>' if white else photo_bg(Wd, Ht, *photo) if photo else ""), stars(Wd, Ht), lights_top(Wd, dy=95), gift_pile(Ht, Wd),
+                            _ink_outline(title(dx=(540 - BLOCK_C[0]) * k, dy=cy - 71 - (BLOCK_C[1] - 71) * k, k=k)) if white
+                            else title(dx=(540 - BLOCK_C[0]) * k, dy=cy - 71 - (BLOCK_C[1] - 71) * k, k=k)]
+                           + ([line(label, 783, 220, bold=True).replace("color:#fff", "color:#0A0A0A" if white else "color:#fff")] if label else []))
 
 
 def wa_dp_stall(F=FACTS):
@@ -461,9 +469,16 @@ def wa_dp_stall_photo(F=FACTS):
     return wa_dp(F, label="STALL", photo=("stall_sn2_crowd.jpg", "50% 50%", .4))
 
 
+def wa_dp_stall_white(F=FACTS):
+    """The stall DP on a plain white ground (owner, 2026-12-18: "make the bg white"). The kit's title and the
+    STALL line are white-on-black by design, so the title gets an ink outline and STALL turns ink; the noise
+    layer still runs on top (it inverts on white)."""
+    return wa_dp(F, label="STALL", white=True)
+
+
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
-         "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo,
+         "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white,
          "wa_poster": wa_poster, "group_full": group_full}
 
 
