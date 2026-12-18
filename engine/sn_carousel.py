@@ -753,7 +753,7 @@ def sushi_car1():
         line("SWIPE TO ROLL IN", 905, 380), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 def sushi_car2():
     """Slide 2: the ornament layout with the owner's sushi photo."""
-    return ornament_bigtext(False, "sushi.jpg", "sushi_disc.jpg", "SUSHI", "A WHOLE LOT OF FLAVOUR|IN ONE LITTLE ROLL.", bgo=.18)
+    return ornament_bigtext(False, "sushi.jpg", "sushi_disc.jpg", "SUSHI", "HAPPINESS,|ROLLED FRESH.", bgo=.34)
 def sushi_car3(): return bm_car3()
 sn.KINDS.update({"sushi_car1": sushi_car1, "sushi_car2": sushi_car2, "sushi_car3": sushi_car3})
 
