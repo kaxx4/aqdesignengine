@@ -704,9 +704,9 @@ def _frame_poster(name, logo, label, contain=False, story=False):
     lock = title(dx=9, dy=(250 if story else 40) - 71, k=k, deco=True, z=8)
     def t(txt, cy, w, cx, bold=True):
         return line(txt, cy, w, bold=bold, rich=f'<span style="color:{ink}">{txt}</span>', cx=cx)
-    info = "".join([t(label, (1625 if name else 1530) if story else (1158 if name else 1100), min(640, 27 * len(label)), 540)])
+    info = "".join([t(label, (1598 if name else 1530) if story else (1158 if name else 1100), min(640, 27 * len(label)), 540)])
     return Wd, Ht, "".join([field, stars(Wd, Ht), snow, sn.img("lights.png", Wd - 215, -60, w=300, rot=12, z=4) + sn.img("lights.png", -85, -60, w=300, rot=-12, z=4, flip=True), photo, head if name else '',
-        lock, info, footer_strip(Ht, Wd, bottom=52 if story else 22)])
+        lock, info, (link_pill(1690) if story else ''), footer_strip(Ht, Wd, bottom=52 if story else 22)])
 
 def artily_frame(): return _frame_poster("ARTILY", "artily_logo.jpg", "FOOD AND BEVERAGE STALL")
 def artily_logo_frame(): return _frame_poster(None, "artily_logo.jpg", "FOOD AND BEVERAGE STALL")
@@ -720,10 +720,10 @@ def pizzahut_frame(): return _frame_poster("PIZZA HUT", "pizzahut.jpg", "FOOD ST
 def rever_frame(): return _frame_poster(None, "rever.jpg", "FOOD AND DESSERT STALL")
 sn.KINDS.update({"artily_frame": artily_frame, "artily_logo_frame": artily_logo_frame, "cravella_frame": cravella_frame, "meetcute_frame": meetcute_frame, "fuelup_frame": fuelup_frame, "unbasic_frame": unbasic_frame, "nandu_frame": nandu_frame, "rever_frame": rever_frame, "subway_frame": subway_frame, "pizzahut_frame": pizzahut_frame})
 
-_FRAMES = {"artily": ("ARTILY", "artily_logo.jpg", "FOOD AND BEVERAGE STALL", False), "artily_logo": (None, "artily_logo.jpg", "FOOD AND BEVERAGE STALL", False),
-           "cravella": (None, "cravella_logo.jpg", "DESSERT STALL", False), "meetcute": (None, "meetcute.jpg", "FOOD STALL", False),
-           "fuelup": (None, "fuelup.jpg", "FOOD STALL", False), "unbasic": (None, "unbasic.jpg", "DIY HOODIE AND T-SHIRT STALL", True),
-           "rever": (None, "rever.jpg", "FOOD AND DESSERT STALL", False), "subway": ("SUBWAY", "subway.jpg", "FOOD STALL", False),
+_FRAMES = {"artily": ("ARTILY", "artily_logo.jpg", "FOOD AND BEVERAGE STALL", False),
+           "cravella": ("CRAVE'LLA", "cravella_logo.jpg", "DESSERT STALL", False), "meetcute": ("MEET CUTE", "meetcute.jpg", "FOOD STALL", False),
+           "fuelup": ("FUEL UP", "fuelup.jpg", "FOOD STALL", False), "unbasic": ("UNBASIC", "unbasic.jpg", "DIY HOODIE AND T-SHIRT STALL", True),
+           "rever": ("REVER", "rever.jpg", "FOOD AND DESSERT STALL", False), "subway": ("SUBWAY", "subway.jpg", "FOOD STALL", False),
            "pizzahut": ("PIZZA HUT", "pizzahut.jpg", "FOOD STALL", False)}
 sn.KINDS.update({f"{k}_frame_story": (lambda a=v: _frame_poster(a[0], a[1], a[2], a[3], story=True)) for k, v in _FRAMES.items()})
 
