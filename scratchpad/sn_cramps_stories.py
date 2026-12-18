@@ -81,6 +81,29 @@ def smores():
     return pain("smores", ("S\u2019MORES", "TOASTED MARSHMALLOWS.", "ZERO REGRETS."), (380, 640, 470))
 
 
+def london():
+    glow = '<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 85% 26% at 50% 46%,rgba(140,8,24,.5),rgba(60,0,10,.22) 55%,transparent 80%)"></div>'
+    return Wd, Ht, "".join([glow, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), head(),
+        sn.line("A LITTLE", 640, 640, bold=True), red_line("LONDON,", 860, 960),
+        sn.line("RIGHT HERE.", 1065, 800, bold=True),
+        sn.line("SWIPE TO EXPLORE", 1235, 460), sn.link_pill(1376, "LINK IN BIO"),
+        sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
+
+
+def borough():
+    return pain("borough", ("BOROUGH MARKET", "YOUR FAVOURITE FOOD FINDS,", "ALL IN ONE PLACE."), (800, 640, 430))
+
+
+def rever():
+    src = "file:///" + os.path.join(sn.PHOTOS, "rever.jpg").replace("\\", "/")
+    d, cy = 600, 760
+    card = (f'<div style="position:absolute;left:{540 - d // 2}px;top:{cy - d // 2}px;width:{d}px;height:{d}px;border-radius:70px;box-sizing:border-box;'
+            f'border:6px solid #fff;overflow:hidden;z-index:10;box-shadow:0 0 110px rgba(200,20,30,.35)"><img src="{src}" style="width:100%;height:100%;object-fit:cover"></div>')
+    return Wd, Ht, "".join([sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), head(), card,
+        sn.line("BY REVER", 1190, 640, bold=True), sn.link_pill(1376, "LINK IN BIO"),
+        sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
+
+
 def artily():
     src = "file:///" + os.path.join(sn.PHOTOS, "artily.jpg").replace("\\", "/")
     d, cy = 640, 760
@@ -91,8 +114,8 @@ def artily():
         sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
 
 
-sn.KINDS.update({"cramps_story_3": comfort, "cramps_story_4": hot_choc, "cramps_story_5": artily, "cramps_story_6": toasty, "cramps_story_7": smores})
+sn.KINDS.update({"cramps_story_3": comfort, "cramps_story_4": hot_choc, "cramps_story_5": artily, "cramps_story_6": toasty, "cramps_story_7": smores, "cramps_story_8": london, "cramps_story_9": borough, "cramps_story_10": rever})
 sn.KINDS.update({"cramps_story_1": cramps, "cramps_story_2": pain})
 if __name__ == "__main__":
     out = os.path.join(ROOT, "out", "starry_night", "cramps")
-    asyncio.run(sn.render(["cramps_story_6", "cramps_story_7"], out_dir=out))
+    asyncio.run(sn.render(["cramps_story_8", "cramps_story_9", "cramps_story_10"], out_dir=out))
