@@ -672,37 +672,29 @@ sn.KINDS.update({"artily_orn": artily_orn, "artily_orn_story": artily_orn_story}
 #    '3' and '0' (Starry Night 3.0). Palette: a candy red-orange field with ink type, so the type meets contrast on it.
 def artily_frame():
     Wd, Ht = SIZES["feed"]
-    ink = "#0A0A0A"
+    ink = "#FFFFFF"
     fx0, fy0, fx1, fy1 = 300, 596, 780, 1076
     def _px(pts): return ",".join(" ".join(c + "px" for c in pt.split()) for pt in pts.split(","))
     def poly(pts, col, z=1):
         return f'<div style="position:absolute;inset:0;background:{col};clip-path:polygon({_px(pts)});z-index:{z}"></div>'
     cy = (fy0 + fy1) // 2
     field = "".join([
-        poly("0 0,1080 0,1080 1350,0 1350", "#FFFFFF"),
-        poly(f"0 0,1080 0,{fx1} {fy0},{fx0} {fy0}", "#F1ECEA"),
-        poly(f"0 0,{fx0} {fy0},{fx0} {fy1},0 1350", "#F7F3F1"),
-        poly(f"1080 0,1080 1350,{fx1} {fy1},{fx1} {fy0}", "#F1ECEA"),
-        poly(f"0 1350,{fx0} {fy1},{fx1} {fy1},1080 1350", "#FFFFFF"),
-        # showy: candy-red light rays fanning from the logo window, a warm halo behind it, and a hot ring round the frame
-        f'<div style="position:absolute;inset:0;z-index:2;background:repeating-conic-gradient(from 0deg at 540px {cy}px,rgba(232,65,47,.20) 0 7deg,rgba(255,255,255,0) 7deg 15deg);'
-        f'-webkit-mask-image:radial-gradient(circle at 540px {cy}px,#000 0,#000 35%,transparent 78%);mask-image:radial-gradient(circle at 540px {cy}px,#000 0,#000 35%,transparent 78%)"></div>',
-        f'<div style="position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse 560px 520px at 540px {cy}px,rgba(255,170,120,.55) 0,rgba(255,120,90,.22) 45%,transparent 72%)"></div>'])
+        poly("0 0,1080 0,1080 1350,0 1350", "#000000"),
+        f'<div style="position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse 600px 560px at 540px {cy}px,rgba(232,65,47,.50) 0,rgba(232,65,47,.18) 45%,transparent 72%)"></div>'])
     def tall(ch, x, y, fs, sx):
         return (f'<div style="position:absolute;left:{x}px;top:{y}px;font-family:NF;font-weight:700;font-size:{fs}px;line-height:1;color:{ink};'
                 f'transform-origin:0 0;transform:scaleX({sx});z-index:6;white-space:nowrap">{ch}</div>')
     ph = "file:///" + os.path.join(sn.PHOTOS, "artily_logo.jpg").replace("\\", "/")
-    photo = (f'<div style="position:absolute;left:{fx0}px;top:{fy0}px;width:{fx1 - fx0}px;height:{fy1 - fy0}px;z-index:5;background:#000;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px {ink},0 0 70px 14px rgba(232,65,47,.75)">'
+    photo = (f'<div style="position:absolute;left:{fx0}px;top:{fy0}px;width:{fx1 - fx0}px;height:{fy1 - fy0}px;z-index:5;background:#000;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #fff,0 0 70px 14px rgba(232,65,47,.75)">'
              f'<img src="{ph}" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></div>')
-    head = (f'<div style="position:absolute;left:0;top:402px;width:1080px;text-align:center;font-family:NF;font-weight:700;font-size:178px;line-height:1;color:{ink};'
+    head = (f'<div style="position:absolute;left:0;top:418px;width:1080px;text-align:center;font-family:NF;font-weight:700;font-size:178px;line-height:1;color:{ink};'
             f'transform-origin:50% 100%;transform:perspective(520px) rotateX(-26deg) scaleY(1.45);z-index:6;white-space:nowrap;letter-spacing:-0.02em">ARTILY</div>')
     k = .3
-    plate = f'<div style="position:absolute;left:290px;top:20px;width:500px;height:262px;border-radius:44px;background:#000;box-shadow:0 0 0 6px {ink},0 10px 0 6px rgba(232,65,47,.9);z-index:7"></div>'
-    lock = plate + title(dx=9, dy=40 - 71, k=k, deco=False, z=8)
+    lock = title(dx=9, dy=40 - 71, k=k, deco=True, z=8)
     def t(txt, cy, w, cx, bold=True):
         return line(txt, cy, w, bold=bold, rich=f'<span style="color:{ink}">{txt}</span>', cx=cx)
     info = "".join([t("FOOD AND BEVERAGE STALL", 1158, 620, 540)])
-    return Wd, Ht, "".join([field, stars(Wd, Ht), photo, head,
+    return Wd, Ht, "".join([field, stars(Wd, Ht), lights_top(Wd, center=False), photo, head,
         lock, info, footer_strip(Ht, Wd, bottom=22)])
 sn.KINDS.update({"artily_frame": artily_frame})
 
