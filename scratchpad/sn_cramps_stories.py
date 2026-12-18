@@ -1,0 +1,62 @@
+"""Starry Night 3.0 stories for the period pain simulator teaser (2 slides, 1080x1920).
+Slide 1: 'what if you could feel the CRAMPS?' (red glow hero, gold starburst, sparkles, swipe cue).
+Slide 2: the activity: owner photo in a ring over a dimmed zoom of itself, name + tagline.
+Reuses sn_poster's title/line/lights_top/gift_pile/footer_strip; the difference-blend noise layer stays on top.
+Story safe zone: type stays between y 220 and 1640 (footer pill sits in the bottom band by design)."""
+import os, sys, asyncio
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "engine"))
+import sn_poster as sn
+
+Wd, Ht = sn.SIZES["story"]
+SPARK = "file:///" + os.path.join(ROOT, "out/starry_night/cramps/sparkle.png")
+
+
+def head():
+    # small title, no tree/snowman, centred (block without deco spans x 80..1036 -> centre 558)
+    k = .34
+    return sn.title(dx=(540 - 558) * 1.0, dy=232 - 71, k=k, deco=False)
+
+
+def spark(x, y, s, rot=0, op=1):
+    return f'<img src="{SPARK}" style="position:absolute;left:{x}px;top:{y}px;width:{s}px;height:{s}px;transform:rotate({rot}deg);opacity:{op};z-index:9">'
+
+
+def red_line(text, cy, width):
+    return (f'<div class="fit" data-w="{width}" data-cy="{cy}" style="position:absolute;left:{540 - sn.W // 2}px;width:{sn.W}px;text-align:center;'
+            f'font-family:NF;font-weight:700;letter-spacing:-0.03em;color:#FF3344;white-space:nowrap;line-height:1;z-index:12;'
+            f'text-shadow:0 0 22px rgba(255,40,60,.85),0 0 60px rgba(255,30,50,.6),0 0 120px rgba(255,20,40,.45)">{text}</div>')
+
+
+def cramps():
+    glow = ('<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 85% 38% at 50% 52%,rgba(140,8,24,.55),rgba(60,0,10,.25) 55%,transparent 80%)"></div>')
+    return Wd, Ht, "".join([glow, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), head(),
+        sn.line("WHAT IF YOU", 650, 700, bold=True), sn.line("COULD FEEL THE", 770, 950, bold=True),
+        red_line("CRAMPS?", 1010, 960),
+        sn.line("SWIPE TO TRY IT", 1500, 430, cx=330),
+        sn.img("starburst_gold.png", 610, 1290, w=400, rot=-4, z=10),
+        spark(585, 1385, 100, 8), spark(960, 1230, 70, 0), spark(1000, 1640 - 120, 110, 12), spark(770, 1250, 56, 0), spark(560, 1600, 70, 0, .9),
+        sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
+
+
+def pain():
+    src = "file:///" + os.path.join(sn.PHOTOS, "period_pain.jpg").replace("\\", "/")
+    bgsrc = src.replace("period_pain.jpg", "period_pain_bg.jpg")
+    bg = (f'<img src="{bgsrc}" style="position:absolute;left:-120px;top:0;width:1320px;height:1920px;object-fit:cover;object-position:35% 50%;filter:blur(5px) brightness(.55) saturate(.9);z-index:0">'
+          '<div style="position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35) 35%,rgba(0,0,0,.5) 75%,rgba(0,0,0,.7))"></div>')
+    d, cy = 740, 880
+    ring = (f'<div style="position:absolute;left:{540 - d // 2 - 52}px;top:{cy - d // 2 - 52}px;width:{d + 104}px;height:{d + 104}px;border-radius:50%;box-sizing:border-box;border:2px solid rgba(255,255,255,.55);z-index:9"></div>'
+            f'<div style="position:absolute;left:{540 - d // 2 - 28}px;top:{cy - d // 2 - 28}px;width:{d + 56}px;height:{d + 56}px;border-radius:50%;background:#0b0905;z-index:9"></div>'
+            f'<div style="position:absolute;left:{540 - d // 2}px;top:{cy - d // 2}px;width:{d}px;height:{d}px;border-radius:50%;box-sizing:border-box;border:6px solid #fff;overflow:hidden;z-index:10">'
+            f'<img src="{src}" style="width:100%;height:100%;object-fit:cover;transform:none"></div>')
+    snow = f'<img src="{sn._url("stars_overlay.png")}" style="position:absolute;left:0;top:0;width:{Wd}px;height:{Ht}px;object-fit:cover;z-index:11;opacity:.9">'
+    return Wd, Ht, "".join([bg, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), head(), ring, snow,
+        sn.line("PERIOD PAIN SIMULATOR", 1400, 900, bold=True),
+        sn.line("A LITTLE PAIN,", 1492, 480, bold=True), sn.line("A LOT MORE PERSPECTIVE", 1560, 640, bold=True),
+        sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
+
+
+sn.KINDS.update({"cramps_story_1": cramps, "cramps_story_2": pain})
+if __name__ == "__main__":
+    out = os.path.join(ROOT, "out", "starry_night", "cramps")
+    asyncio.run(sn.render(["cramps_story_1", "cramps_story_2"], out_dir=out))
