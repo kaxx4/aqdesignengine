@@ -6,7 +6,7 @@ footer pill). Scripts: scratchpad cap_post(); not yet ported here.
 TEMPLATE 2 (this module): the meme IS the poster.
   * the photo runs edge to edge and top to bottom (cover-cropped, sharpened), so the sides touch the post
   * the caption is typed straight on the photo in NeutralFace bold, white, with a hard ink outline: no panel, no blur, no band
-  * the lights garland stays in the top corners, the small Starry Night title sits above the footer pill, the footer pill stays
+  * NO lights garland (owner, 2026-12-18: only the logo and the pill): the small Starry Night title sits above the footer pill, the footer pill stays; lights=True brings the garland back
   * everything else is dropped (no gift pile, no stamp, no stars)
   * the owner's noise/glitch difference layer is OFF by default here: on a photo it draws dark streak lines the owner rejected
     (pass noise=True to bring it back)
@@ -35,7 +35,7 @@ def prep_photo(src, dst, crop=None, sharpen=True):
     return dst
 
 
-def template2(photo_png, rows, top, size=72, fade=True):
+def template2(photo_png, rows, top, size=72, fade=True, lights=False):
     """HTML body for template 2. `photo_png` is the 1080x1350 file from prep_photo; `rows` are the caption lines (UPPERCASE)."""
     ph = f'<img src="file:///{photo_png}" style="position:absolute;left:0;top:0;width:{W_}px;height:{H_}px;z-index:0">'
     if fade:    # only a foot fade so the small title and the pill read; nothing behind the caption
@@ -44,14 +44,62 @@ def template2(photo_png, rows, top, size=72, fade=True):
     txt = "".join(f'<div style="font-family:NF;font-weight:700;font-size:{size}px;letter-spacing:{sn.TRACK};line-height:1.12;color:#fff;'
                   f'text-align:center;white-space:nowrap;-webkit-text-stroke:8px #000;paint-order:stroke fill">{r}</div>' for r in rows)
     cap = f'<div style="position:absolute;left:0;width:{W_}px;top:{top}px;z-index:12">{txt}</div>'
-    return "".join([ph, sn.lights_top(W_, center=False), cap, sn.title(dy=1055 - 71, k=.24, z=14), sn.footer_strip(H_, W_, bottom=12)])
+    return "".join([ph, (sn.lights_top(W_, center=False) if lights else ""), cap, sn.title(dy=1055 - 71, k=.24, z=14), sn.footer_strip(H_, W_, bottom=12)])
 
 
-def render_template2(photo, rows, top, out, size=72, crop=None, noise=False):
+def render_template2(photo, rows, top, out, size=72, crop=None, noise=False, lights=False):
     tmp = os.path.join(tempfile.mkdtemp(), "p.png")
     prep_photo(photo, tmp, crop)
-    body = template2(tmp.replace("\\", "/"), rows, top, size)
+    body = template2(tmp.replace("\\", "/"), rows, top, size, lights=lights)
     name = "_t2_" + os.path.basename(out)
+    sn.KINDS[name] = lambda: (W_, H_, body)
+    orig = sn.page
+    if not noise:
+        sn.page = lambda Wd, Ht, b: re.sub(r'<img[^>]*diff_layer[^>]*>', '', orig(Wd, Ht, b))
+    try:
+        d = os.path.dirname(os.path.abspath(out)); os.makedirs(d, exist_ok=True)
+        asyncio.run(sn.render([name], out_dir=d, scale=1))
+        os.replace(os.path.join(d, name + ".png"), out)
+    finally:
+        sn.page = orig
+        del sn.KINDS[name]
+
+
+# ── the EYE TEST layout (inspo: a cream "eye test" post, banana swapped for any cut-out) ────────────────────
+ANSWER_COLOURS = {"BLUE": "#3DA9FC", "YELLOW": "#FFC700", "GREEN": "#00E5A0", "PINK": "#FF4D8C", "PURPLE": "#7E5BFF", "TOMATO": "#FF4D2E"}
+
+
+def eye_test(cutout_png, answers, title="EYE TEST", cut_h=660):
+    """Black Starry Night ground, stars, small title lockup on top, big headline, a cut-out hero, then colour-coded answer rows
+    (a solid colour block with the colour word, then the verdict). `answers` = [(COLOUR WORD, text), ...]; the block takes the
+    brand accent for the word and ink or white type by measured contrast. Footer pill kept. No lights, no noise layer."""
+    import core
+    from PIL import Image
+    eina = "file:///" + os.path.join(sn.FONTS, "Eina01-Regular.ttf").replace("\\", "/")
+    einab = "file:///" + os.path.join(sn.FONTS, "Eina02-SemiBold.ttf").replace("\\", "/")
+    css = (f"<style>@font-face{{font-family:'EN';src:url('{eina}');font-weight:400}}"
+           f"@font-face{{font-family:'EN';src:url('{einab}');font-weight:700}}</style>")
+    w, h = Image.open(cutout_png).size
+    cw = round(cut_h * w / h)
+    hero_top = 318
+    hero = (f'<img src="file:///{cutout_png}" style="position:absolute;left:{(W_-cw)//2}px;top:{hero_top}px;width:{cw}px;height:{cut_h}px;z-index:5;'
+            f'filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))">')
+    head = (f'<div style="position:absolute;left:0;width:{W_}px;top:196px;text-align:center;z-index:6;font-family:NF;font-weight:700;font-size:112px;'
+            f'letter-spacing:{sn.TRACK};line-height:1;color:#fff">{title}</div>')
+    rows = ""
+    for i, (word, text) in enumerate(answers):
+        fill = ANSWER_COLOURS[word]
+        ink = core.text_on(fill)
+        rows += (f'<div style="display:flex;align-items:center;gap:22px;margin-top:{0 if i == 0 else 12}px">'
+                 f'<div style="font-family:NF;font-weight:400;font-size:40px;letter-spacing:{sn.TRACK};line-height:1;color:{ink};background:{fill};padding:12px 20px 8px;white-space:nowrap">{word}:</div>'
+                 f'<div style="font-family:EN;font-weight:400;font-size:36px;line-height:1.1;color:#fff;white-space:nowrap">{text}</div></div>')
+    block = f'<div style="position:absolute;left:96px;top:{hero_top + cut_h + 26}px;z-index:6">{rows}</div>'
+    return "".join([css, sn.stars(W_, H_), sn.title(dy=-31, k=.2, z=14), head, hero, block, sn.footer_strip(H_, W_, bottom=12)])
+
+
+def render_eye_test(cutout, answers, out, title="EYE TEST", noise=False):
+    body = eye_test(cutout.replace("\\", "/"), answers, title)
+    name = "_eye_" + os.path.basename(out)
     sn.KINDS[name] = lambda: (W_, H_, body)
     orig = sn.page
     if not noise:
