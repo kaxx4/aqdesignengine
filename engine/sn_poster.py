@@ -64,11 +64,12 @@ BLOCK = (26, 71, 1036, 783)                  # the title block's ink box in feed
 BLOCK_C = ((BLOCK[0] + BLOCK[2]) / 2, (BLOCK[1] + BLOCK[3]) / 2)
 
 
-def title(dx=0, dy=0, k=1.0, deco=True, z=8, tree=True):
+def title(dx=0, dy=0, k=1.0, deco=True, z=8, tree=True, black=False):
     """'starry' over 'Night 3.0' (the owner's exports, star and 3.0 included), with the tree and snowman to
     the left of Night. Laid out in feed coordinates exactly as the poster, then moved by (dx, dy) and scaled
     by k about the block's top centre, so every kind keeps the same lockup relationship."""
-    parts = [img("lockup_starry.png", 80, 71, w=764, z=1), img("lockup_night.png", 297, 398, w=739, z=2)]
+    parts = [img(_black_fill("lockup_starry.png") if black else "lockup_starry.png", 80, 71, w=764, z=1),
+             img(_black_fill("lockup_night.png") if black else "lockup_night.png", 297, 398, w=739, z=2)]
     if deco:
         parts += ([img("tree.png", 26, 432, h=344, z=1)] if tree else []) + [img("snowman.png", 200, 611, h=165, z=3)]
     return (f'<div style="position:absolute;left:0;top:0;width:{W}px;height:800px;z-index:{z};'
@@ -195,20 +196,20 @@ def _outline(px=4, color="#FFFFFF"):
 GIFT_EDGE = _outline(4)   # owner, 2026-12-03: "give the gifts border"
 
 
-def gift_pile(Ht, Wd=W):
+def gift_pile(Ht, Wd=W, edge=None):
     """The pile bleeding off the bottom (reference: top of the pile at 82% of the height). Canes stand
     BEHIND the gifts, holly sits ON them."""
     b = Ht
     return "".join([
-        img("candy_cane.png", 30, b - 215, h=210, rot=-8, z=20),
-        img("candy_cane.png", 350, b - 250, h=185, rot=-4, z=20),
-        img("candy_cane.png", 548, b - 240, h=180, rot=6, z=20, flip=True),
-        img("candy_cane.png", Wd - 230, b - 215, h=220, rot=8, z=20),
-        img("gift_2.png", -70, b - 120, w=240, rot=-4, z=21, extra=GIFT_EDGE),
-        img("gift_3.png", 100, b - 185, w=320, rot=3, z=22, extra=GIFT_EDGE),
-        img("gift_1.png", 400, b - 210, w=300, rot=-3, z=22, extra=GIFT_EDGE),
-        img("gift_2.png", 630, b - 195, w=310, rot=4, z=21, extra=GIFT_EDGE),
-        img("gift_1.png", Wd - 200, b - 135, w=270, rot=-6, z=22, extra=GIFT_EDGE),
+        img("candy_cane.png", 30, b - 215, h=210, rot=-8, z=20, extra=edge or ""),
+        img("candy_cane.png", 350, b - 250, h=185, rot=-4, z=20, extra=edge or ""),
+        img("candy_cane.png", 548, b - 240, h=180, rot=6, z=20, flip=True, extra=edge or ""),
+        img("candy_cane.png", Wd - 230, b - 215, h=220, rot=8, z=20, extra=edge or ""),
+        img("gift_2.png", -70, b - 120, w=240, rot=-4, z=21, extra=edge or GIFT_EDGE),
+        img("gift_3.png", 100, b - 185, w=320, rot=3, z=22, extra=edge or GIFT_EDGE),
+        img("gift_1.png", 400, b - 210, w=300, rot=-3, z=22, extra=edge or GIFT_EDGE),
+        img("gift_2.png", 630, b - 195, w=310, rot=4, z=21, extra=edge or GIFT_EDGE),
+        img("gift_1.png", Wd - 200, b - 135, w=270, rot=-6, z=22, extra=edge or GIFT_EDGE),
         img("holly.png", 180, b - 240, w=150, rot=-12, z=24),
         img("holly.png", Wd - 345, b - 225, w=150, rot=10, z=24),
     ])
@@ -436,7 +437,31 @@ def story(F=FACTS):
         link_pill(1376), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 
-def wa_dp(F=FACTS):
+def _black_fill(name):
+    """The kit lockup with every white (bright, low-saturation) pixel turned black and the reds and gold left
+    alone: 'fill the starry night logo black' (owner, 2026-12-18). Cached beside the kit as <name>_blk.png."""
+    import numpy as np
+    from PIL import Image
+    out = name.replace(".png", "_blk.png")
+    dst = os.path.join(ROOT, "engine", "assets", "starry_night", "kit", out)
+    if not os.path.exists(dst):
+        a = np.array(Image.open(os.path.join(ROOT, "engine", "assets", "starry_night", "kit", name)).convert("RGBA")).astype(float)
+        rgb = a[..., :3]; mx, mn = rgb.max(-1), rgb.min(-1)
+        sat = (mx - mn) / (mx + 1e-6)
+        k = np.clip((mn - 120) / 135, 0, 1) * np.clip(1 - sat * 3, 0, 1)
+        a[..., :3] = rgb * (1 - k)[..., None]
+        Image.fromarray(a.astype("uint8"), "RGBA").save(dst)
+    return out
+
+
+def _ink_outline(html, px=5):
+    """White lettering needs an edge on a white ground: a hard ink outline traced round the title (the kit's own
+    white fill stays untouched)."""
+    sh = " ".join(f"drop-shadow({dx}px {dy}px 0 #0A0A0A)" for dx, dy in ((px, 0), (-px, 0), (0, px), (0, -px)))
+    return f'<div style="filter:{sh};position:absolute;inset:0;z-index:8">{html}</div>'
+
+
+def wa_dp(F=FACTS, label=None, photo=None, white=False, ground=None):
     """WhatsApp group DP: a square the app crops to a CIRCLE. The title shrunk to sit between the two borders the
     poster has (the garland along the top, the gift pile along the bottom), centred on the block's real centre
     (531, 427: tree to 3.0, starry top to Night bottom, 1010x712). Owner, 2026-12-03: "give the top and bottom
@@ -445,8 +470,37 @@ def wa_dp(F=FACTS):
     Wd, Ht = SIZES["square"]
     k = .62                                   # half-diagonal 618*.62 = 383, well inside r=540 and clear of both borders
     cy = 520
-    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, dy=95), gift_pile(Ht, Wd),
-                            title(dx=(540 - BLOCK_C[0]) * k, dy=cy - 71 - (BLOCK_C[1] - 71) * k, k=k)])
+    return Wd, Ht, "".join([('<div style="position:absolute;inset:0;background:#fff;z-index:0"></div>' if white else f'<div style="position:absolute;inset:0;background:{ground};z-index:0"></div>' if ground else photo_bg(Wd, Ht, *photo) if photo else ""), stars(Wd, Ht), lights_top(Wd, dy=95), gift_pile(Ht, Wd, edge=_outline(4, "#0A0A0A") if white else None),
+                            title(dx=(540 - BLOCK_C[0]) * k, dy=cy - 71 - (BLOCK_C[1] - 71) * k, k=k, black=True) if white
+                            else title(dx=(540 - BLOCK_C[0]) * k, dy=cy - 71 - (BLOCK_C[1] - 71) * k, k=k)]
+                           + ([line(label, 783, 220, bold=True).replace("color:#fff", "color:#0A0A0A" if white else "color:#fff")] if label else []))
+
+
+def wa_dp_stall(F=FACTS):
+    """WhatsApp DP for the Starry Night stall: the group DP with a bold STALL line under the title (owner, 2026-12-17)."""
+    return wa_dp(F, label="STALL")
+
+
+def wa_dp_stall_photo(F=FACTS):
+    """The stall DP over the owner's Starry Night 2.0 crowd photo (owner confirmed showing the crowd, 2026-12-18), under a black
+    scrim so the title and STALL keep their contrast (owner, 2026-12-17: "use any photo of the stalls")."""
+    return wa_dp(F, label="STALL", photo=("stall_sn2_crowd.jpg", "50% 50%", .4))
+
+
+def wa_dp_stall_white(F=FACTS):
+    """The stall DP on a plain white ground (owner, 2026-12-18: "make the bg white"). The kit's title and the
+    STALL line are white-on-black by design, so the title is filled black (the kit lockup, whites turned black), the gifts get a black border, and STALL turns ink; the noise
+    layer still runs on top (it inverts on white)."""
+    return wa_dp(F, label="STALL", white=True)
+
+
+TEAM_RED = "#B5121B"     # candy red, deepened so the kit's red candy stripes and bulbs still read against it
+
+
+def wa_dp_team(F=FACTS):
+    """WhatsApp DP for the Starry Night team group: the group DP on a red ground (owner, 2026-12-18), with a
+    TEAM line under the title like the stall DP."""
+    return wa_dp(F, label="TEAM", ground=TEAM_RED)
 
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
@@ -456,7 +510,8 @@ KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": coun
          "community_pay": lambda: early_bird_pay(price="RS 700", slots=50, tier="COMMUNITY PHASE"),
          "phase2_pay": lambda: early_bird_pay(price="RS 850", slots=None, tier="PHASE 2 TICKETS"),
          "stalls_pay": lambda: early_bird_pay(price=None, slots=None, tier="STALLS"),
-         "special_guests_pay": lambda: early_bird_pay(price="RS 650", slots=None, tier="SPECIAL GUESTS", unit="PERSON"), "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
+         "special_guests_pay": lambda: early_bird_pay(price="RS 650", slots=None, tier="SPECIAL GUESTS", unit="PERSON"),
+         "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white, "wa_dp_team": wa_dp_team,
          "wa_poster": wa_poster, "group_full": group_full}
 
 
