@@ -673,7 +673,7 @@ sn.KINDS.update({"artily_orn": artily_orn, "artily_orn_story": artily_orn_story}
 def artily_frame():
     Wd, Ht = SIZES["feed"]
     ink = "#0A0A0A"
-    fx0, fy0, fx1, fy1 = 300, 560, 780, 1040
+    fx0, fy0, fx1, fy1 = 300, 596, 780, 1076
     def _px(pts): return ",".join(" ".join(c + "px" for c in pt.split()) for pt in pts.split(","))
     def poly(pts, col, z=1):
         return f'<div style="position:absolute;inset:0;background:{col};clip-path:polygon({_px(pts)});z-index:{z}"></div>'
@@ -692,7 +692,7 @@ def artily_frame():
         return (f'<div style="position:absolute;left:{x}px;top:{y}px;font-family:NF;font-weight:700;font-size:{fs}px;line-height:1;color:{ink};'
                 f'transform-origin:0 0;transform:scaleX({sx});z-index:6;white-space:nowrap">{ch}</div>')
     ph = "file:///" + os.path.join(sn.PHOTOS, "artily_logo.jpg").replace("\\", "/")
-    photo = (f'<div style="position:absolute;left:{fx0}px;top:{fy0}px;width:{fx1 - fx0}px;height:{fy1 - fy0}px;z-index:5;background:#000;box-shadow:0 0 0 6px {ink},0 0 70px 14px rgba(232,65,47,.75)">'
+    photo = (f'<div style="position:absolute;left:{fx0}px;top:{fy0}px;width:{fx1 - fx0}px;height:{fy1 - fy0}px;z-index:5;background:#000;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px {ink},0 0 70px 14px rgba(232,65,47,.75)">'
              f'<img src="{ph}" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></div>')
     head = (f'<div style="position:absolute;left:0;top:402px;width:1080px;text-align:center;font-family:NF;font-weight:700;font-size:178px;line-height:1;color:{ink};'
             f'transform-origin:50% 100%;transform:perspective(520px) rotateX(-26deg) scaleY(1.45);z-index:6;white-space:nowrap;letter-spacing:-0.02em">ARTILY</div>')
@@ -701,7 +701,7 @@ def artily_frame():
     lock = plate + title(dx=9, dy=40 - 71, k=k, deco=False, z=8)
     def t(txt, cy, w, cx, bold=True):
         return line(txt, cy, w, bold=bold, rich=f'<span style="color:{ink}">{txt}</span>', cx=cx)
-    info = "".join([t("FOOD AND BEVERAGE STALL", 1140, 620, 540)])
+    info = "".join([t("FOOD AND BEVERAGE STALL", 1158, 620, 540)])
     return Wd, Ht, "".join([field, stars(Wd, Ht), photo, head,
         lock, info, footer_strip(Ht, Wd, bottom=22)])
 sn.KINDS.update({"artily_frame": artily_frame})
