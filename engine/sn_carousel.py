@@ -667,6 +667,40 @@ def artily_orn(): return ornament_bigtext(False, None, "artily_logo.jpg", "ARTIL
 def artily_orn_story(): return ornament_bigtext(True, None, "artily_logo.jpg", "ARTILY", "FOOD AND BEVERAGE STALL")
 sn.KINDS.update({"artily_orn": artily_orn, "artily_orn_story": artily_orn_story})
 
+# ── Artily 'frame' poster (owner, 2026-12-18): the perspective-frame layout of the supplied gig-poster reference
+#    (huge stretched side numerals, a receding title, a photo window), in the Starry Night kit. The side numerals read
+#    '3' and '0' (Starry Night 3.0). Palette: a candy red-orange field with ink type, so the type meets contrast on it.
+def artily_frame():
+    Wd, Ht = SIZES["feed"]
+    ink = "#0A0A0A"
+    fx0, fy0, fx1, fy1 = 300, 360, 780, 930
+    def _px(pts): return ",".join(" ".join(c + "px" for c in pt.split()) for pt in pts.split(","))
+    def poly(pts, col, z=1):
+        return f'<div style="position:absolute;inset:0;background:{col};clip-path:polygon({_px(pts)});z-index:{z}"></div>'
+    field = "".join([
+        poly("0 0,1080 0,1080 1350,0 1350", "#E8412F"),
+        poly(f"0 0,1080 0,{fx1} {fy0},{fx0} {fy0}", "#B8281A"),
+        poly(f"0 0,{fx0} {fy0},{fx0} {fy1},0 1350", "#CC3220"),
+        poly(f"1080 0,1080 1350,{fx1} {fy1},{fx1} {fy0}", "#B8281A"),
+        poly(f"0 1350,{fx0} {fy1},{fx1} {fy1},1080 1350", "#F7714D")])
+    def tall(ch, x, y, fs, sx):
+        return (f'<div style="position:absolute;left:{x}px;top:{y}px;font-family:NF;font-weight:700;font-size:{fs}px;line-height:1;color:{ink};'
+                f'transform-origin:0 0;transform:scaleX({sx});z-index:6;white-space:nowrap">{ch}</div>')
+    ph = "file:///" + os.path.join(sn.PHOTOS, "smores.jpg").replace("\\", "/")
+    photo = (f'<div style="position:absolute;left:{fx0}px;top:{fy0}px;width:{fx1 - fx0}px;height:{fy1 - fy0}px;z-index:5;background:#000;box-shadow:0 0 0 6px {ink}">'
+             f'<img src="{ph}" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></div>')
+    head = (f'<div style="position:absolute;left:0;top:150px;width:1080px;text-align:center;font-family:NF;font-weight:700;font-size:178px;line-height:1;color:{ink};'
+            f'transform-origin:50% 100%;transform:perspective(520px) rotateX(-26deg) scaleY(1.45);z-index:6;white-space:nowrap;letter-spacing:-0.02em">ARTILY</div>')
+    k = .2; x0, y0 = 36, 985
+    lock = title(dx=x0 - 540 + k * (540 - 26), dy=y0 - 71, k=k, deco=False, z=8)
+    def t(txt, cy, w, cx, bold=True):
+        return line(txt, cy, w, bold=bold, rich=f'<span style="color:{ink}">{txt}</span>', cx=cx)
+    info = "".join([t("FOOD AND", 1015, 330, 440), t("BEVERAGE STALL", 1075, 330, 440),
+                    t("MON 28 DEC, 4 PM TO 9 PM", 1015, 330, 880), t("60 CHOWRINGHEE BANQUETS, ROOFTOP", 1055, 330, 880, bold=False)])
+    return Wd, Ht, "".join([field, stars(Wd, Ht), tall("3", 44, 250, 860, .42), tall("0", 815, 250, 860, .42), photo, head,
+        _badge("artily_logo.jpg", 760, 840, 220, z=9), lock, info, footer_strip(Ht, Wd, bottom=22)])
+sn.KINDS.update({"artily_frame": artily_frame})
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
