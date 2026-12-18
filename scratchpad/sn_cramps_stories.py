@@ -40,9 +40,9 @@ def cramps():
         sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
 
 
-def pain():
-    src = "file:///" + os.path.join(sn.PHOTOS, "period_pain.jpg").replace("\\", "/")
-    bgsrc = src.replace("period_pain.jpg", "period_pain_bg.jpg")
+def pain(photo="period_pain", lines=("PERIOD PAIN SIMULATOR", "A LITTLE PAIN,", "A LOT MORE PERSPECTIVE"), widths=(820, 440, 590)):
+    src = "file:///" + os.path.join(sn.PHOTOS, photo + ".jpg").replace("\\", "/")
+    bgsrc = src.replace(photo + ".jpg", photo + "_bg.jpg")
     bg = (f'<img src="{bgsrc}" style="position:absolute;left:-120px;top:0;width:1320px;height:1920px;object-fit:cover;object-position:35% 50%;filter:blur(5px) brightness(.55) saturate(.9);z-index:0">'
           '<div style="position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35) 35%,rgba(0,0,0,.5) 75%,rgba(0,0,0,.7))"></div>')
     d, cy = 600, 745
@@ -52,13 +52,39 @@ def pain():
             f'<img src="{src}" style="width:100%;height:100%;object-fit:cover;transform:none"></div>')
     snow = f'<img src="{sn._url("stars_overlay.png")}" style="position:absolute;left:0;top:0;width:{Wd}px;height:{Ht}px;object-fit:cover;z-index:11;opacity:.9">'
     return Wd, Ht, "".join([bg, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), head(), ring, snow,
-        sn.line("PERIOD PAIN SIMULATOR", 1130, 820, bold=True),
-        sn.line("A LITTLE PAIN,", 1208, 440, bold=True), sn.line("A LOT MORE PERSPECTIVE", 1266, 590, bold=True),
+        sn.line(lines[0], 1130, widths[0], bold=True),
+        sn.line(lines[1], 1208, widths[1], bold=True), sn.line(lines[2], 1266, widths[2], bold=True),
         sn.link_pill(1376, "LINK IN BIO"),
         sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
 
 
+def hot_choc():
+    return pain("hot_chocolate", ("HOT CHOCOLATE STATION", "COLD HANDS, WARM HEARTS,", "ENDLESS CHOCOLATE."), (820, 640, 520))
+
+
+def comfort():
+    glow = '<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 85% 30% at 50% 52%,rgba(120,60,10,.5),rgba(50,22,0,.2) 55%,transparent 80%)"></div>'
+    amber = (f'<div class="fit" data-w="960" data-cy="1010" style="position:absolute;left:{540 - sn.W // 2}px;width:{sn.W}px;text-align:center;'
+             'font-family:NF;font-weight:700;letter-spacing:-0.03em;color:#FFD7A3;white-space:nowrap;line-height:1;z-index:12;'
+             'text-shadow:0 0 22px rgba(255,170,70,.8),0 0 60px rgba(255,140,40,.55),0 0 120px rgba(255,120,30,.4)">COMFORT.</div>')
+    return Wd, Ht, "".join([glow, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), head(),
+        sn.line("YOUR PERSONAL CUP OF", 770, 900, bold=True), amber,
+        sn.line("SWIPE TO TRY IT", 1250, 440), sn.link_pill(1376, "LINK IN BIO"),
+        sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
+
+
+def artily():
+    src = "file:///" + os.path.join(sn.PHOTOS, "artily.jpg").replace("\\", "/")
+    d, cy = 640, 760
+    disc = (f'<div style="position:absolute;left:{540 - d // 2}px;top:{cy - d // 2}px;width:{d}px;height:{d}px;border-radius:50%;overflow:hidden;z-index:10;'
+            f'box-shadow:0 0 120px rgba(160,80,20,.35)"><img src="{src}" style="width:100%;height:100%;object-fit:cover"></div>')
+    return Wd, Ht, "".join([sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), head(), disc,
+        sn.line("BY ARTILY", 1190, 720, bold=True), sn.link_pill(1376, "LINK IN BIO"),
+        sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
+
+
+sn.KINDS.update({"cramps_story_3": comfort, "cramps_story_4": hot_choc, "cramps_story_5": artily})
 sn.KINDS.update({"cramps_story_1": cramps, "cramps_story_2": pain})
 if __name__ == "__main__":
     out = os.path.join(ROOT, "out", "starry_night", "cramps")
-    asyncio.run(sn.render(["cramps_story_1", "cramps_story_2"], out_dir=out))
+    asyncio.run(sn.render(["cramps_story_3", "cramps_story_4", "cramps_story_5"], out_dir=out))
