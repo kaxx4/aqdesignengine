@@ -119,7 +119,7 @@ def vendor(name, name_w, photo, desc, desc_w, glow="200,40,20"):
     disc = (f'<div style="position:absolute;left:{540 - d // 2}px;top:{cy - d // 2}px;width:{d}px;height:{d}px;border-radius:50%;overflow:hidden;z-index:10;'
             f'box-shadow:0 0 90px 20px rgba({glow},.5)"><img src="{src}" style="width:100%;height:100%;object-fit:cover"></div>')
     return Wd, Ht, "".join([sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), sn.title(dx=9, dy=150 - 71, k=.34), snowfall(), disc,
-        sn.line(name, 605, name_w, bold=True), sn.line(desc, 1295, desc_w, bold=True), sn.link_pill(1376, "LINK IN BIO"),
+        red_line(name, 605, name_w), sn.line(desc, 1295, desc_w, bold=True), sn.link_pill(1376, "LINK IN BIO"),
         sn.footer_strip(Ht, Wd, bottom=52)])
 
 
