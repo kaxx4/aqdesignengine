@@ -738,7 +738,7 @@ def dim_car1():
         line("SWIPE TO PEEK INSIDE", 905, 460), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 def dim_car2():
     """Slide 2: the ornament layout with the owner's dimsum photo."""
-    return ornament_bigtext(False, "dimsum.jpg", "dimsum_disc.jpg", "DIMSUMS", "FOLDED WITH LOVE,|FILLED WITH FLAVOUR.", bgo=.18)
+    return ornament_bigtext(False, "dimsum.jpg", "dimsum_disc.jpg", "DIMSUMS", "FOLDED WITH LOVE,|FILLED WITH FLAVOUR.", bgo=.18, up=40)
 def dim_car3(): return bm_car3()
 sn.KINDS.update({"dim_car1": dim_car1, "dim_car2": dim_car2, "dim_car3": dim_car3})
 
