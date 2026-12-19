@@ -198,7 +198,7 @@ PHASE2_JOBS = [("ph2_%02d.jpg" % n, "50% 50%", d) for n, d in enumerate([.46, .5
 LAST_JOBS = [("lf_%02d.jpg" % n, "50% 50%", d) for n, d in enumerate([.56, .48, .44, .44, .48, .50, .50, .44, .44, .48], 1)]
 
 
-PHASE3_DIMS = [.48, .34, .40, .34, .50, .48, .40, .44, .40, .44]
+PHASE3_DIMS = [.40, .40, .38, .50, .42, .40, .42, .38, .40, .40]
 
 
 def phase3_story(i):
