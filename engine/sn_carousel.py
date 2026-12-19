@@ -199,6 +199,14 @@ def phase2_sold(F=sn.FACTS):
 def story_phase2_sold(F=sn.FACTS):
     return story_early_sold(F, label="PHASE 2", label_cy=1262, label_w=500, dy=22)
 
+def phase3_sold(F=sn.FACTS):
+    """Phase 3 SOLD OUT feed poster (owner, 2026-12-19): the phase 2 sold-out layout with a PHASE 3 label."""
+    return phase1_sold(F, label="PHASE 3")
+
+def story_phase3_sold(F=sn.FACTS):
+    return story_early_sold(F, label="PHASE 3", label_cy=1262, label_w=500, dy=22)
+sn.KINDS.update({"phase3_sold": phase3_sold, "story_phase3_sold": story_phase3_sold})
+
 
 def dj_reveal(photo="dj_santa.jpg", focus="50% 40%", head="DJ REVEAL SOON", note=None, box=(520, 520)):
     """'DJ REVEAL SOON' teaser (owner, 2026-12-08): the owner's Santa-at-the-decks cut-out (kit/santa_dj.png) as the hero under the small
