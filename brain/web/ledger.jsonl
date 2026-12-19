@@ -727,3 +727,4 @@
 {"op":"use","ref":"c85e6f8d7","ctx":"query","ts":1796717640.9580832}
 {"op":"use","ref":"c538d523c","ctx":"query","ts":1796717640.9580963}
 {"op":"use","ref":"c526a308d","ctx":"query","ts":1796717640.9581091}
+{"op":"claim","id":"ce527bc54","text":"The event is Starry Night 3.0, not 2.0. Captions must say STARRY NIGHT 3.0 even though the poster wordmark can read like 2.0.","kind":"fact","home":"STARRY_NIGHT","tags":["starry-night","naming","caption"],"src":"","conf":0.7,"ts":1797673381.2575655}
