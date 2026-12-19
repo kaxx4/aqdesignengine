@@ -780,11 +780,12 @@ def _wa_last(rows, photo=None, focus="50% 50%", dim=.62, glow=None):
         line("MONDAY, 28 DECEMBER", 930, 520, bold=True), line("4 PM TO 9 PM  /  60 CHOWRINGHEE BANQUETS", 972, 700),
         link_pill(1048, "LINK BELOW", arrow="down"), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
-def wa_last_1(): return _wa_last([("LAST FEW", 700, False), ("PHASES", 860, True), ("REMAINING", 860, False)])
-def wa_last_2(): return _wa_last([("ONLY A FEW", 700, False), ("PHASES", 860, True), ("LEFT", 440, False)], "IMG_9939.jpg", glow="190,120,255")
-def wa_last_3(): return _wa_last([("DON'T MISS", 700, False), ("THE LAST", 760, False), ("PHASES", 860, True)], "IMG_9990.jpg", glow="255,190,90")
-def wa_last_4(): return _wa_last([("THE LAST", 640, False), ("PHASES", 860, True), ("ARE LIVE", 640, False)], "IMG_9981.jpg", glow="90,200,255")
-def wa_last_5(): return _wa_last([("LAST PHASES.", 860, True), ("LAST CHANCE.", 860, False)], "IMG_2857.jpg", "50% 35%", glow="255,70,70")
+_WL = [("LAST FEW", 700, False), ("PHASES", 860, True), ("REMAINING", 860, False)]
+def wa_last_1(): return _wa_last(_WL)
+def wa_last_2(): return _wa_last(_WL, "IMG_9939.jpg")
+def wa_last_3(): return _wa_last(_WL, "IMG_9990.jpg")
+def wa_last_4(): return _wa_last(_WL, "IMG_9981.jpg")
+def wa_last_5(): return _wa_last(_WL, "IMG_2857.jpg", "50% 35%")
 sn.KINDS.update({f"wa_last_{i}": f for i, f in enumerate([wa_last_1, wa_last_2, wa_last_3, wa_last_4, wa_last_5], 1)})
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
