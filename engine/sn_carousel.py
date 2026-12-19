@@ -765,6 +765,28 @@ def sushi_car2():
 def sushi_car3(): return bm_car3()
 sn.KINDS.update({"sushi_car1": sushi_car1, "sushi_car2": sushi_car2, "sushi_car3": sushi_car3})
 
+# ── Five WhatsApp posters: the last few phases are remaining (owner, 2026-12-19), with the LINK BELOW pill ──
+def _wa_last(rows, photo=None, focus="50% 50%", dim=.62, glow=None):
+    """rows = [(text, width, glow?)] set big and bold; date and venue under them; the LINK BELOW pill, as the other WhatsApp poster."""
+    Wd, Ht = SIZES["feed"]
+    bg = sn.photo_bg(Wd, Ht, photo, focus, dim) if photo else ""
+    g = glow or "255,120,90"
+    hot = f'style="color:#fff;text-shadow:0 0 30px rgba({g},.9),0 0 80px rgba({g},.55)"'
+    out, y = [], 470
+    for text, w, hl in rows:
+        out.append(line("", y + 0, w, bold=True, z=14, rich=(f'<span {hot}>{text}</span>' if hl else text)) if hl else line(text, y, w, bold=True))
+        y += round(w * .17) + 36
+    return Wd, Ht, "".join([bg, stars(Wd, Ht), lights_top(Wd), title(dy=-30, k=.4, deco=False, tree=False), *out,
+        line("MONDAY, 28 DECEMBER", 930, 520, bold=True), line("4 PM TO 9 PM  /  60 CHOWRINGHEE BANQUETS", 972, 700),
+        link_pill(1048, "LINK BELOW", arrow="down"), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+
+def wa_last_1(): return _wa_last([("LAST FEW", 700, False), ("PHASES", 860, True), ("REMAINING", 860, False)])
+def wa_last_2(): return _wa_last([("ONLY A FEW", 700, False), ("PHASES", 860, True), ("LEFT", 440, False)], "IMG_9939.jpg", glow="190,120,255")
+def wa_last_3(): return _wa_last([("DON'T MISS", 700, False), ("THE LAST", 760, False), ("PHASES", 860, True)], "IMG_9990.jpg", glow="255,190,90")
+def wa_last_4(): return _wa_last([("THE LAST", 640, False), ("PHASES", 860, True), ("ARE LIVE", 640, False)], "IMG_9981.jpg", glow="90,200,255")
+def wa_last_5(): return _wa_last([("LAST PHASES.", 860, True), ("LAST CHANCE.", 860, False)], "IMG_2857.jpg", "50% 35%", glow="255,70,70")
+sn.KINDS.update({f"wa_last_{i}": f for i, f in enumerate([wa_last_1, wa_last_2, wa_last_3, wa_last_4, wa_last_5], 1)})
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
