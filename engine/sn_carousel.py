@@ -807,6 +807,25 @@ def sundae_car3():
         _card("bombaykulfi.jpg", 540, 640, 520), line("BY BOMBAY KULFI", 1000, 640, bold=True), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 sn.KINDS.update({"sundae_car1": sundae_car1, "sundae_car2": sundae_car2, "sundae_car3": sundae_car3})
 
+# ── Waffles carousel (owner, 2026-12-19): slide 3 is Fuel Up's logo tile ──
+def waf_car1():
+    """Slide 1, the hook: "WAFFLES, ANYONE?" on black with a golden glow, 'WAFFLES,' huge."""
+    Wd, Ht = SIZES["feed"]
+    gd = 'style="color:#FFD36B;text-shadow:0 0 34px rgba(255,180,40,.85),0 0 90px rgba(255,160,20,.5)"'
+    return Wd, Ht, "".join([_glow_ground("255,170,30", 440, 620), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("", 560, 940, bold=True, z=14, rich=f'<span {gd}>WAFFLES,</span>'),
+        line("ANYONE?", 760, 700, bold=True),
+        line("SWIPE FOR A BITE", 925, 420), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+def waf_car2():
+    """Slide 2: the ornament layout with the owner's waffle photo."""
+    return ornament_bigtext(False, "waffle.jpg", "waffle_disc.jpg", "WAFFLES", "A LITTLE GOLDEN GOODNESS|IN EVERY BITE.", bgo=.3, up=30)
+def waf_car3():
+    """Slide 3, the reveal: by Fuel Up. The owner's logo as supplied, in the same card as Rever's tile."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, "".join([_bm_ground(400, 700), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        _card("fuelup.jpg", 540, 640, 520), line("BY FUEL UP", 1000, 520, bold=True), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+sn.KINDS.update({"waf_car1": waf_car1, "waf_car2": waf_car2, "waf_car3": waf_car3})
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
