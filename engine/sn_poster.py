@@ -445,6 +445,11 @@ def phase2(F=FACTS): return phase1(F, price="RS 850", day="14TH", head="PHASE TW
 def phase2_story(F=FACTS): return phase1_story(F, price="RS 850", day="14TH", head="PHASE TWO")
 
 
+# Phase 3 (owner, 2026-12-19): Rs 900 per spot, on the 20th of December, 6 PM onwards
+def phase3(F=FACTS): return phase1(F, price="RS 900", day="20TH", time="6 PM ONWARDS", head="PHASE THREE")
+def phase3_story(F=FACTS): return phase1_story(F, price="RS 900", day="20TH", time="6 PM ONWARDS", head="PHASE THREE")
+
+
 def community_phase(F=FACTS):
     """Community phase (owner, 2026-12-10: Rs 700, 11th December, 50 spots). No sale time was given, so none is shown."""
     return phase1(F, price="RS 700", time="", head="COMMUNITY PHASE", extra="50 SPOTS")
@@ -551,7 +556,7 @@ def wa_dp_team(F=FACTS):
 
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
-         "early_bird_story": early_bird_story, "phase1": phase1, "phase1_story": phase1_story, "phase2": phase2, "phase2_story": phase2_story, "community_phase": community_phase, "community_phase_story": community_phase_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white, "wa_dp_team": wa_dp_team,
+         "early_bird_story": early_bird_story, "phase1": phase1, "phase1_story": phase1_story, "phase2": phase2, "phase2_story": phase2_story, "phase3": phase3, "phase3_story": phase3_story, "community_phase": community_phase, "community_phase_story": community_phase_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white, "wa_dp_team": wa_dp_team,
          "wa_poster": wa_poster, "group_full": group_full}
 
 
