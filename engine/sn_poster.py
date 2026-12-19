@@ -509,6 +509,7 @@ KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": coun
          "phase1_pay": lambda: early_bird_pay(price="RS 750", slots=100, tier="PHASE 1"),
          "community_pay": lambda: early_bird_pay(price="RS 700", slots=50, tier="COMMUNITY PHASE"),
          "phase2_pay": lambda: early_bird_pay(price="RS 850", slots=None, tier="PHASE 2 TICKETS"),
+         "phase3_pay": lambda: early_bird_pay(price="RS 900", slots=None, tier="PHASE 3 TICKETS", unit="SPOT"),
          "stalls_pay": lambda: early_bird_pay(price=None, slots=None, tier="STALLS"),
          "special_guests_pay": lambda: early_bird_pay(price="RS 650", slots=None, tier="SPECIAL GUESTS", unit="PERSON"),
          "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white, "wa_dp_team": wa_dp_team,
