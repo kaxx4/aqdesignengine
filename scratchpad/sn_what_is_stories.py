@@ -1,5 +1,5 @@
 """WHAT IS STARRY NIGHT: 4-slide story explainer in the owner-approved Starry Night language (sn_poster kit).
-Facts: FACTS (3.0 date/time/venue/cause) + brain/SPONSORSHIP_DECKS.md (2024: 550+ guests, Rs3L; 2.0 Dec 2025: 550+, Rs6.7L).
+Facts: FACTS (3.0 date/time/venue/cause). Owner removed guest counts and amounts raised (2026-12-19): none are printed.
 Photos: SN 24 (Dec 2024) frames from the public Drive folder, copied to the git-ignored engine/assets/starry_night/photos/; frames with no clear faces only (apparent minors, no consent record), under a heavy scrim.
 Story safe zone: nothing important above y=220 or below y=1640 (footer pile is the owner's own bleed)."""
 import os, sys, asyncio
@@ -32,10 +32,11 @@ def s2():
 
 def s3():
     return Wd, Ht, base(
-        sn.line("THIS IS ITS THIRD YEAR", 800, 700, bold=True),
-        sn.line("DECEMBER 2024", 920, 380), sn.line("550+ GUESTS  /  RS 3L RAISED", 985, 700, bold=True),
-        sn.line("DECEMBER 2025  (2.0)", 1110, 520), sn.line("550+ GUESTS  /  RS 6.7L RAISED", 1175, 760, bold=True),
-        sn.line("DECEMBER 2026  (3.0)", 1300, 560), sn.line("YOU ARE HERE", 1368, 420, bold=True),
+        sn.line("THIS IS ITS THIRD YEAR", 840, 700, bold=True),
+        sn.line("DECEMBER 2024", 960, 480),
+        sn.line("DECEMBER 2025  (2.0)", 1050, 600),
+        sn.line("DECEMBER 2026  (3.0)", 1140, 620),
+        sn.line("YOU ARE HERE", 1240, 480, bold=True),
         bg=sn.photo_bg(Wd, Ht, "sn24_tree_b.jpg", "40% 50%", .46))
 
 def s4():
