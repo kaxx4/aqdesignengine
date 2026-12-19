@@ -47,7 +47,33 @@ def s4():
         sn.line(F["venue"], 1120, 820),
         bg=sn.photo_bg(Wd, Ht, "sn24_tree_c.jpg", "50% 35%", .46))
 
-sn.KINDS.update({"what_1": s1, "what_2": s2, "what_3": s3, "what_4": s4})
+def s_who():
+    return Wd, Ht, base(
+        sn.line("WHO IS BEHIND IT?", 800, 700, bold=True),
+        sn.line("NGO AQUATERRA", 900, 600, bold=True),
+        sn.line("A STUDENT-LED NGO IN KOLKATA", 985, 800),
+        sn.line("BY STUDENTS, FOR THE CAUSE", 1130, 740),
+        sn.line("@NGO.AQUATERRA", 1280, 520, bold=True),
+        bg=sn.photo_bg(Wd, Ht, "sn24_crowd.jpg", "18% 50%", .46))
+
+def s_cause():
+    return Wd, Ht, base(
+        sn.line("WHAT IS IT ALL FOR?", 800, 700, bold=True),
+        sn.line("ALL FOR CHARITY", 930, 760, bold=True),
+        sn.line("YOUR TICKET SUPPORTS", 1060, 640),
+        sn.line("CHILDREN'S EDUCATION AND WELFARE", 1140, 860, bold=True),
+        bg=sn.photo_bg(Wd, Ht, "sn24_tree_a.jpg", "80% 60%", .46))
+
+def s_more():
+    return Wd, Ht, base(
+        sn.line("STARRY NIGHT 3.0", 850, 520),
+        sn.line(F["more"], 950, 760, bold=True),
+        sn.line("FOLLOW FOR UPDATES", 1060, 560),
+        sn.line("@NGO.AQUATERRA", 1150, 560, bold=True),
+        bg=sn.photo_bg(Wd, Ht, "sn24_dance.jpg", "50% 40%", .50))
+
+ORDER = ["what_1", "what_2", "what_3", "what_4", "what_5", "what_6", "what_7"]
+sn.KINDS.update({"what_1": s1, "what_2": s2, "what_3": s_who, "what_4": s3, "what_5": s_cause, "what_6": s4, "what_7": s_more})
 if __name__ == "__main__":
     out = os.path.join(ROOT, "out", "starry_night", "what_is")
-    asyncio.run(sn.render(["what_1", "what_2", "what_3", "what_4"], out_dir=out))
+    asyncio.run(sn.render(ORDER, out_dir=out))
