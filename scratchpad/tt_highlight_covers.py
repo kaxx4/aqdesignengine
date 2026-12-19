@@ -14,7 +14,7 @@ NAMES = ["Stalls at Starry Night 3.0", "Everything at Starry Night 3.0", "Merry 
  "Merry Miracles 25", "Starry Night 2.0", "Why Events", "Welfare Report", "Meet The Team", "Paradox 2026", "Paradox 2023",
  "Paradox 2024", "Paradox 2025"]
 font = base64.b64encode(open("engine/assets/fonts/NeutralFace-Bold.otf", "rb").read()).decode()
-CSS = f"@font-face{{font-family:NF;font-weight:900;src:url(data:font/otf;base64,{font})}}*{{margin:0;padding:0;box-sizing:border-box}}body{{background:#000;width:{W}px;height:{H}px}}#t{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 100px/.92 NF;color:#F5F5F5;text-transform:uppercase;text-align:center;letter-spacing:-.01em}}#t span{{white-space:nowrap;display:block}}"
+CSS = f"@font-face{{font-family:NF;font-weight:900;src:url(data:font/otf;base64,{font})}}*{{margin:0;padding:0;box-sizing:border-box}}body{{background:#000;width:{W}px;height:{H}px}}#t{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 100px/1.02 NF;color:#F5F5F5;text-transform:uppercase;text-align:center;letter-spacing:-.01em;-webkit-text-stroke:.1em #0396FF;paint-order:stroke fill;stroke-linejoin:round}}#t span{{white-space:nowrap;display:block}}"
 def splits(words):
     n = len(words)
     for k in range(0, min(n, 3)):
@@ -23,7 +23,7 @@ def splits(words):
 FIT = """async ([cands, bw, bh]) => { const t = document.getElementById('t'); let best = null;
  for (const lines of cands) { t.innerHTML = lines.map(l => `<span>${l}</span>`).join(''); t.style.fontSize = '100px';
   const sp = [...t.children]; const w = Math.max(...sp.map(s => { const r = document.createRange(); r.selectNodeContents(s); return r.getBoundingClientRect().width; }));
-  const h = 100 * .92 * lines.length; const px = Math.min(100 * bw / w, 100 * bh / h, 230);
+  const h = 100 * 1.02 * lines.length; const px = Math.min(100 * bw / w, 100 * bh / h, 230);
   if (!best || px > best.px + .5) best = {px, lines}; }
  t.innerHTML = best.lines.map(l => `<span>${l}</span>`).join(''); t.style.fontSize = best.px + 'px';
  const r = document.createRange(); r.selectNodeContents(t); const b = r.getBoundingClientRect(); return {px: Math.round(best.px), lines: best.lines, box: [b.left, b.top, b.right, b.bottom]}; }"""
@@ -33,7 +33,7 @@ async def main():
         br = await pw.chromium.launch(); pg = await br.new_page(viewport={"width": W, "height": H})
         await pg.set_content(f"<style>{CSS}</style><div id=t></div>"); await pg.evaluate("document.fonts.ready")
         for i, n in enumerate(NAMES, 1):
-            r = await pg.evaluate(FIT, [list(splits(n.upper().split())), 760, 620])
+            r = await pg.evaluate(FIT, [list(splits(n.upper().split())), 740, 610])
             x0, y0, x1, y1 = r["box"]
             if max(math.hypot(x - 540, y - 960) for x in (x0, x1) for y in (y0, y1)) > 490: bad.append((n, r["box"]))
             slug = re.sub(r"[^a-z0-9]+", "_", n.lower()).strip("_")
