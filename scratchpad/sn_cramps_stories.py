@@ -165,6 +165,57 @@ def artily():
 
 sn.KINDS.update({"cramps_story_3": comfort, "cramps_story_4": hot_choc, "cramps_story_5": artily, "cramps_story_6": toasty, "cramps_story_7": smores, "cramps_story_8": london, "cramps_story_9": borough, "cramps_story_10": rever, "cramps_story_11": cravella, "cramps_story_12": artily_v, "cramps_story_13": rever_v})
 sn.KINDS.update({"cramps_story_1": cramps, "cramps_story_2": pain})
+
+def glow_word(word, cy, width, color, glowrgb, size_hint=None):
+    return (f'<div class="fit" data-w="{width}" data-cy="{cy}" style="position:absolute;left:{540 - sn.W // 2}px;width:{sn.W}px;text-align:center;'
+            f'font-family:NF;font-weight:700;letter-spacing:-0.03em;color:{color};white-space:nowrap;line-height:1;z-index:12;'
+            f'text-shadow:0 0 22px rgba({glowrgb},.85),0 0 60px rgba({glowrgb},.6),0 0 120px rgba({glowrgb},.45)">{word}</div>')
+
+
+def hero(top, word, color, glowrgb, cue, haze, top_w=900):
+    glow = f'<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 85% 30% at 50% 52%,rgba({haze},.5),rgba({haze},.18) 55%,transparent 80%)"></div>'
+    return Wd, Ht, "".join([glow, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), head(),
+        sn.line(top, 770, top_w, bold=True), glow_word(word, 1010, 960, color, glowrgb),
+        sn.line(cue, 1250, 520), sn.link_pill(1376, "LINK IN BIO"),
+        sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
+
+
+def sugar():
+    return hero("SUGAR, SPIN,", "REPEAT.", "#FFB3E0", "255,110,200", "SWIPE TO SPIN ONE", "150,30,110", 760)
+
+
+def japan():
+    return hero("A LITTLE SLICE OF", "JAPAN.", "#FF8FA8", "255,50,90", "SWIPE TO ROLL IN", "140,8,30", 900)
+
+
+def pockets():
+    return hero("LITTLE POCKETS OF", "HAPPINESS.", "#FFD27A", "255,170,40", "SWIPE TO PEEK INSIDE", "120,70,5", 900)
+
+
+def on_house():
+    glow = '<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 85% 34% at 50% 55%,rgba(150,30,110,.5),rgba(90,10,70,.18) 55%,transparent 80%)"></div>'
+    return Wd, Ht, "".join([glow, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), head(),
+        sn.line("SINCE IT\u2019S CHRISTMAS SEASON,", 650, 900, bold=True), sn.line("WE\u2019RE KEEPING IT", 740, 600, bold=True),
+        glow_word("ON THE", 900, 960, "#FFB3E0", "255,110,200"), glow_word("HOUSE.", 1110, 960, "#FFB3E0", "255,110,200"),
+        sn.link_pill(1376, "LINK IN BIO"),
+        sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
+
+
+def cotton():
+    return pain("cotton_candy", ("DIY COTTON CANDY", "MAKE YOUR OWN LITTLE", "CLOUD OF HAPPINESS."), (840, 660, 590))
+
+
+def sushi():
+    return pain("sushi", ("SUSHI", "HAPPINESS,", "ROLLED FRESH."), (330, 320, 400))
+
+
+def dimsum():
+    return pain("dimsum", ("DIMSUMS", "FOLDED WITH LOVE,", "FILLED WITH FLAVOUR."), (480, 470, 600))
+
+
+sn.KINDS.update({"cramps_story_14": sugar, "cramps_story_15": cotton, "cramps_story_16": on_house, "cramps_story_17": japan,
+                 "cramps_story_18": sushi, "cramps_story_19": pockets, "cramps_story_20": dimsum})
+
 if __name__ == "__main__":
     out = os.path.join(ROOT, "out", "starry_night", "cramps")
-    asyncio.run(sn.render(["cramps_story_11", "cramps_story_12", "cramps_story_13"], out_dir=out))
+    asyncio.run(sn.render(["cramps_story_%d"%i for i in range(14,21)], out_dir=out))
