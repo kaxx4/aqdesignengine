@@ -832,8 +832,8 @@ def dj_launch(story=False, photo="dj_max.jpg", glow="255,150,40", name="DJ MAX",
     over the glowing name, then the real date, time and venue. No stats or bios: only what the owner confirmed."""
     Wd, Ht = SIZES["story" if story else "feed"]
     k = 1.0 if not story else 1.25
-    pw = round(940 if not story else 1460); ph = round(pw * 2 / 3)
-    py = 215 if not story else 400
+    pw = round(880 if not story else 1240); ph = round(pw * 2 / 3)
+    py = 215 if not story else 360
     src = "file:///" + os.path.join(sn.PHOTOS, photo).replace(chr(92), "/")
     mask = "linear-gradient(180deg,#000 0,#000 62%,transparent 98%)"
     hero = (f'<img src="{src}" style="position:absolute;left:{round(Wd/2 - pw*fx)}px;top:{py}px;width:{pw}px;height:{ph}px;object-fit:cover;z-index:6;'
@@ -843,15 +843,25 @@ def dj_launch(story=False, photo="dj_max.jpg", glow="255,150,40", name="DJ MAX",
     gl = (f'<div style="position:absolute;left:0;top:{py}px;width:{Wd}px;height:{ph}px;z-index:1;'
           f'background:radial-gradient(ellipse at 50% 45%,rgba({glow},.40) 0,rgba({glow},.12) 50%,transparent 72%)"></div>')
     y0 = base - 30 if not story else base - 40
-    lw = (340 if not story else 400); lh = round(lw * 456 / 1113)
-    lsrc = "file:///" + os.path.join(sn.PHOTOS, "max_logo.png").replace(chr(92), "/")
+    lw = (340 if not story else 400); lh = round(lw * 3171 / 7676)
+    lsrc = "file:///" + os.path.join(sn.PHOTOS, "max_logo2.png").replace(chr(92), "/")
     logo = (f'<img src="{lsrc}" style="position:absolute;left:{(Wd - lw)//2}px;top:{y0 + 36}px;width:{lw}px;height:{lh}px;z-index:14;'
             f'filter:drop-shadow(0 0 18px rgba({glow},.95)) drop-shadow(0 0 46px rgba({glow},.6))">')
     rows = [line("SPECIAL GUEST", y0, 400, bold=True, z=14), logo,
             line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", y0 + 36 + lh + 40, 620, bold=True),
             line("60 CHOWRINGHEE BANQUETS, ROOFTOP", y0 + 36 + lh + 78, 500)]
-    y0 = y0 + 90
-    if story: rows.append(sn.link_pill(y0 + 340, "LINK IN BIO"))
+    # the booking house's own logos (the owner's Drive folder, white on transparent), as a quiet strip under the venue
+    strip_y = y0 + 36 + lh + 78 + 52
+    marks = [("ye_logo.png", 2858, 1550), ("yours_logo.png", 7539, 958), ("talents_logo.png", 299, 152), ("experiences_logo.png", 360, 152)]
+    hs = {"ye_logo.png": 46, "yours_logo.png": 30, "talents_logo.png": 44, "experiences_logo.png": 44}
+    ws = [round(hs[n] * w_ / h_) for n, w_, h_ in marks]; gap = 38
+    x = (Wd - (sum(ws) + gap * (len(ws) - 1))) // 2; strip = []
+    for (n, w_, h_), wm in zip(marks, ws):
+        u = "file:///" + os.path.join(sn.PHOTOS, n).replace(chr(92), "/")
+        strip.append(f'<img src="{u}" style="position:absolute;left:{x}px;top:{strip_y - hs[n]//2}px;width:{wm}px;height:{hs[n]}px;z-index:14;opacity:.92">')
+        x += wm + gap
+    rows += strip
+    if story: rows.append(sn.link_pill(strip_y + 90, "LINK IN BIO"))
     return Wd, Ht, "".join(['<div style="position:absolute;inset:0;background:#000;z-index:0"></div>', gl, stars(Wd, Ht), lights_top(Wd, center=False),
         title(k=.34 * k, dy=-4, deco=False), hero, *rows, gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=(52 if story else 14))])
 def dj_launch_story(**kw): return dj_launch(True, **kw)
