@@ -839,7 +839,7 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     hw = 1020 if not story else 1500; hh = round(hw * 2 / 3); hy = 262 if not story else 410     # the cut-out, big and low; the type stays put and the jersey fades under it
     hero = (f'<img src="{src}" style="position:absolute;left:{round(Wd/2 - hw*fx)}px;top:{hy}px;width:{hw}px;height:{hh}px;object-fit:cover;z-index:6;'
             f'-webkit-mask-image:{mask};mask-image:{mask}">')
-    hot = f'style="color:#fff;text-shadow:0 0 30px rgba({glow},.95),0 0 80px rgba({glow},.6)"'
+    hot = 'style="color:#fff;text-shadow:0 0 26px rgba(255,255,255,.55)"'      # all type is plain white; only the DJ logo carries the warm glow
     base = py + ph
     gl = (f'<div style="position:absolute;left:0;top:{py}px;width:{Wd}px;height:{ph}px;z-index:1;'
           f'background:radial-gradient(ellipse at 50% 45%,rgba({glow},.40) 0,rgba({glow},.12) 50%,transparent 72%)"></div>')
