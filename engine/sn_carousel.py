@@ -832,7 +832,7 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     over the glowing name, then the real date, time and venue. No stats or bios: only what the owner confirmed."""
     Wd, Ht = SIZES["story" if story else "feed"]
     k = 1.0 if not story else 1.25
-    pw = round(960 if not story else 1380); ph = round(pw * 2 / 3)
+    pw = round(830 if not story else 1320); ph = round(pw * 2 / 3)
     py = 215 if not story else 360
     src = "file:///" + os.path.join(sn.PHOTOS, photo).replace(chr(92), "/")
     mask = "linear-gradient(180deg,#000 0,#000 62%,transparent 98%)"
@@ -843,13 +843,17 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     gl = (f'<div style="position:absolute;left:0;top:{py}px;width:{Wd}px;height:{ph}px;z-index:1;'
           f'background:radial-gradient(ellipse at 50% 45%,rgba({glow},.40) 0,rgba({glow},.12) 50%,transparent 72%)"></div>')
     y0 = base - 30 if not story else base - 40
-    lw = (340 if not story else 400); lh = round(lw * 3171 / 7676)
+    lw = (300 if not story else 400); lh = round(lw * 3171 / 7676)
     lsrc = "file:///" + os.path.join(sn.PHOTOS, "max_logo2.png").replace(chr(92), "/")
     logo = (f'<img src="{lsrc}" style="position:absolute;left:{(Wd - lw)//2}px;top:{y0 + 36}px;width:{lw}px;height:{lh}px;z-index:14;'
             f'filter:drop-shadow(0 0 18px rgba({glow},.95)) drop-shadow(0 0 46px rgba({glow},.6))">')
-    rows = [line("ON THE DECKS", y0, 440, bold=True, z=14), logo]
+    l1 = y0 + 36 + lh + 38
+    # facts from the booking house's own press sheet for Max: 1579+ shows, and the artists he has shared a stage with
+    rows = [line("ON THE DECKS", y0, 440, bold=True, z=14), logo,
+            line("1579+ SHOWS", l1, 330, bold=True), line("HAS SHARED THE STAGE WITH", l1 + 44, 400),
+            line("YO YO HONEY SINGH  \u00b7  TALWIINDER  \u00b7  KING  \u00b7  ANA LILLIA", l1 + 80, 800, bold=True)]
     # the booking house's own logos (the owner's Drive folder, white on transparent), as a quiet strip under the venue
-    strip_y = y0 + 36 + lh + 66
+    strip_y = l1 + 80 + 58
     marks = [("ye_logo.png", 2858, 1550), ("yours_logo.png", 7539, 958), ("talents_logo.png", 299, 152), ("experiences_logo.png", 360, 152)]
     hs = {"ye_logo.png": 46, "yours_logo.png": 30, "talents_logo.png": 44, "experiences_logo.png": 44}
     ws = [round(hs[n] * w_ / h_) for n, w_, h_ in marks]; gap = 38
