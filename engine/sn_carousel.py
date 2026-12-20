@@ -864,7 +864,7 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
             L("", 362 + dy, 305, bold=True, rich=f'<span {hot}>1579+</span>'), L("SHOWS", 446 + dy, 195, bold=True), credits]
     strip_y = ly + lh + 52
     # the booking house's own logos (the owner's Drive folder, white on transparent), as a quiet strip under the venue
-    marks = [("ye_logo.png", 2858, 1550), ("yours_logo.png", 7539, 958), ("talents_logo.png", 299, 152), ("experiences_logo.png", 360, 152)]
+    marks = [("ye_logo.png", 2858, 1550), ("talents_logo.png", 299, 152)]
     hs = {"ye_logo.png": 46, "yours_logo.png": 30, "talents_logo.png": 44, "experiences_logo.png": 44}
     ws = [round(hs[n] * w_ / h_) for n, w_, h_ in marks]; gap = 38
     x = (Wd - (sum(ws) + gap * (len(ws) - 1))) // 2; strip = []
