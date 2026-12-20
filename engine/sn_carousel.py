@@ -832,8 +832,8 @@ def dj_launch(story=False, photo="dj_max.jpg", glow="255,150,40", name="DJ MAX",
     over the glowing name, then the real date, time and venue. No stats or bios: only what the owner confirmed."""
     Wd, Ht = SIZES["story" if story else "feed"]
     k = 1.0 if not story else 1.25
-    pw = round(1010 if not story else 1460); ph = round(pw * 2 / 3)
-    py = 225 if not story else 400
+    pw = round(940 if not story else 1460); ph = round(pw * 2 / 3)
+    py = 215 if not story else 400
     src = "file:///" + os.path.join(sn.PHOTOS, photo).replace(chr(92), "/")
     mask = "linear-gradient(180deg,#000 0,#000 62%,transparent 98%)"
     hero = (f'<img src="{src}" style="position:absolute;left:{round(Wd/2 - pw*fx)}px;top:{py}px;width:{pw}px;height:{ph}px;object-fit:cover;z-index:6;'
@@ -843,10 +843,14 @@ def dj_launch(story=False, photo="dj_max.jpg", glow="255,150,40", name="DJ MAX",
     gl = (f'<div style="position:absolute;left:0;top:{py}px;width:{Wd}px;height:{ph}px;z-index:1;'
           f'background:radial-gradient(ellipse at 50% 45%,rgba({glow},.40) 0,rgba({glow},.12) 50%,transparent 72%)"></div>')
     y0 = base - 30 if not story else base - 40
-    rows = [line("SPECIAL GUEST", y0, 400, bold=True, z=14),
-            line("", y0 + 100, 640, bold=True, z=14, rich=f'<span {hot}>{name}</span>'),
-            line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", y0 + 188, 620, bold=True),
-            line("60 CHOWRINGHEE BANQUETS, ROOFTOP", y0 + 226, 500)]
+    lw = (340 if not story else 400); lh = round(lw * 456 / 1113)
+    lsrc = "file:///" + os.path.join(sn.PHOTOS, "max_logo.png").replace(chr(92), "/")
+    logo = (f'<img src="{lsrc}" style="position:absolute;left:{(Wd - lw)//2}px;top:{y0 + 36}px;width:{lw}px;height:{lh}px;z-index:14;'
+            f'filter:drop-shadow(0 0 18px rgba({glow},.95)) drop-shadow(0 0 46px rgba({glow},.6))">')
+    rows = [line("SPECIAL GUEST", y0, 400, bold=True, z=14), logo,
+            line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", y0 + 36 + lh + 40, 620, bold=True),
+            line("60 CHOWRINGHEE BANQUETS, ROOFTOP", y0 + 36 + lh + 78, 500)]
+    y0 = y0 + 90
     if story: rows.append(sn.link_pill(y0 + 340, "LINK IN BIO"))
     return Wd, Ht, "".join(['<div style="position:absolute;inset:0;background:#000;z-index:0"></div>', gl, stars(Wd, Ht), lights_top(Wd, center=False),
         title(k=.34 * k, dy=-4, deco=False), hero, *rows, gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=(52 if story else 14))])
