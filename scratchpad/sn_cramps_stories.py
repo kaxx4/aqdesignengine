@@ -216,6 +216,51 @@ def dimsum():
 sn.KINDS.update({"cramps_story_14": sugar, "cramps_story_15": cotton, "cramps_story_16": on_house, "cramps_story_17": japan,
                  "cramps_story_18": sushi, "cramps_story_19": pockets, "cramps_story_20": dimsum})
 
+
+def neon(text, cy, width):
+    return sn.line(text, cy, width).replace('color:#fff', 'color:#FFEE33;text-shadow:0 0 14px rgba(255,230,40,.9),0 0 40px rgba(255,210,0,.6)', 1)
+
+
+def gossip():
+    d, cy = 600, 745
+    ring = (f'<div style="position:absolute;left:{540 - d // 2 - 52}px;top:{cy - d // 2 - 52}px;width:{d + 104}px;height:{d + 104}px;border-radius:50%;box-sizing:border-box;border:2px solid rgba(255,255,255,.55);z-index:9"></div>'
+            f'<div style="position:absolute;left:{540 - d // 2 - 28}px;top:{cy - d // 2 - 28}px;width:{d + 56}px;height:{d + 56}px;border-radius:50%;background:#0b0905;z-index:9"></div>'
+            f'<div style="position:absolute;left:{540 - d // 2}px;top:{cy - d // 2}px;width:{d}px;height:{d}px;border-radius:50%;box-sizing:border-box;border:6px solid #fff;background:#050505;z-index:10"></div>')
+    snow = f'<img src="{sn._url("stars_overlay.png")}" style="position:absolute;left:{540 - d // 2}px;top:{cy - d // 2}px;width:{d}px;height:{d}px;object-fit:cover;border-radius:50%;z-index:11;opacity:.9">'
+    return Wd, Ht, "".join([sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), head(), ring, snow,
+        neon("spotted:", 700, 330), neon("you.", 810, 170),
+        sn.line("GOSSIP GIRL", 1130, 700, bold=True),
+        sn.line("THE ONLY PLACE WHERE EVERYONE\u2019S", 1208, 860, bold=True), sn.line("THE MAIN CHARACTER.", 1266, 560, bold=True),
+        sn.link_pill(1376, "LINK IN BIO"), sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
+
+
+def xoxo():
+    glow = '<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 85% 26% at 50% 40%,rgba(120,100,0,.5),rgba(60,50,0,.18) 55%,transparent 80%)"></div>'
+    return Wd, Ht, "".join([glow, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), head(),
+        glow_word("XOXO.", 760, 960, "#FFE45C", "255,215,0"),
+        sn.line("YOU KNOW YOU", 985, 760, bold=True), sn.line("WANT TO.", 1085, 480, bold=True),
+        sn.line("SWIPE TO SEE", 1235, 440), sn.link_pill(1376, "LINK IN BIO"), sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)])
+
+
+def proof():
+    return hero("PROOF THAT WE WERE", "HERE.", "#DCCBFF", "150,100,255", "SWIPE TO SEE", "70,40,140", 960)
+
+
+def spicy():
+    return hero("IT\u2019S ABOUT TO GET", "SPICY.", "#FF4A2E", "255,50,20", "SWIPE TO SEE", "140,20,0", 900)
+
+
+def photobooth():
+    return pain("photobooth", ("PHOTOBOOTH", "BAD POSES, GOOD MEMORIES,", "UNLIMITED RETAKES."), (760, 780, 520))
+
+
+def nandu():
+    return pain("nandu", ("NANDU JI", "ON THE HOUSE", "KEEPING AN EYE ON THE FUN"), (430, 560, 660))
+
+
+sn.KINDS.update({"cramps_story_21": proof, "cramps_story_22": photobooth, "cramps_story_23": spicy,
+                 "cramps_story_24": nandu, "cramps_story_25": xoxo, "cramps_story_26": gossip})
+
 if __name__ == "__main__":
     out = os.path.join(ROOT, "out", "starry_night", "cramps")
-    asyncio.run(sn.render(["cramps_story_%d"%i for i in range(14,21)], out_dir=out))
+    asyncio.run(sn.render(["cramps_story_%d"%i for i in [24]], out_dir=out))
