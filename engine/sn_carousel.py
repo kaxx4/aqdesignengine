@@ -848,7 +848,7 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     dy = 0 if not story else 190
     LX, RX = 215, 915; rd = 56
     lw = (470 if not story else 560); lh = round(lw * 3171 / 7676)
-    ly = (800 if not story else 1240) + (60 if not story else 56)
+    ly = (800 if not story else 1240) + (36 if not story else 36)
     lsrc = "file:///" + os.path.join(sn.PHOTOS, "max_logo2.png").replace(chr(92), "/")
     logo = (f'<img src="{lsrc}" style="position:absolute;left:{(Wd - lw)//2}px;top:{ly}px;width:{lw}px;height:{lh}px;z-index:14;'
             f'filter:drop-shadow(0 0 18px rgba({glow},.95)) drop-shadow(0 0 46px rgba({glow},.6))">')
@@ -862,18 +862,18 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
                    rich=f'<span style="display:inline-block;text-align:right;line-height:1.5">{para}</span>')
     rows = [line("ON THE DECKS", ly - 38, 440, bold=True, z=14), logo,
             L("", 362 + dy, 305, bold=True, rich=f'<span {hot}>1579+</span>'), L("SHOWS", 446 + dy, 195, bold=True), credits]
-    strip_y = ly + lh + 32
+    strip_y = ly + lh + 44
     # the booking house's own logos (the owner's Drive folder, white on transparent), as a quiet strip under the venue
     marks = [("ye_logo.png", 2858, 1550), ("talents_logo.png", 299, 152)]
-    hs = {"ye_logo.png": 38, "yours_logo.png": 30, "talents_logo.png": 36, "experiences_logo.png": 44}
-    ws = [round(hs[n] * w_ / h_) for n, w_, h_ in marks]; gap = 34
+    hs = {"ye_logo.png": 56, "yours_logo.png": 30, "talents_logo.png": 54, "experiences_logo.png": 44}
+    ws = [round(hs[n] * w_ / h_) for n, w_, h_ in marks]; gap = 40
     x = (Wd - (sum(ws) + gap * max(len(ws) - 1, 0))) // 2; strip = []
     for (n, w_, h_), wm in zip(marks, ws):
         u = "file:///" + os.path.join(sn.PHOTOS, n).replace(chr(92), "/")
         strip.append(f'<img src="{u}" style="position:absolute;left:{x}px;top:{strip_y - hs[n]//2}px;width:{wm}px;height:{hs[n]}px;z-index:14;opacity:.92">')
         x += wm + gap
     rows += strip
-    if story: rows.append(sn.link_pill(strip_y + 74, "LINK IN BIO"))
+    if story: rows.append(sn.link_pill(strip_y + 84, "LINK IN BIO"))
     crowd = "file:///" + os.path.join(sn.PHOTOS, "casa_crowd.jpg").replace(chr(92), "/")
     cw = 1560; chh = round(cw * 1125 / 2000); cy0 = py - 40 if not story else py - 60
     fade = "linear-gradient(180deg,transparent 0,#000 24%,#000 70%,transparent 100%)"
