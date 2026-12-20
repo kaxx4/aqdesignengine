@@ -166,3 +166,26 @@ def render_body(body, out, noise=False):
     finally:
         sn.page = orig
         del sn.KINDS[name]
+
+
+# ---------------------------------------------------------------------------
+# THE MEME FONT (owner, 2026-12-20): "use this font ... next time I ask for the special meme
+# font, use this". Traced from the owner's specimen sheet (engine/assets/meme_font/specimen.webp)
+# into engine/assets/meme_font/MemeFont.ttf by engine/meme_font_build.py. Lowercase only (capitals
+# map onto the same glyphs), digits, ' . , - . White fill with a heavy black outline, typed straight
+# on the picture. No ? ! : ; (not on the sheet): reword or ask the owner for the glyph.
+# ---------------------------------------------------------------------------
+def meme_font_css():
+    import base64
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "meme_font", "MemeFont.ttf")
+    b = base64.b64encode(open(p, "rb").read()).decode()
+    return "@font-face{font-family:MF;src:url(data:font/ttf;base64," + b + ")}"
+
+def meme_lines(lines, top, size=150, gap=1.12, stroke=11, x=540, w=None):
+    """Centred meme-font caption, one div per line. Returns html for template2(extra=...)."""
+    out = "<style>" + meme_font_css() + "</style>"
+    for i, t in enumerate(lines):
+        out += (f'<div style="position:absolute;left:{x}px;top:{top + round(i * size * gap)}px;'
+                f'transform:translateX(-50%);z-index:12;font-family:MF;font-size:{size}px;line-height:1;'
+                f'color:#fff;-webkit-text-stroke:{stroke}px #000;paint-order:stroke fill;letter-spacing:-0.03em;white-space:nowrap">{t}</div>')
+    return out
