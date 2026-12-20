@@ -908,7 +908,7 @@ def dj_teaser(story=False):
     return Wd, Ht, "".join([photo, shade, stars(Wd, Ht), lights_top(Wd, center=False),
         title(k=.34 * k, dy=-4, deco=False),
         line("THE DJ WILL BE REVEALED", base, 700, bold=True, z=14),
-        line("", base + 100, 820, bold=True, z=14, rich=f'<span {pink}>AFTER PHASE 2</span>'),
+        line("", base + 100, 820, bold=True, z=14, rich=f'<span {pink}>AFTER PHASE 3</span>'),
         line("STAY TUNED", base + 178, 300, z=14),
         *([sn.link_pill(base + 262, "LINK IN BIO")] if story else []),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=(52 if story else 14))])
