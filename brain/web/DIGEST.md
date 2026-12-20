@@ -1,20 +1,20 @@
 # DIGEST — what the web wants done next
 
-_generated 2026-10-08T13:38:37_
+_generated 2026-12-20T17:55:32_
 
 
 ## Fold into prose (7)
 High-weight claims not yet written into their home doc. Write them in, then `filed <id>`.
 
-- `cbb339573` → [[CONTENT_SYSTEM]]: The Paradox 4.0 Figma holds 224 unique embedded images (3,775 refs before dedupe across the dump): 62 event photos, 48 partner logos, 39 sti
-- `c0f11c811` → [[SPONSOR_DECKS]]: DECISION (user, 2026-10-08): palette is canon BY SURFACE. Instagram and poster work uses the engine tokens (cream #F4EFE0, outlines, hard sh
-- `c59a34564` → [[SPONSOR_DECKS]]: DECISION (user, 2026-10-08): past partner and stall-vendor names stay in public claims because they already appear on published sponsor deck
-- `cba4d7fe0` → [[SPONSOR_DECKS]]: The sponsor-deck flat style (no ink outlines, no hard shadows, indigo/mint/orange-red palette) is an official sponsorship-surface style, sep
-- `c9996aeec` → [[CONTENT_SYSTEM]]: When fanning out Haiku agents to extract claims from design text, expect good recall and poor precision: they conflate events that share tem
-- `cd1d6c524` → [[CONTENT_SYSTEM]]: THINGY.fig embeds 1,222 unique images (1,389 references) across its pages: 291 event photos, 324 stickers, 250 textures, 171 illustrations, 
-- `cc2ac4412` → [[VOICE]]: DECISION (user, 2026-10-08): net proceeds from events fund welfare projects directly; copy may say so. This does NOT settle whether AQ accep
+- `c526a308d` → [[STARRY_NIGHT]]: Owner allowed Starry Night 3.0 logo edits (2026-11-30): rebuild with fresh fonts keeping the vibe; the lockup is the hero with many elements
+- `c538d523c` → [[STARRY_NIGHT]]: Spray-stipple technique for Starry Night: stipple density must follow a gradient's alpha via a noise threshold (feComposite arithmetic Sourc
+- `c85e6f8d7` → [[STARRY_NIGHT]]: Starry Night 3.0 hero option (owner inspo_8, 2026-11-30): a giant open gift box on black with patterned numerals (stripes, polka dots) burst
+- `cbbd6cab2` → [[STARRY_NIGHT]]: Starry Night 3.0 owner feedback (2026-11-30) on the 8 variations: likes direction of a_night but wants more happening and better craft; like
+- `cc753ebb9` → [[STARRY_NIGHT]]: Starry Night 3.0 hero lettering uses Old English Text MT + Ink Free (Windows system fonts), loaded from C:/Windows/Fonts at render, never co
+- `c79e603f9` → [[EVENTS]]: Starry Night 3.0 wordmark (owner draft, engine/assets/starry_night/wordmark_v0.webp): 'starry night 3.0' stacked on two lines on black; mixe
+- `ca0aa7dd0` → [[STARRY_NIGHT]]: Starry Night 3.0 inspo favourites (owner, 2026-11-30): dark grounds, grainy/stippled-gradient ornaments (baubles, stars, gifts, bulbs), snow
 
-## Open gaps (8)
+## Open gaps (10)
 
 - `c99209ce9` Event stats drift across the sponsor decks: volunteers 1.3K+ vs 1.5K+, years 4+ vs 5+, fundraised 10 lakh+ vs 15 lakh+, dogs fed 2000+ vs 3000+, kids reached 35
 - `c0de1c16c` Cross-check the yearly project counts 52/64/80/92/112 (sum 400) against welfare_projects_rows.csv, which is not in the repo
@@ -24,20 +24,28 @@ High-weight claims not yet written into their home doc. Write them in, then `fil
 - `c74e829ce` A design frame says AquaTerra does not accept any donations, while Paradox copy offers a donation route with an 80G receipt. Clarify the donations policy before
 - `c694e340b` Several Haiku-extracted event claims conflated frames from different events (Disco Diwali 2025 on 22 October and the Scarlet and Snow edition on 26 December reu
 - `ce9343493` Still unread from the events dump: Paradox 4.0.fig images on pages other than the 224 catalogued in asset_catalog_paradox4.json, and the Frame and PDF exports t
+- `c11c802c3` Gate rule 'under_filled_quadrants' keeps firing (5+ times in 30 days): the default that produces it is wrong. Encode the fix upstream per CLAUDE.md section 8.
+- `c783f4754` Gate rule 'off_canvas' keeps firing (5+ times in 30 days): the default that produces it is wrong. Encode the fix upstream per CLAUDE.md section 8.
 
 ## Gate rules firing (30d)
 
-- 4x `under_filled_quadrants`
+- 72x `under_filled_quadrants`
+- 31x `collisions`
+- 7x `off_canvas`
+- 3x `undefined_css_vars`
+- 3x `double_rotation`
+- 1x `unreadable_text`
+- 1x `invisible_craft`
 
 ## Stale >1y (0) — confirm or retire
 
 
 ## Broken [[wikilinks]] with no safe fix (7)
 
-- brain\CONTENT_SYSTEM.md:183 `[[CLAIMS]]`
-- brain\CONTENT_SYSTEM.md:183 `[[DIGEST]]`
-- brain\EVENTS.md:3 `[[CLAIMS]]`
-- brain\HOME.md:28 `[[CLAIMS]]`
-- brain\HOME.md:30 `[[CLAIMS]]`
-- brain\HOME.md:30 `[[DIGEST]]`
-- brain\SPONSOR_DECKS.md:49 `[[CLAIMS]]`
+- brain/CONTENT_SYSTEM.md:184 `[[CLAIMS]]`
+- brain/CONTENT_SYSTEM.md:184 `[[DIGEST]]`
+- brain/EVENTS.md:3 `[[CLAIMS]]`
+- brain/HOME.md:28 `[[CLAIMS]]`
+- brain/HOME.md:30 `[[CLAIMS]]`
+- brain/HOME.md:30 `[[DIGEST]]`
+- brain/SPONSOR_DECKS.md:49 `[[CLAIMS]]`

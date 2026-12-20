@@ -26,6 +26,7 @@ and was not scraped).
 | A CAROUSEL (5 slides, 1080x1350) | `sk.poster` per slide + `sk.render_carousel` | start from `scratchpad/shik_carousel_exam_practice.py`; `sk.slide_header`, `sk.index_tag`, `sk.swipe_arrow`, a contact sheet of every slide |
 | Remaking another brand's poster in this language | keep the MECHANISM, rebuild it from the builders with Shikshaq content | worked examples: `scratchpad/shik_remakes.py` (a chat bubble, a tabbed teaser card, a flipped scene) |
 | A WEEK of posts (Mon/Wed/Fri 19:30 IST, captions, alt text, hashtags) | `scratchpad/shik_week_2026w49.py` | the planner's vetted copy (`addons/shikshaq/brain/pillars.json`), its caption and hashtag rules, the engine's gate; writes `week.md`. Nothing is posted |
+| A whole ORGANIC Instagram run (carousels, singles, story highlight series, highlight covers, WhatsApp DPs, captions and a 4-week calendar) | `scratchpad/shik_organic_*.py` (kit, carousels, singles, stories, captions) | read `brain/SHIKSHAQ_ORGANIC.md` first: pillars, the 35% promo ceiling, highlight order, caption rules. Covers and DPs render with `circle=True` |
 | A deck (16:9 slides) | not built | use this module's tokens and panel grammar; say so |
 
 Never route Shikshaq through `engine.generate`, `core.ACCENTS`, `core.LOGO`, `doodles.py`, `shapes.sticker`
@@ -201,6 +202,13 @@ over a line of copy was invisible to the text-collision check until `ART-ON-TEXT
 
 | Failure | Guard |
 |---|---|
+| A story's copy and logo sat under Instagram's profile bar and reply bar; every check was CLEAN | `STORY-UNSAFE` (hard): text and logo inside 220 top / 280 bottom on any 9:16 poster, found by ASPECT (a tall review sheet is not a story); `[data-story-ok]` opts out |
+| A WhatsApp DP or highlight cover is a square the app crops to a circle; a corner word is lost | `CIRCLE-CROP` (hard, `render(..., circle=True)`): every text-line corner and the logo inside r = min(W,H)/2 minus 8 |
+| A profile card ran past the bottom of its panel; the panel's rounded clip hid the overflow, so every check was CLEAN and only the eye saw it | `PANEL-OVERFLOW` (hard, posters): a panel descendant more than 2px past the panel's top or bottom. Art, bleed, deco and the panel's absolute children are exempt |
+| `87.5%` read as two numbers (87 and 5), so a decimal fact could never pass the copy gate | the digit regex reads a decimal as one number |
+| "step 01", "tip 3" failed as untraced numbers | ordinal context (step, trick, tip, part, question, FAQ) claims nothing and passes |
+| "Not everyone who applies is listed" failed as social proof | `everyone` after `not` is a negation, not a claim; "Everyone in Kolkata uses it" still fails |
+| A Shikshaq month drifts promo-heavy one post at a time | `shik_organic_captions.check()` refuses a calendar over 35% Shikshaq posts |
 | A page 425px wide in a 390px viewport: a horizontal scroller inside a grid cell forced the column open | gate `OVERFLOW-X` names the culprits; the section builders put `min-width:0` on grid items |
 | The Node addon's token copy drifted from the site (old text ramp, old orange-deep) | `verify_tokens()` recomputes from the vendored source; the test breaks a token on purpose to prove it bites |
 | A mascot landing on a headline passed every text check (art is not text) | `ART-ON-TEXT` |
@@ -225,7 +233,7 @@ over a line of copy was invisible to the text-collision check until `ART-ON-TEXT
 When the site changes: re-copy `src/index.css`, `tailwind.config.ts`, `src/lib/subject-palette.ts` and the `ui/` components
 named in `engine/assets/shikshaq/source/` from the Shikshaq repo, run `python engine/shikshaq.py selftest`. It names every
 drifted token. Update `sk.C`, the `PAIRS` map if a variable was renamed, and `FACTS` (re-read the live counts, set `asOf`).
-Then `python scratchpad/test_shikshaq.py` (160 assertions).
+Then `python scratchpad/test_shikshaq.py` (176 assertions).
 
 ## 12. NOT VERIFIED `[?]`
 
