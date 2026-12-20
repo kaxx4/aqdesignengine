@@ -843,18 +843,22 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     base = py + ph
     gl = (f'<div style="position:absolute;left:0;top:{py}px;width:{Wd}px;height:{ph}px;z-index:1;'
           f'background:radial-gradient(ellipse at 50% 45%,rgba({glow},.40) 0,rgba({glow},.12) 50%,transparent 72%)"></div>')
-    y0 = base - 30 if not story else base - 40
-    lw = (300 if not story else 400); lh = round(lw * 3171 / 7676)
+    # the type lives in the empty side columns around the head (owner, 2026-12-20): ON THE DECKS left, the numbers and credits right;
+    # the DJ's own logo is the base of the stack under the cut-out, with the booking house's logos under it
+    dy = 0 if not story else 190
+    LX, RX = 215, 915; rd = 70
+    lw = (470 if not story else 560); lh = round(lw * 3171 / 7676)
+    ly = 800 if not story else 1240
     lsrc = "file:///" + os.path.join(sn.PHOTOS, "max_logo2.png").replace(chr(92), "/")
-    logo = (f'<img src="{lsrc}" style="position:absolute;left:{(Wd - lw)//2}px;top:{y0 + 36}px;width:{lw}px;height:{lh}px;z-index:14;'
+    logo = (f'<img src="{lsrc}" style="position:absolute;left:{(Wd - lw)//2}px;top:{ly}px;width:{lw}px;height:{lh}px;z-index:14;'
             f'filter:drop-shadow(0 0 18px rgba({glow},.95)) drop-shadow(0 0 46px rgba({glow},.6))">')
-    l1 = y0 + 36 + lh + 38
-    # facts from the booking house's own press sheet for Max: 1579+ shows, and the artists he has shared a stage with
-    rows = [line("ON THE DECKS", y0, 440, bold=True, z=14), logo,
-            line("1579+ SHOWS", l1, 330, bold=True), line("HAS SHARED THE STAGE WITH", l1 + 44, 400),
-            line("YO YO HONEY SINGH  \u00b7  TALWIINDER  \u00b7  KING  \u00b7  ANA LILLIA", l1 + 80, 800, bold=True)]
+    names = ["YO YO HONEY SINGH", "TALWIINDER", "KING", "ANA LILLIA"]
+    rows = [line("ON THE", 340 + dy, 250, bold=True, z=14, cx=LX), line("DECKS", 412 + dy, 250, bold=True, z=14, cx=LX), logo,
+            line("", 372 + dy + rd, 270, bold=True, z=14, cx=RX, rich=f'<span {hot}>1579+</span>'), line("SHOWS", 446 + dy + rd, 170, bold=True, z=14, cx=RX),
+            line("HAS SHARED THE STAGE WITH", 520 + dy + rd, 215, z=14, cx=RX)] + \
+           [line(n, 556 + dy + rd + 34 * i, w_, bold=True, z=14, cx=RX) for i, (n, w_) in enumerate(zip(names, (215, 165, 78, 140)))]
+    strip_y = ly + lh + 52
     # the booking house's own logos (the owner's Drive folder, white on transparent), as a quiet strip under the venue
-    strip_y = l1 + 80 + 58
     marks = [("ye_logo.png", 2858, 1550), ("yours_logo.png", 7539, 958), ("talents_logo.png", 299, 152), ("experiences_logo.png", 360, 152)]
     hs = {"ye_logo.png": 46, "yours_logo.png": 30, "talents_logo.png": 44, "experiences_logo.png": 44}
     ws = [round(hs[n] * w_ / h_) for n, w_, h_ in marks]; gap = 38
