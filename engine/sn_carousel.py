@@ -826,6 +826,35 @@ def waf_car3():
         _card("fuelup.jpg", 540, 640, 520), line("BY FUEL UP", 1000, 520, bold=True), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 sn.KINDS.update({"waf_car1": waf_car1, "waf_car2": waf_car2, "waf_car3": waf_car3})
 
+# ── DJ launch poster (owner, 2026-12-20): DJ Max, the booked artist's own press photos, faded into the black ground ──
+def dj_launch(story=False, photo="dj_max.jpg", glow="255,150,40", name="DJ MAX", fx=.5):
+    """Hero photo of the DJ (agency press shot, black studio ground) feathered into the black Starry Night ground, 'SPECIAL GUEST'
+    over the glowing name, then the real date, time and venue. No stats or bios: only what the owner confirmed."""
+    Wd, Ht = SIZES["story" if story else "feed"]
+    k = 1.0 if not story else 1.25
+    pw = round(1010 if not story else 1460); ph = round(pw * 2 / 3)
+    py = 225 if not story else 400
+    src = "file:///" + os.path.join(sn.PHOTOS, photo).replace(chr(92), "/")
+    mask = "linear-gradient(180deg,#000 0,#000 62%,transparent 98%)"
+    hero = (f'<img src="{src}" style="position:absolute;left:{round(Wd/2 - pw*fx)}px;top:{py}px;width:{pw}px;height:{ph}px;object-fit:cover;z-index:6;'
+            f'-webkit-mask-image:{mask};mask-image:{mask}">')
+    hot = f'style="color:#fff;text-shadow:0 0 30px rgba({glow},.95),0 0 80px rgba({glow},.6)"'
+    base = py + ph
+    gl = (f'<div style="position:absolute;left:0;top:{py}px;width:{Wd}px;height:{ph}px;z-index:1;'
+          f'background:radial-gradient(ellipse at 50% 45%,rgba({glow},.40) 0,rgba({glow},.12) 50%,transparent 72%)"></div>')
+    y0 = base - 30 if not story else base - 40
+    rows = [line("SPECIAL GUEST", y0, 400, bold=True, z=14),
+            line("", y0 + 100, 640, bold=True, z=14, rich=f'<span {hot}>{name}</span>'),
+            line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", y0 + 188, 620, bold=True),
+            line("60 CHOWRINGHEE BANQUETS, ROOFTOP", y0 + 226, 500)]
+    if story: rows.append(sn.link_pill(y0 + 340, "LINK IN BIO"))
+    return Wd, Ht, "".join(['<div style="position:absolute;inset:0;background:#000;z-index:0"></div>', gl, stars(Wd, Ht), lights_top(Wd, center=False),
+        title(k=.34 * k, dy=-4, deco=False), hero, *rows, gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=(52 if story else 14))])
+def dj_launch_story(**kw): return dj_launch(True, **kw)
+def dj_launch_2(): return dj_launch(photo="dj_max2.jpg", fx=.5)
+def dj_launch_3(): return dj_launch(photo="dj_max3.jpg", fx=.45)
+sn.KINDS.update({"dj_launch": dj_launch, "dj_launch_story": dj_launch_story, "dj_launch_2": dj_launch_2, "dj_launch_3": dj_launch_3})
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
