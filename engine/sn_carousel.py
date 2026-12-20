@@ -835,8 +835,9 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     pw = round(830 if not story else 1320); ph = round(pw * 2 / 3)
     py = 215 if not story else 360
     src = "file:///" + os.path.join(sn.PHOTOS, photo).replace(chr(92), "/")
-    mask = "linear-gradient(180deg,#000 0,#000 62%,transparent 98%)"
-    hero = (f'<img src="{src}" style="position:absolute;left:{round(Wd/2 - pw*fx)}px;top:{py}px;width:{pw}px;height:{ph}px;object-fit:cover;z-index:6;'
+    mask = "linear-gradient(180deg,#000 0,#000 46%,transparent 90%)"
+    hw = 1020 if not story else 1500; hh = round(hw * 2 / 3); hy = 262 if not story else 410     # the cut-out, big and low; the type stays put and the jersey fades under it
+    hero = (f'<img src="{src}" style="position:absolute;left:{round(Wd/2 - hw*fx)}px;top:{hy}px;width:{hw}px;height:{hh}px;object-fit:cover;z-index:6;'
             f'-webkit-mask-image:{mask};mask-image:{mask}">')
     hot = f'style="color:#fff;text-shadow:0 0 30px rgba({glow},.95),0 0 80px rgba({glow},.6)"'
     base = py + ph
@@ -870,7 +871,9 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     ground = (f'<div style="position:absolute;inset:0;background:#000;z-index:0"></div>'
               f'<div style="position:absolute;left:{(Wd - cw)//2}px;top:{cy0}px;width:{cw}px;height:{chh}px;z-index:1;overflow:hidden;'
               f'-webkit-mask-image:{fade};mask-image:{fade}"><img src="{crowd}" style="position:absolute;left:-3%;top:-3%;width:106%;height:106%;'
-              f'object-fit:cover;filter:blur(14px) brightness(.9) saturate(1.2)"></div>')
+              f'object-fit:cover;filter:blur(5px) brightness(.9) saturate(1.2)">'
+              f'<img src="{crowd}" style="position:absolute;left:-1%;top:-3%;width:106%;height:106%;object-fit:cover;filter:blur(16px) brightness(1.15) saturate(1.3);mix-blend-mode:screen;opacity:.55">'
+              f'<img src="{crowd}" style="position:absolute;left:-5%;top:-2%;width:106%;height:106%;object-fit:cover;filter:blur(9px);opacity:.28"></div>')
     return Wd, Ht, "".join([ground, gl, stars(Wd, Ht), lights_top(Wd, center=False),
         title(k=.34 * k, dy=-4, deco=False), hero, *rows, gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=(52 if story else 14))])
 def dj_launch_story(**kw): return dj_launch(True, **kw)
