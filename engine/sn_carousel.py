@@ -827,7 +827,7 @@ def waf_car3():
 sn.KINDS.update({"waf_car1": waf_car1, "waf_car2": waf_car2, "waf_car3": waf_car3})
 
 # ── DJ launch poster (owner, 2026-12-20): DJ Max, the booked artist's own press photos, faded into the black ground ──
-def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ MAX", fx=.5):
+def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ MAX", fx=.54):
     """Hero photo of the DJ (agency press shot, black studio ground) feathered into the black Starry Night ground, 'SPECIAL GUEST'
     over the glowing name, then the real date, time and venue. No stats or bios: only what the owner confirmed."""
     Wd, Ht = SIZES["story" if story else "feed"]
@@ -856,9 +856,9 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     LM, RM = 64, Wd - 64                      # left-aligned column off the left margin, right-aligned column off the right margin
     def L(text, cy, w_, **kw): return line(text, cy, w_, z=14, cx=LM + w_ // 2, **kw)
     # one paragraph, one type size, right-aligned off the right margin (a single fitted block, so every line shares the size)
-    para = "<br>".join(["HAS SHARED THE STAGE WITH"] + [n for n, _ in names])
-    pw_ = 400
-    credits = line("", 560 + dy + rd, pw_, bold=True, z=14, cx=RM - pw_ // 2,
+    para = "<br>".join(["HAS SHARED", "THE STAGE WITH"] + [n for n, _ in names])
+    pw_ = 285
+    credits = line("", 585 + dy, pw_, bold=True, z=14, cx=RM - pw_ // 2,
                    rich=f'<span style="display:inline-block;text-align:right;line-height:1.5">{para}</span>')
     rows = [line("ON THE DECKS", ly - 38, 440, bold=True, z=14), logo,
             L("", 372 + dy, 280, bold=True, rich=f'<span {hot}>1579+</span>'), L("SHOWS", 446 + dy, 175, bold=True), credits]
