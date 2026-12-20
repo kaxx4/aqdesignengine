@@ -861,7 +861,7 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     credits = line("", 585 + dy, pw_, bold=True, z=14, cx=RM - pw_ // 2,
                    rich=f'<span style="display:inline-block;text-align:right;line-height:1.5">{para}</span>')
     rows = [line("ON THE DECKS", ly - 38, 440, bold=True, z=14), logo,
-            L("", 372 + dy, 280, bold=True, rich=f'<span {hot}>1579+</span>'), L("SHOWS", 446 + dy, 175, bold=True), credits]
+            L("", 362 + dy, 305, bold=True, rich=f'<span {hot}>1579+</span>'), L("SHOWS", 446 + dy, 195, bold=True), credits]
     strip_y = ly + lh + 52
     # the booking house's own logos (the owner's Drive folder, white on transparent), as a quiet strip under the venue
     marks = [("ye_logo.png", 2858, 1550), ("yours_logo.png", 7539, 958), ("talents_logo.png", 299, 152), ("experiences_logo.png", 360, 152)]
