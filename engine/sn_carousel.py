@@ -852,11 +852,14 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     lsrc = "file:///" + os.path.join(sn.PHOTOS, "max_logo2.png").replace(chr(92), "/")
     logo = (f'<img src="{lsrc}" style="position:absolute;left:{(Wd - lw)//2}px;top:{ly}px;width:{lw}px;height:{lh}px;z-index:14;'
             f'filter:drop-shadow(0 0 18px rgba({glow},.95)) drop-shadow(0 0 46px rgba({glow},.6))">')
-    names = ["YO YO HONEY SINGH", "TALWIINDER", "KING", "ANA LILLIA"]
-    rows = [line("ON THE", 340 + dy, 250, bold=True, z=14, cx=LX), line("DECKS", 412 + dy, 250, bold=True, z=14, cx=LX), logo,
-            line("", 372 + dy + rd, 270, bold=True, z=14, cx=RX, rich=f'<span {hot}>1579+</span>'), line("SHOWS", 446 + dy + rd, 170, bold=True, z=14, cx=RX),
-            line("HAS SHARED THE STAGE WITH", 520 + dy + rd, 215, z=14, cx=RX)] + \
-           [line(n, 556 + dy + rd + 34 * i, w_, bold=True, z=14, cx=RX) for i, (n, w_) in enumerate(zip(names, (215, 165, 78, 140)))]
+    names = [("YO YO HONEY SINGH", 215), ("TALWIINDER", 165), ("KING", 78), ("ANA LILLIA", 140)]
+    LM, RM = 64, Wd - 64                      # left-aligned column off the left margin, right-aligned column off the right margin
+    def L(text, cy, w_, **kw): return line(text, cy, w_, z=14, cx=LM + w_ // 2, **kw)
+    def R(text, cy, w_, **kw): return line(text, cy, w_, z=14, cx=RM - w_ // 2, **kw)
+    rows = [line("ON THE DECKS", ly - 38, 440, bold=True, z=14), logo,
+            L("", 372 + dy, 280, bold=True, rich=f'<span {hot}>1579+</span>'), L("SHOWS", 446 + dy, 175, bold=True),
+            R("HAS SHARED THE STAGE WITH", 520 + dy + rd, 215)] + \
+           [R(n, 556 + dy + rd + 34 * i, w_, bold=True) for i, (n, w_) in enumerate(names)]
     strip_y = ly + lh + 52
     # the booking house's own logos (the owner's Drive folder, white on transparent), as a quiet strip under the venue
     marks = [("ye_logo.png", 2858, 1550), ("yours_logo.png", 7539, 958), ("talents_logo.png", 299, 152), ("experiences_logo.png", 360, 152)]
