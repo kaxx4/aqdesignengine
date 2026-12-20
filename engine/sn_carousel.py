@@ -888,6 +888,26 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
 def dj_launch_story(**kw): return dj_launch(True, **kw)
 sn.KINDS.update({"dj_launch": dj_launch, "dj_launch_story": dj_launch_story})
 
+# ── DJ teaser (owner, 2026-12-20): the DJ is announced after Phase 2 ends, so nothing about the DJ is shown ──
+def dj_teaser(story=False):
+    """The owner's Santa-at-the-decks photo full-bleed under the lockup, with 'the DJ will be revealed after Phase 2'. No name, logo, stat or date."""
+    Wd, Ht = SIZES["story" if story else "feed"]
+    k = 1.0 if not story else 1.25
+    pink = 'style="color:#fff;text-shadow:0 0 30px rgba(255,70,70,.95),0 0 80px rgba(255,60,60,.6)"'
+    foc = "50% 40%" if not story else "50% 50%"
+    base = 880 if not story else 1290
+    shade = ('<div style="position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 48%,'
+             'rgba(0,0,0,.86) 68%,#000 86%)"></div>')
+    return Wd, Ht, "".join([sn.photo_bg(Wd, Ht, "dj_tease.jpg", foc, 0), shade, stars(Wd, Ht), lights_top(Wd, center=False),
+        title(k=.34 * k, dy=-4, deco=False),
+        line("THE DJ WILL BE REVEALED", base, 700, bold=True, z=14),
+        line("", base + 100, 820, bold=True, z=14, rich=f'<span {pink}>AFTER PHASE 2</span>'),
+        line("STAY TUNED", base + 178, 300, z=14),
+        *([sn.link_pill(base + 262, "LINK IN BIO")] if story else []),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=(52 if story else 14))])
+def dj_teaser_story(): return dj_teaser(True)
+sn.KINDS.update({"dj_teaser": dj_teaser, "dj_teaser_story": dj_teaser_story})
+
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
