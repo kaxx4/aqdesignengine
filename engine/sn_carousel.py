@@ -832,7 +832,7 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     over the glowing name, then the real date, time and venue. No stats or bios: only what the owner confirmed."""
     Wd, Ht = SIZES["story" if story else "feed"]
     k = 1.0 if not story else 1.25
-    pw = round(880 if not story else 1240); ph = round(pw * 2 / 3)
+    pw = round(960 if not story else 1380); ph = round(pw * 2 / 3)
     py = 215 if not story else 360
     src = "file:///" + os.path.join(sn.PHOTOS, photo).replace(chr(92), "/")
     mask = "linear-gradient(180deg,#000 0,#000 62%,transparent 98%)"
@@ -847,11 +847,9 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     lsrc = "file:///" + os.path.join(sn.PHOTOS, "max_logo2.png").replace(chr(92), "/")
     logo = (f'<img src="{lsrc}" style="position:absolute;left:{(Wd - lw)//2}px;top:{y0 + 36}px;width:{lw}px;height:{lh}px;z-index:14;'
             f'filter:drop-shadow(0 0 18px rgba({glow},.95)) drop-shadow(0 0 46px rgba({glow},.6))">')
-    rows = [line("SPECIAL GUEST", y0, 400, bold=True, z=14), logo,
-            line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", y0 + 36 + lh + 40, 620, bold=True),
-            line("60 CHOWRINGHEE BANQUETS, ROOFTOP", y0 + 36 + lh + 78, 500)]
+    rows = [line("ON THE DECKS", y0, 440, bold=True, z=14), logo]
     # the booking house's own logos (the owner's Drive folder, white on transparent), as a quiet strip under the venue
-    strip_y = y0 + 36 + lh + 78 + 52
+    strip_y = y0 + 36 + lh + 66
     marks = [("ye_logo.png", 2858, 1550), ("yours_logo.png", 7539, 958), ("talents_logo.png", 299, 152), ("experiences_logo.png", 360, 152)]
     hs = {"ye_logo.png": 46, "yours_logo.png": 30, "talents_logo.png": 44, "experiences_logo.png": 44}
     ws = [round(hs[n] * w_ / h_) for n, w_, h_ in marks]; gap = 38
