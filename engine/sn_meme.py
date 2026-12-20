@@ -66,7 +66,7 @@ def render_template2(photo, rows, top, out, size=72, crop=None, noise=False, lig
 
 
 # ── the EYE TEST layout (inspo: a cream "eye test" post, banana swapped for any cut-out) ────────────────────
-ANSWER_COLOURS = {"BLUE": "#3DA9FC", "YELLOW": "#FFC700", "GREEN": "#00E5A0", "PINK": "#FF4D8C", "PURPLE": "#7E5BFF", "TOMATO": "#FF4D2E"}
+ANSWER_COLOURS = {"BLUE": "#3DA9FC", "YELLOW": "#FFC700", "RED": "#E2303F", "GREEN": "#00E5A0", "PINK": "#FF4D8C", "PURPLE": "#7E5BFF", "TOMATO": "#FF4D2E"}
 
 
 def eye_test(cutout_png, answers, title="EYE TEST", cut_h=600, light=False, big=None):
@@ -108,6 +108,36 @@ def eye_test(cutout_png, answers, title="EYE TEST", cut_h=600, light=False, big=
 def render_eye_test(cutout, answers, out, title="EYE TEST", noise=False, light=False, big=None, cut_h=600):
     body = eye_test(cutout.replace("\\", "/"), answers, title, cut_h=cut_h, light=light, big=big)
     name = "_eye_" + os.path.basename(out)
+    sn.KINDS[name] = lambda: (W_, H_, body)
+    orig = sn.page
+    if not noise:
+        sn.page = lambda Wd, Ht, b: re.sub(r'<img[^>]*diff_layer[^>]*>', '', orig(Wd, Ht, b))
+    try:
+        d = os.path.dirname(os.path.abspath(out)); os.makedirs(d, exist_ok=True)
+        asyncio.run(sn.render([name], out_dir=d, scale=1))
+        os.replace(os.path.join(d, name + ".png"), out)
+    finally:
+        sn.page = orig
+        del sn.KINDS[name]
+
+
+# ── TEMPLATE 2, CUT-OUT EDITION: a meme whose subject has a plain ground becomes a cut-out on the black Starry Night sky ──────
+def cutout_meme(cutout_png, rows, top, hero_top=225, hero_w=1040, size=84):
+    """Black ground + stars, small title at the top, the cut-out as large as the frame allows (sides near the edges), the caption
+    typed straight over it in NeutralFace bold (white, ink outline), footer pill. No lights, no noise layer."""
+    from PIL import Image
+    w, h = Image.open(cutout_png).size
+    hh = round(hero_w * h / w)
+    hero = (f'<img src="file:///{cutout_png}" style="position:absolute;left:{(W_-hero_w)//2}px;top:{hero_top}px;width:{hero_w}px;height:{hh}px;z-index:5">')
+    txt = "".join(f'<div style="font-family:NF;font-weight:700;font-size:{size}px;letter-spacing:{sn.TRACK};line-height:1.1;color:#fff;text-align:center;'
+                  f'white-space:nowrap;-webkit-text-stroke:9px #000;paint-order:stroke fill">{r}</div>' for r in rows)
+    cap = f'<div style="position:absolute;left:0;width:{W_}px;top:{top}px;z-index:12">{txt}</div>'
+    return "".join([sn.stars(W_, H_), sn.title(dy=-31, k=.2, z=14), hero, cap, sn.footer_strip(H_, W_, bottom=12)])
+
+
+def render_cutout_meme(cutout, rows, top, out, noise=False, **kw):
+    body = cutout_meme(cutout.replace("\\", "/"), rows, top, **kw)
+    name = "_cut_" + os.path.basename(out)
     sn.KINDS[name] = lambda: (W_, H_, body)
     orig = sn.page
     if not noise:
