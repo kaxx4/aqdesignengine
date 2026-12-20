@@ -827,7 +827,7 @@ def waf_car3():
 sn.KINDS.update({"waf_car1": waf_car1, "waf_car2": waf_car2, "waf_car3": waf_car3})
 
 # ── DJ launch poster (owner, 2026-12-20): DJ Max, the booked artist's own press photos, faded into the black ground ──
-def dj_launch(story=False, photo="dj_max.jpg", glow="255,150,40", name="DJ MAX", fx=.5):
+def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ MAX", fx=.5):
     """Hero photo of the DJ (agency press shot, black studio ground) feathered into the black Starry Night ground, 'SPECIAL GUEST'
     over the glowing name, then the real date, time and venue. No stats or bios: only what the owner confirmed."""
     Wd, Ht = SIZES["story" if story else "feed"]
@@ -862,12 +862,17 @@ def dj_launch(story=False, photo="dj_max.jpg", glow="255,150,40", name="DJ MAX",
         x += wm + gap
     rows += strip
     if story: rows.append(sn.link_pill(strip_y + 90, "LINK IN BIO"))
-    return Wd, Ht, "".join(['<div style="position:absolute;inset:0;background:#000;z-index:0"></div>', gl, stars(Wd, Ht), lights_top(Wd, center=False),
+    crowd = "file:///" + os.path.join(sn.PHOTOS, "casa_crowd.jpg").replace(chr(92), "/")
+    cw = 1560; chh = round(cw * 1125 / 2000); cy0 = py - 40 if not story else py - 60
+    fade = "linear-gradient(180deg,transparent 0,#000 24%,#000 70%,transparent 100%)"
+    ground = (f'<div style="position:absolute;inset:0;background:#000;z-index:0"></div>'
+              f'<div style="position:absolute;left:{(Wd - cw)//2}px;top:{cy0}px;width:{cw}px;height:{chh}px;z-index:1;overflow:hidden;'
+              f'-webkit-mask-image:{fade};mask-image:{fade}"><img src="{crowd}" style="position:absolute;left:-3%;top:-3%;width:106%;height:106%;'
+              f'object-fit:cover;filter:blur(14px) brightness(.9) saturate(1.2)"></div>')
+    return Wd, Ht, "".join([ground, gl, stars(Wd, Ht), lights_top(Wd, center=False),
         title(k=.34 * k, dy=-4, deco=False), hero, *rows, gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=(52 if story else 14))])
 def dj_launch_story(**kw): return dj_launch(True, **kw)
-def dj_launch_2(): return dj_launch(photo="dj_max2.jpg", fx=.5)
-def dj_launch_3(): return dj_launch(photo="dj_max3.jpg", fx=.45)
-sn.KINDS.update({"dj_launch": dj_launch, "dj_launch_story": dj_launch_story, "dj_launch_2": dj_launch_2, "dj_launch_3": dj_launch_3})
+sn.KINDS.update({"dj_launch": dj_launch, "dj_launch_story": dj_launch_story})
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
 sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
