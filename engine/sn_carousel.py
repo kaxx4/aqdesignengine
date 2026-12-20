@@ -852,7 +852,7 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     lsrc = "file:///" + os.path.join(sn.PHOTOS, "max_logo2.png").replace(chr(92), "/")
     logo = (f'<img src="{lsrc}" style="position:absolute;left:{(Wd - lw)//2}px;top:{ly}px;width:{lw}px;height:{lh}px;z-index:14;'
             f'filter:drop-shadow(0 0 18px rgba({glow},.95)) drop-shadow(0 0 46px rgba({glow},.6))">')
-    names = [("YO YO HONEY SINGH", 290), ("TALWIINDER", 222), ("KING", 106), ("ANA LILLIA", 190)]
+    names = [("YO YO HONEY SINGH", 290), ("TALWIINDER", 222), ("KING", 106), ("ADITYA RIKHARI", 250)]
     LM, RM = 64, Wd - 64                      # left-aligned column off the left margin, right-aligned column off the right margin
     def L(text, cy, w_, **kw): return line(text, cy, w_, z=14, cx=LM + w_ // 2, **kw)
     # one paragraph, one type size, right-aligned off the right margin (a single fitted block, so every line shares the size)
