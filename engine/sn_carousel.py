@@ -894,11 +894,18 @@ def dj_teaser(story=False):
     Wd, Ht = SIZES["story" if story else "feed"]
     k = 1.0 if not story else 1.25
     pink = 'style="color:#fff;text-shadow:0 0 30px rgba(255,70,70,.95),0 0 80px rgba(255,60,60,.6)"'
-    foc = "50% 40%" if not story else "50% 50%"
-    base = 880 if not story else 1290
-    shade = ('<div style="position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 48%,'
-             'rgba(0,0,0,.86) 68%,#000 86%)"></div>')
-    return Wd, Ht, "".join([sn.photo_bg(Wd, Ht, "dj_tease.jpg", foc, 0), shade, stars(Wd, Ht), lights_top(Wd, center=False),
+    src = "file:///" + os.path.join(sn.PHOTOS, "dj_tease.jpg").replace(chr(92), "/")
+    if story:
+        photo = sn.photo_bg(Wd, Ht, "dj_tease.jpg", "50% 50%", 0)
+    else:      # feed: the photo at 80% so the DJ console shows above the footer pile and the face clears the lockup; the dark sides fade out
+        m = "linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)"
+        photo = (f'<img src="{src}" style="position:absolute;left:108px;top:-190px;width:864px;height:1536px;z-index:0;'
+                 f'-webkit-mask-image:{m};mask-image:{m}">')
+    base = 700 if not story else 1290
+    shade = ('<div style="position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 100%)"></div>'
+             f'<div style="position:absolute;left:0;top:{base - 70}px;width:{Wd}px;height:300px;z-index:2;'
+             'background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.72) 0,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 80%)"></div>')
+    return Wd, Ht, "".join([photo, shade, stars(Wd, Ht), lights_top(Wd, center=False),
         title(k=.34 * k, dy=-4, deco=False),
         line("THE DJ WILL BE REVEALED", base, 700, bold=True, z=14),
         line("", base + 100, 820, bold=True, z=14, rich=f'<span {pink}>AFTER PHASE 2</span>'),
