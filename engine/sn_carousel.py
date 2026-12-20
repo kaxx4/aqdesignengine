@@ -846,20 +846,21 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     # the type lives in the empty side columns around the head (owner, 2026-12-20): ON THE DECKS left, the numbers and credits right;
     # the DJ's own logo is the base of the stack under the cut-out, with the booking house's logos under it
     dy = 0 if not story else 190
-    LX, RX = 215, 915; rd = 70
+    LX, RX = 215, 915; rd = 56
     lw = (470 if not story else 560); lh = round(lw * 3171 / 7676)
     ly = 800 if not story else 1240
     lsrc = "file:///" + os.path.join(sn.PHOTOS, "max_logo2.png").replace(chr(92), "/")
     logo = (f'<img src="{lsrc}" style="position:absolute;left:{(Wd - lw)//2}px;top:{ly}px;width:{lw}px;height:{lh}px;z-index:14;'
             f'filter:drop-shadow(0 0 18px rgba({glow},.95)) drop-shadow(0 0 46px rgba({glow},.6))">')
-    names = [("YO YO HONEY SINGH", 215), ("TALWIINDER", 165), ("KING", 78), ("ANA LILLIA", 140)]
+    names = [("YO YO HONEY SINGH", 290), ("TALWIINDER", 222), ("KING", 106), ("ANA LILLIA", 190)]
     LM, RM = 64, Wd - 64                      # left-aligned column off the left margin, right-aligned column off the right margin
     def L(text, cy, w_, **kw): return line(text, cy, w_, z=14, cx=LM + w_ // 2, **kw)
-    def R(text, cy, w_, **kw): return line(text, cy, w_, z=14, cx=RM - w_ // 2, **kw)
+    def R(text, cy, w_, **kw):       # bold, with a soft dark halo so it holds over the dimmed jersey
+        return line(text, cy, w_, bold=True, z=14, cx=RM - w_ // 2, rich=f'<span style="text-shadow:0 0 12px #000,0 0 26px #000">{text}</span>')
     rows = [line("ON THE DECKS", ly - 38, 440, bold=True, z=14), logo,
             L("", 372 + dy, 280, bold=True, rich=f'<span {hot}>1579+</span>'), L("SHOWS", 446 + dy, 175, bold=True),
-            R("HAS SHARED THE STAGE WITH", 520 + dy + rd, 215)] + \
-           [R(n, 556 + dy + rd + 34 * i, w_, bold=True) for i, (n, w_) in enumerate(names)]
+            R("HAS SHARED THE STAGE WITH", 506 + dy + rd, 300)] + \
+           [R(n, 552 + dy + rd + 46 * i, w_) for i, (n, w_) in enumerate(names)]
     strip_y = ly + lh + 52
     # the booking house's own logos (the owner's Drive folder, white on transparent), as a quiet strip under the venue
     marks = [("ye_logo.png", 2858, 1550), ("yours_logo.png", 7539, 958), ("talents_logo.png", 299, 152), ("experiences_logo.png", 360, 152)]
