@@ -855,12 +855,13 @@ def dj_launch(story=False, photo="dj_max_cut.png", glow="255,150,40", name="DJ M
     names = [("YO YO HONEY SINGH", 290), ("TALWIINDER", 222), ("KING", 106), ("ANA LILLIA", 190)]
     LM, RM = 64, Wd - 64                      # left-aligned column off the left margin, right-aligned column off the right margin
     def L(text, cy, w_, **kw): return line(text, cy, w_, z=14, cx=LM + w_ // 2, **kw)
-    def R(text, cy, w_, **kw):       # bold, with a soft dark halo so it holds over the dimmed jersey
-        return line(text, cy, w_, bold=True, z=14, cx=RM - w_ // 2, rich=f'<span style="text-shadow:0 0 12px #000,0 0 26px #000">{text}</span>')
+    # one paragraph, one type size, right-aligned off the right margin (a single fitted block, so every line shares the size)
+    para = "<br>".join(["HAS SHARED THE STAGE WITH"] + [n for n, _ in names])
+    pw_ = 400
+    credits = line("", 560 + dy + rd, pw_, bold=True, z=14, cx=RM - pw_ // 2,
+                   rich=f'<span style="display:inline-block;text-align:right;line-height:1.5">{para}</span>')
     rows = [line("ON THE DECKS", ly - 38, 440, bold=True, z=14), logo,
-            L("", 372 + dy, 280, bold=True, rich=f'<span {hot}>1579+</span>'), L("SHOWS", 446 + dy, 175, bold=True),
-            R("HAS SHARED THE STAGE WITH", 506 + dy + rd, 300)] + \
-           [R(n, 552 + dy + rd + 46 * i, w_) for i, (n, w_) in enumerate(names)]
+            L("", 372 + dy, 280, bold=True, rich=f'<span {hot}>1579+</span>'), L("SHOWS", 446 + dy, 175, bold=True), credits]
     strip_y = ly + lh + 52
     # the booking house's own logos (the owner's Drive folder, white on transparent), as a quiet strip under the venue
     marks = [("ye_logo.png", 2858, 1550), ("yours_logo.png", 7539, 958), ("talents_logo.png", 299, 152), ("experiences_logo.png", 360, 152)]
