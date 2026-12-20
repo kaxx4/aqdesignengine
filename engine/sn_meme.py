@@ -35,7 +35,7 @@ def prep_photo(src, dst, crop=None, sharpen=True):
     return dst
 
 
-def template2(photo_png, rows, top, size=72, fade=True, lights=False, title_top=False):
+def template2(photo_png, rows, top, size=72, fade=True, lights=False, title_top=False, extra=""):
     """HTML body for template 2. `photo_png` is the 1080x1350 file from prep_photo; `rows` are the caption lines (UPPERCASE)."""
     ph = f'<img src="file:///{photo_png}" style="position:absolute;left:0;top:0;width:{W_}px;height:{H_}px;z-index:0">'
     if fade:    # only a foot fade so the small title and the pill read; nothing behind the caption
@@ -44,13 +44,14 @@ def template2(photo_png, rows, top, size=72, fade=True, lights=False, title_top=
     txt = "".join(f'<div style="font-family:NF;font-weight:700;font-size:{size}px;letter-spacing:{sn.TRACK};line-height:1.12;color:#fff;'
                   f'text-align:center;white-space:nowrap;-webkit-text-stroke:8px #000;paint-order:stroke fill">{r}</div>' for r in rows)
     cap = f'<div style="position:absolute;left:0;width:{W_}px;top:{top}px;z-index:12">{txt}</div>'
-    return "".join([ph, (sn.lights_top(W_, center=False) if lights else ""), cap, (sn.title(dy=-31, k=.2, z=14) if title_top else sn.title(dy=1055 - 71, k=.24, z=14)), sn.footer_strip(H_, W_, bottom=12)])
+    return "".join([ph, (sn.lights_top(W_, center=False) if lights else ""), cap, extra, (sn.title(dy=-31, k=.2, z=14) if title_top else sn.title(dy=1055 - 71, k=.24, z=14)), sn.footer_strip(H_, W_, bottom=12)])
 
 
-def render_template2(photo, rows, top, out, size=72, crop=None, noise=False, lights=False, title_top=False):
-    tmp = os.path.join(tempfile.mkdtemp(), "p.png")
-    prep_photo(photo, tmp, crop)
-    body = template2(tmp.replace("\\", "/"), rows, top, size, lights=lights, title_top=title_top)
+def render_template2(photo, rows, top, out, size=72, crop=None, noise=False, lights=False, title_top=False, extra="", fade=True, prepped=False):
+    tmp = photo if prepped else os.path.join(tempfile.mkdtemp(), "p.png")
+    if not prepped:
+        prep_photo(photo, tmp, crop)
+    body = template2(tmp.replace("\\", "/"), rows, top, size, fade=fade, lights=lights, title_top=title_top, extra=extra)
     name = "_t2_" + os.path.basename(out)
     sn.KINDS[name] = lambda: (W_, H_, body)
     orig = sn.page
@@ -138,6 +139,22 @@ def cutout_meme(cutout_png, rows, top, hero_top=225, hero_w=1040, size=84):
 def render_cutout_meme(cutout, rows, top, out, noise=False, **kw):
     body = cutout_meme(cutout.replace("\\", "/"), rows, top, **kw)
     name = "_cut_" + os.path.basename(out)
+    sn.KINDS[name] = lambda: (W_, H_, body)
+    orig = sn.page
+    if not noise:
+        sn.page = lambda Wd, Ht, b: re.sub(r'<img[^>]*diff_layer[^>]*>', '', orig(Wd, Ht, b))
+    try:
+        d = os.path.dirname(os.path.abspath(out)); os.makedirs(d, exist_ok=True)
+        asyncio.run(sn.render([name], out_dir=d, scale=1))
+        os.replace(os.path.join(d, name + ".png"), out)
+    finally:
+        sn.page = orig
+        del sn.KINDS[name]
+
+
+def render_body(body, out, noise=False):
+    """Render any hand-built body (1080x1350) through the Starry Night page, noise layer off unless asked."""
+    name = "_body_" + os.path.basename(out)
     sn.KINDS[name] = lambda: (W_, H_, body)
     orig = sn.page
     if not noise:
