@@ -923,3 +923,22 @@ _reg_orn()
 if __name__ == "__main__":
     import sys, asyncio
     asyncio.run(sn.render(sys.argv[1:] or ORDER))
+
+# ---- Surprise Phase pass carousel (owner, 2026-12-21): slide 1 "Starry Night passes", slide 2 "Surprise Phase", Rs 900, 21/12/26 ----
+def sp_car1():
+    """Slide 1, the hook: STARRY NIGHT / PASSES. on black with a gold glow, 'PASSES.' huge."""
+    Wd, Ht = SIZES["feed"]
+    au = 'style="color:#FFE08A;text-shadow:0 0 34px rgba(255,190,60,.85),0 0 90px rgba(255,170,40,.5)"'
+    return Wd, Ht, "".join([_glow_ground("255,170,40", 440, 620), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("STARRY NIGHT", 520, 780, bold=True),
+        line("", 700, 960, bold=True, z=14, rich=f'<span {au}>PASSES.</span>'),
+        line("SWIPE FOR THE SURPRISE", 905, 620), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+def sp_car2():
+    """Slide 2, the offer: SURPRISE PHASE, the price huge, the date. Figures are the owner's (Rs 900, 21/12/26)."""
+    Wd, Ht = SIZES["feed"]
+    au = 'style="color:#FFE08A;text-shadow:0 0 34px rgba(255,190,60,.85),0 0 90px rgba(255,170,40,.5)"'
+    return Wd, Ht, "".join([_glow_ground("255,170,40", 440, 620), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
+        line("SURPRISE PHASE", 500, 860, bold=True),
+        line("", 690, 760, bold=True, z=14, rich=f'<span {au}>\u20b9900</span>'),
+        line("21.12.26", 880, 360, bold=True), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+sn.KINDS.update({"sp_car1": sp_car1, "sp_car2": sp_car2})
