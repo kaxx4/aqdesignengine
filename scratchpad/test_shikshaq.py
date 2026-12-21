@@ -99,8 +99,16 @@ e, _ = sk.copy_gate(["Class 10 Maths", "ICSE 2026"]); ok(e == [], "a class numer
 e, _ = sk.copy_gate(["Free to read — always"]); ok(any("dash" in x for x in e), "an em dash fails (site rule)")
 e, _ = sk.copy_gate(["Free – always"]); ok(any("dash" in x for x in e), "an en dash fails too")
 e, _ = sk.copy_gate(["Trusted by thousands of parents"]); ok(len(e) >= 1, "unsourced social proof fails")
+e, _ = sk.copy_gate(["step 01", "trick 02", "Tip 3"]); ok(e == [], "an ordinal label (step 01, trick 02, tip 3) numbers the piece and passes")
+e, _ = sk.copy_gate(["pair 01", "rule 03", "Use rule 03."]); ok(e == [], "pair and rule labels number the piece too (batch 2: 'pair 01', 'rule 03')")
+e, _ = sk.copy_gate(["pair up with 40 tutors"]); ok(e != [], "the ordinal pass is narrow: 'pair up with 40 tutors' is a claim and still fails")
+e, _ = sk.copy_gate(["step up to 400 tutors"]); ok(len(e) == 1, "...but a number merely NEAR the word 'step' still has to trace")
+e, _ = sk.copy_gate(["Not everyone who applies is listed."]); ok(e == [], "'Not everyone who applies is listed' is a selectivity claim, not social proof (the owner-locked line was refused)")
+e, _ = sk.copy_gate(["Everyone in Kolkata uses it"]); ok(len(e) == 1, "...while 'everyone uses it' still fails as social proof")
 e, _ = sk.copy_gate(["The best teacher in Kolkata"]); ok(any("superlative" in x for x in e), "an unprovable superlative fails")
 e, _ = sk.copy_gate(["100% free!"]); ok(any("superlative" in x for x in e), "'100% free!' is caught AS a superlative (\\b after % never matched, so it only failed as an untraceable number)")
+e, _ = sk.copy_gate(["87.5% of the 80 people we surveyed", "85% hired a tutor with no checks", "11 days before, under 48 hours after"]); ok(e == [], "a DECIMAL fact passes as one number (87.5% used to read as 87 and 5, so it could never pass)")
+e, _ = sk.copy_gate(["87.6% of people"]); ok(any("87.6" in x for x in e), "a decimal that is NOT a fact still fails, named whole")
 e, _ = sk.copy_gate(["Class 100 papers", "Number #1 site"]); ok(len(e) == 1 and "#1" in e[0], "'Class 100' is not a '100%' claim, but '#1' is")
 _, w = sk.copy_gate(["ok"], today=datetime.date(2027, 3, 1)); ok(any("days old" in x for x in w), "facts older than 14 days WARN")
 _, w = sk.copy_gate(["ok"], today=datetime.date(2026, 11, 28)); ok(w == [], "fresh facts do not warn")
@@ -144,6 +152,23 @@ async def gate_tests():
         async def g(key, html, W, H, kind):
             r = await s.render(html, f"out/shikshaq/_test_{key}.png", W, H, kind=kind, name=f"test:{key}")
             out[key] = r
+        # STORY-UNSAFE: text and logo under Instagram's profile bar (top 220) or reply bar (bottom 280) on a 1080x1920 story
+        st = lambda inner: sk.doc(sk.poster([("bone", inner, None)], 1080, 1920), kind="poster", W=1080, H=1920)
+        await g("story_unsafe", st('<div style="padding:60px">' + sk.logo(False, 56) + '<h1 style="font-size:90px;margin-top:40px">Too high.</h1></div>'
+                                   '<p style="position:absolute;left:64px;bottom:60px;font-size:40px">Under the reply bar</p>'), 1080, 1920, "poster")
+        await g("story_safe", st('<div style="padding:240px 64px">' + sk.logo(False, 56) + '<h1 style="font-size:90px;margin-top:40px">Clear of the chrome.</h1></div>'), 1080, 1920, "poster")
+        # CIRCLE-CROP: a WhatsApp DP is shown as the inscribed circle; a corner label is cut off, a centred one is not
+        dp = lambda inner: sk.doc(sk.poster([("bone", inner, None)], 1080, 1080, margin=0, radius=0), kind="poster", W=1080, H=1080)
+        out["dp_corner"] = await s.render(dp('<p style="position:absolute;left:40px;top:40px;font-size:60px;font-weight:800">Tutors</p>'),
+                                          "out/shikshaq/_test_dp_corner.png", 1080, 1080, kind="poster", name="test:dp_corner", circle=True)
+        out["dp_centre"] = await s.render(dp('<div style="position:absolute;inset:0;display:grid;place-items:center">' + sk.logo(False, 120) + '</div>'),
+                                          "out/shikshaq/_test_dp_centre.png", 1080, 1080, kind="poster", name="test:dp_centre", circle=True)
+        # PANEL-OVERFLOW: a card taller than its panel is painted over by the next panel (organic howto-03)
+        card = '<div style="padding:40px"><div style="height:520px;background:var(--muted);border-radius:30px"><p style="font-size:30px">Reviews</p></div></div>'
+        out["panel_over"] = await s.render(sk.doc(sk.poster([("peach", card, 400), ("orange", "<div></div>", None)], 1080, 1350), kind="poster", W=1080, H=1350),
+                                           "out/shikshaq/_test_panel_over.png", 1080, 1350, kind="poster", name="test:panel_over")
+        out["panel_fit"] = await s.render(sk.doc(sk.poster([("peach", card, 640), ("orange", "<div></div>", None)], 1080, 1350), kind="poster", W=1080, H=1350),
+                                          "out/shikshaq/_test_panel_fit.png", 1080, 1350, kind="poster", name="test:panel_fit")
         # a clean poster
         await g("clean", poster('<div style="padding:60px"><h1 style="font-size:90px">Free to read.</h1><p style="font-size:30px">655 papers</p></div>'), 1080, 600, "poster")
         # S9: 425px page. A scroller inside a grid cell without min-width:0 forces the column open.
@@ -214,6 +239,13 @@ def _load_example(name):
 R = asyncio.run(gate_tests())
 has = lambda r, k: any(k in m for m in r.hard)
 ok(R["clean"].clean, "a plain, correct poster reports CLEAN")
+_su = " ".join(R["story_unsafe"].hard)
+ok(_su.count("STORY-UNSAFE") >= 3 and "logo" in _su and "reply bar" in _su, "a story with the logo, a headline and a line under Instagram's chrome fails STORY-UNSAFE for all three")
+ok(R["story_safe"].clean, "the same story built inside y 220 to 1640 is CLEAN")
+ok(any("CIRCLE-CROP" in m for m in R["dp_corner"].hard), "a WhatsApp DP label in the corner fails CIRCLE-CROP (the app crops a circle)")
+ok(R["dp_centre"].clean, "a centred logo on a DP is CLEAN under circle=True")
+ok(any("PANEL-OVERFLOW" in m for m in R["panel_over"].hard), "a card running past the bottom of its panel fails PANEL-OVERFLOW (it is painted over by the next panel)")
+ok(R["panel_fit"].clean, "the same card in a panel tall enough is CLEAN")
 ok(has(R["overflow"], "OVERFLOW-X") and "min-width:0" in " ".join(R["overflow"].hard), "S9: the 425px-page bug is caught and the message names the fix")
 ok(R["overflow_fixed"].clean, "S9: the same page with min-width:0 on the grid cell is CLEAN")
 ok(has(R["lowcontrast"], "CONTRAST"), "S6: near-white type on the lavender card fails on measured contrast")
@@ -301,5 +333,20 @@ ok("Paper count **655** confirmed by the owner" in wk and "Nothing is posted aut
 tag_lines = [l for l in wk.splitlines() if l.startswith("Hashtags (")]
 ok(len(tag_lines) == 3 and all(int(l.split("(")[1].split(")")[0]) <= 8 for l in tag_lines), "every post has at most 8 hashtags")
 ok(len([f for f in os.listdir("out/shikshaq/2026-W49") if f[:2] in ("01", "02", "03") and f.endswith(".png")]) == 3 and os.path.exists("out/shikshaq/2026-W49/_week.png"), "three PNGs and a contact sheet are written")
+
+# ── the organic run (2026-12-20): captions, calendar ratio ───────────────────────────────────────────────────────────────
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("shik_caps", "scratchpad/shik_organic_captions.py")
+caps = _ilu.module_from_spec(_spec); _spec.loader.exec_module(caps)
+_errs, _promo, _n = caps.check()
+ok(not _errs, "every organic caption and alt line passes the copy gate, the 900 char and 8 hashtag limits")
+ok(_promo / _n <= 0.35, "the organic calendar keeps Shikshaq posts at or under 35%")
+_orig = list(caps.CALENDAR)
+caps.CALENDAR[:] = [(s, k) for s, k in _orig if caps.POSTS[k][0] == "SHIKSHAQ"] + [(s, k) for s, k in _orig if caps.POSTS[k][0] != "SHIKSHAQ"][:5]
+ok(any("ceiling" in e for e in caps.check()[0]), "a promo-heavy calendar (10 of 15 about Shikshaq) is refused")
+caps.CALENDAR[:] = _orig
+_k = "s-pi"; _p = caps.POSTS[_k]; caps.POSTS[_k] = (_p[0], _p[1], _p[2] + " Pi Day is on 14 March.", *_p[3:])
+ok(any("does not trace" in e for e in caps.check()[0]), "a caption number not on the piece's own list is refused")
+caps.POSTS[_k] = _p
 
 print(f"\nALL {N} ASSERTIONS PASSED")

@@ -727,3 +727,17 @@
 {"op":"use","ref":"c85e6f8d7","ctx":"query","ts":1796717640.9580832}
 {"op":"use","ref":"c538d523c","ctx":"query","ts":1796717640.9580963}
 {"op":"use","ref":"c526a308d","ctx":"query","ts":1796717640.9581091}
+{"op":"use","ref":"c27a759d5","ctx":"query","ts":1797787818.980028}
+{"op":"use","ref":"cb07a7b3e","ctx":"query","ts":1797787818.980773}
+{"op":"use","ref":"ccba4056d","ctx":"query","ts":1797787818.9808166}
+{"op":"use","ref":"cf4e29898","ctx":"query","ts":1797787818.9808345}
+{"op":"use","ref":"c526a308d","ctx":"query","ts":1797787818.9808497}
+{"op":"use","ref":"c72875f58","ctx":"query","ts":1797787818.9808636}
+{"op":"use","ref":"cf83e73f5","ctx":"query","ts":1797787818.9808936}
+{"op":"claim","id":"cbdbf3620","text":"Owner confirmed for the 2026-12-20 Shikshaq explainer batch: use 661 papers and 157 teachers (the 27 Nov counts)","kind":"decision","home":"SHIKSHAQ","tags":["shikshaq","facts","papers"],"src":"","conf":0.7,"ts":1797787915.2781332}
+{"op":"claim","id":"cbc6033e6","text":"Owner ruled 2026-12-20: the SEM 8 Shikshaq research figures are publishable (n=80 survey, 87.5% rated tutor-finding difficulty 3+/5, 85% hired a tutor with no prior checks, search time 11 days to under 48 hours)","kind":"decision","home":"SHIKSHAQ","tags":["shikshaq","research","facts"],"src":"","conf":0.7,"ts":1797787915.9774873}
+{"op":"claim","id":"c047f64bd","text":"Shikshaq 'ads' means fun, irreverent organic poster-ads for the feed, not paid Meta creatives (owner, 2026-12-20)","kind":"pref","home":"SHIKSHAQ","tags":["shikshaq","ads","voice"],"src":"","conf":0.7,"ts":1797787916.5650914}
+{"op":"filed","ref":"cbdbf3620","ts":1797789332.5793161}
+{"op":"filed","ref":"cbc6033e6","ts":1797789333.041908}
+{"op":"filed","ref":"c047f64bd","ts":1797789333.5071418}
+{"op":"filed","ref":"cbdbf3620","ts":1797789337.9332547}

@@ -307,6 +307,11 @@ FACTS = {
         {"board": "ISC", "year": 2026, "subject": "Maths", "cls": "XI", "questions": 48},
         {"board": "ISC", "year": 2026, "subject": "Maths", "cls": "XII", "questions": 54},
     ],
+    # The SEM 8 graduation research behind "why we built it". Owner ruled these publishable on 2026-12-20.
+    # Source: Shikshaq/SEM 8 GP/shikshaq_quant_v2.docx (survey) and Shikshaq_Data_Requirements_Report.docx (search time),
+    # recorded in brain/AQ_FACTS.md section 10. Quote them as OUR survey, with the sample size beside any percentage.
+    "research": {"survey_n": 80, "hard_pct": 87.5, "hard_threshold": 3, "hard_scale": 5, "unchecked_pct": 85,
+                 "search_days_before": 11, "search_hours_after": 48},
     # Disagreements found between surfaces. A figure on this list needs one source chosen before use.
     "known_inconsistencies": [
         "papers: 655 on the home hero, About and Auth; 661 on the Browse cross-sell card (2026-11-27). Owner ruled: ASK EACH TIME.",
@@ -342,7 +347,7 @@ _BANNED = [
     (re.compile(r"[\u2014\u2013]"), "em or en dash (site rule: none in copy)"),
     (re.compile(r"\b(guarantee[ds]?|cheapest|best (teacher|tutor)s?|top[- ]rated|number one)\b|#1|(?<![\w.])100\s*%", re.I),
      "unprovable superlative"),
-    (re.compile(r"\b(thousands|lakhs?|millions?|trusted by|loved by|most popular|everyone)\b", re.I),
+    (re.compile(r"\b(thousands|lakhs?|millions?|trusted by|loved by|most popular)\b|(?<!\bnot )\beveryone\b", re.I),
      "unsourced social proof"),
     (re.compile(r"\b(ai[- ]powered|revolutionary|game[- ]chang\w+|unlock|supercharge)\b", re.I), "brand-voice cliche"),
     (re.compile(r"\btoppers?\b", re.I), "unsourced claim about toppers"),
@@ -362,7 +367,7 @@ def _fact_numbers(facts):
         elif isinstance(v, list):
             for x in v: add(x)
     for k in ("teachers", "papers", "commission", "free_questions", "subject_teachers",
-              "board_teachers", "paper_subjects"):
+              "board_teachers", "paper_subjects", "research"):
         add(facts.get(k))
     for p in facts.get("sample_papers", []):
         for k in ("year", "questions", "marks"):
@@ -382,9 +387,12 @@ def copy_gate(strings, facts=None, extra_ok=(), today=None):
         for rx, why in _BANNED:
             if rx.search(s):
                 errors.append(f"{why}: {s[:70]!r}")
-        for m in re.finditer(r"[\u20B9]?\d[\d,]*", s):
+        # a decimal is ONE number: "87.5%" used to read as "87" and "5", so a decimal fact could never pass
+        for m in re.finditer(r"[\u20B9]?\d[\d,]*(?:\.\d+)?", s):
             raw = m.group(0).lstrip("\u20B9")
-            ctx = re.search(r"Class(es)? (%s)\b|\b%s (Class|step)|IV to XII|\b(19|20)\d\d\b" % (re.escape(raw), re.escape(raw)), s)
+            # an ORDINAL label ("step 01", "tip 3", "trick 02") numbers the piece itself; it claims nothing
+            ctx = re.search(r"Class(es)? (%s)\b|\b%s (Class|step)|\b(step|trick|tip|part|question|FAQ|pair|rule) %s\b|IV to XII|\b(19|20)\d\d\b"
+                            % (re.escape(raw), re.escape(raw), re.escape(raw)), s, re.I)
             if raw not in ok and raw.replace(",", "") not in ok and not ctx:
                 if raw in facts.get("papers_candidates", {}) and facts.get("papers") is None:
                     errors.append(f"number {raw!r} is an UNCONFIRMED paper count: " + PAPERS_ASK)
@@ -1091,7 +1099,9 @@ def poster(panels, W=1080, H=1350, margin=24, radius=64):
 # ═════════════════════════════════════════════════════════════════════════════
 GATE_JS = r"""
 (args)=>{
- const {kind,W,H}=args; const out=[];
+ const {kind,W,H,circle}=args; const out=[];
+ // a STORY is a 9:16 poster (1080x1920), told by its ASPECT: a tall review sheet is not a story
+ const story=kind==='poster'&&Math.abs(H/W-16/9)<.05;
  const rgb=s=>{const m=s.match(/[\d.]+/g).map(Number);return {r:m[0],g:m[1],b:m[2],a:m.length>3?m[3]:1}};
  const L=c=>{const v=[c.r,c.g,c.b].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
  const ratio=(a,b)=>{const [x,y]=[L(a),L(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)};
@@ -1141,6 +1151,9 @@ GATE_JS = r"""
        // display size, and it is reported every time so it stays a visible decision, never a silent pass.
        if(l.el.closest('[data-accent-display]')&&size>=28&&wt>=700)out.push(['INFO','ACCENT-DISPLAY '+got.toFixed(2)+':1 on "'+l.txt+'" (the live site does this; unruled by the owner, below the 3:1 floor)']);
        else out.push(['HARD','CONTRAST '+got.toFixed(2)+':1 < '+need+' on "'+l.txt+'" ('+hex(eff)+' on '+hex(bg)+')'])}}
+   // a STORY: Instagram's profile bar covers the top band and the reply bar the bottom band
+   if(story&&!l.el.closest('[data-story-ok]')){const r=l.r;
+     if(r.top<220||r.bottom>H-280)out.push(['HARD','STORY-UNSAFE "'+l.txt+'" sits under the story chrome (keep text inside y 220 to '+(H-280)+')'])}
    if(kind==='poster'&&!l.el.closest('[data-bleed]')){const r=l.r;
      if(r.left<-1||r.top<-1||r.right>W+1||r.bottom>H+1)out.push(['HARD','OFF-CANVAS "'+l.txt+'"'])}
    // text sliced by an overflow:hidden ancestor
@@ -1200,6 +1213,23 @@ GATE_JS = r"""
    if(fam==='Archivo'||fam==='Geist')used.add(fam);else if(!l.el.closest('[data-font-ok]'))offb.add(fam+' on "'+l.txt+'"')});
  offb.forEach(f=>out.push(['HARD','FONT-FALLBACK off-brand face '+f+' (every word is Archivo or Geist)']));
  used.forEach(f=>{if(!loaded.includes(f))out.push(['HARD','FONT-FALLBACK '+f+' is used but did not load; every glyph is in a fallback face'])});
+ // PANEL-OVERFLOW: content that runs past the bottom (or top) of its own panel is painted over by the next panel.
+ // A card cut by the slab below it passed every text check because its LABELS were still mostly visible (organic howto-03).
+ if(kind==='poster')root.querySelectorAll('.pp').forEach(pp=>{const pr=pp.getBoundingClientRect();
+   pp.querySelectorAll('*').forEach(e=>{if(e.closest('[data-art],[data-bleed],[data-deco],svg'))return;
+     const cs=getComputedStyle(e);if(cs.position==='absolute'&&e.parentElement===pp)return;
+     const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return;
+     if(r.bottom>pr.bottom+2||r.top<pr.top-2){const t=(e.textContent||e.tagName).trim().slice(0,24);
+       out.push(['HARD','PANEL-OVERFLOW '+e.tagName.toLowerCase()+' "'+t+'" runs '+Math.round(Math.max(r.bottom-pr.bottom,pr.top-r.top))+'px past its '+(pp.dataset.fill||'')+' panel'])}})});
+ // CIRCLE-CROP: a WhatsApp DP or a highlight cover is shown as the circle inscribed in the frame's central square.
+ // Every corner of every text line, and the logo, must sit inside it (8px inset), or the app cuts it off.
+ if(circle){const cx=W/2,cy=H/2,R=Math.min(W,H)/2-8;
+   const inC=r=>[[r.left,r.top],[r.right,r.top],[r.left,r.bottom],[r.right,r.bottom]].every(([x,y])=>Math.hypot(x-cx,y-cy)<=R);
+   leaves.forEach(l=>l.rs.forEach(q=>{if(!inC(q))out.push(['HARD','CIRCLE-CROP "'+l.txt+'" leaves the circle crop (r '+Math.round(R)+' about the centre)'])}));
+   root.querySelectorAll('[data-tag="logo"]').forEach(e=>{if(!inC(e.getBoundingClientRect()))out.push(['HARD','CIRCLE-CROP logo leaves the circle crop'])})}
+ // the logo is not text, but it is the brand: on a story it must clear the chrome too
+ if(story)root.querySelectorAll('[data-tag="logo"]').forEach(e=>{const r=e.getBoundingClientRect();
+   if(!e.closest('[data-story-ok]')&&(r.top<220||r.bottom>H-280))out.push(['HARD','STORY-UNSAFE logo sits under the story chrome (keep it inside y 220 to '+(H-280)+')'])});
  // S8 dashes
  const txt=(root.innerText||'');if(/[\u2014\u2013]/.test(txt))out.push(['HARD','DASH em or en dash in visible text (site rule: none)']);
  return out;
@@ -1232,12 +1262,13 @@ class session:
     async def __aexit__(self, *exc):
         await self._b.close(); await self._pw.stop()
 
-    async def render(self, html, out_png, W, H, kind="poster", scale=1, full_page=None, strict=False, name=None):
+    async def render(self, html, out_png, W, H, kind="poster", scale=1, full_page=None, strict=False, name=None, circle=False):
+        """circle=True: the piece is shown circle-cropped (a WhatsApp group DP, a highlight cover); gate CIRCLE-CROP applies."""
         pg = await self._b.new_page(viewport={"width": W, "height": H}, device_scale_factor=scale)
         try:
             await pg.set_content(html, wait_until="load")
             await pg.evaluate("async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}")
-            issues = await pg.evaluate(GATE_JS, {"kind": kind, "W": W, "H": H})
+            issues = await pg.evaluate(GATE_JS, {"kind": kind, "W": W, "H": H, "circle": bool(circle)})
             os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
             if kind == "poster":
                 await pg.locator(".p").screenshot(path=out_png)
