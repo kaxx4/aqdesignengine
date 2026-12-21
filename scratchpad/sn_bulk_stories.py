@@ -218,13 +218,14 @@ FINAL_DIMS = [.40, .40, .40, .40, .42, .44, .40, .44, .50, .42]
 
 
 def final_story(i):
-    """Last phase (owner, 2026-12-21): last 40 slots, 22/12/26. Read as the sale date; no price or time was given, so none is shown."""
+    """Last phase (owner, 2026-12-21): last 40 slots, 22/12/26. Read as the sale date; price Rs 900 added by owner."""
     body = [sn.photo_bg(Wd, Ht, "fin_%02d.jpg" % (i + 1), "50% 50%", FINAL_DIMS[i]), sn.stars(Wd, Ht), sn.lights_top(Wd), sn.title(dy=90, k=.84),
             t(F["date"], 905, 92), t(f'{F["time"]} &middot; {F["year"]}', 983, 50, bold=False),
             t(VENUE, 1043, 44, bold=False), rule(1091),
-            t("LAST PHASE", 1150, 56), t("LAST 40 SLOTS", 1240, 100),
-            t('ON SALE <b style="font-weight:700">22ND DECEMBER</b>', 1314, 46, bold=False),
-            sn.link_pill(1400), sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)]
+            t("LAST PHASE", 1132, 52), t("LAST 40 SLOTS", 1208, 96),
+            t('RS 900 <span style="font-weight:400">PER SPOT</span>', 1282, 62),
+            t('ON SALE <b style="font-weight:700">22ND DECEMBER</b>', 1342, 42, bold=False),
+            sn.link_pill(1412), sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)]
     return "".join(body)
 
 
