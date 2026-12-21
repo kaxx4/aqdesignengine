@@ -933,6 +933,20 @@ def _wa_last_y(rows, ys):
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=-30, k=.4, deco=False, tree=False), *out,
         line("MONDAY, 28 DECEMBER", 930, 520, bold=True), line("4 PM TO 9 PM  /  60 CHOWRINGHEE BANQUETS", 972, 700),
         link_pill(1048, "LINK BELOW", arrow="down"), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
-def sp_car1(): return _wa_last_y([("STARRY NIGHT", 760, False), ("PASSES", 860, True)], [540, 700])
+def sp_car1():
+    """Slide 1 (owner, 2026-12-21): the real group-chat requests for passes (phone numbers covered), then the line they lead into."""
+    from PIL import Image
+    Wd, Ht = SIZES["feed"]
+    out, y = [], 424
+    for n, rot in zip(range(1, 6), (-1.2, 1.0, -.8, 1.2, -1.0)):
+        u = "file:///" + os.path.join(sn.PHOTOS, f"chat{n}.png").replace(chr(92), "/")
+        iw, ih = Image.open(os.path.join(sn.PHOTOS, f"chat{n}.png")).size
+        w = round(iw * 1.42); h = round(ih * 1.42)
+        x = 64 if n % 2 else Wd - 64 - w
+        out.append(f'<img src="{u}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;z-index:12;border-radius:16px;'
+                   f'transform:rotate({rot}deg);box-shadow:0 8px 0 rgba(0,0,0,.55)">')
+        y += h + 10
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=-30, k=.34, deco=False, tree=False),
+        line("", 360, 640, bold=True, rich='<span style="display:inline-block;text-align:center;line-height:1.2">SINCE YOU GUYS ARE ASKING<br>FOR MORE PASSES..</span>'), *out, gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 def sp_car2(): return _wa_last_y([("SURPRISE PHASE", 860, False), ("\u20b9900", 560, True), ("21.12.26", 440, False)], [490, 660, 818])
 sn.KINDS.update({"sp_car1": sp_car1, "sp_car2": sp_car2})
