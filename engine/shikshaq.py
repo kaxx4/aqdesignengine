@@ -391,7 +391,7 @@ def copy_gate(strings, facts=None, extra_ok=(), today=None):
         for m in re.finditer(r"[\u20B9]?\d[\d,]*(?:\.\d+)?", s):
             raw = m.group(0).lstrip("\u20B9")
             # an ORDINAL label ("step 01", "tip 3", "trick 02") numbers the piece itself; it claims nothing
-            ctx = re.search(r"Class(es)? (%s)\b|\b%s (Class|step)|\b(step|trick|tip|part|question|FAQ) %s\b|IV to XII|\b(19|20)\d\d\b"
+            ctx = re.search(r"Class(es)? (%s)\b|\b%s (Class|step)|\b(step|trick|tip|part|question|FAQ|pair|rule) %s\b|IV to XII|\b(19|20)\d\d\b"
                             % (re.escape(raw), re.escape(raw), re.escape(raw)), s, re.I)
             if raw not in ok and raw.replace(",", "") not in ok and not ctx:
                 if raw in facts.get("papers_candidates", {}) and facts.get("papers") is None:

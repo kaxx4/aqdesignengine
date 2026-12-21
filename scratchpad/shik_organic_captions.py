@@ -1,4 +1,4 @@
-"""Shikshaq organic run (2026-12-20): captions, alt text and the 4-week schedule for every feed post.
+"""Shikshaq organic run (2026-12-20): captions, alt text and the 8-week schedule for every feed post.
 
 Every caption and alt line goes through sk.copy_gate (no dashes, no superlatives, every number traced to
 FACTS or declared below as arithmetic). Writes out/shikshaq/organic/schedule.md. Nothing is posted:
@@ -142,16 +142,112 @@ POSTS = {
         "Answer on the poster. Too easy? Send us a harder one.",
         "Riddle poster: what has keys but cannot open a lock. The answer, a piano, sits in the footer.",
         ["#Riddles", "#BrainTeaser"], ()),
+    # ── batch 2 (2026-12-21): weeks 5 to 8, LEARN and RELATE only ──
+    "l4-pairs": ("LEARN", "carousel-pairs-01..06",
+        "Words that look alike and are not. Five pairs that cost marks in English papers: affect and effect, its "
+        "and it's, stationary and stationery, principal and principle, lose and loose.\n\nEach slide has a memory "
+        "hook. Save it for the next essay.",
+        "Six slides on confusable English word pairs, each with a meaning, an example and a memory hook.",
+        ["#English", "#Grammar", "#ICSE", "#CBSE"], ()),
+    "l5-divisible": ("LEARN", "carousel-divisible-01..06",
+        "Divisible or not? Know in three seconds. Four rules, no long division: add the digits for 3 and 9, "
+        "check the last two digits for 4, and alternate the digits for 11.\n\nLast slide is your turn. Answer in "
+        "the comments before you read the footer.",
+        "Six slides of divisibility rules for 3, 4, 9 and 11, each with a worked example, and a practice question.",
+        ["#MathsTricks", "#Maths", "#ICSE", "#CBSE"], (3, 9, 4, 11)),
+    "l6-science": ("LEARN", "carousel-science-01..06",
+        "Science facts that sound fake. An octopus has three hearts. A banana is a berry and a strawberry is not. "
+        "A day on Venus is longer than its year. Space is silent. Ice floats because water expands as it "
+        "freezes.\n\nAll five are true. Quiz someone at dinner.",
+        "Six slides of surprising school science facts across biology, botany, space, physics and chemistry.",
+        ["#Science", "#FunFacts", "#StudyTips"], ()),
+    "s-skyblue": ("LEARN", "single-skyblue",
+        "Why is the sky blue? Air scatters short blue light far more than long red light, so blue reaches you "
+        "from every part of the sky.\n\nAt sunset the light crosses more air and the blue scatters away. That is "
+        "why the Hooghly turns orange in the evening.",
+        "Science poster: why the sky is blue, with a globe character.",
+        ["#Science", "#Physics", "#FunFacts"], ()),
+    "s-sunlight": ("LEARN", "single-sunlight",
+        "The sunlight on your desk left the Sun about 8 minutes and 20 seconds ago. It crossed about 15 crore "
+        "kilometres to get there.\n\nOld news, still bright. Never look straight at it.",
+        "Space poster: sunlight takes 8 minutes 20 seconds to reach Earth.",
+        ["#Science", "#Space", "#FunFacts"], (8, 20, 15)),
+    "s-ephemeral": ("LEARN", "single-ephemeral",
+        "Word of the day: ephemeral. Lasting a very short time.\n\nLike the last phuchka on the plate. Use it in "
+        "your next essay and watch the teacher look up.",
+        "Dictionary style poster for the word ephemeral.",
+        ["#WordOfTheDay", "#English", "#Vocabulary"], ()),
+    "s-palindrome": ("LEARN", "single-palindrome",
+        "Read it backwards: Malayalam. A palindrome reads the same in both directions. So do level, radar and "
+        "refer.\n\nKnow a longer one? Put it in the comments.",
+        "Word poster: Malayalam is a palindrome, the same read forwards and backwards.",
+        ["#English", "#WordPlay", "#FunFacts"], ()),
+    "s-ieeg": ("LEARN", "single-ieeg",
+        "i.e. or e.g.? i.e. means that is: the exact thing. Our state capital, i.e. Kolkata. e.g. means for "
+        "example: one of many. A sweet, e.g. a rosogolla.\n\nMemory hook: e.g. is example given, i.e. is in essence.",
+        "Grammar poster comparing i.e. and e.g. with one example each.",
+        ["#English", "#Grammar"], ()),
+    "s-n1089": ("LEARN", "single-n1089",
+        "Maths magic. Pick a 3 digit number whose first and last digits differ by 2 or more. Reverse it, take the "
+        "smaller from the bigger, then reverse the answer and add.\n\nYou land on 1089. Try it and tell us if it "
+        "breaks.",
+        "Maths trick poster: a worked example from 532 to 1089 in three steps.",
+        ["#MathsTricks", "#Maths", "#BrainTeaser"], (3, 2, 1089, 532)),
+    "s-howrah": ("LEARN", "single-howrah",
+        "Howrah Bridge has no nuts and bolts. It is held together by rivets. It opened in 1943 and still carries "
+        "the city across the Hooghly every day.\n\nNext time you cross it, look up.",
+        "Kolkata poster: Howrah Bridge is held together by rivets, not nuts and bolts.",
+        ["#HowrahBridge", "#KolkataHistory", "#FunFacts"], ()),
+    "s-salary": ("LEARN", "single-salary",
+        "Salary comes from the Latin salarium, linked to sal, meaning salt. Historians still argue about exactly "
+        "why.\n\nSo worth your salt is older than your first pay slip.",
+        "Word history poster: salary comes from the Latin word for salt.",
+        ["#WordHistory", "#English", "#FunFacts"], ()),
+    "s-phone": ("RELATE", "single-phone",
+        "I will just check one notification. Then study.\n\n47 minutes later: why is the chapter still on page 1?\n\n"
+        "Fix: phone in another room. Every time.",
+        "Relatable poster: checking one notification turns into 47 minutes.",
+        ["#StudentLife", "#StudyTips"], (47, 1)),
+    "s-tuitiontypes": ("RELATE", "single-tuitiontypes",
+        "Types of students in tuition. Here for the notes, brought the snacks, asks if it will come in the exam, did "
+        "the homework early, forgot the copy again, asks the sum they already know.\n\nTag the one who is all six.",
+        "A grid of six tuition student types, each a small character with a label.",
+        ["#StudentLife", "#Tuition"], ()),
+    "s-nightbefore": ("RELATE", "single-nightbefore",
+        "The night before the exam: brain at full speed, syllabus at full size. The first day of the holidays: all "
+        "the time in the world, zero thoughts.\n\nSame brain. Explain that.",
+        "Two cards compare the night before an exam with the first day of the holidays.",
+        ["#StudentLife", "#BoardExams"], ()),
+    "s-important": ("RELATE", "single-important",
+        "When the teacher says this will come in the exam, the highlighter comes out and the back bench wakes up.\n\n"
+        "And then it was not on the paper. Or was it?",
+        "Relatable poster: the class reacts when the teacher says this will come in the exam.",
+        ["#StudentLife", "#SchoolLife"], ()),
+    "s-rainday": ("RELATE", "single-rainday",
+        "Rain in Kolkata. School or not?\n\nThe group chat knows nothing. The group chat knows it all.",
+        "A group chat on a rainy night: is there school tomorrow?",
+        ["#KolkataRains", "#StudentLife", "#Monsoon"], ()),
+    "s-resultday": ("RELATE", "single-resultday",
+        "Result day. A relative, before saying hello: so, how much did you get?\n\nOur advice: smile, offer a "
+        "sweet, change the subject.",
+        "Relatable poster: at every family function on result day, a relative asks how much you got.",
+        ["#StudentLife", "#BoardExams"], ()),
 }
 
-# 4 weeks x 5 posts at 19:30 IST. Reserve (not scheduled): s-sum, s-tutors157, s-teachers.
+# 8 weeks x 5 posts at 19:30 IST. Weeks 5 to 8 (batch 2) are LEARN and RELATE, with the three batch 1 reserve
+# Shikshaq posters in the Fri/Sat Shikshaq slots, so the run stays at 10 of 40 Shikshaq posts (25%).
 CALENDAR = [
     ("W1 Mon", "c1-what"), ("W1 Tue", "s-petrichor"), ("W1 Thu", "l1-tricks"), ("W1 Fri", "s-aunty"), ("W1 Sat", "s-snooze"),
     ("W2 Mon", "c2-why"), ("W2 Tue", "s-pi"), ("W2 Thu", "l2-mnemonics"), ("W2 Fri", "s-starterpack"), ("W2 Sat", "s-papers"),
     ("W3 Mon", "c3-howto"), ("W3 Tue", "s-algebra"), ("W3 Thu", "l3-study"), ("W3 Fri", "s-chai"), ("W3 Sat", "s-riddle"),
     ("W4 Mon", "s-fewer"), ("W4 Tue", "c4-tutors"), ("W4 Thu", "s-onechapter"), ("W4 Fri", "s-handwriting"), ("W4 Sat", "s-fee"),
+    ("W5 Mon", "l4-pairs"), ("W5 Tue", "s-skyblue"), ("W5 Thu", "s-phone"), ("W5 Fri", "s-sum"), ("W5 Sat", "s-palindrome"),
+    ("W6 Mon", "l5-divisible"), ("W6 Tue", "s-ephemeral"), ("W6 Thu", "s-tuitiontypes"), ("W6 Fri", "s-n1089"), ("W6 Sat", "s-tutors157"),
+    ("W7 Mon", "l6-science"), ("W7 Tue", "s-howrah"), ("W7 Thu", "s-nightbefore"), ("W7 Fri", "s-ieeg"), ("W7 Sat", "s-rainday"),
+    ("W8 Mon", "s-sunlight"), ("W8 Tue", "s-important"), ("W8 Thu", "s-salary"), ("W8 Fri", "s-resultday"), ("W8 Sat", "s-teachers"),
 ]
-STORIES = {"W1": "about (Sun to Tue), faq (Wed to Sat)", "W2": "how", "W3": "study", "W4": "tutors"}
+STORIES = {"W1": "about (Sun to Tue), faq (Wed to Sat)", "W2": "how", "W3": "study", "W4": "tutors",
+           **{f"W{n}": "no new series: reshare the day's LEARN post to story with a poll or quiz sticker; highlights stay pinned" for n in (5, 6, 7, 8)}}
 
 
 def check():

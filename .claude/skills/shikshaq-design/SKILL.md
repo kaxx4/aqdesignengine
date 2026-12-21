@@ -28,7 +28,7 @@ thick outlines or hard offset shadows apply. Using them is the failure this skil
 4. Run the copy through `sk.copy_gate`, render through `sk.render` (the measured gate), fix what it names.
 5. **Look at the PNG** (the Read tool shows it). The numeric gate passed visibly wrong posters during the build.
 6. If the flaw is a general class, encode it as a rule in `engine/shikshaq.py` plus an assertion in
-   `scratchpad/test_shikshaq.py` (176 assertions), and note it in `brain/SHIKSHAQ.md` section 10. Never patch one output.
+   `scratchpad/test_shikshaq.py` (178 assertions), and note it in `brain/SHIKSHAQ.md` section 10. Never patch one output.
 
 ## Hard rules (each is checked, not hoped for)
 

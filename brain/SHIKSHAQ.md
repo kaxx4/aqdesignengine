@@ -206,7 +206,7 @@ over a line of copy was invisible to the text-collision check until `ART-ON-TEXT
 | A WhatsApp DP or highlight cover is a square the app crops to a circle; a corner word is lost | `CIRCLE-CROP` (hard, `render(..., circle=True)`): every text-line corner and the logo inside r = min(W,H)/2 minus 8 |
 | A profile card ran past the bottom of its panel; the panel's rounded clip hid the overflow, so every check was CLEAN and only the eye saw it | `PANEL-OVERFLOW` (hard, posters): a panel descendant more than 2px past the panel's top or bottom. Art, bleed, deco and the panel's absolute children are exempt |
 | `87.5%` read as two numbers (87 and 5), so a decimal fact could never pass the copy gate | the digit regex reads a decimal as one number |
-| "step 01", "tip 3" failed as untraced numbers | ordinal context (step, trick, tip, part, question, FAQ) claims nothing and passes |
+| "step 01", "tip 3" failed as untraced numbers | ordinal context (step, trick, tip, part, question, FAQ, and from 2026-12-21 pair, rule) claims nothing and passes; "pair up with 40 tutors" still fails |
 | "Not everyone who applies is listed" failed as social proof | `everyone` after `not` is a negation, not a claim; "Everyone in Kolkata uses it" still fails |
 | A Shikshaq month drifts promo-heavy one post at a time | `shik_organic_captions.check()` refuses a calendar over 35% Shikshaq posts |
 | A page 425px wide in a 390px viewport: a horizontal scroller inside a grid cell forced the column open | gate `OVERFLOW-X` names the culprits; the section builders put `min-width:0` on grid items |
@@ -233,7 +233,7 @@ over a line of copy was invisible to the text-collision check until `ART-ON-TEXT
 When the site changes: re-copy `src/index.css`, `tailwind.config.ts`, `src/lib/subject-palette.ts` and the `ui/` components
 named in `engine/assets/shikshaq/source/` from the Shikshaq repo, run `python engine/shikshaq.py selftest`. It names every
 drifted token. Update `sk.C`, the `PAIRS` map if a variable was renamed, and `FACTS` (re-read the live counts, set `asOf`).
-Then `python scratchpad/test_shikshaq.py` (176 assertions).
+Then `python scratchpad/test_shikshaq.py` (178 assertions).
 
 ## 12. NOT VERIFIED `[?]`
 
