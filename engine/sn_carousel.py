@@ -924,21 +924,15 @@ if __name__ == "__main__":
     import sys, asyncio
     asyncio.run(sn.render(sys.argv[1:] or ORDER))
 
-# ---- Surprise Phase pass carousel (owner, 2026-12-21): slide 1 "Starry Night passes", slide 2 "Surprise Phase", Rs 900, 21/12/26 ----
-def sp_car1():
-    """Slide 1, the hook: STARRY NIGHT / PASSES. on black with a gold glow, 'PASSES.' huge."""
+# ---- Surprise Phase pass carousel (owner, 2026-12-21): the original WhatsApp-poster template (_wa_last): big bold rows, date and venue, LINK BELOW pill ----
+def _wa_last_y(rows, ys):
+    """_wa_last with explicit row centres (rows differ in height, so the stepped spacing of _wa_last does not fit)."""
     Wd, Ht = SIZES["feed"]
-    au = 'style="color:#FFE08A;text-shadow:0 0 34px rgba(255,190,60,.85),0 0 90px rgba(255,170,40,.5)"'
-    return Wd, Ht, "".join([_glow_ground("255,170,40", 440, 620), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
-        line("STARRY NIGHT", 520, 780, bold=True),
-        line("", 700, 960, bold=True, z=14, rich=f'<span {au}>PASSES.</span>'),
-        line("SWIPE FOR THE SURPRISE", 905, 620), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
-def sp_car2():
-    """Slide 2, the offer: SURPRISE PHASE, the price huge, the date. Figures are the owner's (Rs 900, 21/12/26)."""
-    Wd, Ht = SIZES["feed"]
-    au = 'style="color:#FFE08A;text-shadow:0 0 34px rgba(255,190,60,.85),0 0 90px rgba(255,170,40,.5)"'
-    return Wd, Ht, "".join([_glow_ground("255,170,40", 440, 620), stars(Wd, Ht), lights_top(Wd, center=False), title(k=.34, dy=-4, deco=False),
-        line("SURPRISE PHASE", 500, 860, bold=True),
-        line("", 690, 760, bold=True, z=14, rich=f'<span {au}>\u20b9900</span>'),
-        line("21.12.26", 880, 360, bold=True), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+    hot = 'style="color:#fff;text-shadow:0 0 30px rgba(255,120,90,.9),0 0 80px rgba(255,120,90,.55)"'
+    out = [line("", y, w, bold=True, z=14, rich=f'<span {hot}>{t}</span>') if hl else line(t, y, w, bold=True) for (t, w, hl), y in zip(rows, ys)]
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=-30, k=.4, deco=False, tree=False), *out,
+        line("MONDAY, 28 DECEMBER", 930, 520, bold=True), line("4 PM TO 9 PM  /  60 CHOWRINGHEE BANQUETS", 972, 700),
+        link_pill(1048, "LINK BELOW", arrow="down"), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+def sp_car1(): return _wa_last_y([("STARRY NIGHT", 760, False), ("PASSES", 860, True)], [540, 700])
+def sp_car2(): return _wa_last_y([("SURPRISE PHASE", 860, False), ("\u20b9900", 560, True), ("21.12.26", 440, False)], [490, 660, 818])
 sn.KINDS.update({"sp_car1": sp_car1, "sp_car2": sp_car2})
