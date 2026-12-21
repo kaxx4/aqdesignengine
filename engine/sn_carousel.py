@@ -726,7 +726,7 @@ def nandu_frame(): return _frame_poster("NANDU JI", "nandu.jpg", "FOOD STALL")
 def subway_frame(): return _frame_poster("SUBWAY", "subway.jpg", "FOOD STALL")
 def pizzahut_frame(): return _frame_poster("PIZZA HUT", "pizzahut.jpg", "FOOD STALL")
 def rever_frame(): return _frame_poster(None, "rever.jpg", "FOOD AND DESSERT STALL")
-def bombaykulfi_frame(): return _frame_poster(None, "bombaykulfi.jpg", "DESSERT STALL")
+def bombaykulfi_frame(): return _frame_poster("BOMBAY KULFI", "bombaykulfi.jpg", "DESSERT STALL")
 sn.KINDS.update({"artily_frame": artily_frame, "artily_logo_frame": artily_logo_frame, "cravella_frame": cravella_frame, "meetcute_frame": meetcute_frame, "fuelup_frame": fuelup_frame, "unbasic_frame": unbasic_frame, "nandu_frame": nandu_frame, "rever_frame": rever_frame, "subway_frame": subway_frame, "pizzahut_frame": pizzahut_frame, "bombaykulfi_frame": bombaykulfi_frame})
 
 _FRAMES = {"artily": ("ARTILY", "artily_logo.jpg", "FOOD AND BEVERAGE STALL", False),
