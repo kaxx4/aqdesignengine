@@ -925,12 +925,13 @@ if __name__ == "__main__":
     asyncio.run(sn.render(sys.argv[1:] or ORDER))
 
 # ---- Surprise Phase pass carousel (owner, 2026-12-21): the original WhatsApp-poster template (_wa_last): big bold rows, date and venue, LINK BELOW pill ----
-def _wa_last_y(rows, ys):
+def _wa_last_y(rows, ys, photo=None, focus="50% 50%", dim=.62):
     """_wa_last with explicit row centres (rows differ in height, so the stepped spacing of _wa_last does not fit)."""
     Wd, Ht = SIZES["feed"]
+    bg = sn.photo_bg(Wd, Ht, photo, focus, dim) if photo else ""
     hot = 'style="color:#fff;text-shadow:0 0 30px rgba(255,120,90,.9),0 0 80px rgba(255,120,90,.55)"'
     out = [line("", y, w, bold=True, z=14, rich=f'<span {hot}>{t}</span>') if hl else line(t, y, w, bold=True) for (t, w, hl), y in zip(rows, ys)]
-    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=-30, k=.4, deco=False, tree=False), *out,
+    return Wd, Ht, "".join([bg, stars(Wd, Ht), lights_top(Wd), title(dy=-30, k=.4, deco=False, tree=False), *out,
         line("MONDAY, 28 DECEMBER", 930, 520, bold=True), line("4 PM TO 9 PM  /  60 CHOWRINGHEE BANQUETS", 972, 700),
         link_pill(1048, "LINK BELOW", arrow="down"), gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 def sp_car1():
@@ -948,5 +949,6 @@ def sp_car1():
         y += h + 10
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=-30, k=.34, deco=False, tree=False),
         line("", 360, 640, bold=True, rich='<span style="display:inline-block;text-align:center;line-height:1.2">SINCE YOU GUYS ARE ASKING<br>FOR MORE PASSES..</span>'), *out, gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
-def sp_car2(): return _wa_last_y([("SURPRISE PHASE", 860, False), ("\u20b9900", 560, True), ("21.12.26", 440, False)], [490, 660, 818])
+_SP2 = ([("SURPRISE PHASE", 860, False), ("\u20b9900", 560, True), ("21.12.26", 440, False)], [490, 660, 818])
+def sp_car2(): return _wa_last_y(*_SP2, "IMG_9939.jpg")      # the crowd photo ground (owner, 2026-12-21: change the bg)
 sn.KINDS.update({"sp_car1": sp_car1, "sp_car2": sp_car2})
