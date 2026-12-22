@@ -19,12 +19,12 @@ def wp_final():
     The owner dropped the 'LAST PHASE' line."""
     Wd, Ht = sn.SIZES["feed"]
     return Wd, Ht, sn._frame(Wd, Ht, sn.title(dy=-40, k=.62),
-        sn.line(F["date"], 590, 640, bold=True),
+        sn.line(F["date"], 594, 500, bold=False),
         sn.line(f'{F["time"]} \u00b7 {F["year"]}', 646, 420),
         sn.line(F["venue"], 698, 860),
         sn.line("LAST 40 SLOTS", 808, 640, bold=True),
         sn.line("RS 900 PER SPOT", 880, 520, bold=True),
-        sn.line("ON SALE 22ND DECEMBER \u00b7 6 PM", 938, 700, rich=sn._on_sale("22ND DECEMBER", "6 PM")),
+        sn.line("ON SALE 22ND DECEMBER \u00b7 6 PM", 938, 700, bold=True),
         sn.link_pill(1030, "LINK BELOW", arrow="down"))
 sn.KINDS["wp_phase2"] = wp_phase2
 sn.KINDS["wp_final"] = wp_final
