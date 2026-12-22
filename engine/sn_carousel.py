@@ -200,11 +200,11 @@ def story_phase2_sold(F=sn.FACTS):
     return story_early_sold(F, label="PHASE 2", label_cy=1262, label_w=500, dy=22)
 
 def phase3_sold(F=sn.FACTS):
-    """Phase 3 SOLD OUT feed poster (owner, 2026-12-19): the phase 2 sold-out layout with a PHASE 3 label."""
-    return phase1_sold(F, label="PHASE 3")
+    """Phase 3 SOLD OUT feed poster (owner, 2026-12-19): the phase 2 sold-out layout; the label reads LAST PHASE (owner, 2026-12-22)."""
+    return phase1_sold(F, label="LAST PHASE", label_w=480)
 
 def story_phase3_sold(F=sn.FACTS):
-    return story_early_sold(F, label="PHASE 3", label_cy=1262, label_w=500, dy=22)
+    return story_early_sold(F, label="LAST PHASE", label_cy=1276, label_w=560, dy=22)
 sn.KINDS.update({"phase3_sold": phase3_sold, "story_phase3_sold": story_phase3_sold})
 
 
