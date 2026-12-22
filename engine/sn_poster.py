@@ -389,7 +389,7 @@ def _info_row(icon, text, cy, size=30, z=12):
             f'<img src="{_url(icon)}" style="position:static;height:{ih}px;width:{iw:.0f}px"><span>{_html.escape(text)}</span></div>')
 
 
-def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS", tier="EARLY BIRD", unit="SLOT"):
+def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS", tier="EARLY BIRD", unit="SLOT", line2=None):
     """Early bird PAYMENT QR poster, in the standard Starry Night frame (owner, 2026-12-08: the Disco Diwali payment poster was given only as the
     reference for the INFORMATION: SCAN TO PAY, early bird + slots, price, QR, payee, date / venue / time; "don't change anything in the footer",
     keep the gift boxes, use the same Starry Night branding). So the frame is `_frame`'s: stars, lights (top-centre cluster dropped, owner), the full
@@ -398,7 +398,7 @@ def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS", tier="
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, center=False), title(dy=-6, k=.32),
         line(f"{tier} \u00b7 {slots} SLOTS" if slots else tier, 342, 640 if slots else min(560, 40 * len(tier)), bold=True),
-        line(f"{price} PER {unit}" if price else "SCAN & PAY", 402, (480 if unit == "SLOT" else 560) if price else 400, bold=True),
+        line(line2 or (f"{price} PER {unit}" if price else "SCAN & PAY"), 402, 560 if line2 else ((480 if unit == "SLOT" else 560) if price else 400), bold=True),
         _qr_card(Wd // 2, 438, size=480, pad=20),
         line(payee, 944, 230, bold=True),
         _info_row("icon_calendar.png", F["date"] + " " + F["year"], 982, size=26),
@@ -509,6 +509,7 @@ KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": coun
          "phase1_pay": lambda: early_bird_pay(price="RS 750", slots=100, tier="PHASE 1"),
          "community_pay": lambda: early_bird_pay(price="RS 700", slots=50, tier="COMMUNITY PHASE"),
          "phase2_pay": lambda: early_bird_pay(price="RS 850", slots=None, tier="PHASE 2 TICKETS"),
+         "last_phase_pay": lambda: early_bird_pay(price=None, slots=40, tier="LAST PHASE", line2="22ND DECEMBER"),
          "phase3_pay": lambda: early_bird_pay(price="RS 900", slots=None, tier="PHASE 3 TICKETS", unit="SPOT"),
          "stalls_pay": lambda: early_bird_pay(price=None, slots=None, tier="STALLS"),
          "special_guests_pay": lambda: early_bird_pay(price="RS 650", slots=None, tier="SPECIAL GUESTS", unit="PERSON"),
