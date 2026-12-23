@@ -1,5 +1,5 @@
 """NO title lockup and NO footer pill (owner, 2026-12-17): photo runs nearly full height and fades into the gift pile.
-11 reel covers (1080x1920) in the STARRY NIGHT design language (brain/STARRY_NIGHT.md section 0).
+13 reel covers (1080x1920) in the STARRY NIGHT design language (brain/STARRY_NIGHT.md section 0).
 Built from engine/sn_poster.py and the owner's kit as it is: stars overlay, lights garland, the 'starry / Night 3.0'
 lockup with tree + snowman, the gift pile bleeding off the bottom, the footer strip, and the difference-blend noise layer on top.
 Only the photo layer is new: a full-width photo in the top ~1330px that fades to the black ground, so the title sits on black
@@ -30,14 +30,21 @@ SHOTS = [   # Drive folder "Starry nights 23/12/24" (the event's own DSLR + phon
     (os.path.join(SRC, "1sFClm0d88ltjeeUlLlEbfGIfFN8BnRDn.jpg"), 50, 60),   # two friends under the fairy-light canopy
     (os.path.join(SRC, "1XxAG5JI6x-lYfXdJcvu4YWzBgWcqAPHG.jpg"), 40, 50),   # two DJs in blue light
     (os.path.join(SRC, "1pLfjw3tjg8xTspIziTDmDiDfXIAqmgcn.jpg"), 50, 50),   # people decorating the tree
+    (os.path.join(SRC, "1SZfcD1CCYlGIJoYQ2I-n-oNxOYOotwJE.jpg"), 50, 40),   # light canopy in mist
+    (os.path.join(SRC, "1Xo6b_IZlyF-6i4HLkpR6vpkacQ12ctKA.jpg"), 50, 45),   # DJ in green light
 ]
 if os.environ.get("FOCUS"):   # "i:x:y,i:x:y" overrides
     for s in os.environ["FOCUS"].split(","):
         i, x, y = s.split(":"); SHOTS[int(i)] = (SHOTS[int(i)][0], float(x), float(y))
 
 
+LIFT = {"1Xo6b_IZlyF-6i4HLkpR6vpkacQ12ctKA": 0.6}   # photo id -> gamma (<1 lifts shadows), for frames shot very dark
+
+
 def band(path, fx, fy):
     im = Image.open(path).convert("RGB"); w, h = im.size
+    g = LIFT.get(os.path.splitext(os.path.basename(path))[0])
+    if g: im = im.point([round(255 * (i / 255) ** g) for i in range(256)] * 3)
     s = max(W / w, PH / h); nw, nh = round(w * s), round(h * s)
     im = im.resize((nw, nh), Image.LANCZOS)
     x0 = round((nw - W) * fx / 100); y0 = round((nh - PH) * fy / 100)
