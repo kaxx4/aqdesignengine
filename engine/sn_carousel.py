@@ -971,12 +971,17 @@ def xmas_greeting(story=False):
         dy, k, ys = 200, .62, (905, 1095, 1305, 1425)
     else:
         dy, k, ys = 14, .46, (520, 680, 865, 985)
+    if story:   # a holly sprig on each shoulder of MERRY
+        deco = [img("holly.png", 118, 790, w=190, rot=-18, z=14), img("holly.png", 772, 790, w=190, rot=18, z=14, flip=True)]
+    else:
+        deco = [img("holly.png", 112, 420, w=170, rot=-18, z=14), img("holly.png", 798, 420, w=170, rot=18, z=14, flip=True)]
     def big(txt, cy, w):
         return line(txt, cy, w, bold=True, rich=f'<span style="{_GLOW}">{txt}</span>')
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, center=False), title(k=k, dy=dy, deco=True),
         big("MERRY", ys[0], 640 if story else 580), big("CHRISTMAS", ys[1], 960),
         line("WISHING YOU LIGHT, LOVE AND JOY", ys[2], 860 if story else 780),
         line("FROM THE AQUATERRA LIVE TEAM", ys[3], 860 if story else 760, bold=True),
+        *deco,
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52 if story else 22)])
 
 sn.KINDS.update({"xmas_greeting": xmas_greeting, "xmas_greeting_story": lambda: xmas_greeting(story=True)})
