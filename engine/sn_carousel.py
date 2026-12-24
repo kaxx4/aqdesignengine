@@ -727,14 +727,17 @@ def subway_frame(): return _frame_poster("SUBWAY", "subway.jpg", "FOOD STALL")
 def pizzahut_frame(): return _frame_poster("PIZZA HUT", "pizzahut.jpg", "FOOD STALL")
 def rever_frame(): return _frame_poster(None, "rever.jpg", "FOOD AND DESSERT STALL")
 def bombaykulfi_frame(): return _frame_poster("BOMBAY KULFI", "bombaykulfi.jpg", "DESSERT STALL")
-sn.KINDS.update({"artily_frame": artily_frame, "artily_logo_frame": artily_logo_frame, "cravella_frame": cravella_frame, "meetcute_frame": meetcute_frame, "fuelup_frame": fuelup_frame, "unbasic_frame": unbasic_frame, "nandu_frame": nandu_frame, "rever_frame": rever_frame, "subway_frame": subway_frame, "pizzahut_frame": pizzahut_frame, "bombaykulfi_frame": bombaykulfi_frame})
+def biteclub_frame(): return _frame_poster("BITE CLUB", "biteclub_logo.jpg", "FOOD STALL")
+def biteclub_logo_frame(): return _frame_poster(None, "biteclub_logo.jpg", "FOOD STALL")
+sn.KINDS.update({"artily_frame": artily_frame, "artily_logo_frame": artily_logo_frame, "cravella_frame": cravella_frame, "meetcute_frame": meetcute_frame, "fuelup_frame": fuelup_frame, "unbasic_frame": unbasic_frame, "nandu_frame": nandu_frame, "rever_frame": rever_frame, "subway_frame": subway_frame, "pizzahut_frame": pizzahut_frame, "bombaykulfi_frame": bombaykulfi_frame, "biteclub_frame": biteclub_frame, "biteclub_logo_frame": biteclub_logo_frame})
 
 _FRAMES = {"artily": ("ARTILY", "artily_logo.jpg", "FOOD AND BEVERAGE STALL", False),
            "cravella": ("CRAVE'LLA", "cravella_logo.jpg", "DESSERT STALL", False), "meetcute": ("MEET CUTE", "meetcute.jpg", "FOOD STALL", False),
            "fuelup": ("FUEL UP", "fuelup.jpg", "FOOD STALL", False), "unbasic": ("UNBASIC", "unbasic.jpg", "DIY HOODIE AND T-SHIRT STALL", True),
            "rever": ("REVER", "rever.jpg", "FOOD AND DESSERT STALL", False), "subway": ("SUBWAY", "subway.jpg", "FOOD STALL", False),
            "pizzahut": ("PIZZA HUT", "pizzahut.jpg", "FOOD STALL", False),
-           "bombaykulfi": ("BOMBAY KULFI", "bombaykulfi.jpg", "DESSERT STALL", False)}
+           "bombaykulfi": ("BOMBAY KULFI", "bombaykulfi.jpg", "DESSERT STALL", False),
+           "biteclub": ("BITE CLUB", "biteclub_logo.jpg", "FOOD STALL", False)}
 sn.KINDS.update({f"{k}_frame_story": (lambda a=v: _frame_poster(a[0], a[1], a[2], a[3], story=True)) for k, v in _FRAMES.items()})
 
 # ── Dimsums carousel (owner, 2026-12-18). Slide 2 waits for a real dimsum photo (real-assets rule); slide 3 is Rever's tile. ──
