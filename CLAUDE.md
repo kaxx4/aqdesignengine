@@ -100,6 +100,14 @@ The weekly three-post Instagram plan lives in `addons/shikshaq/` (Node). The `sh
 
 ---
 
+## After pushing to main: update the AQ Data Bank
+
+When your work in this session has been pushed or merged to `main`, finish by updating the AQ Data Bank
+(private repo `kaxx4/aq-data-bank`). Do it once, after the last push. Clone it into a temporary folder and
+follow `tools/code-sync/CODE-SYNC.md` there. The owner has approved this push, to that repo only.
+If you cannot open that repo, say so in one line and stop: the next sync catches up.
+Never copy anything from the data bank into this repo.
+
 ## 0. TABLE OF CONTENTS
 1. THE ONE PRINCIPLE
 2. TWO WORKFLOWS (fresh generation vs. reference recreation)
