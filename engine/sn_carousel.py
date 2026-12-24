@@ -965,16 +965,29 @@ sn.KINDS.update({"sp_car1": sp_car1, "sp_car2": sp_car2})
 # ── Merry Christmas greeting (owner, 2026-12-24): wishes from the AquaTerra LIVE team, in the Starry Night language. ──
 _GLOW = "text-shadow:0 0 30px rgba(255,214,140,.75),0 0 80px rgba(255,190,90,.40)"
 
+_SANTA_SVG = (
+    '<svg viewBox="0 0 180 200" width="100%" height="100%">'
+    '<path d="M28 82 Q40 6 112 18 Q150 26 150 82Z" fill="#D8271F"/>'
+    '<path d="M112 18 Q150 26 150 82 L118 82 Q124 38 112 18Z" fill="#B01E18"/>'
+    '<circle cx="140" cy="20" r="15" fill="#fff"/>'
+    '<rect x="20" y="72" width="140" height="26" rx="13" fill="#fff"/>'
+    '<path d="M38 96 Q38 130 52 148 Q90 188 128 148 Q142 130 142 96Z" fill="#F2C2A0"/>'
+    '<path d="M22 112 Q14 170 54 186 Q90 204 126 186 Q166 170 158 112 Q150 138 128 144 Q90 128 52 144 Q30 138 22 112Z" fill="#fff"/>'
+    '<path d="M52 146 Q70 130 90 142 Q110 130 128 146 Q112 162 90 156 Q68 162 52 146Z" fill="#F4F4F4"/>'
+    '<ellipse cx="90" cy="130" rx="11" ry="9" fill="#E8907A"/>'
+    '<circle cx="68" cy="112" r="5" fill="#1B1B1B"/><circle cx="112" cy="112" r="5" fill="#1B1B1B"/>'
+    '<circle cx="58" cy="128" r="8" fill="#F08A86" opacity=".7"/><circle cx="122" cy="128" r="8" fill="#F08A86" opacity=".7"/>'
+    '</svg>')
+
 def xmas_greeting(story=False):
     Wd, Ht = SIZES["story" if story else "feed"]
     if story:
         dy, k, ys = 130, .6, (790, 965, 1150, 1240)
     else:
         dy, k, ys = -8, .42, (450, 604, 750, 838)
-    # the owner's Santa (kit/santa_dj.png) sits on the gift pile, just above the footer pill
-    sh = 470 if story else 340
-    sw = sh * 1093 / 1017
-    deco = [img("santa_dj.png", (Wd - sw) / 2, (1294 if story else 884), h=sh, rot=0, z=26)]
+    # a flat Santa sticker (no Santa sticker exists in the owner's kit; the kit's Santa cut-out is reserved for the DJ reveal)
+    sh = 400 if story else 300
+    deco = [f'<div style="position:absolute;left:{(Wd - sh * .9) / 2:.0f}px;top:{1290 if story else 880}px;width:{sh * .9:.0f}px;height:{sh}px;z-index:26;transform:rotate(-5deg);{sn._outline(5)}">{_SANTA_SVG}</div>']
     def big(txt, cy, w):
         return line(txt, cy, w, bold=True, rich=f'<span style="{_GLOW}">{txt}</span>')
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, center=False), title(k=k, dy=dy, deco=True),
