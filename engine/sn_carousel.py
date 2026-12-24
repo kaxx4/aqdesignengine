@@ -982,18 +982,18 @@ _SANTA_SVG = (
 def xmas_greeting(story=False):
     Wd, Ht = SIZES["story" if story else "feed"]
     if story:
-        dy, k, ys = 130, .6, (790, 965, 1150, 1240)
+        dy, k, ys = 120, .56, (1150, 1305, 1465, 1550)
     else:
-        dy, k, ys = -8, .42, (450, 604, 750, 838)
+        dy, k, ys = -10, .36, (650, 790, 915, 995)
     # a flat Santa sticker (no Santa sticker exists in the owner's kit; the kit's Santa cut-out is reserved for the DJ reveal)
-    sh = 400 if story else 300
-    deco = [f'<div style="position:absolute;left:{(Wd - sh * .9) / 2:.0f}px;top:{1290 if story else 880}px;width:{sh * .9:.0f}px;height:{sh}px;z-index:26;transform:rotate(-5deg);{sn._outline(5)}">{_SANTA_SVG}</div>']
+    sh = 380 if story else 250
+    deco = [f'<div style="position:absolute;left:{(Wd - sh * .9) / 2:.0f}px;top:{655 if story else 318}px;width:{sh * .9:.0f}px;height:{sh}px;z-index:26;transform:rotate(-5deg);{sn._outline(5)}">{_SANTA_SVG}</div>']
     def big(txt, cy, w):
         return line(txt, cy, w, bold=True, rich=f'<span style="{_GLOW}">{txt}</span>')
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, center=False), title(k=k, dy=dy, deco=True),
-        big("MERRY", ys[0], 640 if story else 580), big("CHRISTMAS", ys[1], 960),
-        line("WISHING YOU LIGHT, LOVE AND JOY", ys[2], 860 if story else 780),
-        line("FROM THE AQUATERRA LIVE TEAM", ys[3], 860 if story else 760, bold=True),
+        big("MERRY", ys[0], 640 if story else 500), big("CHRISTMAS", ys[1], 960 if story else 900),
+        line("WISHING YOU LIGHT, LOVE AND JOY", ys[2], 860 if story else 740),
+        line("FROM THE AQUATERRA LIVE TEAM", ys[3], 860 if story else 720, bold=True),
         *deco,
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52 if story else 22)])
 
