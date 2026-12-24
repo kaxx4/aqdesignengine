@@ -968,13 +968,13 @@ _GLOW = "text-shadow:0 0 30px rgba(255,214,140,.75),0 0 80px rgba(255,190,90,.40
 def xmas_greeting(story=False):
     Wd, Ht = SIZES["story" if story else "feed"]
     if story:
-        dy, k, ys = 200, .62, (905, 1095, 1305, 1425)
+        dy, k, ys = 130, .6, (790, 965, 1150, 1240)
     else:
-        dy, k, ys = 14, .46, (520, 680, 865, 985)
-    if story:   # a holly sprig on each shoulder of MERRY
-        deco = [img("holly.png", 118, 790, w=190, rot=-18, z=14), img("holly.png", 772, 790, w=190, rot=18, z=14, flip=True)]
-    else:
-        deco = [img("holly.png", 112, 420, w=170, rot=-18, z=14), img("holly.png", 798, 420, w=170, rot=18, z=14, flip=True)]
+        dy, k, ys = -8, .42, (450, 604, 750, 838)
+    # the owner's Santa (kit/santa_dj.png) sits on the gift pile, just above the footer pill
+    sh = 470 if story else 340
+    sw = sh * 1093 / 1017
+    deco = [img("santa_dj.png", (Wd - sw) / 2, (1294 if story else 884), h=sh, rot=0, z=26)]
     def big(txt, cy, w):
         return line(txt, cy, w, bold=True, rich=f'<span style="{_GLOW}">{txt}</span>')
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, center=False), title(k=k, dy=dy, deco=True),
