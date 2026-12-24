@@ -960,3 +960,23 @@ def sp_car1():
 _SP2 = ([("SURPRISE PHASE", 860, False), ("\u20b9900", 560, True), ("21.12.26", 440, False)], [490, 660, 818])
 def sp_car2(): return _wa_last_y(*_SP2, "IMG_9939.jpg")      # the crowd photo ground (owner, 2026-12-21: change the bg)
 sn.KINDS.update({"sp_car1": sp_car1, "sp_car2": sp_car2})
+
+
+# ── Merry Christmas greeting (owner, 2026-12-24): wishes from the AquaTerra LIVE team, in the Starry Night language. ──
+_GLOW = "text-shadow:0 0 30px rgba(255,214,140,.75),0 0 80px rgba(255,190,90,.40)"
+
+def xmas_greeting(story=False):
+    Wd, Ht = SIZES["story" if story else "feed"]
+    if story:
+        dy, k, ys = 200, .62, (905, 1095, 1305, 1425)
+    else:
+        dy, k, ys = 14, .46, (520, 680, 865, 985)
+    def big(txt, cy, w):
+        return line(txt, cy, w, bold=True, rich=f'<span style="{_GLOW}">{txt}</span>')
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, center=False), title(k=k, dy=dy, deco=True),
+        big("MERRY", ys[0], 640 if story else 580), big("CHRISTMAS", ys[1], 960),
+        line("WISHING YOU LIGHT, LOVE AND JOY", ys[2], 860 if story else 780),
+        line("FROM THE AQUATERRA LIVE TEAM", ys[3], 860 if story else 760, bold=True),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52 if story else 22)])
+
+sn.KINDS.update({"xmas_greeting": xmas_greeting, "xmas_greeting_story": lambda: xmas_greeting(story=True)})
