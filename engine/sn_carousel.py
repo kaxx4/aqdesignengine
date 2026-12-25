@@ -430,7 +430,9 @@ def ornament_bigtext(story, bg, inner, head, tag, extra=None, up=0, tag_bold=Fal
     two = tag.split('|') if '|' in tag else None   # a one-liner set as two bold lines (owner, 2026-12-17: 'bold and visible')
     if story:
         c = _bauble(540, 1000 - up, 720, inner, cap=False, snow=True); t, f = title(dy=20, k=.6, deco=False), footer_strip(Ht, Wd, bottom=52)
-        lines = ([line(head, 1405, round(hw * .9), bold=True), line(extra, 1492, 580, bold=True), line(tag, 1566, round(tw * .9))] if extra else [line(head, 1445, hw, bold=True), line(tag, 1545, tw)])
+        ys = (1520, 1572, 1624) if two and len(two) == 3 else (1530, 1584)
+        lines = ([line(head, 1405, round(hw * .9), bold=True), line(extra, 1492, 580, bold=True), line(tag, 1566, round(tw * .9))] if extra else
+                 [line(head, 1440, hw, bold=True)] + [line(r, y, round(30 * len(r)), bold=True) for r, y in zip(two, ys)] if two else [line(head, 1445, hw, bold=True), line(tag, 1545, tw)])
     else:
         if two and len(two) == 3: up = max(up, 28)    # three bold rows: lift the circle so they clear the candy-cane pile
         c = _bauble(540, 625 - up, 560, inner, cap=False, snow=True); t, f = title(k=.34, dy=-4, deco=False), footer_strip(Ht, Wd)
@@ -759,6 +761,29 @@ sn.KINDS.update({f"{k}_stall_named": (lambda a=v: _frame_poster(a[0], a[1], a[2]
 def charms_pdf(): return ornament_bigtext(False, "charm.jpg", "charm_disc.jpg", "DIY CHARMS", "PICK A CHARM, TELL A STORY")
 def pressons_pdf(): return ornament_bigtext(False, "shimmerpops.jpg", "shimmerpops.jpg", "PRESS-ONS AND FACE GLITTER", "A LITTLE SPARKLE|GOES A LONG WAY.", bgo=.3)
 sn.KINDS.update({"charms_pdf": charms_pdf, "pressons_pdf": pressons_pdf})
+# a story for every page of the Reasons PDF (owner, 2026-12-25: 'give me the stories to all'): the same ornament layout, story canvas
+_REASON_STORIES = {
+    "pain": (None, "pain_sim.jpg", "pain_sim.jpg", "PERIOD PAIN SIMULATOR", "A LITTLE PAIN,|A LOT MORE PERSPECTIVE", {}),
+    "gossip": (None, None, "gossip_disc.jpg", "GOSSIP GIRL", "THE ONLY PLACE WHERE EVERYONE\u2019S|THE MAIN CHARACTER.", {}),
+    "shades": (None, "shades.jpg", "shades.jpg", "DIY SUNGLASSES", "DESIGN THE PAIR|THAT SCREAMS YOU.", {"bgo": .3}),
+    "mirror": (None, "mirror_tree.jpg", "mirror_tree_disc.jpg", "TOUCH-UP MIRROR", "BECAUSE THE CAMERA|IS ALWAYS WATCHING.", {"bgo": .3}),
+    "pressons": (None, "shimmerpops.jpg", "shimmerpops.jpg", "PRESS-ONS AND FACE GLITTER", "A LITTLE SPARKLE|GOES A LONG WAY.", {"bgo": .3}),
+    "smores": (None, "smores.jpg", "smores.jpg", "S\u2019MORES", "TOASTED MARSHMALLOWS.|ZERO REGRETS.", {}),
+    "booth": (None, "photobooth.jpg", "photobooth.jpg", "PHOTOBOOTH", "BAD POSES, GOOD MEMORIES,|UNLIMITED RETAKES.", {"bgo": .2}),
+    "matcha": (None, "matcha.jpg", "matcha_disc.jpg", "MATCHA", "WHISK UP SOME MAGIC", {}),
+    "tiramisu": (None, "tiramisu.jpg", "tiramisu_disc.jpg", "TIRAMISU", "A PICK-ME-UP UNDER THE STARS", {}),
+    "cookie": (None, "cookie.jpg", "cookie_disc.jpg", "COOKIE TIN", "TRIPLE CHOCOLATE STRAWBERRY", {}),
+    "hoodie": (None, "hoodie.jpg", "hoodie_disc.jpg", "DIY HOODIE", "CREATE IT.|CUSTOMISE IT.|CLAIM IT.", {}),
+    "charms": (None, "charm.jpg", "charm_disc.jpg", "DIY CHARMS", "PICK A CHARM, TELL A STORY", {}),
+    "sushi": (None, "sushi.jpg", "sushi_disc.jpg", "SUSHI", "HAPPINESS,|ROLLED FRESH.", {"bgo": .34}),
+    "dimsum": (None, "dimsum.jpg", "dimsum_disc.jpg", "DIMSUMS", "FOLDED WITH LOVE,|FILLED WITH FLAVOUR.", {"bgo": .18}),
+    "cotton": (None, "cotton.jpg", "cotton_disc.jpg", "DIY COTTON CANDY", "MAKE YOUR OWN LITTLE|CLOUD OF HAPPINESS.", {}),
+    "borough": (None, "strawberry.jpg", "strawberry.jpg", "BOROUGH MARKET", "YOUR FAVOURITE FOOD FINDS,|ALL IN ONE PLACE.", {}),
+    "hotchoc": (None, "hotchoc.jpg", "hotchoc_disc.jpg", "HOT CHOCOLATE STATION", "COLD HANDS, WARM HEARTS,|ENDLESS CHOCOLATE.", {}),
+    "sundae": (None, "sundae.jpg", "sundae_disc.jpg", "SUNDAE", "YOUR SWEETEST LITTLE|ESCAPE AWAITS.", {"bgo": .3}),
+    "waffles": (None, "waffle.jpg", "waffle_disc.jpg", "WAFFLES", "A LITTLE GOLDEN GOODNESS|IN EVERY BITE.", {"bgo": .3}),
+}
+sn.KINDS.update({f"reason_{k}_story": (lambda a=v: ornament_bigtext(True, a[1], a[2], a[3], a[4], **a[5])) for k, v in _REASON_STORIES.items()})
 sn.KINDS.update({f"{k}_frame_story": (lambda a=v: _frame_poster(a[0], a[1], a[2], a[3], story=True)) for k, v in _FRAMES.items()})
 
 # ── Dimsums carousel (owner, 2026-12-18). Slide 2 waits for a real dimsum photo (real-assets rule); slide 3 is Rever's tile. ──
