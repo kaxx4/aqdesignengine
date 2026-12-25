@@ -751,7 +751,8 @@ _STALLS = {"fuelup": ("fuelup.jpg", "FOOD STALL", False), "unbasic": ("unbasic.j
 sn.KINDS.update({f"{k}_stall_logo": (lambda a=v: _frame_poster(None, a[0], a[1], a[2])) for k, v in _STALLS.items()})
 # named photo stalls for the all-stalls PDF (owner list, 2026-12-25); the sunglasses crop leaves out the lines of copy that do not suit a school audience
 _STALL_NAMED = {"nandu": ("NANDU JI", "nandu.jpg", "FOOD STALL"), "diysunglasses": ("DIY SUNGLASSES", "shades_clean.jpg", "DIY STALL"),
-                "cottoncandy": ("COTTON CANDY", "cotton.jpg", "DESSERT STALL"), "photobooth": ("PHOTOBOOTH", "photobooth.jpg", "PHOTO STALL")}
+                "cottoncandy": ("COTTON CANDY", "cotton.jpg", "DESSERT STALL"), "photobooth": ("PHOTOBOOTH", "photobooth.jpg", "PHOTO STALL"),
+                "shimmerpops": ("SHIMMER POPS", "shimmerpops.jpg", "NAIL ART STALL BY JG")}
 sn.KINDS.update({f"{k}_stall_named": (lambda a=v: _frame_poster(a[0], a[1], a[2])) for k, v in _STALL_NAMED.items()})
 sn.KINDS.update({f"{k}_frame_story": (lambda a=v: _frame_poster(a[0], a[1], a[2], a[3], story=True)) for k, v in _FRAMES.items()})
 
