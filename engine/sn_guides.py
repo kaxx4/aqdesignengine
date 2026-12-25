@@ -32,7 +32,23 @@ def _ground(tone, top=430, h=620):
     return car._glow_ground(GLOWS[tone], top, h)
 
 
+_S = {"on": False}      # story mode: the feed composition is centred in the story's safe band (owner, 2026-12-25: 'stories for all four carousels')
+S_SCALE, S_DY = 1.08, 313   # feed y 340..1090 lands on 680..1490, clear of the profile bar (220) and the reply bar / pile (1670)
+
+
+def _as_story(fn):
+    _S["on"] = True
+    try: return fn()
+    finally: _S["on"] = False
+
+
 def _frame(tone, *middle, glow=True, top=430, h=620):
+    if _S["on"]:
+        Hs = SIZES["story"][1]
+        g = _ground(tone, round(S_DY + S_SCALE * top), round(S_SCALE * h)) if glow else '<div style="position:absolute;inset:0;background:#000;z-index:0"></div>'
+        wrap = (f'<div style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;z-index:12;transform-origin:540px 0;'
+                f'transform:translateY({S_DY}px) scale({S_SCALE})">{"".join(middle)}</div>')
+        return W, Hs, "".join([g, stars(W, Hs), lights_top(W, dy=-40, center=False), title(k=.5, dy=170, deco=False), wrap, gift_pile(Hs, W), footer_strip(Hs, W, bottom=52)])
     g = _ground(tone, top, h) if glow else '<div style="position:absolute;inset:0;background:#000;z-index:0"></div>'
     return W, H, "".join([g, stars(W, H), lights_top(W, dy=-40, center=False), title(k=.3, dy=-6, deco=False), *middle, gift_pile(H, W), footer_strip(H, W)])
 
@@ -60,7 +76,7 @@ def _sub(text, cy, size=36, z=12, bold=False):
 # ── generic slides ────────────────────────────────────────────────────────────────────────────────
 def cover(l1, hot, l2, tone, sub="SWIPE"):
     return _frame(tone, line(l1, 470, round(len(l1) * 62), bold=True), line("", 660, min(960, round(len(hot) * 150)), bold=True, z=14, rich=_hot(hot, tone)),
-                  *([line(l2, 850, round(len(l2) * 52), bold=True)] if l2 else []), _sub(sub, 960, 34))
+                  *([line(l2, 850, min(860, round(len(l2) * 46)), bold=True)] if l2 else []), _sub(sub, 960, 34))
 
 
 def photo_slide(h1, hot, tone, photos, chips, sub=None):
@@ -85,7 +101,7 @@ def cta(h1, d1, d2, tone="gold"):
 # ── 1. WHAT TO EXPECT ─────────────────────────────────────────────────────────────────────────────
 def expect1(): return cover("WHAT TO", "EXPECT", "AT STARRY NIGHT 3.0", "gold", "SWIPE FOR THE NIGHT AHEAD")
 def expect2():
-    return car.ornament_bigtext(False, "epk_portrait.jpg", "epk_portrait.jpg", "LIVE MUSIC", "DJ MAX ON THE DECKS|FROM 6 PM ONWARDS", bgo=.3)
+    return car.ornament_bigtext(_S["on"], "epk_portrait.jpg", "epk_portrait.jpg", "LIVE MUSIC", "DJ MAX ON THE DECKS|FROM 6 PM ONWARDS", bgo=.3)
 def expect3():
     rows = [_chips([["EAT", "DIY", "PLAY"]], 940, 36, 18)]
     return big_slide("THERE ARE", "17", "STALLS TO EXPLORE", "pink", rows, bigw=420)
@@ -115,7 +131,7 @@ def dj1():
             f'filter:drop-shadow(0 0 18px rgba(255,150,40,.95)) drop-shadow(0 0 46px rgba(255,150,40,.6))">')
     return _frame("gold", line("KNOW YOUR DJ", 372, 720, bold=True, z=14), hero, logo, _sub("SWIPE TO MEET HIM", 1062, 28, z=14), top=420, h=700)
 def dj2():
-    return car.ornament_bigtext(False, "epk_portrait.jpg", "epk_portrait.jpg", "DJ MAX", "DJ. TURNTABLIST. PRODUCER.|8+ YEARS BEHIND THE DECKS.", bgo=.3)
+    return car.ornament_bigtext(_S["on"], "epk_portrait.jpg", "epk_portrait.jpg", "DJ MAX", "DJ. TURNTABLIST. PRODUCER.|8+ YEARS BEHIND THE DECKS.", bgo=.3)
 def dj3():
     def stat(n, lab, x, y):
         return (line("", y, 360, bold=True, z=14, cx=x, rich=_hot(n, "gold")) + line(lab, y + 92, 330, bold=True, cx=x))
@@ -247,9 +263,9 @@ def shop5():
 
 def shop6():
     return photo_slide("5:30 PM:", "GOSSIP GIRL.", "violet", [("gossip_disc.jpg", "50% 50%")], [["SPOTTED: YOU"], ["FROM 5:30 PM ONWARDS"]], None) if False else \
-        car.ornament_bigtext(False, None, "gossip_disc.jpg", "GOSSIP GIRL", "OPENS AT 5:30 PM|SPOTTED: YOU.")
+        car.ornament_bigtext(_S["on"], None, "gossip_disc.jpg", "GOSSIP GIRL", "OPENS AT 5:30 PM|SPOTTED: YOU.")
 def shop7():
-    return car.ornament_bigtext(False, "epk_portrait.jpg", "epk_portrait.jpg", "DJ MAX", "ON THE DECKS|FROM 6 PM ONWARDS", bgo=.3)
+    return car.ornament_bigtext(_S["on"], "epk_portrait.jpg", "epk_portrait.jpg", "DJ MAX", "ON THE DECKS|FROM 6 PM ONWARDS", bgo=.3)
 def shop8(): return cta("SEE YOU THERE", "4 PM TO 9 PM", "MON 28 DECEMBER", "pink")
 
 
@@ -258,6 +274,8 @@ def _reg():
             "g_menu": [menu_cover, menu_artily1, menu_artily2, menu_artily3, menu_cravella, menu_subway, menu_pizzahut, menu_rever, menu_fuelup, menu_biteclub, menu_nandu, menu_kulfi, menu_end],
             "g_shop": [shop1, shop2, shop3, shop4, shop5, shop6, shop7, shop8]}
     for k, fns in sets.items():
-        for i, f in enumerate(fns, 1): sn.KINDS[f"{k}_{i}"] = f
+        for i, f in enumerate(fns, 1):
+            sn.KINDS[f"{k}_{i}"] = f
+            sn.KINDS[f"{k}_{i}_story"] = (lambda f=f: _as_story(f))
     return {k: len(v) for k, v in sets.items()}
 COUNTS = _reg()
