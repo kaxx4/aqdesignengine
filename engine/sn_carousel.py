@@ -755,6 +755,10 @@ _STALL_NAMED = {"nandu": ("NANDU JI", "nandu.jpg", "FOOD STALL"), "diysunglasses
                 "cottoncandy": ("COTTON CANDY", "cotton.jpg", "DESSERT STALL"), "photobooth": ("PHOTOBOOTH", "photobooth.jpg", "PHOTO STALL"),
                 "shimmerpops": ("SHIMMER POPS", "shimmerpops.jpg", "NAIL ART STALL BY JG")}
 sn.KINDS.update({f"{k}_stall_named": (lambda a=v: _frame_poster(a[0], a[1], a[2])) for k, v in _STALL_NAMED.items()})
+# the two attractions the all-attractions list needed (owner, 2026-12-25): DIY charms (Art Adda's stall) and press-ons + face glitter (the nail-art photo)
+def charms_pdf(): return ornament_bigtext(False, "charm.jpg", "charm_disc.jpg", "DIY CHARMS", "PICK A CHARM, TELL A STORY")
+def pressons_pdf(): return ornament_bigtext(False, "shimmerpops.jpg", "shimmerpops.jpg", "PRESS-ONS AND FACE GLITTER", "A LITTLE SPARKLE|GOES A LONG WAY.", bgo=.3)
+sn.KINDS.update({"charms_pdf": charms_pdf, "pressons_pdf": pressons_pdf})
 sn.KINDS.update({f"{k}_frame_story": (lambda a=v: _frame_poster(a[0], a[1], a[2], a[3], story=True)) for k, v in _FRAMES.items()})
 
 # ── Dimsums carousel (owner, 2026-12-18). Slide 2 waits for a real dimsum photo (real-assets rule); slide 3 is Rever's tile. ──
