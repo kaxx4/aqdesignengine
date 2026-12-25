@@ -741,6 +741,14 @@ _FRAMES = {"artily": ("ARTILY", "artily_logo.jpg", "FOOD AND BEVERAGE STALL", Fa
            "bombaykulfi": ("BOMBAY KULFI", "bombaykulfi.jpg", "DESSERT STALL", False),
            "biteclub": ("BITE CLUB", "biteclub_logo.jpg", "FOOD STALL", False),
            "artadda": ("ART ADDA", "artadda_logo.jpg", "DIY CHARMS AND TOTE BAGS STALL", False)}
+_STALLS = {"fuelup": ("fuelup.jpg", "FOOD STALL", False), "unbasic": ("unbasic.jpg", "DIY HOODIE AND T-SHIRT STALL", True),
+           "bombaykulfi": ("bombaykulfi.jpg", "DESSERT STALL", False), "biteclub": ("biteclub_logo.jpg", "FOOD STALL", False),
+           "artadda": ("artadda_logo.jpg", "DIY CHARMS AND TOTE BAGS STALL", False), "artily": ("artily_logo.jpg", "FOOD AND BEVERAGE STALL", False),
+           "cravella": ("cravella_logo.jpg", "DESSERT STALL", False), "meetcute": ("meetcute.jpg", "FOOD STALL", False),
+           "rever": ("rever.jpg", "FOOD AND DESSERT STALL", False), "subway": ("subway.jpg", "FOOD STALL", False),
+           "pizzahut": ("pizzahut.jpg", "FOOD STALL", False), "nandu": ("nandu.jpg", "FOOD STALL", False)}
+# one uniform logo-only feed poster per stall, for the all-stalls PDF (owner, 2026-12-25)
+sn.KINDS.update({f"{k}_stall_logo": (lambda a=v: _frame_poster(None, a[0], a[1], a[2])) for k, v in _STALLS.items()})
 sn.KINDS.update({f"{k}_frame_story": (lambda a=v: _frame_poster(a[0], a[1], a[2], a[3], story=True)) for k, v in _FRAMES.items()})
 
 # ── Dimsums carousel (owner, 2026-12-18). Slide 2 waits for a real dimsum photo (real-assets rule); slide 3 is Rever's tile. ──
