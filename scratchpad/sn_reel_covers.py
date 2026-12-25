@@ -1,5 +1,5 @@
 """NO title lockup and NO footer pill (owner, 2026-12-17): photo runs nearly full height and fades into the gift pile.
-14 reel covers (1080x1920) in the STARRY NIGHT design language (brain/STARRY_NIGHT.md section 0).
+16 reel covers (1080x1920) in the STARRY NIGHT design language (brain/STARRY_NIGHT.md section 0).
 Built from engine/sn_poster.py and the owner's kit as it is: stars overlay, lights garland, the 'starry / Night 3.0'
 lockup with tree + snowman, the gift pile bleeding off the bottom, the footer strip, and the difference-blend noise layer on top.
 Only the photo layer is new: a full-width photo in the top ~1330px that fades to the black ground, so the title sits on black
@@ -33,6 +33,8 @@ SHOTS = [   # Drive folder "Starry nights 23/12/24" (the event's own DSLR + phon
     (os.path.join(SRC, "1SZfcD1CCYlGIJoYQ2I-n-oNxOYOotwJE.jpg"), 50, 40),   # light canopy in mist
     (os.path.join(SRC, "1Xo6b_IZlyF-6i4HLkpR6vpkacQ12ctKA.jpg"), 50, 45),   # DJ in green light
     (os.path.join(SRC, "1Y2xbiIc4bzaBy-RvCiPpw2FaMmlD9OLs.jpg"), 50, 45),   # DJ in purple light
+    (os.path.join(SRC, "1qoTabErRfnVfGyjrIdKRbFhlR5PzFOaD.jpg"), 50, 40),   # two friends by the tree and neon sign
+    (os.path.join(SRC, "1JXw-tks4ow0y3Ak9rQFqxCO-wlqZbszR.jpg"), 50, 50),   # a guest photographing by the tree
 ]
 if os.environ.get("FOCUS"):   # "i:x:y,i:x:y" overrides
     for s in os.environ["FOCUS"].split(","):
@@ -72,7 +74,9 @@ async def main():
         br = await pw.chromium.launch(args=["--allow-file-access-from-files"])
         pg = await br.new_page(device_scale_factor=2)
         await pg.set_viewport_size({"width": W, "height": H})
+        ONLY = {int(x) for x in os.environ.get('ONLY', '').split(',') if x}
         for i, (p, fx, fy) in enumerate(SHOTS, 1):
+            if ONLY and i not in ONLY: continue
             hp = os.path.join(OUT, "_html", f"sn_cover_{i}.html")
             open(hp, "w", encoding="utf-8").write(sn.page(W, H, body(band(p, fx, fy))))
             await pg.goto("file://" + hp); await pg.wait_for_function("window.__ready===1"); await pg.wait_for_timeout(500)
@@ -81,6 +85,7 @@ async def main():
             Image.open(png).convert("RGB").resize((W, H), Image.LANCZOS).save(os.path.join(OUT, f"sn_cover_{i}.jpg"), quality=95)
             print("saved", i)
         await br.close()
+    if ONLY: return
     ims = [Image.open(os.path.join(OUT, f"sn_cover_{i}.jpg")).resize((360, 640)) for i in range(1, len(SHOTS) + 1)]
     sheet = Image.new("RGB", (360 * 4 + 50, 640 * 2 + 30), (30, 30, 30))
     for k, im in enumerate(ims): sheet.paste(im, (10 + (k % 4) * 370, 10 + (k // 4) * 650))
