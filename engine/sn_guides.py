@@ -149,7 +149,7 @@ def _sec(name, fs, first=False, note=None):
             f'margin:{0 if first else 22}px 0 8px">{name}{n}</div>')
 
 
-def menu(name, logo, cols, fs=30, rh=46, top=520, contain=False, tone="red", suffix=" MENU", center=False, cards=()):
+def menu(name, logo, cols, fs=30, rh=46, top=520, contain=False, tone="red", suffix=" MENU", center=False, cards=(), extra=""):
     """cols = [[(section_or_None, note, [(item, price, note)])]] -> one or two columns of rows under the stall's logo and name."""
     n = len(name + suffix)
     nfs = min(78, round(660 / (n * .6)))
@@ -166,7 +166,7 @@ def menu(name, logo, cols, fs=30, rh=46, top=520, contain=False, tone="red", suf
             html += "".join(_row(i, p, fs, rh, nt, center) for i, p, nt in rows)
         x = 64 + ci * (456 + 40)
         bodies.append(f'<div style="position:absolute;left:{x}px;top:{top}px;width:{cw}px;z-index:14">{html}</div>')
-    return _frame(tone, head, *bodies, *[_card(f, x, y, w, h_, r) for f, x, y, w, h_, r in cards], top=380, h=560)
+    return _frame(tone, head, *bodies, *[_card(f, x, y, w, h_, r) for f, x, y, w, h_, r in cards], extra, top=380, h=560)
 
 
 def menu_cover(): return cover("EAT. SIP.", "REPEAT.", None, "red", "SWIPE FOR EVERY MENU")
@@ -208,13 +208,14 @@ def menu_biteclub():
          ("MOMOS", None, [("MOMOS", "RS. 90", None)]), ("COLD DRINKS", None, [("DIET COKE", "RS. 90", None)])]
     return menu("BITE CLUB", "biteclub_logo.jpg", [L, R], fs=29, rh=60, top=530)
 def menu_nandu():
-    return menu("NANDU JI", "nandu.jpg", [[(None, None, [("WAI WAI BHEL", "RS. 35", None), ("CHIPS CHAAT", "RS. 35", None)])]], fs=70, rh=150, top=600)
+    return menu("NANDU JI", "nandu.jpg", [[(None, None, [("WAI WAI BHEL", None, None), ("CHIPS CHAAT", None, None)])]], fs=64, rh=130, top=590, center=True,
+                extra=line("", 930, 820, bold=True, z=14, rich=_hot("ON THE HOUSE.", "pink")))
 def menu_kulfi():
     rows = [(None, None, [("SUNDAES", None, None)])]
     return menu("BOMBAY KULFI", "bombaykulfi.jpg", [rows], fs=96, rh=130, top=560, center=True, cards=[("sundae.jpg", 270, 740, 540, 320, -3)])
 def menu_end():
-    return _frame("pink", line("ONE MORE", 410, 640, bold=True), line("", 540, 940, bold=True, z=14, rich=_hot("ON THE HOUSE.", "pink")),
-                  line("DIY COTTON CANDY", 700, 780, bold=True), _sub("MON 28 DEC  |  4 PM TO 9 PM", 810, 34), link_pill(920, "LINK IN BIO"))
+    return _frame("pink", line("ALSO", 410, 300, bold=True), line("", 540, 940, bold=True, z=14, rich=_hot("ON THE HOUSE.", "pink")),
+                  line("NANDU JI", 700, 460, bold=True), line("DIY COTTON CANDY", 790, 780, bold=True), _sub("MON 28 DEC  |  4 PM TO 9 PM", 900, 34), link_pill(1000, "LINK IN BIO"))
 
 
 # ── 4. YOUR SHOPPING SPREE (time-wise calendar) ───────────────────────────────────────────────────
