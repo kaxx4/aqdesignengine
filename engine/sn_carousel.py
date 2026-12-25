@@ -740,7 +740,8 @@ _FRAMES = {"artily": ("ARTILY", "artily_logo.jpg", "FOOD AND BEVERAGE STALL", Fa
            "pizzahut": ("PIZZA HUT", "pizzahut.jpg", "FOOD STALL", False),
            "bombaykulfi": ("BOMBAY KULFI", "bombaykulfi.jpg", "DESSERT STALL", False),
            "biteclub": ("BITE CLUB", "biteclub_logo.jpg", "FOOD STALL", False),
-           "artadda": ("ART ADDA", "artadda_logo.jpg", "DIY CHARMS AND TOTE BAGS STALL", False)}
+           "artadda": ("ART ADDA", "artadda_logo.jpg", "DIY CHARMS AND TOTE BAGS STALL", False),
+           "shimmerpops": ("SHIMMER POPS", "shimmerpops.jpg", "NAIL ART STALL BY JG", False)}
 _STALLS = {"fuelup": ("fuelup.jpg", "FOOD STALL", False), "unbasic": ("unbasic.jpg", "DIY HOODIE AND T-SHIRT STALL", True),
            "bombaykulfi": ("bombaykulfi.jpg", "DESSERT STALL", False), "biteclub": ("biteclub_logo.jpg", "FOOD STALL", False),
            "artadda": ("artadda_logo.jpg", "DIY CHARMS AND TOTE BAGS STALL", False), "artily": ("artily_logo.jpg", "FOOD AND BEVERAGE STALL", False),
