@@ -784,6 +784,7 @@ _REASON_STORIES = {
     "waffles": (None, "waffle.jpg", "waffle_disc.jpg", "WAFFLES", "A LITTLE GOLDEN GOODNESS|IN EVERY BITE.", {"bgo": .3}),
 }
 sn.KINDS.update({f"reason_{k}_story": (lambda a=v: ornament_bigtext(True, a[1], a[2], a[3], a[4], **a[5])) for k, v in _REASON_STORIES.items()})
+sn.KINDS.update({f"{k}_stall_named_story": (lambda a=v: _frame_poster(a[0], a[1], a[2], False, story=True)) for k, v in _STALL_NAMED.items()})
 sn.KINDS.update({f"{k}_frame_story": (lambda a=v: _frame_poster(a[0], a[1], a[2], a[3], story=True)) for k, v in _FRAMES.items()})
 
 # ── Dimsums carousel (owner, 2026-12-18). Slide 2 waits for a real dimsum photo (real-assets rule); slide 3 is Rever's tile. ──
