@@ -58,19 +58,11 @@ def s_who():
 
 def s_cause():
     return Wd, Ht, base(
-        sn.line("WHAT IS IT ALL FOR?", 800, 700, bold=True),
-        sn.line("ALL FOR CHARITY", 930, 760, bold=True),
-        sn.line("YOUR TICKET SUPPORTS", 1060, 640),
-        sn.line("CHILDREN'S EDUCATION AND WELFARE", 1140, 860, bold=True),
+        sn.line("WHERE DOES IT GO?", 800, 700, bold=True),
+        sn.line("YOUR TICKET SUPPORTS", 960, 700),
+        sn.line("CHILDREN'S EDUCATION", 1050, 780, bold=True),
+        sn.line("AND WELFARE", 1140, 520, bold=True),
         bg=sn.photo_bg(Wd, Ht, "sn24_tree_a.jpg", "80% 60%", .46))
-
-def s_more():
-    return Wd, Ht, base(
-        sn.line("STARRY NIGHT 3.0", 850, 520),
-        sn.line(F["more"], 950, 760, bold=True),
-        sn.line("FOLLOW FOR UPDATES", 1060, 560),
-        sn.line("@NGO.AQUATERRA", 1150, 560, bold=True),
-        bg=sn.photo_bg(Wd, Ht, "sn24_dance.jpg", "50% 40%", .50))
 
 def s_help():
     return Wd, Ht, base(
@@ -97,18 +89,24 @@ def s_where():
         sn.line("KOLKATA", 1160, 280),
         bg=sn.photo_bg(Wd, Ht, "sn24_crowd.jpg", "85% 50%", .48))
 
-def s_count():
-    days = max((sn.EVENT_DAY - __import__("datetime").date.today()).days, 0)
-    unit = "DAY TO GO" if days == 1 else "DAYS TO GO"
+def s_save():
     return Wd, Ht, base(
-        sn.line(str(days), 920, 200 * len(str(days)), bold=True),
-        sn.line(unit, 1150, 520, bold=True),
-        sn.line(F["date"], 1260, 560),
+        sn.line("SAVE THE DATE", 860, 560, bold=True),
+        sn.line(F["date"], 990, 840, bold=True),
+        sn.line("SEE YOU THERE", 1110, 520),
         bg=sn.photo_bg(Wd, Ht, "sn24_tree_b.jpg", "70% 50%", .48))
+
+def s_more():
+    return Wd, Ht, base(
+        sn.line("STARRY NIGHT 3.0", 850, 520),
+        sn.line(F["more"], 950, 760, bold=True),
+        sn.line("FOLLOW FOR UPDATES", 1060, 560),
+        sn.line("@NGO.AQUATERRA", 1150, 560, bold=True),
+        bg=sn.photo_bg(Wd, Ht, "sn24_dance.jpg", "50% 40%", .50))
 
 ORDER = ["what_%d" % i for i in range(1, 11)]
 sn.KINDS.update({"what_1": s1, "what_2": s2, "what_3": s_who, "what_4": s3, "what_5": s_cause, "what_6": s_help,
-                 "what_7": s_when, "what_8": s_where, "what_9": s_count, "what_10": s_more})
+                 "what_7": s_when, "what_8": s_where, "what_9": s_save, "what_10": s_more})
 if __name__ == "__main__":
     out = os.path.join(ROOT, "out", "starry_night", "what_is")
     asyncio.run(sn.render(ORDER, out_dir=out))
