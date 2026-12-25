@@ -72,8 +72,43 @@ def s_more():
         sn.line("@NGO.AQUATERRA", 1150, 560, bold=True),
         bg=sn.photo_bg(Wd, Ht, "sn24_dance.jpg", "50% 40%", .50))
 
-ORDER = ["what_1", "what_2", "what_3", "what_4", "what_5", "what_6", "what_7"]
-sn.KINDS.update({"what_1": s1, "what_2": s2, "what_3": s_who, "what_4": s3, "what_5": s_cause, "what_6": s4, "what_7": s_more})
+def s_help():
+    return Wd, Ht, base(
+        sn.line("HOW CAN YOU HELP?", 800, 700, bold=True),
+        sn.line("COME TO THE NIGHT", 930, 640, bold=True),
+        sn.line("BRING A FRIEND", 1030, 500),
+        sn.line("SHARE THE WORD", 1130, 500),
+        sn.line("EVERY TICKET SUPPORTS THE CAUSE", 1270, 800),
+        bg=sn.photo_bg(Wd, Ht, "sn24_tree_a.jpg", "10% 50%", .48))
+
+def s_when():
+    return Wd, Ht, base(
+        sn.line("WHEN?", 820, 300, bold=True),
+        sn.line(F["date"], 960, 840, bold=True),
+        sn.line(F["time"], 1070, 560, bold=True),
+        sn.line("2026", 1170, 200),
+        bg=sn.photo_bg(Wd, Ht, "sn24_tree_c.jpg", "20% 60%", .48))
+
+def s_where():
+    return Wd, Ht, base(
+        sn.line("WHERE?", 820, 340, bold=True),
+        sn.line("60, CHOWRINGHEE BANQUETS", 960, 860, bold=True),
+        sn.line("ROOFTOP", 1060, 320),
+        sn.line("KOLKATA", 1160, 280),
+        bg=sn.photo_bg(Wd, Ht, "sn24_crowd.jpg", "85% 50%", .48))
+
+def s_count():
+    days = max((sn.EVENT_DAY - __import__("datetime").date.today()).days, 0)
+    unit = "DAY TO GO" if days == 1 else "DAYS TO GO"
+    return Wd, Ht, base(
+        sn.line(str(days), 920, 200 * len(str(days)), bold=True),
+        sn.line(unit, 1150, 520, bold=True),
+        sn.line(F["date"], 1260, 560),
+        bg=sn.photo_bg(Wd, Ht, "sn24_tree_b.jpg", "70% 50%", .48))
+
+ORDER = ["what_%d" % i for i in range(1, 11)]
+sn.KINDS.update({"what_1": s1, "what_2": s2, "what_3": s_who, "what_4": s3, "what_5": s_cause, "what_6": s_help,
+                 "what_7": s_when, "what_8": s_where, "what_9": s_count, "what_10": s_more})
 if __name__ == "__main__":
     out = os.path.join(ROOT, "out", "starry_night", "what_is")
     asyncio.run(sn.render(ORDER, out_dir=out))
