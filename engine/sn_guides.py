@@ -79,13 +79,13 @@ def cover(l1, hot, l2, tone, sub="SWIPE"):
                   *([line(l2, 850, min(860, round(len(l2) * 46)), bold=True)] if l2 else []), _sub(sub, 960, 34))
 
 
-def photo_slide(h1, hot, tone, photos, chips, sub=None):
+def photo_slide(h1, hot, tone, photos, chips, sub=None, size=24):
     """Headline (white line + glowing word), three tilted photo cards, then rows of pills."""
     xs = ((100, 596, -7), (410, 590, 1), (710, 598, 7)) if len(photos) == 3 else ((200, 590, -5), (590, 598, 5))
     cw = 262 if len(photos) == 3 else 290
     cards = [_card(f, x, y, cw, 262, rot, foc, 11 + i) for i, ((f, foc), (x, y, rot)) in enumerate(zip(photos, xs))]
     return _frame(tone, line(h1, 392, round(len(h1) * 54), bold=True), line("", 498, min(920, round(len(hot) * 80)), bold=True, z=14, rich=_hot(hot, tone)),
-                  *([_sub(sub, 590, 30)] if sub else []), *cards, _chips(chips, 900 if len(chips) == 3 else 930, 24, 16))
+                  *([_sub(sub, 590, 30)] if sub else []), *cards, _chips(chips, 880 if len(chips) >= 3 else 930, size, 14 if len(chips) > 3 else 16))
 
 
 def big_slide(h1, big, h2, tone, rows=(), bigw=900):
@@ -249,8 +249,9 @@ def shop2():
     spine = f'<div style="position:absolute;left:409px;top:585px;width:4px;height:{140 * 3}px;background:rgba(255,255,255,.55);z-index:13"></div>'
     return _frame("pink", line("THE NIGHT,", 392, 560, bold=True), line("", 490, 760, bold=True, z=14, rich=_hot("HOUR BY HOUR.", "pink")), *rows, spine)
 def shop3():
-    return photo_slide("4 PM:", "STALLS OPEN.", "pink", [("charm.jpg", "50% 50%"), ("shades_clean.jpg", "50% 50%"), ("hoodie.jpg", "50% 50%")],
-                       [["UNBASIC", "ART ADDA", "SHIMMER POPS BY JG"], ["DIY SUNGLASSES", "PHOTOBOOTH"]], None)
+    return photo_slide("4 PM:", "STALLS OPEN.", "pink", [("sushi.jpg", "50% 50%"), ("shades_clean.jpg", "50% 50%"), ("waffle.jpg", "50% 50%")],
+                       [["UNBASIC", "ART ADDA", "SHIMMER POPS BY JG", "DIY SUNGLASSES"], ["ARTILY", "CRAVELLA", "SUBWAY", "PIZZA HUT", "REVER"],
+                        ["FUEL UP", "BITECLUB", "BOMBAY KULFI", "NANDU JI"], ["COTTON CANDY", "PHOTOBOOTH", "TOUCH UP MIRROR", "PERIOD PAIN SIMULATOR"]], None, size=21)
 def shop4():
     rows = [("PARACORD KEY RINGS", "RS. 400", None), ("CHARM PINS", "RS. 350", "3 CHARMS"), ("CHARM KEY RING", "RS. 380", "UP TO 5 CHARMS"), ("CHARM BRACELET", "RS. 300", "3 CHARMS, +RS. 50 EACH"),
             ("BAG TAG", "RS. 300", None), ("MINI BOUQUET KEYCHAIN", "RS. 350", None), ("NECK PIECE", "RS. 450", None), ("DIY TOTE BAGS", "RS. 450", None)]
@@ -272,7 +273,8 @@ def shop8(): return cta("SEE YOU THERE", "4 PM TO 9 PM", "MON 28 DECEMBER", "pin
 def _reg():
     sets = {"g_expect": [expect1, expect2, expect3, expect4, expect5, expect6, expect7], "g_dj": [dj1, dj2, dj3, dj4, dj5, dj6, dj7],
             "g_menu": [menu_cover, menu_artily1, menu_artily2, menu_artily3, menu_cravella, menu_subway, menu_pizzahut, menu_rever, menu_fuelup, menu_biteclub, menu_nandu, menu_kulfi, menu_end],
-            "g_shop": [shop1, shop2, shop3, shop4, shop5, shop6, shop7, shop8]}
+            "g_shop": [shop1, shop2, shop3, shop4, shop5, menu_artily1, menu_artily2, menu_artily3, menu_cravella, menu_subway, menu_pizzahut, menu_rever,
+                       menu_fuelup, menu_biteclub, menu_nandu, menu_kulfi, shop6, shop7, shop8]}
     for k, fns in sets.items():
         for i, f in enumerate(fns, 1):
             sn.KINDS[f"{k}_{i}"] = f
