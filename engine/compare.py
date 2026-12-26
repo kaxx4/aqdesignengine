@@ -28,7 +28,6 @@ Usage:
 import os
 import numpy as np
 from PIL import Image, ImageFilter
-from collections import Counter
 
 # Common analysis resolution. BOTH images are resampled to this, so what is compared
 # is RELATIVE geometry — which is the intent, and why the feed aspect here does not
@@ -74,12 +73,15 @@ def _bg_color(a, edge_frac=0.06):
     m = max(2, int(round(min(h, w) * edge_frac)))
     ring = np.concatenate([a[:m].reshape(-1, 3), a[-m:].reshape(-1, 3),
                            a[:, :m].reshape(-1, 3), a[:, -m:].reshape(-1, 3)])
-    if ring.size:
-        q = (ring // 24 * 24)
-        common = Counter(map(tuple, q)).most_common(1)[0][0]
-        return np.array(common, dtype=np.float32)
-    q = (a // 24 * 24).reshape(-1, 3)
-    return np.array(Counter(map(tuple, q)).most_common(1)[0][0], dtype=np.float32)
+    px = ring if ring.size else a.reshape(-1, 3)
+    b = (px // 24).astype(np.int32)
+    code = b[:, 0] * 121 + b[:, 1] * 11 + b[:, 2]
+    n = np.bincount(code, minlength=1331)
+    best = code[np.argmax(n[code] == n.max())]        # ties -> first seen, like Counter
+    # The bucket's FLOOR, up to 23 a channel below the true ground: AQ cream (244,239,224) reads as
+    # (240,216,216). Kept on purpose, because every recorded queue score and the style bank's measured
+    # fields were taken with it. Changing it to the bucket's median means re-measuring all of them.
+    return np.array([best // 121, best // 11 % 11, best % 11], dtype=np.float32) * 24
 
 
 def content_mask(a, tol=46, im=None, denoise=True):
@@ -126,10 +128,12 @@ def _palette(a, mask, k=6):
     """Dominant colours of the CONTENT only (background excluded), by coverage."""
     if not mask.any():
         return []
-    q = (a[mask] // 32 * 32)
-    cnt = Counter(map(tuple, q.astype(int)))
-    tot = sum(cnt.values())
-    return [(np.array(c, dtype=np.float32), n / tot) for c, n in cnt.most_common(k)]
+    q = (a[mask] // 32).astype(np.uint16)
+    code = q[:, 0] * 64 + q[:, 1] * 8 + q[:, 2]
+    u, first, n = np.unique(code, return_index=True, return_counts=True)
+    order = np.lexsort((first, -n))[:k]               # ties -> first seen, like Counter
+    return [(np.array([u[i] // 64, u[i] // 8 % 8, u[i] % 8], dtype=np.float32) * 32,
+             int(n[i]) / len(code)) for i in order]
 
 
 _QSTEP = 32          # _palette quantizes with `// 32 * 32`; these must agree.
@@ -355,8 +359,7 @@ def find_panels(path, min_frac=0.04, max_frac=0.60, tol=34, gap=6):
             if v and start is None:
                 start = i
             elif not v and start is not None:
-                if (i - start) >= span * min_frac:
-                    out.append((start, i))
+                out.append((start, i))
                 start = None
         return out
 
@@ -376,7 +379,8 @@ def find_panels(path, min_frac=0.04, max_frac=0.60, tol=34, gap=6):
                 out.append([s, e])
         return out
 
-    cols, rows = _merge(cols), _merge(rows)
+    cols = [r for r in _merge(cols) if r[1] - r[0] >= W_ * min_frac]
+    rows = [r for r in _merge(rows) if r[1] - r[0] >= H_ * min_frac]
     panels = []
     for (ry0, ry1) in rows:
         for (cx0, cx1) in cols:

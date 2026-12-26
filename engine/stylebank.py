@@ -36,8 +36,10 @@ def _load():
 
 def _save(b):
     os.makedirs(os.path.dirname(BANK), exist_ok=True)
-    with open(BANK, "w", encoding="utf-8") as f:
+    tmp = f"{BANK}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(b, f, indent=2, ensure_ascii=False)
+    os.replace(tmp, BANK)
 
 
 def _compare():
@@ -317,7 +319,7 @@ def brief(style, subject, canvas=None):
         "",
         "BUILD IT:",
         f"  1. open the reference:  training_samples/reference_posters/{style.get('file')}",
-        f"  2. measure it:          compare.geometry(path)"
+        "  2. measure it:          compare.geometry(path)"
         + ("   <- build to THESE numbers" if targets else
            "   <- read the SHAPE of the layout; see the warning above before"
            " treating any fraction as a target"),
@@ -649,7 +651,10 @@ def todo():
 
 
 if __name__ == "__main__":
-    cmd = sys.argv[1] if len(sys.argv) > 1 else "measure"
+    for _f in (sys.stdout, sys.stderr):
+        try: _f.reconfigure(encoding="utf-8")
+        except Exception: pass
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "help"
     if cmd == "measure":
         measure()
     elif cmd == "schema":
@@ -664,7 +669,11 @@ if __name__ == "__main__":
         todo()
     elif cmd == "pick":
         kw = dict(a.split("=", 1) for a in sys.argv[2:] if "=" in a)
+        bad = set(kw) - {"subject", "seed", "dept", "canvas", "ground", "hero", "kind"}
+        if bad:
+            raise SystemExit(f"pick: unknown option(s) {sorted(bad)}")
+        subject = kw.pop("subject", "(no subject given)")
         seed = int(kw.pop("seed")) if "seed" in kw else None
-        print(brief(pick(seed=seed, **kw), kw.pop("subject", "(no subject given)")))
+        print(brief(pick(seed=seed, **kw), subject, canvas=kw.get("canvas")))
     else:
         print(__doc__)

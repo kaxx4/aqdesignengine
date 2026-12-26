@@ -12,7 +12,7 @@ the documented entry point. The run sat at 3 done of 74 while 36 had been worked
 
 Run:  PYTHONIOENCODING=utf-8 python scratchpad/test_runqueue.py
 """
-import importlib.util, io, json, os, sys, tempfile
+import importlib.util, io, os, sys, tempfile
 
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ENGINE = os.path.join(os.getcwd(), "engine")
@@ -166,5 +166,41 @@ try:
 finally:
     rq.QPATH = _real2
     shutil.rmtree(_tmp2, ignore_errors=True)
+
+# ── CONCURRENT WRITERS AND CRASHES (2026-12-25) ─────────────────────────────
+# Twelve sessions recording twelve different posters at once kept FOUR of the results: each one
+# loaded the file, changed its own row and wrote the whole thing back over the others. And a
+# process killed half way through that write left a truncated file every later command died on.
+import subprocess as _sp
+_tmp3 = tempfile.mkdtemp(prefix="aq_q3_")
+_q = os.path.join(_tmp3, "q.json")
+_real3 = rq.QPATH
+try:
+    rq.QPATH = _q
+    rq._save({"accept_score": 0.16, "items": {
+        f"s{i}": {"file": f"{i}.jpg", "status": "pending", "score": None, "iters": 0, "note": ""}
+        for i in range(12)}})
+    _code = ("import sys; sys.path.insert(0, 'engine'); import runqueue as r; r.QPATH = sys.argv[1]; "
+             "sys.exit(r.main(['record', sys.argv[2], '0.2', '3', 'an', 'unquoted', 'note']))")
+    _ps = [_sp.Popen([sys.executable, "-c", _code, _q, f"s{i}"], stdout=_sp.DEVNULL) for i in range(12)]
+    _rcs = [p.wait() for p in _ps]
+    _items = rq._load()["items"]
+    ok(_rcs == [0] * 12 and all(v["score"] == 0.2 for v in _items.values()),
+       "12 processes recording at once keep all 12 results")
+    ok(_items["s0"]["note"] == "an unquoted note",
+       "an unquoted note is kept whole (its second word used to be stored as the render path)")
+
+    _before = open(_q, encoding="utf-8").read()
+    try:
+        rq._save({"items": {"s0": {"score": float("nan")}}})
+    except ValueError:
+        pass
+    ok(open(_q, encoding="utf-8").read() == _before,
+       "a save that fails half way leaves the old queue intact")
+    ok(rq.main(["record", "s0", "nan", "5"]) == 2 and rq.main(["record"]) == 2,
+       "a non-finite score or missing arguments is a usage error, not corrupt JSON or a traceback")
+finally:
+    rq.QPATH = _real3
+    shutil.rmtree(_tmp3, ignore_errors=True)
 
 print(f"\nALL {N} ASSERTIONS PASSED")

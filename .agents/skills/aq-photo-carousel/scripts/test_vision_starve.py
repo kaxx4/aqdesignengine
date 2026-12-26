@@ -4,11 +4,13 @@ Each assertion reproduces the real bug found in the 2026 workshop carousel batch
 plan_spots returned [] on dense indoor photos, so slides rendered with NO doodles at all and
 every gate still said CLEAN — the craft layer vanished silently.
 """
-import os, sys, importlib.util
+import os, sys, tempfile, importlib.util
+import numpy as np
+from PIL import Image
 
-# Repo root from THIS FILE's location — walk up to the directory holding
-# CLAUDE.md. A hardcoded root broke 50 files after the repo moved.
-_r = os.path.abspath(__file__)
+# Repo root from THIS FILE's location: walk up to the folder holding CLAUDE.md, so the copy
+# inside the aq-photo-carousel skill is the same file, byte for byte.
+_r = os.path.dirname(os.path.abspath(__file__))
 while _r != os.path.dirname(_r) and not os.path.exists(os.path.join(_r, "CLAUDE.md")):
     _r = os.path.dirname(_r)
 os.chdir(_r)
@@ -25,7 +27,6 @@ def load(n):
 
 vision = load("vision")
 W, H = 1080, 1350
-SRC = "scratchpad/carousel_2026"
 n_pass = 0
 
 
@@ -36,8 +37,22 @@ def check(label, cond):
     print(f"  ok  {label}")
 
 
-# ── the exact photo that rendered with zero doodles in learners_den v1 ────────────────
-dense = f"{SRC}/learners_den_art/src_images/06.jpg"
+# ── a stand-in for the photo that rendered with zero doodles in learners_den v1 ────────
+# The real one is a classroom full of children, so it is gitignored, and this suite failed on
+# every clean clone because of it. What mattered about that photo was its STRUCTURE, which is
+# reproduced here: hard detail down both sides and around two patches of bare wall, which meet
+# the frame only at its TOP, over a softer crowd that never reaches an edge. Cut the top off and
+# nothing left qualifies as background.
+_rng = np.random.default_rng(7)
+_noise = _rng.integers(0, 2, (H // 6, W // 6)).repeat(6, 0).repeat(6, 1).astype(np.float32)
+_v = 40 + 60 * _noise                                                        # the crowd
+_v[:, :90] = _v[:, -90:] = 0
+_v[:540] = 0
+_v += np.where(_v == 0, 10 + 235 * _noise, 0)                                # the hard detail
+for x0, x1, tone in ((90, 490, 190), (590, 990, 175)):
+    _v[:450, x0:x1] = tone                                                   # the wall
+dense = os.path.join(tempfile.mkdtemp(prefix="aq_vis_"), "classroom.png")
+Image.fromarray(np.stack([_v * .62, _v * .8, _v], -1).astype(np.uint8)).save(dense)   # cool: no skin tones
 
 # The historical condition was BOTH things at once: a full-width top exclude band AND the
 # strict default percentile. That combination is what returned [] and shipped a bare slide.
@@ -74,6 +89,8 @@ for s in spots:
     check(f"spot at ({s['x']},{s['y']}) has real clearance", s["clearance_px"] > 0)
     check(f"spot at ({s['x']},{s['y']}) is on canvas",
           0 <= s["x"] and 0 <= s["y"] and s["x"] + s["size"] <= W and s["y"] + s["size"] <= H)
+
+    check(f"spot at ({s['x']},{s['y']}) is on the wall, not in the crowd", s["y"] < 450)
 
 # 6. determinism — same seed, same plan (batch output must be reproducible)
 again, _ = vision.plan_spots_relaxed(dense, W, H, n=4, seed=1)
