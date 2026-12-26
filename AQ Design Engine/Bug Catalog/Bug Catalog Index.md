@@ -1,6 +1,6 @@
 # Bug Catalog Index
 
-Every recurring visual failure class caught during the 44-sample Workflow B pass, now guarded by an encoded rule. See [[10 The Bug Catalog]] for the source table.
+Every recurring visual failure class caught during the 44-sample Workflow B pass and the friendship_day carousel. Most are guarded by an encoded rule. Some guards are opt-in or advisory (see each note's Encoded guard line). Two have no automatic gate: [[Nested doodles svg inherits the parent viewBox]] (discipline only) and [[Wide bottom-anchored child in rotated overflow parent renders blank]] (manual diagnostic only). Corrected 2026-10-08. See [[10 The Bug Catalog]] for the source table.
 
 - [[Element clips off-canvas|Element clips off-canvas]] — seen in 6, 9, 10
 - [[Doodle-badge dropped over text or shape|Doodle-badge dropped over text or shape]] — seen in 26, 27, 32

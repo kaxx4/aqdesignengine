@@ -19,7 +19,7 @@ When building a piece, you DECIDE per layer what to include and what to leave ou
 2. **PHOTO** — none / full-bleed / cut-out-tilted-framed / in-a-shape. Real assets only. Chunky white+ink border + hard shadow when framed. Scrim when text overlaps.
 3. **TYPE** — headline NeutralFace 900 UPPERCASE; ≤1 Instrument Serif italic accent word; body Eina lowercase (short); labels JetBrains Mono UPPERCASE. Numbers can be heroes. Clear size cadence.
 4. **ELEMENTS (energy)** — OPTIONAL: doodles (0–3, clean/rough, AQ-specific globe/leaf/paw/tree for fingerprint), snarky chips (dry lowercase asides in accent pills), micro-chips, stickers, dividers/rules, corner marks, background geometry. Use FEWER, intentional. Skip entirely on dense pieces.
-5. **BRAND FURNITURE** — logo (bare colored wordmark, NO pill, light zones only; on dark pieces put it in a light top-bar/footer). handle. soft CTA. ≥1 fingerprint (real number/name/project).
+5. **BRAND FURNITURE** — logo (bare colored wordmark on light zones; on dark/photo pieces a pill is allowed, per the owner ruling of 2026-10-08. The earlier "NO pill" rule is kept as history in [[Logo]]). handle. soft CTA. ≥1 fingerprint (real number/name/project).
 
 ## RHYTHM & FRAMING AS A MENU (not a rule)
 `rhythm.py` offers an even-cadence band engine — use it WHEN a piece wants an even beat. Do NOT use it every time. Other rhythm tools: one giant focal + quiet space; syncopated/uneven gaps; repeated echo beats; a single color doing the pulsing. Dividers (`rule()`) are ONE optional way to mark a beat — reach for them occasionally, not by default.
@@ -83,15 +83,24 @@ Every dense piece = 4–5 stacked layers, and the BACKGROUND is never plain:
 5. foreground stickers/bubbles overlapping even the focal
 Background-layer shapes/marks may sit BEHIND text (low z-index, not audited). Foreground doodles/chips/bubbles MUST dodge text (tagged .measure, audited). NEXT ENGINE UPGRADE: auto-place fillers in measured free zones so density isn't manual whack-a-mole.
 
-## FILES
-- `core.py` — tokens, fonts, real assets, sizes. The raw materials.
-- `build.py` — the generator vocabulary + render/audit gate + measure_free.
-- `rhythm.py` — optional even-cadence engine + `snap()`.
-- `doodles.py` — 20-shape pack (clean/rough + globe/leaf/paw/tree).
-- `audit.py` — overlap + margin auditor (the gate); whitelists intended overlaps.
-- `pieces.py` — the authored piece specs (each a small function). ADD new piece types here.
+> [!note] Resolved 2026-10-08: checked against `engine/` on disk. The live generator paths are `engine/engine.py` `generate()` (Workflow A, self-correcting) and `engine/dispatch.py` `poster()` / `stories()` (the DISPATCH roundup). The authored-spec path named in the PIPELINE section above is not live: `pieces.py` is not in the repo, and `html_from_spec` appears only in a docstring in `engine/build.py`, not as a definition. The old FILES list is kept below as history.
+
+## FILES (corrected 2026-10-08, from `engine/` on disk)
+- `core.py` — tokens, fonts, real assets, sizes; `text_on`, `on_cream`, `on_dark`, `accent_for`.
+- `build.py` — `page`, `render()` (runs audit, `measure_dom`, `css_var_check`, and preflight), `logo()`, `measure_text`.
+- `layout.py` — static pre-render checks, `preflight`, `collision_nudge`, `wash_scan`, `text_contrast_check`.
+- `audit.py` — DOM margin/overlap gate; whitelists intended overlaps.
+- `reconcile.py` — `measure_dom` (the real DOM), `reconcile_boxes`.
+- `preview.py`, `ref_metrics.py`, `metrics.py` — pixel critique and metric targets.
+- `doodles.py` — doodle pack; `stamp()` is the colour-correct entry point.
+- `rhythm.py` — 8px snap. `tex.py` — textures. `shapes.py` — stickers, ribbons, silhouettes.
+- `engine.py` — Workflow A: `RULES`, `ARCHETYPE_PROFILES`, `ARCHETYPES` (4 wired), `generate()`.
+- `archetypes.py` — geometry entries for 8 archetypes. Nothing imports it, and it raises NameError on import (`os` is not imported). See [[Engine State]].
+- `dispatch.py` — DISPATCH roundup: `poster()`, `stories()`.
+- `compare.py`, `runqueue.py`, `vision.py`, `stylebank.py`, `whitespace.py` — support tools.
 - `assets/` — fonts, real logo, real photos.
-- `DECISIONS.md` — running log of every standing ruling. Read it before generating.
+- Repo `brain/DECISIONS.md` — the running log of standing rulings. Read it before generating.
+- Not in the repo (checked 2026-10-08): `pieces.py`, `finish.py`. The helper names in LAYER 4.5 below are not defined anywhere in the repo.
 
 ## LAYER 4.5 — EYE CANDY (BRAND-NATIVE richness — adaptive, never imported)
 CRITICAL: eye candy must be expressed through AQ's OWN visual language, NOT generic design tricks. AQ is FLAT bold color + THICK ink outlines + cream/ink base + hand-drawn energy + print texture. Chrome gradients, glossy speculars, glassmorphism, soft blurred shadows, 3D-extrude-with-light = WRONG, they break AQ's identity. Do NOT use them.
@@ -106,7 +115,7 @@ AQ's richness comes from MORE OF WHAT AQ ALREADY IS:
 
 THE EYE-CANDY PASS (run after composing, all brand-native):
 1. Give the focal + key stickers HARD ink offset shadow (6px) + thick outline. 2. Put halftone/grain INSIDE flat fills (no dead-flat). 3. Add layered cut-paper depth to 1-2 hero shapes. 4. One BOLD-COLOR-CONTRAST hero (not a chrome object). 5. Sprinkle hand-drawn ink sparks + doodles in gaps. If it looks glossy/3D/SaaS, it's off-brand — flatten back to ink+halftone.
-Helpers (finish.py, all brand-native): grain_layer, halftone_in, sticker, cutpaper_stack, hardshadow_text, rich_panel, spark.
+Helpers (named as "finish.py, all brand-native"; not present in the repo as of 2026-10-08, historical): grain_layer, halftone_in, sticker, cutpaper_stack, hardshadow_text, rich_panel, spark. The live equivalents are `shapes.sticker()` and `tex.py`.
 
 ## EYE CANDY IS MODE-CONDITIONAL (from "Architecture of Attraction" analysis)
 CORE PRINCIPLE: eye candy is a STRUCTURAL ASSET deployed differently per mode, never a global "make it richer" dial. The rule is CONTROLLED IMBALANCE — decoration deviates from the rigid grid, then RESOLVES back into a structured unit. Structure (ACC) = skeleton; eye candy = muscle/skin; the tension between them is the delight. Uncontrolled decoration = cognitive overload + distrust.

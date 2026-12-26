@@ -16,21 +16,15 @@ THE LANGUAGE (user ruling: "a softer, cleaner variant", rounded corners and fram
 
 Everything returns HTML strings. Rendering goes through build.render (the standing gate); nothing here touches the browser.
 """
-import base64, html as _html, io, json, os, re
-from PIL import Image
-
-import importlib.util as _iu
+import base64, html as _html, io, os, re, sys
+from PIL import Image, ImageOps
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(_HERE)
+sys.path.insert(0, _HERE)
+from boot import load
 
-
-def _load(n):
-    s = _iu.spec_from_file_location(n, os.path.join(_HERE, n + ".py"))
-    m = _iu.module_from_spec(s); s.loader.exec_module(m); return m
-
-
-core = _load("core")
+core = load("core")
 ASSETS = os.path.join(_HERE, "assets", "sponsorship")
 
 # ── tokens ────────────────────────────────────────────────────────────────────────────────────
@@ -57,10 +51,11 @@ _IMG = {}
 def uri(path, maxside=1500, q=84):
     """data: URI for an asset (path relative to engine/assets/sponsorship, or absolute). Big photos are shrunk once and cached."""
     p = path if os.path.isabs(path) else os.path.join(ASSETS, path)
-    if p in _IMG: return _IMG[p]
+    key = (p, maxside, q)
+    if key in _IMG: return _IMG[key]
     ext = os.path.splitext(p)[1].lower()
     if ext in (".jpg", ".jpeg", ".png") and os.path.getsize(p) > 250_000:
-        im = Image.open(p)
+        im = ImageOps.exif_transpose(Image.open(p))      # re-encoding drops the EXIF tag, so bake the rotation in
         if max(im.size) > maxside: im.thumbnail((maxside, maxside), Image.LANCZOS)
         buf = io.BytesIO()
         if im.mode in ("RGBA", "LA", "P"): im.convert("RGBA").save(buf, "PNG", optimize=True); mime = "image/png"
@@ -69,7 +64,7 @@ def uri(path, maxside=1500, q=84):
     else:
         mime = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "svg": "image/svg+xml"}[ext[1:]]
         out = f"data:{mime};base64," + base64.b64encode(open(p, "rb").read()).decode()
-    _IMG[p] = out
+    _IMG[key] = out
     return out
 
 
@@ -91,7 +86,7 @@ def photo(i, focus="50% 50%", r=R_FRAME, extra="", tag="photo", alt=""):
 
 def crop_uri(path, box, maxside=1200):
     """data URI of a crop (fractions x0,y0,x1,y1) of an asset. Used to lift a poster out of an Instagram screenshot."""
-    im = Image.open(asset(path)).convert("RGB"); w, h = im.size
+    im = ImageOps.exif_transpose(Image.open(asset(path))).convert("RGB"); w, h = im.size
     im = im.crop((int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h)))
     if max(im.size) > maxside: im.thumbnail((maxside, maxside), Image.LANCZOS)
     b = io.BytesIO(); im.save(b, "JPEG", quality=88)

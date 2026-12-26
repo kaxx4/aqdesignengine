@@ -4,9 +4,10 @@
 
 **Encoded guard:** `layout.dominance_check` (opt-in)
 
-This failure class was caught by eye during the 44-sample Workflow B recreation pass and is now
-guarded by an automated rule in `engine/layout.py` (or `engine/preview.py` / `engine/build.py` as
-noted), per the "encode the fix" loop in [[08 Encoding A Fix]].
+This failure class was caught by eye during the 44-sample Workflow B recreation pass. It has a rule
+(see Encoded guard above), but that guard is opt-in and does not run unless a caller passes it. The
+rule came from the "encode the fix" loop in [[08 Encoding A Fix]]. (Corrected 2026-10-08: the
+earlier wording said "automated".)
 
 ## Samples where this was seen
 [[Sample 42]]

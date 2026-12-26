@@ -3,8 +3,8 @@
 Goal: `oneshot(brief)` produces a finished, on-brand AQ piece with no per-piece steering, and keeps
 doing so across hundreds of posts without collapsing into a template.
 
-Read `brain/VISUAL_DNA.md` first — it establishes WHY this order is mandatory. Short version: the
-engine currently reaches ~20% of its own reference corpus, so automating decisions today would just
+Read [[VISUAL_DNA]] first — it establishes WHY this order is mandatory. Short version: the
+engine currently reaches about 14% of its own reference corpus fully (6 of 44) and about 32% fully or partly (14 of 44), so automating decisions today would just
 produce fast, confident repetition. Vocabulary before autonomy.
 
 ---
@@ -46,7 +46,7 @@ BRIEF                      the ONLY human input. Thin: a topic, optionally an in
 ## THE FOUR LAYERS THAT DON'T EXIST YET
 
 ### [1] DIRECTOR — `engine/director.py`
-Encodes the TASTE.md cascade. Today steps 1–5 of that cascade are hand-fed via `JOBS`; that is the
+Encodes the [[TASTE]] cascade. Today steps 1–5 of that cascade are hand-fed via `JOBS`; that is the
 literal definition of "not autonomous."
 
 ```
@@ -58,14 +58,14 @@ decide(brief, ledger) -> spec {
 Rules it must encode:
 - **intent → archetype affinity** (a stat-led brief wants `number_hero`; a roster/list wants
   `card_grid_board` or `stacked_zones`; a single defiant line wants `giant_type`).
-- **TASTE.md test B, mechanised:** if the chosen archetype OR reading axis matches either of the last
+- **[[TASTE]] test B, mechanised:** if the chosen archetype OR reading axis matches either of the last
   two ledger entries, force the next-best candidate. "Two pieces in a row sharing a skeleton =
   failure" becomes a hard constraint, not an aspiration.
 - **cascade coupling:** `base_field` constrains `palette_mode` (a flooded field can't also run
   container-fill accents), which constrains `type_treatment` (reserved type colour, VISUAL_DNA §2).
 
 ### [2] COPYWRITER — `engine/copy.py`
-`ENGINE_STATE.md` already records the failure this fixes: the content banks hold 4 and 10 entries, so
+[[ENGINE_STATE]] already records the failure this fixes: the content banks hold 4 and 10 entries, so
 "exact wording repeats across the 44 batch samples." A generator that repeats its copy every ~10
 posts is not a long-term generator.
 
@@ -88,11 +88,13 @@ autonomy and repetition are the same thing.
 
 ## BUILD ORDER (dependency-correct — do not reorder)
 
+> [!note] Resolved 2026-10-08: the canonical pending list is [[ENGINE_STATE]] (`diagonal_cascade`, `off_frame_bleed`, `scatter_collage`, `isometric_grid`, `corner_anchor`). Code agrees. `card_grid_board`, `sticker_pile` and `photo_card_stack` are in no engine module. Row 3 below is aligned to the canonical list.
+
 | # | Work | Why it must come first |
 |---|---|---|
 | 1 | **Gate intent profiles** (VISUAL_DNA §6) | Until gates carry per-archetype intent, every new archetype fights `bounds_check` / `collision_check` / `dominance_check`. Blocks everything downstream. |
 | 2 | **Shared primitives** — `sticker_treatment`, `off_frame`, `connector`, `word_layer`, `layered_sheet`, `ticker_bar`, `stitch_stickers` | Every new archetype composes from these; building archetypes first means writing them 4×. |
-| 3 | **4 archetypes** — `card_grid_board`, `sticker_pile`, `photo_card_stack`, `diagonal_cascade` | Takes corpus coverage ~20% → ~60%. `diagonal_cascade`'s spec is already fully derived from `ca484173fb`. |
+| 3 | **Pending archetypes, canonical list** — `diagonal_cascade`, `off_frame_bleed`, `scatter_collage`, `isometric_grid`, `corner_anchor` (per [[ENGINE_STATE]]). `card_grid_board` and `photo_card_stack` are not on the canonical roadmap (owner decision). | The original coverage estimate (~20% → ~60%) assumed the off-roadmap names, so re-estimate before relying on it. `diagonal_cascade`'s spec is already fully derived from `ca484173fb`. |
 | 4 | **Ledger** | Director and copywriter both depend on it. |
 | 5 | **Director** | Needs a vocabulary worth choosing from (3) and memory to vary against (4). |
 | 6 | **Copywriter** | Needs the spec from (5) to know which slots to fill. |
@@ -129,7 +131,7 @@ autonomy and repetition are the same thing.
     negatives cost a placement; false positives cost a doodle on someone's face. Wrong in the cheap
     direction on purpose.
 
-- `brain/VISUAL_DNA.md` + `brain/dna/batch_01..06.md` — all 44 references analysed.
+- [[VISUAL_DNA]] + `brain/dna/batch_01..06.md` — all 44 references analysed.
 
 **Not built** — layers 1, 2, 5 above, plus build-order items 1–3 and 7.
 
@@ -137,7 +139,7 @@ autonomy and repetition are the same thing.
 
 ## THE STANDING PRINCIPLE
 
-`ENGINE_STATE.md` already says it: *"If any output quality depends on LLM judgment rather than an
+[[ENGINE_STATE]] already says it: *"If any output quality depends on LLM judgment rather than an
 encoded rule, that's a bug in the ENGINE."* This map is the list of judgments still being made by
 hand. Each one closed is one fewer reason a generation needs supervision.
 
@@ -146,7 +148,7 @@ should be catching *taste* questions, not "the chip is on someone's face." That 
 
 ## See also
 The COPYWRITER component (§[2] above) now has a full spec, not just this map's summary:
-`VOICE.md` (the resolver itself) and `IDEATION.md` (what to write about, upstream of how it
+[[VOICE]] (the resolver itself) and [[IDEATION]] (what to write about, upstream of how it
 sounds — its §5a maps post-types onto this file's archetypes, built and pending alike). The
-LEDGER (§[5]) is designed to be shared: `IDEATION.md` §8.1 extends it with pillar/post-type
-columns rather than building a second ledger. Full node map: `CONTENT_SYSTEM.md` §6.
+LEDGER (§[5]) is designed to be shared: [[IDEATION]] §8.1 extends it with pillar/post-type
+columns rather than building a second ledger. Full node map: [[CONTENT_SYSTEM]] §6.

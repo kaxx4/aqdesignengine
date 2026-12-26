@@ -20,4 +20,4 @@ noted), per the "encode the fix" loop in [[08 Encoding A Fix]].
 Collision AUTO-nudge is now encoded: `layout.collision_nudge` repositions the later-placed
 element of a colliding pair away from the earlier (anchor) one, opt-in via
 `preflight(..., auto_nudge=True)`. Self-test: `scratchpad/test_collision_nudge.py`. See
-[[Collision auto-nudge (session 9)]] in the Decisions log for the full story.
+[[Collision auto-nudge (session 9, closes the §12 pending item)|Collision auto-nudge (session 9)]] in the Decisions log for the full story.

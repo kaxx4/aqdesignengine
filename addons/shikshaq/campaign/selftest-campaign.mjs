@@ -10,7 +10,7 @@ import { CAPTIONS, HASHTAGS } from './captions.mjs';
 import { validateSpec, validateAll, validateText } from './validate-campaign.mjs';
 import { resolveItem, fillTokens } from './resolve.mjs';
 import { pickSubject, byline, rows } from './wire-data.mjs';
-import { feedPosts } from './texts.mjs';
+import { feedPosts, pushTexts } from './texts.mjs';
 
 let n = 0;
 const ok = (c, m) => { n++; if (!c) { console.error(`FAIL ${n}: ${m}`); process.exit(1); } };
@@ -62,7 +62,11 @@ ok(WEEKS.every(w => w.days.every(d => !d.reel || REELS[d.reel])), 'every planned
 ok(AQUATERRA.every(t => expand(t).length), 'the AquaTerra list must name real posts');
 
 // 25-28 the data importer
-ok(pickSubject('Mathematics, Physics') === 'Maths' && pickSubject('Biology') === 'Maths', 'subject mapping falls back to Maths rather than inventing one');
+ok(pickSubject('Mathematics, Physics') === 'Maths' && pickSubject('Biology') === 'Science' && pickSubject('Economics') === 'Commerce' && pickSubject('Computer Science') === 'Computer', 'a subject maps to the site subject that covers it');
+ok(pickSubject('Bengali') === null && pickSubject('Political Science') === null && pickSubject('') === null, 'a subject the site does not list stays blank: "Maths" was printed under a review of a Biology tutor');
+ok(fillTokens('{{review.0.first}}, {{review.0.subject}}', { reviews: [{ first: 'A.', subject: null }] }).text === 'A.', 'a review with no subject leaves no gap and no pending slot');
+const quoted = pushTexts({ reviews: Array.from({ length: 12 }, () => ({ text: 'She got me from 60 to 91 in Class 10.', first: 'A.', subject: 'Maths' })), tutors: [] });
+ok(quoted.errors.length === 0, 'a digit inside a real review is quoted, not gated: ' + quoted.errors.join('; '));
 ok(byline({ full_name: 'Riya Sen', is_anonymous: false }, 'initial') === 'R.', 'a reviewer who is a school student shows as an initial by default');
 ok(byline({ full_name: 'Riya Sen', is_anonymous: true }, 'first') === 'A parent', 'an anonymous review must stay anonymous in every mode');
 ok(Array.isArray(rows('/nonexistent')) === false, 'a missing export reads as null, not an empty success');

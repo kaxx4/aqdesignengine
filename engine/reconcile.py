@@ -1,10 +1,10 @@
-import os
+import os, sys
 # GEOMETRIC RECONCILIATION — when eyes are unavailable, catch structural flaws by measuring
 # actual element extents in the rendered DOM. Catches: text overflow, off-canvas, element collisions
 # beyond the audit whitelist, text-wider-than-container, elements past margins.
-import asyncio, importlib.util
-def load(n):
-    s=importlib.util.spec_from_file_location(n,os.path.join(os.path.dirname(os.path.abspath(__file__)),f"{n}.py")); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+import asyncio
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from boot import load, launch
 # engine.py is loaded LAZILY. It imports build.py, and build.py now imports this
 # module for measure_dom() — loading it at import time would close that circle.
 # measure_dom needs nothing from it; only the Workflow A probe() does.
@@ -40,7 +40,7 @@ W,H=1080,1350; M=64
 # loaded page and it reports what is ACTUALLY on screen. build.render() calls it
 # on every render now, reusing the page it already has, so it costs ~15ms.
 
-_MEASURE_JS = """els => els.map(e => {
+_MEASURE_JS = r"""els => els.map(e => {
   const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
   // AN SVG's `className` IS AN SVGAnimatedString, NOT A STRING. It is truthy, so it
   // won every `||` here and the tag serialized as `{}` — real reports read
@@ -57,6 +57,9 @@ _MEASURE_JS = """els => els.map(e => {
            sw: e.scrollWidth, cw: e.clientWidth,
            sh: e.scrollHeight, ch: e.clientHeight,
            ox: cs.overflowX, oy: cs.overflowY,
+           // the wrapper of one rotated svg: doodles.stamp(rot=) and shapes.sticker(rot=)
+           rotArt: e.children.length === 1 && e.children[0].tagName.toLowerCase() === "svg" &&
+                   !["", "none"].includes(getComputedStyle(e.children[0]).transform),
            fixedW: /\d/.test(e.style.width || ""),
            fixedH: /\d/.test(e.style.height || ""),
            // Does this element's OWN TEXT actually reach the surface? Sample a few
@@ -69,7 +72,8 @@ _MEASURE_JS = """els => els.map(e => {
            // the wordmark vanished completely, with nothing reported (session 10f,
            // agent f62f8). A logo is content, not decoration. An <img>/<svg> counts,
            // and so does anything the author tagged `logo`.
-           ownText: [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
+           ownText: [...e.childNodes].some(n => (n.nodeType === 3 || (n.nodeType === 1 &&
+                      getComputedStyle(n).display === "inline")) && n.textContent.trim())
                     // CASE MATTERS: an SVG element's tagName is the lowercase "svg",
                     // not "SVG", because it lives in the SVG namespace. The first
                     // version of this compared against "SVG" and therefore matched
@@ -103,8 +107,19 @@ _MEASURE_JS = """els => els.map(e => {
                // plainly visible in the render. Every photo_ink piece in the
                // corpus cries wolf without this (found building DISPATCH).
                if ((s.mixBlendMode || "normal") !== "normal") return false;
-               if (s.backgroundImage && s.backgroundImage !== "none") return true;
-               const m = (s.backgroundColor || "").match(/rgba?\\(([^)]+)\\)/);
+               // A LINE TEXTURE IS MOSTLY HOLES. tex.grid_lines()/stripes() are gradients
+               // that run to transparent between 2px rules; treating any background-image
+               // as solid called a whole teal panel 'buried' under its own grid, and named
+               // the logo as the culprit (persona run round 3). A gradient with see-through
+               // stops only blocks if the element ALSO has an opaque colour fill. Solid
+               // patterns (checkerboard) have no clear stop and still block.
+               if (s.backgroundImage && s.backgroundImage !== "none") {
+                 const bi = s.backgroundImage;
+                 const holes = /gradient\(/.test(bi) && !/url\(/.test(bi) &&
+                               /(transparent|rgba\([^)]*,\s*0(\.0+)?\))/.test(bi);
+                 if (!holes) return true;
+               }
+               const m = (s.backgroundColor || "").match(/rgba?\(([^)]+)\)/);
                if (!m) return false;
                const p = m[1].split(",").map(parseFloat);
                return p.length < 4 || p[3] >= 0.9;
@@ -140,12 +155,18 @@ _MEASURE_JS = """els => els.map(e => {
            behind: (() => {
              const cs2 = getComputedStyle(e);
              const own = cs2.backgroundColor || "";
-             const m = own.match(/rgba?\\(([^)]+)\\)/);
+             const m = own.match(/rgba?\(([^)]+)\)/);
              if (!m) return null;
              const p = m[1].split(",").map(parseFloat);
              if (p.length >= 4 && p[3] < 0.9) return null;   // not an opaque fill
              if ((cs2.backgroundImage || "none") !== "none") return null;
              if (r.width < 4 || r.height < 4) return null;
+             // A FULL-BLEED BACKDROP IS THE GROUND, not a shape lost on it. Every AQ
+             // page opens with `position:absolute;inset:0;background:<bg>`, which is
+             // the field itself and trivially equals the page behind it. The static
+             // scan this replaced had exactly this exemption; leaving it out made the
+             // check fire on all eight slides of the first real piece built with it.
+             if (r.width >= innerWidth - 2 && r.height >= innerHeight - 2) return null;
              // AN EDGE MAKES IT VISIBLE. The AQ craft layer is a thick ink outline
              // and a hard offset shadow (section 9), and a paper card on the cream
              // page is MEANT to read by its edge rather than its fill — that is the
@@ -167,9 +188,14 @@ _MEASURE_JS = """els => els.map(e => {
                if (t === e) { past = true; continue; }
                if (!past) continue;                          // above us; not the backing
                if (e.contains(t)) continue;                  // our own child
+               // A PHOTO IS A BACKING SURFACE. An <img> has no background colour, so the
+               // walk stepped through it to the page ground and called the cream logo
+               // pill on a full-bleed photo invisible (persona run round 3). Colour
+               // distance cannot judge a picture: stop, say nothing.
+               if (/^(img|video|canvas|svg|picture)$/i.test(t.tagName)) return null;
                const s3 = getComputedStyle(t);
                if ((s3.backgroundImage || "none") !== "none") return null;
-               const m3 = (s3.backgroundColor || "").match(/rgba?\\(([^)]+)\\)/);
+               const m3 = (s3.backgroundColor || "").match(/rgba?\(([^)]+)\)/);
                if (!m3) continue;
                const q = m3[1].split(",").map(parseFloat);
                if (q.length >= 4 && q[3] < 0.9) continue;    // see through it
@@ -211,7 +237,8 @@ _MEASURE_JS = """els => els.map(e => {
 # nesting the house style actively RECOMMENDS was the thing that hid elements from the
 # gate. Sample 77e7bb34 lost a whole line of copy off the top of its slab and nothing
 # fired. Now every positioned descendant is measured.
-_SEL = ".p [data-tag], .p [class*=measure], .p div, .p span, .p img, .p svg"
+_SEL = (".p [data-tag], .p [class*=measure], .p div, .p span, .p img, .p svg, "
+        ".p p, .p h1, .p h2, .p h3, .p h4, .p li")
 
 # An auto-sized block only gets reported when it overshoots its line box by BOTH
 # of these. Measured across the corpus: a normal AQ headline at line-height
@@ -253,19 +280,34 @@ async def measure_dom(page, W, H, margin=64, bleed_tags=("num", "bleed", "hero-b
     els = await page.eval_on_selector_all(_SEL, _MEASURE_JS)
     _buried_raw = []
     out = {"clipped": [], "spilling": [], "off_canvas": [], "boxes": [],
-           "buried_text": [], "invisible_fill": []}
+           "buried_text": [], "invisible_fill": [], "story_unsafe": []}
+    _safe = (220, 280)                     # fallback; core.STORY_SAFE is the source of truth
+    try:
+        _safe = load("core").STORY_SAFE
+    except Exception:
+        pass
     for e in els:
         if e["cw"] == 0 and e["ch"] == 0:
             continue                                   # not laid out; nothing to say
         out["boxes"].append((e["tag"], e["x"], e["y"],
                              max(e["w"], e["sw"]), max(e["h"], e["sh"])))
+        # STORY SAFE ZONE (advisory): own text on a story canvas inside Instagram's UI bands.
+        if H >= 1800 and e["w"] > 0 and (e["tag"] == "logo" or
+                                          (e.get("ownText") and (e.get("txt") or "").strip())):
+            top, bot = _safe
+            if e["y"] < top or e["y"] + e["h"] > H - bot:
+                out["story_unsafe"].append((e["tag"], e["txt"][:24], e["y"], e["y"] + e["h"]))
         over_x = e["sw"] > e["cw"] + 4
         over_y = e["sh"] > e["ch"] + 4
-        if over_x or over_y:
+        # BOTH axes: a 10px sideways overhang used to hide a 740px vertical overflow
+        for axis, over, got, box, declared in (
+                ("width", over_x, e["sw"], e["cw"], e["fixedW"]),
+                ("height", over_y, e["sh"], e["ch"], e["fixedH"])):
+            if not over:
+                continue
+            if e["rotArt"] and got <= box * 1.45:
+                continue          # a tilted square's corners, not a size mistake; reconcile_boxes reports the footprint
             hides = ("hidden" in (e["ox"], e["oy"])) or ("clip" in (e["ox"], e["oy"]))
-            axis = "width" if over_x else "height"
-            got, box = (e["sw"], e["cw"]) if over_x else (e["sh"], e["ch"])
-            declared = e["fixedW"] if over_x else e["fixedH"]
             rec = (e["tag"], axis, got, box)
             if hides and e["tag"] in crop_tags:
                 # ...unless the author says the clipping IS the technique. A frame
@@ -411,7 +453,7 @@ async def measure_dom(page, W, H, margin=64, bleed_tags=("num", "bleed", "hero-b
     return out
 
 
-def reconcile_boxes(measured, declared, tol=16, min_size=60, canvas=None):
+def reconcile_boxes(measured, declared, tol=16, min_size=60, canvas=None, containers=()):
     """Compare what the gate was TOLD against what the browser actually drew.
 
     THE BUG THIS ENCODES. CLAUDE.md §10 lists "stale bbox tuple hides a real
@@ -448,6 +490,13 @@ def reconcile_boxes(measured, declared, tol=16, min_size=60, canvas=None):
             continue                                  # chips/labels: too small to matter here
         if cw and w >= cw - 2 and h >= ch - 2:
             continue                                  # the page ground itself
+        # rule (2026-12-06, persona run): text NESTED in a declared container is accounted
+        # for by that container. The house style recommends nesting; reporting every child
+        # as UNTRACKED (14 lines on one story) punished exactly that. Only DECLARED
+        # containers count: a doodle dropped inside a headline's box is still reported.
+        if any(d[0] in containers and d[1] - tol <= x and d[2] - tol <= y
+               and x + w <= d[1] + d[3] + tol and y + h <= d[2] + d[4] + tol for d in dec):
+            continue
         best, bestd = None, 1e9
         for d in dec:
             dist = abs(d[1] - x) + abs(d[2] - y)
@@ -490,14 +539,18 @@ def suppress_handled(flaws, declared, tol=8):
     """
     if not declared:
         return flaws
-    boxes = [(e[-2], e[-1]) for e in declared]     # (w, h) of every declared element
+    dec = [((e[0] if len(e) == 5 else None), *e[-4:]) for e in declared]
     out = dict(flaws)
     keep = []
     for rec in flaws.get("spilling", []):
         tag, axis, got, box = rec
-        i = 0 if axis == "width" else 1
-        if any(b[i] + tol >= got for b in boxes):
-            continue                                # someone declared a box this big
+        i = 3 if axis == "width" else 4
+        # THIS element's declaration, not any big box in the list: same label, or an
+        # origin within the radius reconcile_boxes already matches on (tol 16 * 4)
+        at = [(b[1], b[2]) for b in flaws.get("boxes", []) if b[0] == tag and b[i] == got]
+        if any(d[i] + tol >= got and (d[0] == tag or any(
+                abs(d[1] - x) + abs(d[2] - y) <= 64 for x, y in at)) for d in dec):
+            continue
         keep.append(rec)
     out["spilling"] = keep
     return out
@@ -538,11 +591,10 @@ async def probe(name, archetype, content, accent_idx):
     from playwright.async_api import async_playwright
     # brute: try densities 0..4, pick first that passes preview (mirror engine)
     prof=eng.ARCHETYPE_PROFILES.get(archetype,dict(fill_min=0.34,max_density=3))
-    import importlib.util as u
-    sp=u.spec_from_file_location("pv","preview.py");pv=u.module_from_spec(sp);sp.loader.exec_module(pv)
+    pv=load("preview")
     density=0; html=None
     async with async_playwright() as p:
-        b=await p.chromium.launch()
+        b=await launch(p)
         for it in range(prof["max_density"]+1):
             inner=eng.ARCHETYPES[archetype](content,accent,density)
             html=eng.B.page(W,H,"var(--bg)",inner,grain=False)

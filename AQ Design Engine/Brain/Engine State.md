@@ -1,5 +1,7 @@
 # AQ ENGINE — current encoded state (single source of truth for what's RULE vs still-manual)
 
+> [!warning] Superseded 2026-10-08: this snapshot is undated and is retired. The current status is in [[Home]] ("Open conflicts and gaps", audit 2026-10-08), with the dated build arc in [[Session Log]]. Kept for reference. Corrections below are dated inline and were checked against `engine/` on disk.
+
 ## ENTRY POINT
 engine.py → generate(name, archetype, content, accent_idx) → runs full self-correcting pipeline.
 Everything a design needs comes from encoded RULES, not LLM improvisation. Inputs (archetype, content,
@@ -128,7 +130,7 @@ heuristic-content generations with no iteration, exactly as expected for a first
   at all — deferred until the collage/stacked-zones archetypes are wired.
 
 ## STILL MANUAL / PENDING (honest)
-- 4 of 8 archetypes wired into self-correction (number_hero, radial_orbit, giant_type, stacked_zones).
+- 4 of 9 archetypes wired into self-correction (number_hero, radial_orbit, giant_type, stacked_zones). Total is 9: 4 wired plus 5 pending. [Checked 2026-10-08: `archetypes.py` registry has 8 keys (`giant_type_hero` stands for the giant_type geometry); the 5 pending names match. `archetypes.py` imports only `math` and `importlib.util`, yet its `load()` uses `os`. Running it raises NameError, and nothing imports it. Fixing that is a code change for the owner or an engineer, not a vault edit.]
   Remaining: diagonal_cascade, off_frame_bleed, scatter_collage, isometric_grid, corner_anchor — these
   would cover the busy/collage references (DIRTYBARN x GRAZIA, road-sign sticker sheet, CLASSICO
   flyer-stacks, OVERFLOW isometric keycaps) that no current archetype can reach.
@@ -141,7 +143,9 @@ heuristic-content generations with no iteration, exactly as expected for a first
   giant_type's word already had auto-fit from earlier session work, chips/labels do not yet).
 - Looking gate runs when view tool is available; when down, engine flags looking_required and will
   NOT self-certify.
-- Collision auto-fix not yet rule-encoded (audit detects; fix still needs a rule, e.g. auto-nudge).
+- [Superseded 2026-10-08] "Collision auto-fix not yet rule-encoded" is stale. It is encoded: `layout.collision_nudge` (`engine/layout.py` line 251) runs inside `preflight(..., auto_nudge=True)` (lines 1191-1193), and `build.py` passes `auto_nudge` through. Self-test `scratchpad/test_collision_nudge.py`: 9/9 passing on 2026-10-08. See [[Collision auto-nudge (session 9, closes the §12 pending item)]].
+
+> [!note] Resolved 2026-10-08: the collision auto-fix line above is stale, and the code confirms the encoding (see the bullet above). This is a historical snapshot; the line is kept as written.
 
 ## PRINCIPLE
 If any output quality depends on LLM judgment rather than an encoded rule, that's a bug in the ENGINE.

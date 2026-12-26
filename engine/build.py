@@ -7,11 +7,11 @@ OPTIONAL and chosen per piece. Variety = different choices, including leaving th
 
 Pipeline:  spec -> html_from_spec() -> render_and_audit()  (audit is the gate)
 """
-import asyncio, importlib.util, os, re
+import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-def _load(name):
-    s = importlib.util.spec_from_file_location(name, os.path.join(HERE, name+".py"))
-    m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from boot import load as _load, launch
 core = _load("core"); rhythm = _load("rhythm"); dd = _load("doodles"); audit = _load("audit")
 layout = _load("layout"); reconcile = _load("reconcile")
 
@@ -20,9 +20,28 @@ def _colw(W): return (W-2*M - GUT*(COLS-1))/COLS
 def colspan(W,n): return n*_colw(W)+(n-1)*GUT
 
 # ---------- optional element helpers (used only when a spec asks for them) ----------
-def logo(dark=False, x=M, y=56):
-    sh = "filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));" if dark else ""
-    return f'<img src="{core.LOGO}" style="position:absolute;top:{rhythm.snap(y)}px;left:{x}px;height:32px;z-index:20;{sh}">'
+def _logo_y(y, story):
+    # on a story the profile bar covers the top 220px (core.STORY_SAFE): the wordmark sat
+    # under it at the default y=56 and a builder had to move it by hand (round 3, 2026-12-06)
+    return core.STORY_SAFE[0] + 24 if (story and y == 56) else y
+
+def logo(dark=False, x=M, y=56, story=False):
+    y = _logo_y(y, story)
+    # rule (CLAUDE.md section 9, encoded 2026-12-06): on a dark or photo ground the wordmark
+    # sits in a CREAM PILL. dark=True used to add only a drop-shadow, so every dark-ground
+    # build hand-rolled the pill and had to read logo.png's pixel ratio to size it.
+    if dark:
+        return (f'<div data-tag="logo" style="position:absolute;top:{rhythm.snap(y)-10}px;left:{x}px;'
+                f'padding:10px 18px;background:{core.CREAM};border-radius:999px;z-index:20;line-height:0">'
+                f'<img src="{core.LOGO}" style="height:32px"></div>')
+    return f'<img data-tag="logo" src="{core.LOGO}" style="position:absolute;top:{rhythm.snap(y)}px;left:{x}px;height:32px;z-index:20">'
+
+LOGO_RATIO = 1332 / 225      # logo.png's own aspect: width of the wordmark = height * this
+def logo_box(dark=False, x=M, y=56, h=32, story=False):
+    """The (x, y, w, h) logo() actually occupies, so nobody measures logo.png by hand again."""
+    y = _logo_y(y, story)
+    w = round(h * LOGO_RATIO)
+    return (x, rhythm.snap(y) - 10, w + 36, h + 20) if dark else (x, rhythm.snap(y), w, h)
 
 def eyebrow(txt, color, y):
     return (f'<div class="measure" data-tag="eyebrow" style="position:absolute;top:{rhythm.snap(y)}px;left:{M}px;'
@@ -93,7 +112,7 @@ class RenderSession:
     async def start(self):
         from playwright.async_api import async_playwright
         self._pw = await async_playwright().start()
-        self._browser = await self._pw.chromium.launch()
+        self._browser = await launch(self._pw)
         return self
 
     async def page(self, W, H):
@@ -148,7 +167,7 @@ async def render(html, out_png, W, H, elements=None, color_pairs=None, page_bg=N
                  expect_hero=False, collision_ignore=frozenset(), containers=(),
                  text_pairs=None, cascade_stacks=None, reading_order=None,
                  contains=None, occlusion=None, bleed_tags=None, crop_tags=(),
-                 auto_nudge=False, margin=None):
+                 margin=None):
     """Render + gate. Always: playwright screenshot + audit.py (DOM) + css_var_check (auto,
     zero false positives). OPTIONAL: pass `elements` (and optionally color_pairs/page_bg/
     expect_hero) and render also runs the full layout.preflight static gate for free — the
@@ -189,7 +208,7 @@ async def render(html, out_png, W, H, elements=None, color_pairs=None, page_bg=N
     # what is actually painted underneath (`invisible_fill`, below). The static scan
     # remains available as a manual pre-render diagnostic, like antipattern_scan.
     if elements is not None:
-        # collision_ignore/auto_nudge pass THROUGH. Without them the render-time
+        # collision_ignore passes THROUGH. Without it the render-time
         # convenience gate re-reported by-design overlaps that the caller's own
         # preflight had already accepted — the two gates contradicting each other a
         # few lines apart, which teaches people to distrust both.
@@ -199,22 +218,31 @@ async def render(html, out_png, W, H, elements=None, color_pairs=None, page_bg=N
         # §6 claimed this one call was the whole gate. An agent found it by reading
         # this source after its own manual scans caught things `render()` had just
         # reported clean (session 10f, agent g1).
-        layout.preflight(W, H, elements, html=html, color_pairs=color_pairs,
-                         page_bg=page_bg, core=core, expect_hero=expect_hero,
-                         collision_ignore=collision_ignore, containers=containers,
-                         text_pairs=text_pairs, cascade_stacks=cascade_stacks,
-                         reading_order=reading_order, contains=contains,
-                         occlusion=occlusion, bleed_tags=(bleed_tags or ()),
-                         auto_nudge=auto_nudge)
+        _pf = layout.preflight(W, H, elements, html=html, color_pairs=color_pairs,
+                               page_bg=page_bg, core=core, expect_hero=expect_hero,
+                               collision_ignore=collision_ignore, containers=containers,
+                               text_pairs=text_pairs, cascade_stacks=cascade_stacks,
+                               reading_order=reading_order, contains=contains,
+                               occlusion=occlusion, bleed_tags=(bleed_tags or ()))
+        # (auto_nudge is preflight's alone. The HTML is already built by now, so nudging only the
+        #  element LIST here printed CLEAN over an overlap that was still in the PNG.)
+        # LEARNING SIGNAL: which gate rules fired. brainweb turns a rule that keeps firing
+        # into an open gap ("the upstream default is wrong"). Never raises; see brainweb.log_gate.
+        # A self-test renders broken pages ON PURPOSE, so nothing it fires is evidence: 33 hits
+        # from one fixture had pushed `off_canvas` over the threshold and opened a false gap.
+        if not os.path.basename(sys.argv[0] or "").startswith("test_"):
+            _load("brainweb").log_gate([k for k, v in (_pf or {}).items() if k != "clean" and v],
+                                       ctx=name)
     # The DOM audit and the screenshot both need this html LOADED in a browser.
     # They now share one page load instead of cold-starting a browser each.
     return await _shoot(html, out_png, W, H, name, elements=elements,
                         collision_ignore=collision_ignore, bleed_tags=bleed_tags,
                         crop_tags=crop_tags, text_declared=text_pairs is not None,
-                        margin=margin)
+                        margin=margin, containers=containers)
 
 async def _shoot(html, out_png, W, H, name, elements=None, collision_ignore=(),
-                 bleed_tags=None, crop_tags=(), text_declared=True, margin=None):
+                 bleed_tags=None, crop_tags=(), text_declared=True, margin=None,
+                 containers=()):
     """Load once → settle → audit that same DOM → screenshot it. Uses the open
     session's page when there is one; otherwise opens a private session for this
     single call so standalone scripts behave exactly as they always did."""
@@ -222,7 +250,7 @@ async def _shoot(html, out_png, W, H, name, elements=None, collision_ignore=(),
         await pg.set_content(html, wait_until="load")
         await _settle(pg)
         issues = await audit.audit(html, name, page=pg, canvas=(W, H),
-                                   ignore_pairs=collision_ignore, margin=(M if margin is None else margin),
+                                   ignore_pairs=collision_ignore, margin=margin,
                                    bleed_tags=(bleed_tags or ()))
         # MEASURED geometry, on the page we already have. This is the only check
         # that can see what the hand-maintained (x,y,w,h) tuples structurally
@@ -270,8 +298,11 @@ async def _shoot(html, out_png, W, H, name, elements=None, collision_ignore=(),
         # When the caller declared an element list, check it against reality. This
         # is CLAUDE.md §10's "stale bbox" row, whose guard until now was the word
         # "discipline".
+        for tag, txt, y0, y1 in flaws.get("story_unsafe", []):
+            print(f"[{name}] ⚠ (advisory) STORY UNSAFE ZONE: '{txt}' ({tag}) spans y{y0}-{y1}; "
+                  f"Instagram covers the top {core.STORY_SAFE[0]}px and bottom {core.STORY_SAFE[1]}px")
         if elements:
-            rec = reconcile.reconcile_boxes(flaws["boxes"], elements, canvas=(W, H))
+            rec = reconcile.reconcile_boxes(flaws["boxes"], elements, canvas=(W, H), containers=containers)
             for line in reconcile.format_reconcile(rec):
                 print(f"[{name}] ⚠ (advisory) {line}")
         if flaws["clipped"] or flaws["spilling"]:
@@ -418,7 +449,7 @@ async def measure_free(html, W, H):
     """Return bounding boxes of .measure elements so a spec can place fillers in REAL gaps."""
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
-        b = await p.chromium.launch(); pg = await b.new_page(viewport={"width":W,"height":H})
+        b = await launch(p); pg = await b.new_page(viewport={"width":W,"height":H})
         await pg.set_content(html, wait_until="load"); await pg.wait_for_timeout(1000)
         boxes = await pg.eval_on_selector_all(".measure",
           "els=>els.map(e=>{const r=e.getBoundingClientRect();return{tag:e.dataset.tag,x:Math.round(r.x),y:Math.round(r.y),b:Math.round(r.bottom),rgt:Math.round(r.right)}})")

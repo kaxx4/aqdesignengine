@@ -1,6 +1,6 @@
 # AQ ENGINE — INSPIRATION TEARDOWN (reverse-engineered board)
 
-Each reference broken into LAYERS (bottom→top) + the DESIGN DECISIONS that made it work + the AQ-TRANSLATION (how to do it with our tokens/voice, never copy). This is taste training. Techniques feed the menu in ENGINE.md; nothing here is mandatory.
+Each reference broken into LAYERS (bottom→top) + the DESIGN DECISIONS that made it work + the AQ-TRANSLATION (how to do it with our tokens/voice, never copy). This is taste training. Techniques feed the menu in [[ENGINE]]; nothing here is mandatory.
 
 ---
 ## 1. INDIEGROUND "SPECIAL WEEK" (black + primary blobs, graffiti type)
@@ -54,7 +54,7 @@ top-right corner block (density>=2) inherited the field's white text color regar
 was actually drawn behind it (lemon corner) — white-on-yellow illegible. Generalized fix: meta color
 now checks INK_ON against whatever's actually behind it (corner accent at density>=2, else the field
 accent), not the field's default text color. This is the first instance of the "dark-on-dark /
-low-contrast pre-check" pending item from ENGINE_STATE.md being encoded as a real rule.
+low-contrast pre-check" pending item from [[ENGINE_STATE]] being encoded as a real rule.
 
 ## 7. THRIFTHAUS (black base, multi-card sticker collage, mixed type)
 Layers: (1) pure black base (2) rectangular color CARDS (blue, orange, sky) at slight angles holding copy, arranged like scattered flyers (3) real product photos (jeans, model) cut out (4) scalloped/blob name-stickers "TH", "ThriftHaus", "THANK YOU" in varied colors (5) tiny hand-drawn marks (flower, sun, scribbles) between cards.
@@ -94,7 +94,7 @@ Decisions: signpost = a playful way to present a MENU/list with vertical rhythm 
 AQ translation: SIGNPOST layout for "what we do / departments / ways to join" — stacked angled accent signs w/ icons; a repeating-text tape ribbon ("AQUATERRA · AQUATERRA") as a border; giant off-frame section word; patterned speech-bubbles.
 
 ---
-## CONSOLIDATED NEW MENU ITEMS (added to ENGINE.md)
+## CONSOLIDATED NEW MENU ITEMS (added to [[ENGINE]])
 Framing: object-as-frame · map/diagram-as-layout · off-frame/bleed type · torn-paper note · signpost-pole · rounded-card container · two-zone color split.
 Backgrounds (never flat): photo-bg + scrim · halftone-everywhere · organic blobs edge-to-edge · pattern blocks (checkerboard/grid) · scattered line-doodles drawn into the air · risograph grain · floating primary geometric shapes.
 Type: sticker-label staggered words · giant-serif hero · graffiti/marker display · angled solid type-blocks · numbered index · off-frame giant word · script/wave wordmark · repeating-text tape ribbon.

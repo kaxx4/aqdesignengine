@@ -5,7 +5,7 @@
 ## The ruling
 
 The AQ craft layer specifies "thick **ink** outlines · hard-offset **ink** shadows"
-([[09 Brand Constants]]). Read literally — ink, always — that rule **destroys itself on a dark
+([[09 Brand Constants and Vocabulary|09 Brand Constants]]). Read literally — ink, always — that rule **destroys itself on a dark
 field**, because ink on ink is nothing.
 
 The constant was never the *colour*. The constant is the **contrast**. Restated:

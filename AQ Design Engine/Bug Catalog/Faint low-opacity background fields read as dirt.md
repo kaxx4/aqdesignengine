@@ -2,7 +2,7 @@
 
 **Seen in:** friendship_day carousel (2026-08-02), all six line slides + both bookends
 
-**Encoded guard:** none — this is a **composition rule**, enforced by the [[03 The Looking Gate|looking gate]]
+**Encoded guard:** `layout.wash_scan` (advisory, in `preflight`; checked 2026-10-08) + the [[03 The Looking Gate|looking gate]]. The rule itself is a composition rule.
 
 ## The failure
 

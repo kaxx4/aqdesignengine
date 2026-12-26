@@ -2,9 +2,10 @@
 # Every generation must PICK an archetype first. Each has fundamentally different geometry:
 # reading axis, focal placement, element flow. This is what makes outcomes variable BY DESIGN (taste),
 # not a fixed template with swapped words. Derived from INSPIRATION.md teardowns.
-import math, importlib.util
-def load(n):
-    s=importlib.util.spec_from_file_location(n,f"" + os.path.dirname(os.path.abspath(__file__)) + "/{n}.py"); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+import math
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from boot import load
 core=load("core")
 W,H=core.SIZES["feed"]; M=64
 

@@ -49,7 +49,7 @@ def ring(stroke="#7E5BFF",rot=0,style="clean",seed=4):
         return _svg(f'<path d="{_path(pts)}" fill="none" stroke="{stroke}" stroke-width="{SW+2}" stroke-linecap="round" stroke-linejoin="round"/>',120,120,rot)
     return _svg(f'<circle cx="60" cy="60" r="46" fill="none" stroke="{stroke}" stroke-width="{SW+2}"/>',120,120,rot)
 def thumbsup(fill="#1B8A5A",rot=0,style="clean",seed=5):
-    d="M40 54 L40 104 L30 104 L30 54 Z M48 54 L48 100 C48 102 50 104 54 104 L86 104 C90 104 94 101 95 97 L104 66 C105 61 101 56 96 56 L74 56 L78 34 C79 26 74 20 68 20 C64 20 61 22 60 26 L48 52 Z"
+    d="M26 52 L44 52 L44 106 L26 106 Z M48 54 L48 100 C48 102 50 104 54 104 L86 104 C90 104 94 101 95 97 L104 66 C105 61 101 56 96 56 L74 56 L78 34 C79 26 74 20 68 20 C64 20 61 22 60 26 L48 52 Z"
     return _svg(f'<path d="{d}" fill="{fill}" stroke="#0A0A0A" stroke-width="{SW}" stroke-linejoin="round"/>',130,120,rot)
 def heart(fill="#FF4D8C",rot=0,style="clean",seed=6):
     d="M60 104 C20 76 12 52 12 38 C12 22 24 14 36 14 C46 14 55 20 60 30 C65 20 74 14 84 14 C96 14 108 22 108 38 C108 52 100 76 60 104 Z"
@@ -105,7 +105,7 @@ for _n, _f in PACK.items():
     _p = _inspect.signature(_f).parameters
     COLOR_ARG[_n] = "fill" if "fill" in _p else ("stroke" if "stroke" in _p else None)
 
-def stamp(kind, color=None, rot=0, style="clean", seed=None):
+def stamp(kind, color=None, rot=0, style="clean", seed=None, ink=None):
     """Instantiate ANY doodle with the requested colour actually applied.
 
     WHY THIS EXISTS (bug found 2026-08-03, friendship_day carousel). Every bespoke script — and
@@ -121,6 +121,9 @@ def stamp(kind, color=None, rot=0, style="clean", seed=None):
 
     This resolves the correct kwarg by introspection instead of guessing, so a colour is either
     applied or the doodle genuinely has none (globe). Never silently wrong.
+
+    `ink` recolours the OUTLINE. On a dark field pass core.outline_of(field): the default ink
+    line is invisible there, which drops the whole craft layer (friendship_day, CLAUDE.md §10).
     """
     fn = PACK[kind]
     params = _inspect.signature(fn).parameters
@@ -134,4 +137,5 @@ def stamp(kind, color=None, rot=0, style="clean", seed=None):
     arg = COLOR_ARG.get(kind)
     if color is not None and arg is not None:
         kw[arg] = color
-    return fn(**kw)
+    svg = fn(**kw)
+    return svg.replace("#0A0A0A", ink) if ink else svg

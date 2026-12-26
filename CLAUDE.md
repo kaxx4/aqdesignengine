@@ -22,6 +22,42 @@ expected to outlive any single context window and must resume **with no user int
 > State lives in `brain/RECREATION_QUEUE.json`. Never restart the run from scratch; never skip a
 > poster silently — park blockers with `runqueue.py fail`.
 
+**STANDING RULE — THE CONTEXT WEB (user directive, 2026-10-08):** the brain is a self-healing,
+self-learning web, not a pile of docs. `engine/brainweb.py` is its nervous system; every session
+feeds it and reads it. No user prompt is needed for any of this:
+1. **On entering the repo:** run `python engine/brainweb.py brief` (heals first, then prints what
+   was rejected before, open gaps, and strong claims not yet written into prose).
+2. **Before answering anything about AQ facts, voice, brand or past decisions:** run
+   `python engine/brainweb.py query <words>` — it searches claims AND all brain prose, and each
+   pull counts as a use. If it finds nothing, that is a gap: record it.
+3. **When the user feeds context** (docs, dumps, corrections, preferences, numbers): store the raw
+   text with `brainweb.py inbox -` (stdin; lands in gitignored `brain/_private/`), then extract
+   ATOMIC claims: `brainweb.py claim "<one fact>" --kind fact|rule|pref|voice|design|gap|decision|person|event
+   --home <brain doc stem> --tags a,b --src <inbox id>`. One fact per claim. Re-asserting a known
+   fact reinforces it, never duplicates it. Supersede a changed fact with `--supersedes <id>`.
+   **The repo is PUBLIC:** anything sensitive (finances, children, internal opinions, contacts)
+   gets `--private`. When unsure, ask — do not publish by default.
+4. **When the user reacts to output** ("too flat", "love this", "that's wrong"): `brainweb.py fb <id>
+   approve|reject "<why>"`; if no claim exists for it yet, create one first. Rejected-twice claims
+   retire themselves (reversible). This is how a correction made once stays made.
+5. **Then fold strong claims into the prose** doc named in `--home` and mark `brainweb.py filed <id>`.
+   `brain/web/DIGEST.md` (`brainweb.py digest`) lists what is waiting. The prose stays the readable
+   layer; the ledger is the memory.
+6. **Self-healing is automatic** after every write (dedupe, re-home orphans, cut supersede cycles,
+   quarantine corrupt ledger lines, rebuild `brain/web/CLAIMS.md`). `brainweb.py heal --check` is a
+   dry run; `heal --apply-docs` rewrites broken `[[wikilinks]]` (never automatic). `build.render()`
+   logs every gate rule that fires; a rule firing 5+ times in 30 days opens a GAP claim saying the
+   upstream default is wrong — encode it per §8 and the gap closes.
+7. **Feeding `.fig` / big dumps:** `python engine/figread.py parse FILE.fig out.json` decodes a Figma
+   file (node tree, text, fonts, colours; images stay in the zip, pull one with `figread.py image`).
+   For volume, split text into ~20k-char chunks and fan out Haiku agents (max 20 concurrent) that
+   ONLY write proposed-claim JSON to scratch. **Never let an agent ingest or decide privacy.**
+   Haiku extraction is good recall and unreliable precision (it conflated events, swapped numbers,
+   attached a DJ to the wrong event): regex-force sensitive text private, dedupe, read every
+   public candidate, drop or fix, record conflicts as `gap` claims, then ingest in bulk with
+   `brainweb.AUTO_HEAL = False` and one `heal()` at the end.
+Self-test: `scratchpad/test_brainweb.py`.
+
 **STANDING RULE — companion art piece (user directive, 2026-07-18):** every time this engine is
 used to produce output (Workflow A generation, Workflow B recreation, or any other run of
 `engine.generate` / a bespoke script), also invoke the `/canvas-design` skill once alongside it to
@@ -34,6 +70,13 @@ addition. Do this automatically; do not wait to be asked each time.
 > and say in your report that the companion piece is outstanding — do not widen your own scope to
 > produce one. The session that dispatched you owns it. (A Sonnet agent hit this exact conflict and
 > correctly flagged it instead of guessing; that is the right move, and now it has an answer.)
+
+**STANDING RULE: "STARRY NIGHT DESIGN LANGUAGE" (user directive, 2026-11-30).** Whenever an ask says
+"Starry Night(s) design language" (or asks for any Starry Night 3.0 creative), design it in the owner-approved
+Starry Night language, not AQ house style and not Disco Diwali: read `brain/STARRY_NIGHT.md` section 0, build with
+`engine/sn_poster.py` (`python engine/sn_poster.py <kind>`), and use the owner's kit in
+`engine/assets/starry_night/kit/` as it is (never rebuild the title or re-draw a kit element). A new kind reuses
+`title()`, `line()`, `lights_top()`, `gift_pile()`, `footer_strip()` and keeps the difference-blend noise layer on top.
 
 **STANDING RULE: SHIKSHAQ IS NOT AQ (user directive, 2026-11-27).** Whenever an ask names Shikshaq or
 Shikshak (the Kolkata tuition-teacher directory and past-paper library, shikshaq.in), design it in the
@@ -56,6 +99,14 @@ The weekly three-post Instagram plan lives in `addons/shikshaq/` (Node). The `sh
 `core.LOGO` or `doodles.py` is the failure this rule exists to prevent.
 
 ---
+
+## After pushing to main: update the AQ Data Bank
+
+When your work in this session has been pushed or merged to `main`, finish by updating the AQ Data Bank
+(private repo `kaxx4/aq-data-bank`). Do it once, after the last push. Clone it into a temporary folder and
+follow `tools/code-sync/CODE-SYNC.md` there. The owner has approved this push, to that repo only.
+If you cannot open that repo, say so in one line and stop: the next sync catches up.
+Never copy anything from the data bank into this repo.
 
 ## 0. TABLE OF CONTENTS
 1. THE ONE PRINCIPLE
@@ -180,8 +231,8 @@ it, say so.
 
 ## 4. WORKFLOW A — GENERATE A FRESH POSTER
 1. **Choose INTENT** — what the piece is for + the ONE feeling it should carry.
-2. **Choose an ARCHETYPE** that serves it. Fully self-correcting today: `number_hero`,
-   `radial_orbit`, `giant_type`. Also registered: `stacked_zones`. (More are pending — see §12.)
+2. **Choose an ARCHETYPE** that serves it: `number_hero`, `radial_orbit`, `giant_type` or
+   `stacked_zones`, all self-correcting. (More are pending — see §12.)
 3. **Provide CONTENT** (a dict) + an accent index (0–6, indexes `core.ACCENTS`). This dict is your
    ONLY hand-input. See `generate.py`'s `JOBS` list for real, copyable examples per archetype.
 4. **Call** `engine.generate(name, archetype, content, accent_idx)`. The engine then, BY RULE:
@@ -285,15 +336,12 @@ Copy this into the scratchpad as `gen_<slug8>_vN.py`. It is the exact shape used
 recreations, updated to call the standing gate (§7).
 
 ```python
-import asyncio, os, sys, importlib.util
+import asyncio, os, sys
 # Repo root from THIS FILE's location — never an absolute path. A hardcoded root
 # has broken something three times now (the self-tests twice, and this template).
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-ENGINE_DIR = os.path.join(os.getcwd(), "engine")
-sys.path.insert(0, ENGINE_DIR)
-def load(n):
-    s = importlib.util.spec_from_file_location(n, os.path.join(ENGINE_DIR, n+".py"))
-    m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+sys.path.insert(0, os.path.join(os.getcwd(), "engine"))
+from boot import load                       # one shared copy of each module: never re-implement this
 core = load("core"); B = load("build"); dd = load("doodles"); lay = load("layout")
 # shapes/tex are NOT optional extras — they are where badges, silhouettes and every
 # texture live (§9). The template used to load only the four above, so an agent that
@@ -311,8 +359,10 @@ elements = []                               # keep a bbox (x,y,w,h) per placed e
 # 5 doodles (ring, arrow, squiggle, zigzag, spiral) are STROKE-drawn and reject `fill=`, so that
 # pattern silently discarded the colour and rendered their hard-coded default (a pink arrow came
 # out tomato). stamp() resolves the right kwarg by introspection. See §10.
-def doodle(kind, x, y, size, fill, rot=0, z=7, style="clean"):
-    return (f'<div style="position:absolute;top:{y}px;left:{x}px;width:{size}px;height:{size}px;'
+def doodle(kind, x, y, size, fill, rot=0, z=7, style="clean", tag=None):
+    # data-tag = the label you use in `elements`, so ignore pairs and the DOM gate agree on a
+    # name (an untagged wrapper made every doodle ignore pair "match no data-tag", round 2 2026-12-06)
+    return (f'<div data-tag="{tag or kind}" style="position:absolute;top:{y}px;left:{x}px;width:{size}px;height:{size}px;'
             f'z-index:{z}">{dd.stamp(kind, fill, rot=rot, style=style)}</div>')
 
 # --- build each element as an absolutely-positioned div/svg, and APPEND ITS TRUE BBOX ---
@@ -407,7 +457,7 @@ box (`h`, flow the next element off this), the content box (`ink_h`), and the TR
 (`glyph_w`/`glyph_h`, size collision bboxes off this). Every layout bug in session 10 was a guessed
 text dimension.
 
-Run with `PYTHONIOENCODING=utf-8 python gen_<slug8>_vN.py` (the utf-8 flag matters for the ✓/⚠
+Run with `PYTHONIOENCODING=utf-8 python -u gen_<slug8>_vN.py` (`-u` streams the gate lines as they print instead of all at exit, which matters when renders run in parallel; the utf-8 flag matters for the ✓/⚠
 glyphs on Windows). Then **Read the rendered PNG and run the looking gate (§3).**
 
 ---
@@ -547,15 +597,15 @@ poster — you do NOT just fix the one output. You:
    string, a color pair) and returns issues (empty == pass). Skip anything it can't resolve rather
    than guessing (e.g. `invisible_color_check` ignores gradients, never assumes).
 3. **Prove it with a self-test** that reproduces the exact historical bug. See
-   `scratchpad/test_layout_rules.py` — 21 assertions, each reconstructs a real failure (sample 21's
+   `scratchpad/test_layout_rules.py`: each assertion reconstructs a real failure (sample 21's
    invisible badge, 32's undefined var, 26's collision, 44's overflowing star). A rule you can't
    demonstrate catching its bug is not done.
 4. **Wire it into the gate** — add it to `preflight` if it's zero-false-positive; auto-run it in
    `build.render()` only if it can NEVER false-positive (an undefined var qualifies; the blank-card
    heuristic does not — that stays a manual diagnostic). A noisy check in the auto-gate trains
    people to ignore warnings; that is worse than no check.
-5. **Document it** in `brain/DECISIONS.md` (the why + the sample it came from) and update this file's
-   §10 + §12. Then regenerate the affected pieces from the new rule.
+5. **Document it**: a row in `brain/BUG_CATALOG.md`, the why in `brain/DECISIONS.md`, and this file only if the rule still
+   needs a person (§10) or the state changed (§12). Then regenerate the affected pieces from the new rule.
 
 This loop is the entire point of the engine: every session should leave the ruleset stronger, so the
 eye is needed less next time.
@@ -641,184 +691,56 @@ fill space by SCALING existing elements UP before adding filler doodles (filler 
 
 ---
 
-## 10. THE BUG CATALOG (every recurring failure → its encoded guard)
-Each row is a flaw caught by eye during the 44-sample pass, now guarded by rule. Full stories in
-`brain/DECISIONS.md`.
+## 10. THE BUG CATALOG (what is guarded, and what still needs you)
+The full table, one row per failure with the story and its guard, is **`brain/BUG_CATALOG.md`**. Search it when a gate fires, and
+before writing a new check. Code comments that cite "section 10" mean that table. The part to know BEFORE building is below.
 
-| Failure class | Seen in (samples) | Encoded guard |
-|---|---|---|
-| Element clips off-canvas | 6, 9, 10 | `layout.bounds_check` |
-| Doodle/badge dropped over text or shape | 26, 27, 32 | `layout.collision_check` |
-| Shape fill == page bg → invisible | 21 | `layout.invisible_color_check` |
-| Text stroke ≈ bg → invisible outline | 24 | `layout.invisible_color_check` |
-| `var(--typo)` → element renders transparent | 32 | `layout.css_var_check` (auto in `render`) |
-| Text overflows a star/burst's narrow waist | 19, 44 | `layout.star_text_width` |
-| Hero scaled far too small vs. reference | 42 | `layout.dominance_check` (opt-in) |
-| Wide `bottom:`-anchored child in rotated overflow parent renders BLANK | 7 | `layout.antipattern_scan` (manual) + rule: anchor wide content with `top:` |
-| Stale bbox tuple hides a real off-canvas/collision | 6 | **`reconcile.reconcile_boxes` (AUTO in `build.render` when `elements=` passed)** — compares declared tuples against what the browser DREW; reports `under_reported` + `untracked`. Was the catalog's only "discipline" row |
-| Dead half the reference fills | 15, 25, 30, 31, 39 | `preview.critique` dead_quadrant/sparse + "scale up before filler" |
-| One flat color floods the field | (batch) | `preview.critique` flat_dominant (>52%) |
-| Cramming a pile into one corner starves other quadrants | 87525f70 | `layout.quadrant_fill_check` (overlap LOCAL, fill GLOBAL) |
-| Fill == page bg → element invisible, and the opt-in check never ran | showcase5b | **`layout.same_as_bg_scan` (AUTO in `build.render` when `page_bg` passed)** |
-| Recreation strays while metrics say "converged" (global scalars are structure-blind) | c42f94a09f | `engine/compare.py` — occupancy/dispersion/detail/palette/region + directed critique |
-| Detailed reference sticker → flat geometric blob (silhouette collapse) | c42f94a09f | `engine/shapes.py` parametric silhouettes + uniform `sticker()` treatment |
-| Stacked plates spaced by a guessed constant clip their own text | showcase5b | rule: space stacks by ELEMENT HEIGHT + a real gap, never a constant |
-| A module in `engine/` shadowing a stdlib name breaks every bespoke script | `queue.py` | rule: never name an `engine/` module after a stdlib module (sys.path is prepended) |
-| Composition systematically under-filled vs the corpus | 15-poster batch | `compare.py` area ratio + `brain/VISUAL_DNA.md` §5a (per-base-field density targets) |
-| Ink outline + hard shadow on an INK field → whole craft layer invisible | friendship_day | **`layout.invisible_craft_scan` (advisory, in `preflight`)** + rule: outline colour is a per-slide token (`outline_of(dark)`), never a constant |
-| `doodles.py` builder nested inside a bespoke art `<svg>` → inherits the PARENT viewBox, renders ~3x oversized and off-canvas | friendship_day | rule: inline the path inside art SVGs; only ever call `doodle()` at the HTML layer in its own div |
-| Faint (.13–.26 opacity) rings/hatch/checker "fields" read as dirt and smear through body copy | friendship_day | rule: decoration is SOLID + ink-outlined + hard-shadowed, never a low-opacity wash |
-| `try: fn(fill=..) except TypeError` **silently discards the colour** for the 5 stroke-drawn doodles (ring/arrow/squiggle/zigzag/spiral) → they render their hard-coded default | friendship_day | **`doodles.stamp()`** resolves the colour kwarg by introspection; §6 template updated. Self-test: `scratchpad/test_doodle_stamp.py` |
-| `vision.plan_spots` returns `[]` on a dense photo → slide renders with **NO craft layer at all**, and every gate still prints CLEAN because nothing exists to fail | 2026 workshop batch | **`vision.plan_spots_relaxed()`** — escalating busy_pctl ladder + explicit `starved` warning. Self-test: `scratchpad/test_vision_starve.py` |
-| Full-width top exclude band severs every free region from the top edge `background_grid` requires → photo starved to `free_fraction` 0.004 | 2026 workshop batch | rule: shape excludes like the UI (logo box, dots box), never as a full-width stripe. Covered by the same self-test |
-| `pick_visible([accent, white, ink])` ranks by luminance delta → picks near-black ink on every bright wall; thin dark stroke on texture reads as **dirt** | 2026 workshop batch | rule: test the accent ALONE against local luminance, fall back only on failure; + `drop-shadow` on every photo doodle (`CAROUSEL_PLAYBOOK` 10-11) |
-| Dark smooth **hair** scores as low-busy background → doodle lands on a child's head, gate says CLEAN | 2026 workshop batch | rule: per-photo `extra_exclude` box on tight portraits, **measured off a render, never estimated** (`CAROUSEL_PLAYBOOK` 12) |
-| Repeated-card "deck" offset points toward the frontmost copy instead of away from it → back cards nest fully inside it, cascade reads as one flat card | `2022ebef4ffad5` | `layout.cascade_peek_check` (advisory, opt-in via `preflight(..., cascade_stacks=[...])`) + rule: offset direction must point away from where the front copy already covers |
-| `text_on()` returned WHITE on pink/mint/tomato/grape — white on pink is **3.14:1, fails AA**; ink is 6.31:1 | whole corpus (found session 10 by reading the live site's `tokens.css`) | **`core.text_on()` now MEASURES** both candidates and returns the winner — right for any colour, not a table that can drift. Self-test: `scratchpad/test_brand_truth.py` |
-| Accent-coloured SMALL type on cream — no accent clears 4.5:1 there (best teal 4.30, worst lemon 1.36) | whole corpus | **`core.ink_of()` / `core.on_cream(accent, size_px)`** — accents may shout (display sizes clear the 3:1 large-text floor) but may not whisper |
-| Department hue picked by arbitrary `accent_idx`, so a welfare poster could come out grape | Workflow A | **`core.accent_for(dept)`** — welfare=mint, events=sky, labs=lemon, ops=teal, content=grape, matching the site |
-| Text sized by GUESS: label wider than its pill ("PLANTAT"), headline taller than its band | session 10 batch v1, all 3 pieces | **`build.measure_text()`** (ask the font: layout / content / TRUE PAINTED glyph box) + **`layout.contains_check`** (HARD FAIL). Preferred fix is structural — NEST the label in the shape's div and the browser enforces it |
-| Rotated element's real footprint is bigger than its CSS size — a 168px sticker at -9° draws **192px** | session 10 (found by `reconcile_boxes`) | **`layout.rotated_bbox(x,y,w,h,deg)`** — error peaks at +41% at 45° |
-| Clipped / oversize / off-canvas text invisible to every static gate | session 10 | **`reconcile.measure_dom` (AUTO in `build.render`)** — the check already existed but was welded inside Workflow-A-only `probe()`; extracted and wired |
-| Faint patterned decoration at .05–.34 alpha reads as dirt and smears body copy | friendship_day | **`layout.wash_scan` (advisory, in `preflight`)** — the rule existed in this table with no encoded guard until session 10 |
-| `tape()`/craft object in cream on a cream page, or floating with nothing under it | session 10 | rule: a craft object must contrast its ground AND be holding something down |
-| Sticker label sized independently of the silhouette holding it — `PATHER SATHI` ran out of both ends of its capsule | motifs v1 | **`shapes.fit_font` / `inner_width`** — a per-family usable-width fraction, fitted from a MEASURED label. Generalises `layout.star_text_width`, which solved this for stars only |
-| **UNIT TRAP:** `shapes.label(size=13)` is BOX units (0–100), so inside a 206px sticker it renders at 27px | motifs v1 | `fit_font` returns BOX units, so the caller never does the conversion that went wrong |
-| Element placed *behind* another so completely that it reads as a smear, not as depth | motifs v1–v5 | **`layout.occlusion_check`** (advisory) — the general form of `cascade_peek_check`. Caveat documented: a text bbox is mostly air, so it over-reports against type |
-| Headline size picked by eye, wraps to one more line than planned, pushes body copy onto the footer | motifs v2 | **`layout.fit_block`** — solve the size from the room that remains. And ALWAYS check `measure_text()['lines']` against the planned line count |
-| A multi-line headline declared as ONE bbox: ~60% air, so collision and occlusion checks both become meaningless | motifs v3 | rule: declare a headline as PER-LINE boxes — `KEEP` is 420px wide, not 952 |
-| `box-sizing:border-box` means a border eats the content width — every pill in a 28-pill field clipped by 5–6px | motifs v3 | rule: add `2*border` when sizing a box to its measured content. Caught by `reconcile.measure_dom`, invisible to the eye |
-| Ten objects hand-placed by coordinate; each fix trades one collision for another (six versions) | motifs v1–v6 | **`layout.scatter_solve`** — constraint placement against protected text, keep-out zones and pairwise overlap. The vector twin of `vision.plan_spots`; returns what it could NOT place rather than dumping it |
-| Depth sought by putting badges BEHIND type, which hides their own labels | motifs v6 | rule: in a sticker pile every badge sits in FRONT; depth comes from badge-on-badge overlap, and the type reads because badges land in its gaps |
-| A child positioned outside its `overflow:hidden` container — a line of copy sliced off a slab edge. **Scored 0.147, INSIDE the accept gate**; only the eye saw it | 77e7bb34 | **`reconcile.measure_dom` clipped-by-parent** (auto). Excludes the page root `.p`, so deliberate full-bleed stays the `off_canvas` check's job |
-| `reconcile._SEL` measured only DIRECT children of `.p`, so NESTING — which the house style recommends — hid elements from the gate entirely | 77e7bb34 | selector widened to every positioned descendant |
-| A proportion EYEBALLED into the step-1 written description became a confident wrong instruction: "grid sits high, 2:1 black below" vs a measured 1.05:1. Cost a scoring regression (0.180 → 0.405, IoU 0.87 → 0.60) | 3d846c78 | **`compare.geometry(path)`** — measure the reference's bbox, margins, vertical ratio, centroid and occupancy BEFORE writing the description |
-| A drawn mark given the die-cut sticker treatment stops reading as ink | 3d846c78 | **`shapes.ink_mark()`** — flat fill, no halo/outline/shadow. `sticker()` stays for badges |
-| An asterisk drawn as wedges radiating from a shared hub reads as a vector sparkle, not a brush mark | 3d846c78 | **`shapes.brush_asterisk()`** — strokes pulled THROUGH the centre, tapered at both ends, bowed, crossing |
-| A bitmap motif had no representation at all — any smooth builder destroys the pixel character | 77e7bb34 | **`shapes.pixel_art()` + `AQ_PIXELS`** (drop/leaf/sprout/wave) |
-| One object in a deliberately overlapping pile covers ANOTHER'S LABEL. `collision_check` is silent (the overlap IS the design) and `occlusion_check` measures whole objects, so a capsule 60% visible reads fine when the hidden 40% is exactly the words | 522f2d89 | **`layout.resolve_label_z`** — protect the LABEL box, not the object. Raises the buried one just clear; reports `unresolved` when no stacking can fix it |
-| A mockup reference (phones on a backdrop) is unscorable — comparing a poster to a picture of three phones on grey measures the grey, so every mockup recreation was parked with NO number | ~1/3 of the corpus | **`compare.crop(path, x0,y0,x1,y1)`** — cut the chosen screen and score against that |
+**Rules no gate can enforce for you.** Each one shipped broken at least once.
+- *Boxes.* Measure text with `B.measure_text`, never guess. Declare a headline as one box PER LINE and a display numeral at its drawn
+  height. Check `measure_text()['lines']` against the lines you planned. A bordered box needs `2*border` added to its content width, and
+  its children's offsets start INSIDE the border. Space stacks by element height plus a real gap.
+- *Rotation.* `doodles.stamp(rot=)` and `shapes.sticker(rot=)` bake the angle in: never rotate the wrapper too. A sticker is a square
+  `size` x `size` box whatever its outline looks like. Size a rotated element's box with `layout.rotated_bbox`.
+- *Doodles.* Only through `dd.stamp()`, only at the HTML layer, never nested inside another `<svg>` (it inherits the parent's viewBox).
+- *Craft.* Outline colour follows the surface (`core.outline_of`), so an ink field gets a cream outline. Decoration is solid with an edge;
+  a faint wash reads as dirt. Tape or a pin has to be holding something down. In a sticker pile every badge sits in FRONT of the type and
+  depth comes from badge on badge. A repeated-card stack is offset AWAY from the front card.
+- *Wide content in a rotated `overflow:hidden` parent* is anchored with `top:`, never `bottom:` (it renders blank).
+- *Photos.* `vision.plan_spots_relaxed` for placement, excludes shaped like the UI and never a full-width stripe, an `extra_exclude` box
+  measured off a render for a tight portrait (dark hair scores as empty background), and a `drop-shadow` on every doodle.
+- *Fonts.* An effect a face does not contain usually lives in ANOTHER face: identify every face in a reference first. A ligature face
+  with any `letter-spacing` needs `font-feature-settings:'liga' 1,'dlig' 1`, in the page and in `measure_text(features=)`.
+- *Piles.* `layout.scatter_solve` authors a new pile; it does not reproduce a reference's. In a recreation, place from measured centres.
+- *Format modules.* Escape every supplied string, take dates and edition numbers from the brief, and refuse a missing photo.
+- *Repo.* Never name an `engine/` module after a stdlib module. A test file prints exactly one pass banner, on its last line, and leaves
+  every tracked file as it found it.
+- *A gate that says nothing is not a pass.* Opt-in checks (`text_pairs`, `containers`, `reading_order`, `cascade_stacks`) run only when
+  you declare their input, and a check that cannot parse its input must say so.
 
-| A style brief printed the reference image's `coverage`/`centroid`/`content_bbox` under "build to THESE numbers" — but that image is a single design in your frame for only **25 of 74** entries. The other 49 measure a 12-up sticker sheet, a photo of a phone on a table, or a whole page scroll | style bank, session 10f | **`stylebank.MEASURED_SCOPE`** (what a non-poster's fractions really describe + what to do instead) and **`stylebank.canvas_shift()`** (an explicit RE-PROPORTION block naming what transfers and what does not) |
-| `CANVAS_RULE` told judges a re-proportioned mechanism "should then say how" in the recipe. Nothing checked, so 7 of the 17 cross-aspect entries never mention the frame | style bank, session 10f | **`stylebank.validate()`** reports them as `recipe/canvas`; hard violations are separable via `validate(advisory=False)` |
-| **`on_cream(accent, 16, ground=INK)` returned `#0A0A0A` ON `#0A0A0A`** — 1.00:1, invisible. The `ground=` parameter invited the call, but the only fallback (`ink_of`) DARKENS, so on a dark ground it walked the wrong way and fell through to a hardcoded `else INK` | whole dark-ground corpus (~1/3 of the bank) | **`core.on_ground()`** picks the direction BY MEASURING the ground and falls back to `text_on(ground)`, never a fixed INK · **`core.lit_of()`**, the computed mirror of `ink_of` · **`core.on_dark()`** as the named entry point |
-| One sentence split across three chips placed at x=48 / x=560 / x=48: chips 1 and 3 share a left edge, so they read as a COLUMN and the copy scans "showing → and again → up again". Everything legible, nothing colliding, no dead quadrant, pixel critique happy. **A Sonnet agent iterated the piece twice, fixed the quadrant the metrics named, and never saw this** | c1_v3, session 10f | **`layout.reading_order_check(parts)`** — INVERSION + COLUMN TRAP, opt-in via `preflight(..., reading_order=[...])`, HARD FAIL when asked |
-| The section 6 template's render call omitted `elements=`, so `reconcile_boxes` never ran and an element built-but-never-`append`ed was invisible to EVERY check — a lemon star landed on the words "SIGN-UPS OPEN NOW" while preflight printed CLEAN | c2_v3, session 10f | template fixed to the full call; see section 6 |
-| An `ignore_pairs` entry naming a label that is not in `elements` — the author thought about the overlap but never declared the object | c2_v3, session 10f | **`layout.collision_check`** reports ignore pairs naming undeclared labels |
-| A test file accumulated THREE `ALL {N} ASSERTIONS PASSED` banners; a run dying at assertion 19 still printed "ALL 18 ASSERTIONS PASSED" first, so grepping for the pass string read a failure as a success | `test_stylebank.py`, session 10f | rule: exactly ONE pass banner, at the end of the file |
-
-| `measure_text()` had no `font-style`, and its canvas TextMetrics call left the style out of the font shorthand — so every Instrument Serif string, whose ONLY brand use is italic, measured **10.7% narrow** and bled off-canvas | session 10f, agent c3 | **`build.measure_text(style=)`**, defaulting to italic for the `'s'` token |
-| Type painted, laid out, correctly coloured, inside its box and on canvas — and invisible, because a sibling with an explicit `z-index` buries an element with `z-index:auto` regardless of DOM order. preflight CLEAN, render CLEAN, Playwright `is_visible()` **True** | session 10f, agent c1 | **`reconcile.measure_dom` → `buried_text`** (advisory, auto). Walks `elementsFromPoint` and counts only an OPAQUE element as blocking — `elementFromPoint` reports geometric stacking, and a tight line-height hit-tests above its own box, which made v1 of this check flag visible text |
-| Text declared honestly in `color_pairs` as white-on-lavender: `invisible_color_check` passed it (distance is large) while the pair is **1.44:1** and unreadable | session 10f, `110a5730` v4 | **`layout.text_contrast_check`** — HARD FAIL in `preflight(text_pairs=…)`, honours the WCAG large-text split, and reports what `core.text_on()` would have chosen |
-| Every child of a card had to be hand-listed in `collision_ignore`; a forgotten pair looks exactly like a real bug | session 10f, agent r1 | **`collision_check(..., containers=(…))`** — containment is not collision, declared explicitly because a doodle inside a headline's bbox is containment too |
-| A hardcoded repo root reached **50 Python files**, `AGENTS.md` and a second copy of the manual in the vault — 10e fixed one of three documents. Then 17 more named the CURRENT root, the same bomb with a newer address | five occurrences, session 10f | full sweep to a self-locating root + **`scratchpad/test_repo_hygiene.py`**, which also forbids a second pass banner in any test file |
-| `build.render()` forwarded four of `preflight`'s options and silently dropped the rest, so a script needing `cascade_stacks` called preflight by hand and then rendered WITHOUT `elements=` — disabling `suppress_handled` and `reconcile_boxes` too | session 10f, agent c2 | `render()` now forwards every preflight option |
-| `stylebank.canvas_shift` fired on a mockup's WHOLE-PHOTO aspect and stated a precise ratio that was not true of the design inside it | session 10f, judging agent | `canvas_shift` returns None for any kind in `MEASURED_SCOPE`; those already get the crop-first warning |
-| `stylebank.merge()` required `mechanism` AND `recipe` IN THE DROP-FILE, so a partial update ("a better recipe for an entry you already judged") was silently skipped | session 10f, judging agent | completeness is now checked on the MERGED RESULT, not the drop-file |
-
-| `shapes.sticker()` renders a SQUARE `size`x`size` svg whatever the silhouette looks like, and nothing said so — a wide cloud declared as 220x150 got a correct OVERSIZE report and a collision check that had been lied to | session 10f, agent c2 | docstring states it; declare `(label, x, y, size, size)` always |
-| `doodles.stamp(rot=)` / `shapes.sticker(rot=)` BAKE the angle into their own svg. Rotating the wrapping div too draws at the SUM — a star meant for 10° drew at 20°, and `rotated_bbox` (computed for 10°) under-reported the footprint by what looks like rounding | session 10f, agent c2 | **`layout.double_rotation_scan(html)`** (advisory, in `preflight`). Counter-rotation is legal and reports a SUM OF ZERO, which is the tell |
-| Two overlap checkers that did not cooperate: `collision_ignore` silenced `layout.collision_check` while `audit.py`'s DOM check kept printing the same overlaps from a closed `SKIP_PAIRS` vocabulary no caller could reach. The only thing that worked was DOM nesting, found by reading source | session 10f, agent c3 | `audit.audit(ignore_pairs=, margin=)`, forwarded by `render()` — ONE declaration now silences both. A gate nobody can silence is a gate everybody scrolls past |
-| `audit.py` carried its own `M=64`, a second hardcoded margin in a different file from `build.py`'s `M=64` — agreeing by coincidence of two literals, not because one reads the other | session 10f, agent c3 | `audit.audit(margin=)`, and `render()` passes `build.M` |
-| `stylebank._REPROP_WORDS` was a hidden acceptance list: a recipe could fail the canvas check with no way to see why | session 10f, judging agent | `RECIPE_RULE` now PRINTS the enforced tuple (derived, not retyped — the first draft of this fix drifted immediately, "square" vs "squar") |
-| `AGENTS.md` was a full second copy of this manual, frozen before session 10: `M = 48`, the render call that disables the measured tier, "all 44 processed" against a 74-item queue, and no knowledge of `measure_text`, `measure_dom`, the style bank or Workflow C. A harness reading it by convention got a confident, authoritative, four-sessions-stale manual | session 10f | `AGENTS.md` is now a pointer to this file. `test_repo_hygiene.py` asserts it stays one |
-
-| A cross-aspect score read as a quality number: a 0.275 phone crop against a 0.5625 story canvas scored 0.534 against a 0.16 accept line while the looking gate found every element present. Discovering that took a control run the builder had to think of | session 10f, agent r1 | **`compare.compare()` now WARNS on an aspect gap >25%** and names the control to run · `compare.aspect_gap()` |
-| Workflow C had no ruling for "the drawn style's recipe conflicts with a hard brand rule" (a reference set entirely in serif vs. §9's ≤1 accent word) or "the recipe's colour count vs. the fixed department hue". Both were re-derived from first principles by every builder | session 10f, agent c1 | **§2's precedence ladder** — hard brand rule beats recipe; a recipe's count is a target not a ceiling; the mechanism is the part you may not drop; record every adaptation |
-
-| `same_as_bg_scan` AUTO-RAN and compared every fill to the PAGE ground — so a cream badge on a full-bleed teal panel got "FILL SAME AS PAGE BG (element invisible)" on every single render. Its docstring claimed zero-false-positive. **Two independent agents reported it**, which makes it a spec defect: a static scan cannot know an element's real backing surface, and most AQ posters layer | session 10f, agents c3 and g3 | **`reconcile.measure_dom` → `invisible_fill`** asks the browser what is actually painted underneath. The static scan no longer auto-runs and stays a manual diagnostic |
-
-| **`build.render()` hardcoded `html=None` in its internal preflight**, so `css_var_check`, `img_src_check`, `invisible_craft_scan`, `wash_scan` and `double_rotation_scan` NEVER ran through the documented convenience path — while §6 claimed that one call was the whole gate | session 10f, agent g1 | `render()` passes the html. Its own `css_var_check` now runs only when there is no element list, so nothing is reported twice |
-| A design whose MECHANISM is bleeding off both edges printed a wall of `OFF-CANVAS`, and `bounds_check` is a HARD FAIL — so a correct full-bleed build could never report clean, which teaches you to read past a failing verdict | session 10f, agent g1 | `preflight(..., bleed_tags=("pill",))` and `render(..., bleed_tags=…)`. `measure_dom` always had it; nothing above exposed it |
-
-| **A MEASURED field was wrong.** `compare._bg_color` took the modal quantized colour of every pixel, assuming the ground is the largest flat area. On a dense poster it is not: a warm-yellow RISO-TEXTURED field scatters across buckets while solid black type lands in one, so black won and the bank recorded `ground: dark [0,0,0]` for a plainly yellow reference. `design.py` would have briefed a dark piece from it. Blurring first only moved the answer to the largest green plate | session 10f, agent g2 | **`_bg_color` samples the EDGE RING**, because the ground is whatever the design has not covered. 8 of 74 entries changed; the two other `poster` changes were verified by eye as corrections, one is a wash |
-| `cross_check` excluded only `mockup` from its ground comparison — the same reasoning covers every kind in `MEASURED_SCOPE`, and it surfaced the moment the ground sampler got accurate enough to read a sheet's dark backdrop correctly | session 10f | excludes all of `MEASURED_SCOPE` |
-| `audit.audit(ignore_pairs=)` matches the DOM's `data-tag` while `layout.collision_check` matches the caller's element LABELS — two namespaces behind one argument, so three plates sharing `data-tag="plate"` had the tuple-level ignore work and the DOM-level one silently miss, in the same render call | session 10f, agent g2 (a regression introduced earlier the same session) | `audit` reports ignore pairs matching no `data-tag`, and lists the tags that do exist |
-
-| `buried_text` required EVERY sampled point to be covered, so a plate label with its bottom half sliced off by an overlapping sibling passed with 2 of 5 points clear — and shipped, "SINCE 2021" cut through the middle of its letters. You cannot read the top half of a word | session 10f, g2_v6 | a **3x3 grid** instead of the 5-point X (judging "is half of this covered" needs vertical resolution), reported at a 60% majority — a corner tuck is 1/9 and stays silent |
-| "Size it oversize, then clip it with `overflow:hidden`" is a real technique, and `CLIPPED` fired on a visually correct render. The agent worked around its own gate rather than ship a render whose log reads as broken | session 10f, agent g4 | `render(..., crop_tags=("photo","frame"))`, honoured for the container and the child. A DIFFERENT element's accidental clip still fires |
-| `core.on_dark` / `on_ground` / `lit_of` existed but were absent from §9 — the section a brief about dark-ground contrast points you at | session 10f, agent g4 | added to §9 with the measured facts (teal 4.00:1 FAILS on ink; mint and grape just pass) |
-| `ref_metrics.vdr` and `ink` INVERT on a dark ground — their dark-pixel heuristic cannot tell headline ink from the page's own ink ground, so a correct dark story measured `vdr 0.99` against a 0.06–0.20 target | session 10f, agent g4 | documented in §7c as a second caveat, in the opposite direction from the one already there |
-
-| **The standing auto-resume rule was jammed.** `record()` wrote status `in_progress` whenever a score missed the accept line, so "attempted, did not converge" and "a session is working on this right now" became the same value. `nxt()` resumes in-progress work first and returns the FIRST such entry — so with **36 of them, every new window got the same stuck poster** and the 26 never-touched references were unreachable through the documented entry point. The run sat at 3 done of 74 while 36 had been worked. All 36 carried a score; not one was a real interruption | session 10f | **`runqueue._status()`** derives `attempted` from the data (derived, not migrated — four agents were writing to the JSON at the time), `record()` stores it going forward, and `nxt()` now prefers untouched work then falls back to the attempt CLOSEST to converging. Self-test: `scratchpad/test_runqueue.py` |
-| `runqueue.py`'s own docstring told you to run `python engine/queue.py` — a file that does not exist and must not, since a module named `queue.py` in `engine/` shadows the stdlib and broke every bespoke script once already (this same table) | session 10f | every command in it names the real file; the self-test asserts it |
-
-| **No primitive for a flowing BAND** — 12 of the 74 styles call for one (a winding ribbon, a swooping arrow-band, a wavy torn panel edge). A recreation had to hand-write a Catmull-Rom generator from scratch, and every future reference with the motif would hit the same wall | session 10f, agent f80cb | **`shapes.ribbon(points, width=, taper=, closed=)`** — a thick band through control points, with a documented limit: a bend tighter than its own half-width pinches the inner edge |
-| `compare.report()` RETURNED its text and printed nothing, while RECREATION_PROTOCOL step 3 is literally `python -c "...compare.report(ref, gen)"` followed by "This prints SCORE + a directed critique list". The documented measure step produced total silence | session 10f, agent f80cb | it prints by default; `echo=False` for a caller that wants the string |
-| A persistent `MISSING COLOUR dark/ink` on EVERY version of a recreation whose render was full of that exact black: `_match_palette` is strictly 1:1, and JPEG noise had split the reference's flat black across two adjacent quantization buckets, so the second could never match | session 10f, agent f80cb | **`compare._merge_near`** folds near-duplicates first, at a tolerance READ FROM the quantization step — a guessed 30 missed the real 32 by one unit and the false positive survived the first fix |
-| The decision table's `REGION under/over-filled` remedies assume a missing or mis-scaled element. When the cause is a WRONG SHAPE FAMILY they actively misdirect — a ribbon with the right colour, width, endpoints and bbox but a smooth diagonal where the reference hooks burned **3 of 6 iterations** adding filler because the table said to | session 10f, `80cb7ed71a8cc9` | a new row plus "WHEN THE REGION ROWS ARE LYING TO YOU" in `RECREATION_PROTOCOL.md`: the tell is an over-filled cell BESIDE an under-filled one with balanced totals |
-| `buried_text` keyed on "has own text", so a buried IMAGE was invisible to it — a fade layer above `build.logo()`'s hardcoded `z-index:20` made the wordmark vanish completely with every gate clean | session 10f, agent f62f8 | an `<img>`/`<svg>`, or anything tagged `logo`, now counts as content |
-| `audit.py`'s `BLEED` and `MARGIN_OK` were closed vocabularies baked into that file, so a script with a deliberately bleeding element could not tell that gate — an agent dropped elements from it rather than live with permanent noise, ending with DOM coverage on 4 of 7 | session 10f, agents f80cb + f62f8 | `audit.audit(bleed_tags=)`, forwarded by `render` — ONE declaration now reaches `preflight`, `audit` and `measure_dom` |
-| `PAPER` (#FFFFFF) and `CREAM` (#F4EFE0) are **1.15:1** apart, so a white card on the cream page reads only by its outline. `invisible_color_check` flags the pair, correctly — but nothing said so, and it looked like a false positive | session 10f, agent f62f8 | stated in §9: the two tokens cannot carry a figure/ground relationship without a craft layer |
-
-| A doodle hidden by a CSS STACKING CONTEXT — `.dood{z-index:4}` plus a sibling `transform` — paints behind another element regardless of DOM order. Undocumented, gate-invisible, found only by looking at the PNG | session 10f, agent f2514 | `buried_text` reaches it, after THREE bugs in the check itself: an SVG's `tagName` is the lowercase `"svg"` so `== "SVG"` matched nothing; a doodle is a positioned DIV wrapping an svg, so checking only the leaf missed the element the author placed; and an SVG's `className` is an `SVGAnimatedString` — truthy — so it won every `\|\|` in the tag expression and reports literally read `OFF-CANVAS {}` |
-
-| A recreation reported a CLEAN looking gate with "every element present and correctly proportioned" while it had sorted a single interleaved PILE into two tidy horizontal bands, and shrunk a full-bleed footer from 18% of the reference's height to 6%. The leftover region deltas were blamed on stochastic placement; four further iterations could not move them, because they were the arrangement | session 10f, `25143d758ea743` | §5 step 4 and the protocol now ask all THREE questions — present, right SIZE relative to the frame, right RELATIONSHIP to neighbours. A pile and a grid of the same objects have the same inventory and different geometry |
-
-| **Two engine components pulling one build in opposite directions.** `invisible_color_check` is a HARD FAIL judging fill vs surface, so it failed a paper card on the cream page — a card the AQ craft layer makes read by its ink outline and hard shadow, which is the house style (§9). The author tinted the card to satisfy it, and `compare.py`'s `content_mask` then scored the tint as extra content: reverting to literal `CREAM` failed the gate but scored **9 points better**, confirmed by a control render | session 10f, agent fe7b3 | a 4th tuple element `(label, fill, surface, edged=True)` declares the edge to the STATIC check · **`reconcile.invisible_fill` reads the real `border` and `box-shadow`** and needs no declaration at all |
-| `scatter_solve` was used as a RECREATION tool. It finds *a* legal layout, not *the reference's* — two agents independently spent iterations chasing region deltas that were really "my solver chose differently". Its single `max_pair_overlap` also cannot serve a pile mixing redundant-content objects with single-shot labels: one ceiling either tangles the stickers or clips a word, and it clipped "LINKEDIN" to "LINKED" | session 10f, agents f2514 + fe7b3 | docstring states the scope (authoring, not recreation — in Workflow B place from the measured reference and use this only to CHECK) and the two-pass decomposition a mixed pile needs |
-
-| `nxt()` took pending strictly in key order, which was fine until the last unstarted POSTER was consumed. After that **all 22 remaining pending entries were mockups or sheets** — references the protocol says to crop and usually PARK — while **23 attempted posters** sat with real scores, the closest **0.009** from accepting. Every new session would have been handed an unscorable mockup while the convergeable work stayed unreachable: the same jam as the status conflation, one day later and from a different cause | session 10f, day two | `runqueue._kind()` reads the style bank (best-effort; a missing bank degrades to the old ordering) and `nxt()` prefers a pending POSTER. A mockup is still handed out, never skipped — now with the crop-first instruction attached so step 0 is not a surprise |
-
-| **Fixing an arrangement made the SCORE WORSE, measured.** `compare.py` scores occupancy on a 9x11 grid, and two tidy separated bands align with a rectangular grid better than a genuinely tangled pile does. v6 (sorted into bands) scored **0.169**; v13 (the reference's real interleaved pile, every centre hand-measured to 1%) scored **0.208** — worse, and unambiguously more faithful | session 10f, `25143d758ea743` | RECREATION_PROTOCOL's "THE SCORE PREFERS TIDY TO TRUE": keep the faithful version, record the honest number. The queue is not a leaderboard |
-| The mockup control rule had two branches — near-zero means the aspect, large means a real gap — and a control landed **0.159 against an accept line of 0.16**: the resampling noise alone consumes the whole budget, so no recreation of that crop can ever pass | session 10f, agent f114f | a THIRD branch: a control above ~half the accept line means the score cannot discriminate at all — judge by eye and park WITH the control's number in the note |
-| Finding a mockup's screen boundary was 15-20 minutes of manual pixel-scanning per reference, with **17 mockups still queued**, and `compare.geometry` silently reports "content fills the whole frame" if any bezel curve survives the crop | session 10f, agent f114f | **`compare.find_panels(path)`** returns the panel rects as fractions, ready for `crop()`. Axis-aligned only; returns nothing rather than guessing at a rotated or warped screen |
-| **An opt-in check silently does not run.** `text_contrast_check` is documented as a HARD FAIL; across TWO sessions and 14 iterations of one poster nobody passed `text_pairs`, so it never ran once — on a piece with five text-on-surface decisions including a deliberately low-contrast footer | session 10f, agent f2514b | `render()` prints one advisory line when `elements` is passed and `text_pairs` is not. "A check that exists but does not run is worth nothing" was already a standing ruling; the opt-in design was wearing it as a disguise |
-| `bleed_tags` can only exempt a LABELLED tuple in `preflight`, while `measure_dom` matches the DOM's `data-tag` — so an author using bare `(x,y,w,h)` tuples declared a bleed, saw nothing change, and reported the parameter as broken | session 10f, agent f6780 | `preflight` says when `bleed_tags` matched no element, and why |
-| **The queue's stored scores had no provenance.** Two agents independently found a recorded score that no file reproduced — one entry's 0.27 had been measured against an unrelated demo render. `verify` now re-scores every recorded entry: **39 of 50 drift from the newest render on disk**, in both directions, one by 0.63 | session 10f, agents f6780 + fcfec | `record()` stores the render it scored; **`runqueue.py verify`** re-scores and reports drift. Historical entries have no provenance, so verify falls back to the newest PNG and labels that assumption |
-| The ignore-pair name warning added the day before fired on EVERY render of a 14-iteration recreation, because that author's element labels and DOM `data-tag`s are simply different naming schemes | session 10f, agent f2514b | it fires only on a PARTIAL mismatch now — all-miss is a different namespace by design, some-miss is probably a typo |
-
-| `reconcile.buried_text`'s `opaque()` counted ANY element with a `background-image` as blocking, ignoring `mix-blend-mode`. `tex.photo_ink()` and `tex.halftone()` lay exactly such a scrim at `multiply` over every treated photo, so **every photo piece in the corpus reported its own photograph as buried at 9/9 points** while it was plainly visible in the PNG. A blended layer composites with what is beneath it; that is what blending means | session 10g, building DISPATCH | `opaque()` returns false for any non-`normal` `mix-blend-mode`. Self-test: `scratchpad/test_buried_text.py` 28-29, where 29 proves the guard stays NARROW (an opaque patterned lid over the same photo is still reported) |
-| A recurring SERIES had no home. A weekly internal roundup is neither Workflow A (not one of the 4 archetypes), B (no reference) nor C (a bespoke script is a one-off, and this runs every week by a different person). Built as a bespoke script, its geometry and colour semantics would be re-decided every issue by whoever had the file open | session 10g | **`engine/dispatch.py`** — a fourth shape: a FORMAT MODULE. The brief is validated by rule (`validate_brief` raises with the field named), the layout is solved from measured content, and the only hand-input is content. `brain/DISPATCH_PLAYBOOK.md` is its operator doc |
-| `tex.photo_ink` hard-coded dead-centre cropping, so a wide letterbox over a portrait photo landed on the torso — the first DISPATCH story slide showed a headless body holding a parcel | session 10g | **`tex.photo_ink(..., focus="50% 22%")`** — an additive object-position parameter; the default is unchanged, so every existing caller renders identically |
-| A format's own numbers contradicted each other IN PUBLIC: `dispatch` set `LINE_WORDS = 18` in a docstring that cited VOICE.md section 5, which says a poster body is <= 14. The row solver then refused to fit five items at any readable type size, which is how the contradiction surfaced at all | session 10g | the budget and its deviation from the cited source are both stated in R4, with the reason. A solver that refuses is better than one that shrinks type silently |
-| `build.render()` hardcoded `margin=M` (64), and `audit.py` separately hardcoded a **36px bottom safe zone that ignored `margin` entirely** — so a series whose footer legitimately sits 13px from the edge (TerraThon: logo 27px, CTA 13px) could never report clean, and its author had to choose between a permanently failing gate and dropping elements from it | TerraThon, 2026-09-29 | **`render(..., margin=)`** forwards to `audit.audit(margin=)`, and the bottom zone now follows it (default unchanged: 64 / 36). Self-test: `scratchpad/test_audit_margin.py` (4 assertions, incl. that a too-tight element still fails) |
-| A display effect in a reference ("one stretched round letter per title line") judged impossible because the FIRST font checked (NeutralFace) has no such glyph — its only alternate is `E.alt1`, a rounded E. The reference used a SECOND face, **StretchPro**, a ligature font where a doubled letter (`EE`, `AA`, `CC`, `RR`) IS the stretched glyph. Asking "is it in this font?" instead of "which font is it?" produced a wrong rule and two iterations of substitute titles | TerraThon, 2026-09-29 | rule: an effect that fonts do not contain usually lives in another font — identify EVERY face in a reference (ask the user for the file) before ruling an effect out. Check `GSUB` for `liga`/`dlig` before assuming a distortion. Mapping and licence flag in `brain/TERRATHON.md` §3 rule 3 |
-| Calendar emoji as a date icon: the artwork is fixed and reads `JUL 17` beside `3RD OCTOBER` on live posters | TerraThon references | rule: draw a dateless calendar glyph; never use the emoji as a date |
-| A bordered container's children positioned with offsets measured from the container's OUTER edge: `position:absolute` children measure from the PADDING box, inside the border, so every child landed exactly one border-width (28px) too low and a subtitle rested on the slab's bottom border. Every gate was CLEAN; only the eye and a row-band comparison saw it | TerraThon Mini-Fete v3, 2026-09-29 | rule: inside a bordered box, subtract the border width from any offset taken off the outer edge. `scratchpad/tt_bands.py` compares text row bands and extents between a reference and a render numerically |
-| `build.measure_text()` knew only `core.FONTS`, so a string in any other face (TerraThon's StretchPro, Sigmar One) measured in the FALLBACK font. StretchPro is a ligature face where `EE` is ONE glyph 2.97x a single `E`; the fallback measured it 1.98x, ~33% narrow, so a title sized off that number overflows its slab | TerraThon, 2026-09-29 | **`build.measure_text(..., extra_css=)`** takes the `@font-face` rules. Self-test: `scratchpad/test_measure_custom_font.py` (3 assertions; the first proves the bug, the second the fix) |
-| **Any non-zero `letter-spacing` silently turns optional ligatures OFF.** Adding the tight tracking the references use to StretchPro made `WICKEET` render as two ordinary E's — the stretched glyph vanished from every title, with the gate CLEAN and the score barely moved (0.036 vs 0.046). A ligature face is a font whose look IS the ligature | TerraThon, 2026-09-29 | rule: a ligature face needs `font-feature-settings:'liga' 1,'dlig' 1` whenever it is tracked, and `build.measure_text(features=)` so the measurement agrees. Self-test: `scratchpad/test_measure_custom_font.py` assertions 4-5 (5 total) |
-
-| A format with its OWN ground, palette and lettering (Disco Diwali: ink ground, silver/gold/copper, a hand-lettered Devanagari title asset) had no home: Workflow A's archetypes are cream-ground AQ accents, and a bespoke script would re-decide the skeleton for every poster | Disco Diwali, 2026-10-13 | **`engine/discodiwali.py`** — a FORMAT MODULE (same shape as `dispatch.py`): eleven kinds (announce, countdown, tickets_open, sold_out, save_the_date, three photo teasers, and the launch pack: story_launch, wa_poster, wa_dp), feed, story and square, five visual directions, seven type treatments, four layout presets, a validated brief that raises with the field named, and no field for a price/venue/lineup so none can be invented. `brain/DISCO_DIWALI.md` is its operator doc; self-test `scratchpad/test_discodiwali.py` (69) |
-| A width estimate counted inline MARKUP (a clock `<svg>`) as letters, so a line of type shrank to an illegible size on the first render and every gate stayed CLEAN | Disco Diwali | `Poster.line(plain=)` measures the visible text; asserted in the self-test (assertions 10-11) |
-| A numeral declared at 74% of its drawn height: a real 4px overlap with the label under it was hidden, and the advisory `BBOX UNDER-REPORTS` was the only signal | Disco Diwali | rule: declare a display numeral at its drawn height (0.9 of its font size here), then clear the label by that box, never by the glyphs alone |
-| A 4:5 background plate cropped to 9:16 lost its corner clusters and left a dead black middle on every story | Disco Diwali | stack TWO plates, the second flipped and faded in (`Poster.base`); extra height shared TOP 15 / TITLE 62 / INFO 100 |
-| The red carpet was a hard-edged slab; the user's rule is that it ALWAYS fades into black | Disco Diwali, user directive | mask-gradient fade built into the `tickets_open` kind; asserted |
-
-| A scaled-up line of story type (CSS `scale` about its OWN centre) landed on its neighbours: "Edition" ran into the date, the date into the time line. Every static gate listed the collisions, which is how it was caught | Disco Diwali launch pack | scale the line SPACING with the type, anchored just above the date (`Poster.raw`); lines tucked into the lockup's notch keep their size |
-| A WhatsApp group DP is a SQUARE the app crops to a CIRCLE: the first build's date ran off both edges of the circle and a square canvas inherited a NEGATIVE height shift from the 1350 baseline (`dh = 1080 - 1350`), which pushed the title and mask on top of each other | Disco Diwali launch pack | every DP text box is asserted inside r=540; a shift applies only to a canvas TALLER than the baseline |
-| A test compared tuple fields on the wrong axes (`x < x + h`), so it reported nothing real inside the link-sticker zone while a listing showed every neighbour was clear. The failing assertion was the test's own bug | Disco Diwali launch pack | element tuples are `(label, x, y, w, h)`: x-overlap uses `[1]`/`[3]`, y-overlap `[2]`/`[4]`. A failing assertion gets its cause found before either side is edited |
-
-| A page 425px wide in a 390px viewport: a horizontal scroller inside a grid cell forced the column open (shipped in a demo build; every static check was silent) | Shikshaq demo, 2026-11-27 | `shikshaq.py` gate `OVERFLOW-X` (names the widest elements and the fix: `min-width:0` on the grid item). Any format with a scrolling page should measure `scrollWidth` against `clientWidth` |
-| A mascot (SVG) landing on a line of copy passed the text-vs-text collision check, because art is not text | Shikshaq demo, 2026-11-27 | `shikshaq.py` gate `ART-ON-TEXT` (art clipped by an overflow:hidden parent counts only where visible) |
-| A text collision reported between a numbered heading's ordinal and its own line: the check measured the padded BLOCK box, not the glyphs | Shikshaq, 2026-11-27 | collision and clip checks measure a Range over the element's OWN text nodes, not `getBoundingClientRect()` of the block |
-| A format module's token copy drifted from the source site (old text ramp, old brand-deep) and nothing noticed, so output went quietly off-brand | Node Shikshaq addon, found 2026-11-27 | `shikshaq.verify_tokens()` recomputes every token from a vendored snapshot of the site's own CSS and names the drift; the test breaks a token on purpose to prove the check bites |
-| A "fonts loaded" check false-failed on a page that never used a face (browsers skip unused fonts) | Shikshaq, 2026-11-27 | check only faces actually used, and reject any off-brand face on a text leaf |
-| A shipped scaffold failed its own gate (it omitted a declaration the worked example carried) | Shikshaq, 2026-11-27 | `test_shikshaq.py` EXECUTES every scaffold as shipped, the same lesson as `test_repo_hygiene.py` and the section 6 template |
-| A brand's spec table said a colour was "dark" (white text) while its code MEASURED the contrast and chose ink: a hand-typed white tile on a green was 2.72:1 | Shikshaq, 2026-11-27 | `shikshaq.palette_from_seed` ports the measured rule; never read a "dark" flag, measure |
-| A brand's own signature (heavy orange display type on bone) measures 2.42:1 and no owner ruling covers it | Shikshaq, 2026-11-27 | allowed only when declared (`data-accent-display`), only at 28px or more and bold, and reported on every render; recorded as open decision D1 in `brain/SHIKSHAQ.md` |
-
-Collision AUTO-nudge is encoded: `layout.collision_nudge` repositions the later-placed element of a
-colliding pair away from the earlier (anchor) one, opt-in via `preflight(..., auto_nudge=True)`.
-Self-test: `scratchpad/test_collision_nudge.py`. (Session 9; see `brain/DECISIONS.md`.)
+**What the gates catch without being asked:** undefined CSS variables, off-canvas, clipped, buried and invisible elements,
+story safe zones and, once you pass `elements=`, undeclared or under-declared boxes,
+collisions, missing images, double rotation and faint washes (`build.render`), and in Workflow A
+(`engine.generate`) type that overlaps or leaves the canvas, an empty quadrant and a flat field. Collision auto-nudge is opt-in through `preflight(..., auto_nudge=True)`.
 
 ---
 
 ## 11. REPO MAP & BRAIN DOCS
 - `CLAUDE.md` — this manual (read on entry).
 - `generate.py` — Workflow A entrypoint: edit `JOBS`, run `python generate.py`.
+- `run_tests.py` — every self-test, in parallel, one table. `ruff.toml` — the lint rules (real mistakes only).
 - `engine/` — the generation library:
+  - **`boot.py`** (`from boot import load, launch`: one shared copy of each module, one way to start chromium) ·
   - `core.py` (brand tokens, fonts, photos, `SIZES`, `LOGO`, `GRAIN`) · `build.py` (`page`,
     `render`, element helpers, the render+audit gate) · `doodles.py` (icon vocabulary) ·
     `layout.py` (generalized pre-render checks + `preflight` — §7a) · `audit.py` (DOM margin/overlap
     gate) · `preview.py` (pixel critique) · `ref_metrics.py` / `metrics.py` (metric targets) ·
     `reconcile.py` (headless DOM measurement) · `rhythm.py` (8px snap) · `tex.py` (textures) · **`dispatch.py`** (the DISPATCH
     internal-roundup series: one WhatsApp poster + one message + N stories from one brief) ·
-    **`discodiwali.py`** (the Disco Diwali poster family: ink-ground format module, 11 kinds x feed/story/square x 5 directions x 7 type treatments x 4 layouts) · **`shikshaq.py`** (the Shikshaq design language: verified tokens, subject palette generator, section builders, `poster()`, measured gate, copy gate, scaffolds; assets in `engine/assets/shikshaq/`) ·
+    **`discodiwali.py`** (the Disco Diwali poster family: ink-ground format module, 13 kinds x feed/story/square x 5 directions x 7 type treatments x 4 layouts) · **`shikshaq.py`** (the Shikshaq design language: verified tokens, subject palette generator, section builders, `poster()`, measured gate, copy gate, scaffolds; assets in `engine/assets/shikshaq/`) ·
     `whitespace.py` · `engine.py` (Workflow A: ARCHETYPES + self-correction) · `archetypes.py`
     (geometry for pending archetypes).
 - `brain/` — the full reasoning: **`SHIKSHAQ.md`** (the Shikshaq language as an engine format: route table, tokens, page archetypes, gate, deviations and open decisions; site source and design docs vendored in `brain/shikshaq_source/`, live reference screens in `training_samples/shikshaq/`), **`DISCO_DIWALI.md`** (the Disco Diwali format: assets, skeleton, rules, directions, quickstart; assets in `engine/assets/disco_diwali/`, references in `training_samples/disco_diwali/`), **`TERRATHON.md`** (the TerraThon fest format: skeleton, rules, palette, sticker kit; assets in `engine/assets/terrathon/`, references in `training_samples/terrathon/`), `TASTE.md`, `VISUAL_REVIEW.md` (looking-gate protocol), `ENGINE.md`,
-  `ENGINE_STATE.md`, `DECISIONS.md` (standing rulings + every encoded fix), `INSPIRATION.md`
+  `ENGINE_STATE.md`, **`BUG_CATALOG.md`** (every past failure and its guard, §10), `DECISIONS.md` (standing rulings + every encoded fix), `INSPIRATION.md`
   (reference teardowns), `RECREATION_AUDIT.md` (per-sample composition descriptions + outcomes),
   `RECREATION_PROGRESS.md` (44-row status table), `AUDIT.md`, **`DISPATCH_PLAYBOOK.md`** (the weekly internal
   roundup: the brief's fields, what the engine decides, the voice notes and the looking gate,
@@ -867,10 +789,10 @@ remains the home of the WEEKLY PLANNER; its `src/tokens.mjs` was synced to the P
 drifted: old text ramp and orange-deep). When the site changes, refresh the snapshot per `brain/SHIKSHAQ.md` section 11.
 
 ## 12. CURRENT STATE / WHAT'S PENDING (honest — full detail in `brain/ENGINE_STATE.md`)
-- Workflow A: 3 archetypes fully self-correcting (`number_hero`, `radial_orbit`, `giant_type`);
-  `stacked_zones` registered. Pending: 5 more (`diagonal_cascade`, `off_frame_bleed`,
-  `scatter_collage`, `isometric_grid`, `corner_anchor`) — geometry exists in `engine/archetypes.py`,
-  needs wiring into the self-correcting pipeline + looking gate.
+- Workflow A: 4 archetypes, all self-correcting (`number_hero`, `radial_orbit`, `giant_type`, `stacked_zones`).
+  `generate()` checks the brief first, tries each density once and ships the attempt with the fewest faults. Pending: 5 more (`diagonal_cascade`, `off_frame_bleed`,
+  `scatter_collage`, `isometric_grid`, `corner_anchor`) — geometry stubs exist in `engine/archetypes.py`,
+  need wiring into the self-correcting pipeline + looking gate.
 - Workflow B: the original 44 are processed (`brain/RECREATION_PROGRESS.md`). **30 NEW
   references were added 2026-09-19 (`runqueue.py init`, queue now 74).** Accepted so far
   from the new set: `3d846c781bd059` (0.123, 3 iters), `77e7bb34144e08` (0.11, 2 iters).
@@ -887,22 +809,12 @@ drifted: old text ramp and orange-deep). When the site changes, refresh the snap
   what was drawn. This closes the gap that let three posters pass the whole static stack while
   visibly broken: static checks can only ever verify what the author TYPED.
   **Render is ~9x faster** (16.81s → 1.86s/poster in a `B.session()`), output verified pixel-identical.
-  **Self-tests (all passing, verified 2026-08-03) — each assertion reproduces a real historical bug:**
-  `test_layout_rules.py` (86) · `test_collision_nudge.py` (9) · `test_invisible_craft.py` (11) ·
-  `test_doodle_stamp.py` (25) · `test_vision_starve.py` (13) · **`test_brand_truth.py` (34) ·
-  `test_texture.py` (25) · `test_measured_layout.py` (32) · `test_placement.py` (30) ·
-  `test_recreation.py` (47) ·
-  `test_stylebank.py` (64) · `test_buried_text.py` (29) · `test_repo_hygiene.py` (30) · `test_runqueue.py` (22) ·
-  `test_dispatch.py` (25)** —
-  **482 assertions total across 16 files, all verified passing 2026-09-23**. **Plus `test_shikshaq.py` (160), the Shikshaq format module, verified passing 2026-11-27**; it runs the module's gate against fixtures reproducing real bugs and EXECUTES the worked examples and scaffolds as shipped. `test_repo_hygiene.py`
-  EXECUTES the §6 template and requires it to pass its own gate — the copy-paste
-  skeleton carried a dead path for months precisely because nobody ever ran it.. All in `scratchpad/`.
-  Run them before trusting the gate stack.
-  (`test_layout_rules.py` had been cited here as 21 assertions while missing from disk entirely;
-  rebuilt 2026-08-03 — if a doc cites a test, open it before repeating the claim. Verified again
-  2026-09-03: its `os.chdir` still pointed at the project's pre-move folder, so despite being on
-  disk it had silently never actually run since the repo relocated — fixed, now genuinely 31/31.)
-- Collision auto-nudge is now encoded (§10) — no pending fix-rules remain from the §10 catalog.
+- **Self-tests: `python run_tests.py`** runs every `scratchpad/test_*.py` in parallel (about half a minute) and prints one line per suite
+  with its assertion count, so no count is written down here to go stale. It fails if a suite fails OR if running the tests changed a
+  tracked file. `python run_tests.py layout recreation` runs only the suites whose name contains a word. Each assertion reproduces a
+  real past bug. `test_repo_hygiene.py` EXECUTES the section 6 template, `test_shikshaq.py` executes the worked examples and scaffolds,
+  and `test_workflow_a.py` renders every job in `generate.py`. CI (`.github/workflows/ci.yml`) runs them on every pull request, with
+  `ruff check` and the Shikshaq addon's own tests. Run them after any change under `engine/`.
 - **OPEN DECISION (session 10):** the live site's ops/teal is `#12909C`; the engine's canon teal is
   `#0E7C86`. Recorded as `core.DEPT_SITE_TEAL` rather than reconciled, because changing `ACCENTS[6]`
   restyles all 44 recreations. Someone should decide which one wins.
@@ -911,7 +823,8 @@ drifted: old text ramp and orange-deep). When the site changes, refresh the snap
   (a full-canvas field of named pills), duotone photo (two-plate riso that keeps faces), and
   notched interlocking slabs. These are worked examples, NOT registered archetypes — the
   Workflow A registry is still the same four.
-- **Real content source:** `welfare_projects_rows.csv` (558 logged welfare projects, 2021–2026) is
+- **Real content source:** `welfare_projects_rows.csv` (558 logged welfare projects, 2021–2026; the original
+  lives OUTSIDE the repo in `AquaTerra Backups/`, `out/` is git-ignored, so set `AQ_WELFARE_CSV` to your local copy) is
   the first real dataset wired into generation. Counted figures: 558 projects · 291 workshops ·
   126 returns to Pather Sathi · 3,756 volunteer TURNOUTS (not unique volunteers — the qualifier
   travels with the number, `VOICE.md` §2). Worked examples: `scratchpad/gen_csv_batch_v5.py`,
@@ -923,8 +836,7 @@ drifted: old text ramp and orange-deep). When the site changes, refresh the snap
   targets; 45 are a sheet/mockup/asset/carousel measuring something that is not a
   composition, and 17 are judged onto a canvas >25% from their own aspect. `brief()`
   prints a RE-PROPORTION block and a MEASURED_SCOPE warning accordingly.
-  **7 recipes still owe a re-proportioning sentence** — `python engine/stylebank.py validate`
-  names them.
+  `python engine/stylebank.py validate` names any recipe that breaks the schema (none today).
 - **STYLE BANK (new, session 10e): `brain/STYLE_BANK.json` holds all 74 references as
   usable STYLES — measured fields from the pixels, judged fields from eyes, all 74 judged.**
   `python design.py "<subject>"` draws one educated-random and prints a build brief; see

@@ -1,5 +1,7 @@
 # Bundled the encoded rules into one gate + auto-enforcement (goal: raise generation confidence)
 
+> [!note] Resolved 2026-10-08: the "21 assertions" below is the count at the time of this entry, and it is not rewritten. [[Session Log]] records a rebuild on 2026-08-03 with 28. The current run (`scratchpad/test_layout_rules.py`, 2026-10-08) prints ALL 86 ASSERTIONS PASSED. See [[08 Encoding A Fix]].
+
 Extended the session-8 hardening from individual checks to a UNIFORM gate, because the pass showed
 bugs slipped through when each build called only a SUBSET of checks by hand. New in engine/layout.py:
 - `dominance_check(elements,W,H,min_hero_frac=0.12)` — static cousin of metrics.VDR. Flags "no

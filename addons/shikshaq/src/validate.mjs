@@ -32,7 +32,7 @@ export function validatePlan(plan, facts, { dry = false } = {}) {
       for (const [re, why] of BANNED) if (re.test(s)) errors.push(`${tag}: ${why}: "${s.slice(0, 60)}"`);
       for (const m of s.matchAll(/₹?\d[\d,]*/g)) {
         const raw = m[0].replace('₹', '');
-        const classCtx = new RegExp(`Class(es)? (${raw})\\b|\\b${raw} (Class|step)|IV to XII`).test(s);
+        const classCtx = new RegExp(`Class(es)? (${raw})\\b|\\b${raw} (Class|step)`).test(s);
         if (!ok.has(raw) && !ok.has(raw.replace(/,/g, '')) && !classCtx) errors.push(`${tag}: number "${raw}" does not trace to a fact: "${s.slice(0, 60)}"`);
       }
     }

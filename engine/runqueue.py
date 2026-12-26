@@ -29,12 +29,30 @@ first of them for a month. See _status().
 
 State lives in brain/RECREATION_QUEUE.json. ACCEPT_SCORE mirrors RECREATION_PROTOCOL.md.
 """
-import json, os, sys
+import contextlib, json, math, os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REFDIR = os.path.join(ROOT, "training_samples", "reference_posters")
 QPATH = os.path.join(ROOT, "brain", "RECREATION_QUEUE.json")
 ACCEPT_SCORE = 0.16
+
+
+@contextlib.contextmanager
+def _locked(timeout=15, stale=60):
+    """Serialise load -> change -> save across processes (four agents record into this file at once)."""
+    lk, t0 = QPATH + ".lock", time.time()
+    os.makedirs(os.path.dirname(QPATH), exist_ok=True)
+    while True:
+        try:
+            os.close(os.open(lk, os.O_CREAT | os.O_EXCL)); break
+        except (FileExistsError, PermissionError):
+            with contextlib.suppress(OSError):
+                if time.time() - os.path.getmtime(lk) > stale: os.remove(lk)
+            if time.time() - t0 > timeout: raise SystemExit(f"queue is locked: {lk}")
+            time.sleep(.02)
+    try: yield
+    finally:
+        with contextlib.suppress(OSError): os.remove(lk)
 
 
 def _load():
@@ -46,8 +64,11 @@ def _load():
 
 def _save(q):
     os.makedirs(os.path.dirname(QPATH), exist_ok=True)
-    with open(QPATH, "w", encoding="utf-8") as f:
-        json.dump(q, f, indent=2)
+    tmp = f"{QPATH}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(q, f, indent=2, allow_nan=False)
+        f.flush(); os.fsync(f.fileno())
+    os.replace(tmp, QPATH)
 
 
 # ── STATUS, DERIVED ─────────────────────────────────────────────────────────
@@ -138,6 +159,8 @@ def status():
 def nxt():
     q = _load()
     it = q["items"]
+    if not it:
+        print("queue is empty or missing: run `python engine/runqueue.py init`"); return
     # 1. A GENUINE interruption: claimed by a previous `next` and never recorded.
     for k, v in it.items():
         if _status(v) == "in_progress":
@@ -201,8 +224,10 @@ def record(slug, score, iters, note="", render=None):
     """
     q = _load()
     if slug not in q["items"]:
-        print(f"unknown slug {slug}"); return
+        raise ValueError(f"unknown slug '{slug}'")
     score = float(score)
+    if not math.isfinite(score):
+        raise ValueError(f"score must be a finite number, got {score}")
     if render is None:
         d = os.path.join(ROOT, "out", "versions", slug)
         pngs = sorted((os.path.getmtime(os.path.join(d, f)), f)
@@ -269,18 +294,31 @@ def verify(limit=None):
 
 def fail(slug, why):
     q = _load()
-    if slug in q["items"]:
-        q["items"][slug].update(status="blocked", note=why)
-        _save(q)
-        print(f"{slug} parked as BLOCKED: {why}")
+    if slug not in q["items"]:
+        raise ValueError(f"unknown slug '{slug}'")
+    q["items"][slug].update(status="blocked", note=why)
+    _save(q)
+    print(f"{slug} parked as BLOCKED: {why}")
+
+
+def main(argv):
+    cmd, a = (argv[0] if argv else "status"), argv[1:]
+    try:
+        if cmd in ("status", "verify"): {"status": status, "verify": verify}[cmd]()
+        elif cmd in ("init", "next"):
+            with _locked(): {"init": init, "next": nxt}[cmd]()
+        elif cmd == "record" and len(a) >= 3:
+            render = None
+            if len(a) > 4 and a[-1].lower().endswith(".png"): render = a.pop()
+            with _locked(): record(a[0], a[1], a[2], " ".join(a[3:]), render)
+        elif cmd == "fail" and len(a) >= 2:
+            with _locked(): fail(a[0], " ".join(a[1:]))
+        else:
+            print(__doc__); return 2
+    except ValueError as e:
+        print(f"{cmd}: {e}", file=sys.stderr); return 2
+    return 0
 
 
 if __name__ == "__main__":
-    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
-    if cmd == "init": init()
-    elif cmd == "next": nxt()
-    elif cmd == "status": status()
-    elif cmd == "record": record(*sys.argv[2:7])
-    elif cmd == "verify": verify()
-    elif cmd == "fail": fail(sys.argv[2], " ".join(sys.argv[3:]))
-    else: print(__doc__)
+    sys.exit(main(sys.argv[1:]))

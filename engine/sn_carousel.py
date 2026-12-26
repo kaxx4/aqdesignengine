@@ -1,0 +1,212 @@
+"""STARRY NIGHT 3.0 reveal carousel: the Disco Diwali four-slide reveal (It's happening / the cause / Block your
+calendar / the venue map) rebuilt in the Starry Night kit. Same grammar as sn_poster (owner's lockups, gift pile,
+footer pill, difference-blend noise on top); no new kit art is drawn.
+
+ADAPTATIONS (recorded per CLAUDE.md section 2/5):
+  - the reference's top-left 'ALL FOR CHARITY' badge is dropped: the footer pill already carries the owner's
+    'Your ticket supports Children's Education and Welfare' line on every slide.
+  - the venue map is the Disco Diwali carousel's own map card (engine/assets/disco_diwali/map_60_chowringhee.jpg,
+    same venue), used as the owner asked.
+  - the reference's copper calendar/pin ornaments become kit candy canes (calendar).
+Photos are never committed: set CAR_PHOTOS from a local folder (see the scratchpad driver); with None the
+ground is the owner's pure black."""
+import os
+import sn_poster as sn
+from sn_poster import SIZES, line, title, stars, lights_top, gift_pile, footer_strip, link_pill, img
+
+CAR_PHOTOS = {"charity": None, "location": None}   # each: (file, focus) or None
+CAR_THUMBS = []    # PNG paths of slides 2-4, in order: the cards on slide 1 are literal copies of them
+
+
+def _box(x, y, w, h, inner="", style="", z=10):
+    return f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;z-index:{z};{style}">{inner}</div>'
+
+
+def _photo_css(spec):
+    name, focus = spec
+    return f"url('file:///{os.path.join(sn.PHOTOS, name).replace(chr(92), '/')}') {focus.split()[0]} {focus.split()[1]}/cover"
+
+
+def _ground(Wd, Ht, spec, dim=0):
+    return sn.photo_bg(Wd, Ht, spec[0], spec[1], dim) if spec else ""
+
+
+def _frame(Wd, Ht, ground, lights_dy, *middle):
+    return "".join([ground, stars(Wd, Ht), lights_top(Wd, dy=lights_dy, center=False), *middle, gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
+
+
+# 1 ── IT'S HAPPENING ─────────────────────────────────────────────────────────────────────────────
+def happening():
+    Wd, Ht = SIZES["feed"]
+    shadow = "box-shadow:0 14px 34px rgba(0,0,0,.55);border:5px solid #fff;border-radius:26px;overflow:hidden;box-sizing:border-box;background:#111"
+    cards = []
+    for i, (x, y, rot) in enumerate(((168, 654, -8), (404, 668, 1), (640, 650, 8))):
+        src = ("file:///" + CAR_THUMBS[i].replace(chr(92), "/")) if i < len(CAR_THUMBS) else ""
+        inner = (f'<img src="{src}" style="position:absolute;left:-12px;top:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(9px)">' if src else "") + (
+            '<div style="position:absolute;inset:0;background:rgba(0,0,0,.35)"></div>'
+            '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:NF;font-weight:700;'
+            'font-size:190px;color:#fff;letter-spacing:-0.02em;line-height:1">?</div>')
+        cards.append(_box(x, y, 272, 340, inner, shadow + f";transform:rotate({rot}deg)", z=11 + i))
+    return Wd, Ht, _frame(Wd, Ht, "", 0, title(k=.42, dy=-10, deco=False),
+        line("IT'S", 440, 200, bold=True), line("HAPPENING.", 574, 960, bold=True),
+        *cards, link_pill(1062, "SWIPE FOR THE REVEAL", w=560))
+
+
+# 2 ── THE CAUSE ──────────────────────────────────────────────────────────────────────────────────
+def cause():
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, _ground(Wd, Ht, CAR_PHOTOS["charity"]), -40,
+        title(k=.3, dy=-6, deco=False),
+        line("YOUR TICKET", 440, 900, bold=True), line("SUPPORTS", 575, 900, bold=True),
+        line("CHILDREN'S EDUCATION", 715, 820, bold=True), line("& WELFARE", 785, 400, bold=True))
+
+
+# 3 ── BLOCK YOUR CALENDAR ────────────────────────────────────────────────────────────────────────
+def calendar(F=sn.FACTS):
+    Wd, Ht = SIZES["feed"]
+    ink, blue, tint = "#1B1B1B", "#5B6CD8", "#DCE1FF"
+    hours = "".join(
+        f'<div style="position:absolute;left:34px;top:{y}px;font-family:NF;font-weight:400;font-size:28px;color:#6B6B6B;letter-spacing:-0.02em">{t}</div>'
+        f'<div style="position:absolute;left:150px;right:0;top:{y + 18}px;height:2px;background:#DADADA"></div>'
+        for t, y in (("4 PM", 112), ("5 PM", 200), ("6 PM", 288)))
+    event = _box(150, 130, 760, 300,
+        f'<div style="font-family:NF;font-weight:700;font-size:46px;line-height:1;color:#2F3B9E;letter-spacing:-0.02em;margin:26px 0 0 26px">STARRY NIGHT 3.0</div>'
+        f'<div style="font-family:NF;font-weight:400;font-size:26px;line-height:1.1;color:#4A4F7A;letter-spacing:-0.02em;margin:12px 0 0 26px">{F["venue"]}</div>'
+        f'<div style="font-family:NF;font-weight:700;font-size:34px;line-height:1;color:{blue};letter-spacing:-0.02em;margin:16px 0 0 26px">{F["time"]}</div>',
+        f"background:{tint};border-left:7px solid {blue};border-radius:10px 0 0 0;box-sizing:border-box", z=3)
+    card = _box(70, 672, 940, 390,
+        f'<div style="position:absolute;left:34px;top:30px;font-family:NF;font-weight:700;font-size:40px;color:{ink};letter-spacing:-0.02em">MON, 28 DEC 2026</div>{hours}{event}',
+        "background:#fff;border:3px solid #C9A24B;border-radius:34px;overflow:hidden;box-sizing:border-box", z=14)
+    rings = img("candy_cane.png", 640, 622, h=100, rot=0, z=16) + img("candy_cane.png", 820, 622, h=100, rot=0, z=16)
+    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-6, deco=False),
+        line("BLOCK YOUR", 352, 800, bold=True), line("CALENDAR", 458, 700, bold=True),
+        line("THREE DAYS AFTER CHRISTMAS", 536, 700), line("THREE DAYS BEFORE NEW YEAR'S EVE", 582, 860),
+        card, rings)
+
+
+# 4 ── THE VENUE ──────────────────────────────────────────────────────────────────────────────────
+MAP = "file:///" + os.path.join(sn.ROOT, "engine", "assets", "disco_diwali", "map_60_chowringhee.jpg").replace(chr(92), "/")
+
+
+def location(F=sn.FACTS):
+    """The venue slide. The map is the Disco Diwali carousel's own card (same venue, owner's instruction 2026-12-07)."""
+    Wd, Ht = SIZES["feed"]
+    mp = _box(110, 292, 860, 405,
+        f'<img src="{MAP}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover">',
+        "border:5px solid #fff;border-radius:30px;overflow:hidden;box-sizing:border-box;box-shadow:0 14px 34px rgba(0,0,0,.55);transform:rotate(-3deg)", z=14)
+    return Wd, Ht, _frame(Wd, Ht, _ground(Wd, Ht, CAR_PHOTOS["location"], .45), -40,
+        title(k=.3, dy=-6, deco=False), mp,
+        line("60, CHOWRINGHEE", 775, 860, bold=True), line("BANQUETS", 872, 560, bold=True),
+        line("60, CHOWRINGHEE ROAD, BISHOP LEFROY RD,", 944, 780), line("KOLKATA, WEST BENGAL 700020", 984, 520),
+        line("ON THE ROOFTOP", 1044, 380, bold=True))
+
+
+def wa_details(F=sn.FACTS):
+    """WhatsApp 'when and where' poster (Disco Diwali reference: weekday, huge date, time, map card, venue, address, rooftop),
+    in the Starry Night kit: black ground, the bare lockup on top, the map card from the Disco Diwali carousel."""
+    Wd, Ht = SIZES["feed"]
+    mp = _box(250, 560, 580, 272,
+        f'<img src="{MAP}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover">',
+        "border:5px solid #fff;border-radius:28px;overflow:hidden;box-sizing:border-box;box-shadow:0 14px 34px rgba(0,0,0,.55);transform:rotate(-3deg)", z=14)
+    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.34, dy=-4, deco=False),
+        line("MONDAY", 368, 280), line("28 DECEMBER", 446, 840, bold=True),
+        line(f"2026  \u00b7  {F['time']}", 518, 580, bold=True), mp,
+        line("60, CHOWRINGHEE", 902, 740, bold=True), line("BANQUETS", 978, 490, bold=True),
+        line("ON THE ROOFTOP", 1056, 350, bold=True))
+
+
+def story_details(F=sn.FACTS):
+    """Story with the details in: the teaser story plus weekday and date, time and venue between the title and the
+    link pill (the band ~1420-1680 stays clear for Instagram's link sticker). 'Ticket sales open soon' stays."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=170, k=1.0),
+        line("MONDAY, 28 DECEMBER", 1068, 880, bold=True),
+        line(f"2026  \u00b7  {F['time']}", 1141, 660, bold=True),
+        line(F["venue"], 1206, 880),
+        line(F["soon"], 1290, 620, bold=True),
+        link_pill(1376), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+THEME = {"name": ("WINTER", "WHIMSICAL"), "photo": None}   # photo: (file in sn.PHOTOS, "cx% cy%" focus) or None; never committed
+
+
+def theme_launch(T=None, F=None, dress=None):
+    """THEME LAUNCH poster (owner, 2026-12-08), from a red Christmas 'snow-globe' inspo: the photo in a tilted round window on
+    the left (gold keyline and glow), the theme name on the right, the event details along the bottom. ADAPTATIONS: red argyle ground -> the owner's black + stars; script title ->
+    NeutralFace (the only face); the inspo's gingerbread man, cats and ribbon are not in the kit, not redrawn."""
+    T = T or THEME
+    F = dict(F or sn.FACTS, weekday="MONDAY")
+    Wd, Ht = SIZES["feed"]; d, px, top, R = 570, 22, 336, 846          # R: centre x of the right column
+    ph = T["photo"]
+    if not ph:
+        raise ValueError("theme_dress / theme_launch need a photo: set sn_carousel.GROUP['photo'] or THEME['photo'] = (file in photos/, 'cx% cy%')")
+    a, b = T["name"]
+    L = lambda *x, **k: line(*x, cx=R, **k)
+    if dress:
+        frame = sn.stamp(os.path.join(sn.PHOTOS, ph[0]), 540, 640, 570, 410, -3, focus="50% 32%", pad=46, z=10, paper="#FFFFFF")
+        return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
+            line(f"{a} {b} EDITION", 326, 520, bold=True), frame,
+            line("DRESS CODE", 978, 270, bold=True),
+            line(dress, 1048, 520, bold=True).replace("RED", '<span style="color:#FF3B3B">RED</span>', 1))   # RED in red, the rest white
+    src = "file:///" + os.path.join(sn.PHOTOS, ph[0]).replace(chr(92), "/")
+    inner = (f'<img src="{src}" style="position:absolute;left:50%;top:50%;width:{ph[2] if len(ph) > 2 else 150}%;height:auto;'
+             f'transform:translate(-{ph[1].split()[0]},-{ph[1].split()[1]})">')
+    ring = _box(px, top, d, d, inner,
+        "border-radius:50%;overflow:hidden;box-sizing:border-box;border:7px solid #C9A24B;background:#111;transform:rotate(-7deg);"
+        "box-shadow:0 0 0 12px rgba(201,162,75,.18),0 0 70px 14px rgba(255,214,120,.28)", z=10)
+    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
+        ring, img("candy_cane.png", 650, 395, h=110, rot=-18, z=11),
+        img("holly.png", 650, 790, w=110, rot=-10, z=11), img("holly.png", 905, 780, w=115, rot=12, z=11, flip=True),
+        L(a, 552, 270, bold=True), L(b, 636, 390, bold=True), L("EDITION", 716, 240, bold=True),
+        line(f"{F['weekday']}, 28 DECEMBER  \u00b7  {F['time']}", 984, 740, bold=True),
+        line(F["venue_short"], 1028, 560), line("ROOFTOP, UNDER THE SKY", 1068, 440, bold=True))
+
+
+GROUP = {"name": ("WINTER", "WHIMSICAL"), "photo": None}
+
+
+def theme_dress():
+    """theme_launch with a group photo and the dress code line (owner, 2026-12-08)."""
+    return theme_launch(GROUP, dress="RED & WHITE")
+
+def story_early_sold(F=sn.FACTS):
+    """Story: the owner's 'SOLD OUT' sash (kit/sold_out_banner.png, 2026-12-08) across the early-bird story. No price is shown: none has been given.
+    The logo is shrunk and lifted so the sash, which is thick, lands below it, and every line sits below the sash (it used to cover the 'EA' of EARLY BIRD
+    and the foot of the logo). That leaves about 1600 to 1680 clear, so put Instagram's link sticker on the gifts or leave it off."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=36, k=.7, deco=False),
+        img("sold_out_banner.png", -30, 580, w=1140, z=40, extra="filter:drop-shadow(0 14px 0 rgba(0,0,0,.5));"),
+        line("EARLY BIRD", 1345, 560, bold=True),
+        line("MONDAY, 28 DECEMBER", 1432, 800, bold=True),
+        line(F["time"], 1490, 340, bold=True),
+        line(F["venue_short"], 1540, 600),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+def dj_reveal():
+    """'DJ REVEAL SOON' teaser (owner, 2026-12-08): the owner's Santa-at-the-decks cut-out (kit/santa_dj.png) as the hero under the small
+    lockup, the line below it. Date, time and venue sit under the line (owner: keep location details). No lineup."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.34, dy=-4, deco=False),
+        sn.stamp(os.path.join(sn.PHOTOS, "dj_santa.jpg"), 540, 624, 520, 520, -3, focus="50% 40%", pad=34, z=10, paper="#FFFFFF"),   # owner photo, kept out of the repo like the theme photos
+        line("DJ REVEAL SOON", 985, 620, bold=True),
+        line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", 1042, 620, bold=True),
+        line("60, CHOWRINGHEE BANQUETS", 1080, 440))
+
+
+def dj_reveal_story():
+    """Story cut of the DJ reveal poster: the same photo stamp, headline and details, with the band ~1420-1680 kept clear for Instagram's link sticker."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=20, k=.6, deco=False),
+        sn.stamp(os.path.join(sn.PHOTOS, "dj_santa.jpg"), 540, 872, 570, 570, -3, focus="50% 40%", pad=38, z=10, paper="#FFFFFF"),
+        line("DJ REVEAL SOON", 1299, 780, bold=True),
+        line("MONDAY, 28 DECEMBER  \u00b7  4 PM TO 9 PM", 1370, 740, bold=True),
+        line("60, CHOWRINGHEE BANQUETS", 1416, 540),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+
+
+ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story})
+
+if __name__ == "__main__":
+    import sys, asyncio
+    asyncio.run(sn.render(sys.argv[1:] or ORDER))

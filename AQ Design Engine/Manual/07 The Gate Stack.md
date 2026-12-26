@@ -13,6 +13,7 @@ Three tiers. Run the cheap static ones BEFORE render, the pixel/DOM ones AFTER.
 - `css_var_check(html, core)` → `var(--typo)` referenced but never defined (renders transparent).
 - `dominance_check(elements, W, H, min_hero_frac=0.12)` → **opt-in**; flags "no element reaches hero
   scale" for layouts that should have one dominant element.
+- `invisible_craft_scan` → **advisory**, wired into `preflight`; flags an ink outline or hard shadow sitting on an ink field, where the craft layer is invisible. It never flips `clean`. See [[Ink outline and hard shadow on an ink field (craft layer invisible)]].
 - `star_text_width(diameter)` → helper: the width to constrain text to so it fits a star's waist.
 - `antipattern_scan(html)` → **manual only** (not in the auto gate — false-positives on normal
   footers). Call by hand when chasing a blank card (the rotate+overflow:hidden+bottom gotcha).

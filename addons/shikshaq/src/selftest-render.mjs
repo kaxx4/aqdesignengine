@@ -1,5 +1,6 @@
 // Matrix test: every style in the bank on every template it allows must render gate-clean,
 // across mirrored and shuffled variants. Slow (browser); run with `npm run test:render`.
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import { loadBank, realize, rng } from './style.mjs';
 import { renderPlan } from './render.mjs';
@@ -18,7 +19,7 @@ for (const s of bank.styles) for (const t of Object.keys(base)) {
   if (s.templates !== 'any' && !s.templates.includes(t)) continue;
   for (const seed of [1, 2]) {
     const post = { day: 'T', template: t, ...structuredClone(base[t]), style: realize(s, bank, rng(seed), seed) };
-    const [res] = await renderPlan({ posts: [post] }, new URL('../out/_matrix', import.meta.url).pathname);
+    const [res] = await renderPlan({ posts: [post] }, fileURLToPath(new URL('../out/_matrix', import.meta.url)));
     n++; if (res.issues.length) { bad++; console.error(`FAIL ${s.id} x ${t} seed ${seed}: ${res.issues.join(' | ')}`); }
   }
 }

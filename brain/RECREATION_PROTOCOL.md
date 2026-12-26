@@ -125,7 +125,7 @@ past recreations "stray," so they gate acceptance regardless of score.
    literal headline `set:nAFV8beNUC4` (tool-load syntax). The v2 recreation copied that pattern as
    `set:aq_showup_pack` — i.e. it imitated a probable injection string as if it were design. Copy
    the reference's *layout role* (a mono eyebrow line), never its literal payload. See
-   VISUAL_DNA.md security note.
+   [[VISUAL_DNA]] security note.
 5. **Tight beats tidy.** The engine separates elements by instinct (collision_check); reference
    piles deliberately overlap. Recreating a pile requires `allow_occlusion` intent, not nudging.
 
@@ -136,8 +136,11 @@ Tooling built and validated this session: `engine/compare.py`, `engine/shapes.py
 two real defects — spiked gear teeth, and arc text collapsing to one glyph).
 
 Per-poster convergence runs: **in progress since 2026-07.** Queue = all 74 in
-`training_samples/reference_posters/`. Track per-poster outcome in `brain/RECREATION_AUDIT.md` and
-flip status in `brain/RECREATION_PROGRESS.md`.
+`training_samples/reference_posters/`. Track per-poster outcome in [[RECREATION_AUDIT]] and
+flip status in [[RECREATION_PROGRESS]].
+
+> [!note] Resolved 2026-10-08: the queue is all 74 files. `RECREATION_QUEUE.json` holds 74 entries and `runqueue.py` reads it. [[RECREATION_PROGRESS]] is a 44-row legacy view, and the older "44" counts in [[VISUAL_DNA]] and [[DECISIONS]] (2026-07-25d) predate the 30 additions of 2026-09-19. See [[HOME]] §4.
+
 
 
 ## THE SCORE PREFERS TIDY TO TRUE — measured, not suspected

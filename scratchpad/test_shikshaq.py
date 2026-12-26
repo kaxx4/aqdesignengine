@@ -95,12 +95,15 @@ e, _ = sk.copy_gate(["655 board papers.", "Free to read."]); ok(e == [], "once t
 e, _ = sk.copy_gate(["661 board papers."]); ok(any("does not trace" in x for x in e), "the OTHER candidate still fails once one is confirmed")
 sk.FACTS["papers"] = None; sk.FACTS.get("confirmed", {}).pop("papers", None)
 e, _ = sk.copy_gate(["700 board papers."]); ok(any("does not trace" in x for x in e), "an invented number fails")
+for s in ("9,999 teachers in 2026", "9,999 teachers for Classes IV to XII", "500 schools use us. Class 500"):
+    e, _ = sk.copy_gate([s]); ok(any("does not trace" in x for x in e), f"an invented number still fails beside a year or a class: {s!r}")
 e, _ = sk.copy_gate(["Class 10 Maths", "ICSE 2026"]); ok(e == [], "a class numeral in context and a year pass")
 e, _ = sk.copy_gate(["Free to read — always"]); ok(any("dash" in x for x in e), "an em dash fails (site rule)")
 e, _ = sk.copy_gate(["Free – always"]); ok(any("dash" in x for x in e), "an en dash fails too")
 e, _ = sk.copy_gate(["Trusted by thousands of parents"]); ok(len(e) >= 1, "unsourced social proof fails")
 e, _ = sk.copy_gate(["The best teacher in Kolkata"]); ok(any("superlative" in x for x in e), "an unprovable superlative fails")
 e, _ = sk.copy_gate(["100% free!"]); ok(any("superlative" in x for x in e), "'100% free!' is caught AS a superlative (\\b after % never matched, so it only failed as an untraceable number)")
+e, _ = sk.copy_gate(["In 2021, one student built it.", "ICSE 2022, ISC 2023"]); ok(e == [], f"a year before a comma is still a year {e}")
 e, _ = sk.copy_gate(["Class 100 papers", "Number #1 site"]); ok(len(e) == 1 and "#1" in e[0], "'Class 100' is not a '100%' claim, but '#1' is")
 _, w = sk.copy_gate(["ok"], today=datetime.date(2027, 3, 1)); ok(any("days old" in x for x in w), "facts older than 14 days WARN")
 _, w = sk.copy_gate(["ok"], today=datetime.date(2026, 11, 28)); ok(w == [], "fresh facts do not warn")
@@ -144,6 +147,9 @@ async def gate_tests():
         async def g(key, html, W, H, kind):
             r = await s.render(html, f"out/shikshaq/_test_{key}.png", W, H, kind=kind, name=f"test:{key}")
             out[key] = r
+        # type faded by an opacity on its box, and an image that is not there: both were CLEAN (2026-12-26 audit)
+        await g("faded", poster('<div style="padding:60px;opacity:.1"><h1 style="font-size:90px">Free to read.</h1></div>'), 1080, 600, "poster")
+        await g("noimg", poster('<div style="padding:60px"><h1 style="font-size:90px">Free to read.</h1><img src="/nope/missing.png" style="width:300px;height:200px"></div>'), 1080, 600, "poster")
         # a clean poster
         await g("clean", poster('<div style="padding:60px"><h1 style="font-size:90px">Free to read.</h1><p style="font-size:30px">655 papers</p></div>'), 1080, 600, "poster")
         # S9: 425px page. A scroller inside a grid cell without min-width:0 forces the column open.
@@ -214,6 +220,8 @@ def _load_example(name):
 R = asyncio.run(gate_tests())
 has = lambda r, k: any(k in m for m in r.hard)
 ok(R["clean"].clean, "a plain, correct poster reports CLEAN")
+ok(has(R["faded"], "CONTRAST"), "a headline inside a box at opacity .1 fails on what is seen, not on its colour value")
+ok(has(R["noimg"], "BROKEN-IMG"), "an image that did not load is a hard failure")
 ok(has(R["overflow"], "OVERFLOW-X") and "min-width:0" in " ".join(R["overflow"].hard), "S9: the 425px-page bug is caught and the message names the fix")
 ok(R["overflow_fixed"].clean, "S9: the same page with min-width:0 on the grid cell is CLEAN")
 ok(has(R["lowcontrast"], "CONTRAST"), "S6: near-white type on the lavender card fails on measured contrast")

@@ -17,6 +17,22 @@
 - `training_samples/reference_posters/` — the 44 references. `out/versions/<slug>/` — recreation
   iterations. `out/` — fresh generations. `sample_outputs/` — example engine outputs.
 
+> [!note] Checked 2026-10-08 against the repo on disk. All ten mapped files below exist in `brain/`. The repo has since added files this vault does not map: `CAROUSEL_PLAYBOOK.md`, `DISPATCH_PLAYBOOK.md`, `CONTENT_SYSTEM.md`, `VOICE.md`, `IDEATION.md`, `BROCHURE_CATALOG.md`, `AQ_FACTS.md`, `GAPS.md`, `GENERATION_MAP.md`, `RECREATION_PROTOCOL.md`, `VISUAL_DNA.md`, `HOME.md`, `RECREATION_QUEUE.json` and `STYLE_BANK.json`. `engine/` also has modules the list above omits: `dispatch.py` (DISPATCH roundup), `compare.py`, `runqueue.py`, `shapes.py`, `stylebank.py`, `vision.py`. `RECREATION_PROGRESS.md` still has 44 rows; the queue (`RECREATION_QUEUE.json`) tracks 74.
+
+## Vault mapping (repo file -> vault note)
+Matched by file name, so confirm against the repo if they drift:
+- `TASTE.md` -> [[Taste]]
+- `VISUAL_REVIEW.md` -> [[Visual Review]]
+- `ENGINE.md` -> [[Engine]]
+- `ENGINE_STATE.md` -> [[Engine State]]
+- `DECISIONS.md` -> [[Decisions Index]] (split into atomic notes under `Brain/Decisions/`)
+- `INSPIRATION.md` -> [[Inspiration]]
+- `RECREATION_AUDIT.md` -> [[Recreations Index]] and the `Recreations/Sample NN` notes
+- `RECREATION_PROGRESS.md` -> the status column of [[Recreations Index]]
+- `AUDIT.md` -> [[Audit]]
+- `SESSION_LOG.md` -> [[Session Log]]
+- §10 bug catalog -> [[Bug Catalog Index]] and [[10 The Bug Catalog]]
+
 ## See also
 - [[Manual Index]]
 - [[Decisions Index]]
