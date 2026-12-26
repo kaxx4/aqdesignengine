@@ -41,3 +41,4 @@ jobs:
       - run: npx playwright-core install --with-deps chromium
       - run: npm test
       - run: npm run campaign:test
+      - run: npm run campaign        # renders all 240 assets; fails on any gate issue

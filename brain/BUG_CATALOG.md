@@ -210,6 +210,7 @@ Found by four independent reads of the code plus old-against-new test runs. Each
 | `tex.grain()` carried a double quote and ended the `style="..."` it was pasted into; every field texture broke on a colour that was not `#RRGGBB` | tex audit | single-quoted data URI; `color-mix` for any CSS colour |
 | SVG ids made from `hash()` or a rounded position collided, so a second hatch or arc text used the first one's clip | tex and shapes audit | ids are a hash of the drawing's own parameters, the same in every process |
 | Type faded by an `opacity` on its box passed the Shikshaq contrast gate, which read only the colour value; an image that failed to load was CLEAN | Shikshaq gate | effective opacity is multiplied in; `BROKEN-IMG` is a hard failure |
+| Eleven approved campaign slides carried a tile label at 3.6 to 4.0:1, faded by `opacity:.72`; the stricter gate above found them on the first full build | Shikshaq addon | the label is solid; CI renders all 240 campaign assets and fails on any gate issue |
 | Content containing `<` or `&` went into the page as markup and swallowed the rest of the poster | DISPATCH, Disco Diwali | format modules escape every supplied string |
 | This year's edition number typed into six templates; `21th` printed for the 21st | Disco Diwali | the edition and the ordinal come from the brief |
 | A poster whose photo is missing saved with a broken-image icon and exit code 0 | Starry Night | `sn_poster.render` does not save it and fails at the end, naming the file; the other kinds in the run are still made |
