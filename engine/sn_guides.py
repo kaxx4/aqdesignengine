@@ -252,7 +252,7 @@ def shop2():
 def shop3():
     return photo_slide("4 PM:", "STALLS OPEN.", "pink", [("sushi.jpg", "50% 50%"), ("shades_clean.jpg", "50% 50%"), ("waffle.jpg", "50% 50%")],
                        [["UNBASIC", "ART ADDA", "SHIMMER POPS BY JG", "DIY SUNGLASSES"], ["ARTILY", "CRAVELLA", "SUBWAY", "PIZZA HUT", "REVER"],
-                        ["FUEL UP", "BITECLUB", "BOMBAY KULFI", "NANDU JI"], ["COTTON CANDY", "PHOTOBOOTH", "TOUCH UP MIRROR", "PERIOD PAIN SIMULATOR"]], None, size=21)
+                        ["FUEL UP", "BITECLUB", "BOMBAY KULFI", "NANDU JI"], ["COTTON CANDY", "PHOTOBOOTH", "TOUCH UP MIRROR", "PERIOD PAIN SIMULATOR"]], None, size=18)
 def shop4():
     rows = [("PARACORD KEY RINGS", "RS. 400", None), ("CHARM PINS", "RS. 350", "3 CHARMS"), ("CHARM KEY RING", "RS. 380", "UP TO 5 CHARMS"), ("CHARM BRACELET", "RS. 300", "3 CHARMS, +RS. 50 EACH"),
             ("BAG TAG", "RS. 300", None), ("MINI BOUQUET KEYCHAIN", "RS. 350", None), ("NECK PIECE", "RS. 450", None), ("DIY TOTE BAGS", "RS. 450", None)]
