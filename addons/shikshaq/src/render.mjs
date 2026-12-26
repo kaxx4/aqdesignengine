@@ -11,7 +11,14 @@ const TEMPLATES = {
   'find-teacher': () => import('./templates/find-teacher.mjs'),
   'bento-board': () => import('./templates/bento-board.mjs'),
 };
-export const CHROME = process.env.CHROME_PATH || ['/opt/pw-browsers/chromium-1194/chrome-linux/chrome'].find(p => fs.existsSync(p));
+// playwright-core ships no browser: use the one CHROME_PATH names, else Playwright's own download, else an installed Chrome.
+export const CHROME = process.env.CHROME_PATH || [
+  chromium.executablePath(), '/opt/pw-browsers/chromium',
+  '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+].find(p => p && fs.existsSync(p) && fs.statSync(p).isFile());
+if (!CHROME) { console.error('No Chrome found. Run: npx playwright-core install chromium   (or set CHROME_PATH to a Chrome binary)'); process.exit(2); }
 
 // Runs in the page. Returns problems found in the real layout.
 export function gate(W, H, safe, tol = 0) {
@@ -34,13 +41,16 @@ export function gate(W, H, safe, tol = 0) {
     if (safe && (r.top < safe.top || r.bottom > H - safe.bottom) && !el.closest('[data-bleed]')) out.push(`SAFE-ZONE ${name(el)} "${el.textContent.trim().slice(0, 24)}" [${Math.round(r.top)},${Math.round(r.bottom)}] story chrome covers y<${safe.top} and y>${H - safe.bottom}`);
     if (r.left < 24 || r.top < 24 || r.right > W - 24 || r.bottom > H - 24) out.push(`MARGIN ${name(el)} "${el.textContent.trim().slice(0, 24)}" [${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)}]`);
     const fg = rgb(cs.color), bg = el.dataset.bg ? (h => ({ r: parseInt(h.slice(1, 3), 16), g: parseInt(h.slice(3, 5), 16), b: parseInt(h.slice(5, 7), 16), a: 1 }))(el.dataset.bg) : bgOf(el), size = parseFloat(cs.fontSize), bold = parseInt(cs.fontWeight) >= 700;
+    // opacity on the element or anything around it fades the type just as an rgba colour does
+    let seen = 1; for (let e = el; e && !e.classList.contains('p'); e = e.parentElement) seen *= parseFloat(getComputedStyle(e).opacity);
+    fg.a *= seen;
     const eff = fg.a < 1 ? { r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a) } : fg;
     let need = (size >= 24 && bold) || size >= 32 ? 3 : 4.5; const got = ratio(eff, bg);
     // owner-approved: the brand orange payoff in a display headline (VISUAL_DIRECTION section 6). 2.2:1 floor, display sizes only.
     if (hex(eff) === '#ff8000' && size >= 56) need = 2.2;
     // owner-approved: white on #ff8000 (VISUAL_DIRECTION section 6, 'accepted accessibility exceptions'). Display sizes only.
     if (hex(eff) === '#ffffff' && hex(bg) === '#ff8000' && size >= 56) need = 2.0;
-    if (cs.color !== 'rgba(0, 0, 0, 0)' && parseFloat(cs.opacity) > 0 && got < need && size > 1) out.push(`CONTRAST ${got.toFixed(2)}:1 < ${need} on "${el.textContent.trim().slice(0, 24)}" (${hex(eff)} on ${hex(bg)})`);
+    if (cs.color !== 'rgba(0, 0, 0, 0)' && seen > 0 && got < need && size > 1) out.push(`CONTRAST ${got.toFixed(2)}:1 < ${need} on "${el.textContent.trim().slice(0, 24)}" (${hex(eff)} on ${hex(bg)})`);
   });
   if (safe) document.querySelectorAll('img[data-tag="logo"]').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < safe.top || r.bottom > H - safe.bottom) out.push(`SAFE-ZONE logo [${Math.round(r.top)},${Math.round(r.bottom)}]`); });
   document.querySelectorAll('[data-tag]').forEach(el => {

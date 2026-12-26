@@ -10,11 +10,21 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = p => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 export const loadBrain = () => ({ pillars: readJson('brain/pillars.json'), calendar: readJson('brain/calendar.json'), ledger: readJson('brain/ledger.json') });
 
+const IST = 5.5 * 36e5;
+// The ISO week a moment falls in, by the calendar in Kolkata whatever timezone the machine is in.
 export function isoWeek(d = new Date()) {
-  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const t = new Date(d.getTime() + IST); t.setUTCHours(0, 0, 0, 0);
   const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day);
   const y = t.getUTCFullYear(), w = Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7);
-  return { id: `${y}-W${String(w).padStart(2, '0')}`, n: y * 100 + w, month: d.getMonth() + 1 };
+  return weekOf(`${y}-W${String(w).padStart(2, '0')}`);
+}
+// Everything the planner needs to know about a week, from its id. `n` counts weeks without a gap:
+// year * 100 + week jumped by 49 at New Year, so the rotation forgot everything it had just posted.
+// The month is the week's own (its Thursday, the ISO rule), not the month the plan was run in.
+export function weekOf(id) {
+  if (!/^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/.test(id || '')) throw new Error(`"${id}" is not a week. Write it like 2026-W41`);
+  const m = mondayOf(id);
+  return { id, n: Math.round(m / 6048e5), month: new Date(+m + 3 * 864e5).getUTCMonth() + 1 };
 }
 export function mondayOf(id) { // ISO week id -> Monday date
   const [y, w] = id.split('-W').map(Number), j4 = new Date(Date.UTC(y, 0, 4)), d = j4.getUTCDay() || 7;
@@ -63,7 +73,7 @@ export function planWeek({ facts, week, brain = loadBrain() }) {
     let template = null, eligible = [];
     for (let k = 0; k < tpls.length && !eligible.length; k++) {
       template = tpls[(week.n + k) % tpls.length];
-      eligible = pillars.copy[template].filter(e => (e.needs || []).every(n => getFact(facts, n) != null) && !used.has(e.id));
+      eligible = pillars.copy[template].filter(e => (!e.season || e.season.includes(season)) && (e.needs || []).every(n => getFact(facts, n) != null) && !used.has(e.id));
       if (!eligible.length) log.push(`${slot.day}: ${template} has no copy the facts support, trying the next layout`);
     }
     if (!eligible.length) throw new Error(`no eligible copy for ${tpls.join('/')}; missing facts?`);

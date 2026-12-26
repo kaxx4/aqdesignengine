@@ -12,7 +12,7 @@ Photos are never committed: set CAR_PHOTOS from a local folder (see the scratchp
 ground is the owner's pure black."""
 import os
 import sn_poster as sn
-from sn_poster import W, SIZES, line, title, stars, lights_top, gift_pile, footer_strip, link_pill, img
+from sn_poster import SIZES, line, title, stars, lights_top, gift_pile, footer_strip, link_pill, img
 
 CAR_PHOTOS = {"charity": None, "location": None}   # each: (file, focus) or None
 CAR_THUMBS = []    # PNG paths of slides 2-4, in order: the cards on slide 1 are literal copies of them
@@ -76,7 +76,7 @@ def calendar(F=sn.FACTS):
         f"background:{tint};border-left:7px solid {blue};border-radius:10px 0 0 0;box-sizing:border-box", z=3)
     card = _box(70, 672, 940, 390,
         f'<div style="position:absolute;left:34px;top:30px;font-family:NF;font-weight:700;font-size:40px;color:{ink};letter-spacing:-0.02em">MON, 28 DEC 2026</div>{hours}{event}',
-        f"background:#fff;border:3px solid #C9A24B;border-radius:34px;overflow:hidden;box-sizing:border-box", z=14)
+        "background:#fff;border:3px solid #C9A24B;border-radius:34px;overflow:hidden;box-sizing:border-box", z=14)
     rings = img("candy_cane.png", 640, 622, h=100, rot=0, z=16) + img("candy_cane.png", 820, 622, h=100, rot=0, z=16)
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-6, deco=False),
         line("BLOCK YOUR", 352, 800, bold=True), line("CALENDAR", 458, 700, bold=True),
@@ -135,16 +135,10 @@ def theme_launch(T=None, F=None, dress=None):
     NeutralFace (the only face); the inspo's gingerbread man, cats and ribbon are not in the kit, not redrawn."""
     T = T or THEME
     F = dict(F or sn.FACTS, weekday="MONDAY")
-    Wd, Ht = SIZES["feed"]; d, px, top = (510, 52, 392) if dress else (570, 22, 336); R = 846          # R: centre x of the right column
+    Wd, Ht = SIZES["feed"]; d, px, top, R = 570, 22, 336, 846          # R: centre x of the right column
     ph = T["photo"]
-    inner = ""
-    if ph:
-        src = "file:///" + os.path.join(sn.PHOTOS, ph[0]).replace(chr(92), "/")
-        inner = (f'<img src="{src}" style="position:absolute;left:50%;top:50%;width:{ph[2] if len(ph) > 2 else 150}%;height:auto;'
-                 f'transform:translate(-{ph[1].split()[0]},-{ph[1].split()[1]})">')
-    ring = _box(px, top, d, d, inner,
-        "border-radius:50%;overflow:hidden;box-sizing:border-box;border:7px solid #C9A24B;background:#111;transform:rotate(-7deg);"
-        "box-shadow:0 0 0 12px rgba(201,162,75,.18),0 0 70px 14px rgba(255,214,120,.28)", z=10)
+    if not ph:
+        raise ValueError("theme_dress / theme_launch need a photo: set sn_carousel.GROUP['photo'] or THEME['photo'] = (file in photos/, 'cx% cy%')")
     a, b = T["name"]
     L = lambda *x, **k: line(*x, cx=R, **k)
     if dress:
@@ -153,6 +147,12 @@ def theme_launch(T=None, F=None, dress=None):
             line(f"{a} {b} EDITION", 326, 520, bold=True), frame,
             line("DRESS CODE", 978, 270, bold=True),
             line(dress, 1048, 520, bold=True).replace("RED", '<span style="color:#FF3B3B">RED</span>', 1))   # RED in red, the rest white
+    src = "file:///" + os.path.join(sn.PHOTOS, ph[0]).replace(chr(92), "/")
+    inner = (f'<img src="{src}" style="position:absolute;left:50%;top:50%;width:{ph[2] if len(ph) > 2 else 150}%;height:auto;'
+             f'transform:translate(-{ph[1].split()[0]},-{ph[1].split()[1]})">')
+    ring = _box(px, top, d, d, inner,
+        "border-radius:50%;overflow:hidden;box-sizing:border-box;border:7px solid #C9A24B;background:#111;transform:rotate(-7deg);"
+        "box-shadow:0 0 0 12px rgba(201,162,75,.18),0 0 70px 14px rgba(255,214,120,.28)", z=10)
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
         ring, img("candy_cane.png", 650, 395, h=110, rot=-18, z=11),
         img("holly.png", 650, 790, w=110, rot=-10, z=11), img("holly.png", 905, 780, w=115, rot=12, z=11, flip=True),
@@ -170,14 +170,15 @@ def theme_dress():
 
 def story_early_sold(F=sn.FACTS):
     """Story: the owner's 'SOLD OUT' sash (kit/sold_out_banner.png, 2026-12-08) across the early-bird story. No price is shown: none has been given.
-    The logo is shrunk and lifted so the sash, which is thick, lands below it; details sit above the band kept clear for Instagram's link sticker."""
+    The logo is shrunk and lifted so the sash, which is thick, lands below it, and every line sits below the sash (it used to cover the 'EA' of EARLY BIRD
+    and the foot of the logo). That leaves about 1600 to 1680 clear, so put Instagram's link sticker on the gifts or leave it off."""
     Wd, Ht = SIZES["story"]
-    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=100, k=.85, deco=False),
-        img("sold_out_banner.png", -30, 572, w=1140, z=40, extra="filter:drop-shadow(0 14px 0 rgba(0,0,0,.5));"),
-        line("EARLY BIRD", 1198, 560, bold=True),
-        line("MONDAY, 28 DECEMBER", 1334, 800, bold=True),
-        line(F["time"], 1394, 340, bold=True),
-        line(F["venue_short"], 1450, 600),
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=36, k=.7, deco=False),
+        img("sold_out_banner.png", -30, 580, w=1140, z=40, extra="filter:drop-shadow(0 14px 0 rgba(0,0,0,.5));"),
+        line("EARLY BIRD", 1345, 560, bold=True),
+        line("MONDAY, 28 DECEMBER", 1432, 800, bold=True),
+        line(F["time"], 1490, 340, bold=True),
+        line(F["venue_short"], 1540, 600),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 def dj_reveal():

@@ -1,4 +1,5 @@
 // node campaign/weekdoc.mjs   -> out/.../texts/week1.md ... week4.md: everything a person needs for each day, in posting order
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import { WEEKS, REELS, AQUATERRA } from './plan.mjs';
 import { expand, ITEMS } from './catalog.mjs';
@@ -6,7 +7,7 @@ import { PUSHES, ADMIN_ASK, FORMAT } from './wa.mjs';
 import { CAPTIONS } from './captions.mjs';
 import { hashtagsFor, altText } from './texts.mjs';
 import { loadData, resolveItem, fillTokens } from './resolve.mjs';
-const OUT = new URL('../out/campaign-what-is-shikshaq/texts', import.meta.url).pathname;
+const OUT = fileURLToPath(new URL('../out/campaign-what-is-shikshaq/texts', import.meta.url));
 const data = loadData();
 fs.mkdirSync(OUT, { recursive: true });
 for (const wk of WEEKS) {

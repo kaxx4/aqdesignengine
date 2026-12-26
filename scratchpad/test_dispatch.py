@@ -156,6 +156,25 @@ async def rendered():
             refused = "CONTENT problem" in str(e)
         ok(refused, "six maximal items are refused by name rather than rendered unreadably")
 
+        # ---- 26-31: found by the 2026-12-26 audit -----------------------------
+        odd, _, _ = await D.poster(brief([item(head="A<b vs C", line="email name<ops@aq.org> before friday & bring a pen.")]))
+        ok("A&LT;B VS C" in odd and "name&lt;ops@aq.org&gt;" in odd,
+           "supplied copy is escaped (an address in <> vanished, and '<b' swallowed the rest of the poster)")
+        ok(raises(lambda: D.validate_brief(brief([item(chip="  ")])), "'chip'"), "a chip of spaces is refused (it drew an empty pill and passed)")
+        ok(raises(lambda: D.validate_brief(brief([item(head=2026)])), "'head'"), "a head that is not text is refused by name, not with an AttributeError")
+        ok(raises(lambda: D.validate_brief(brief([item()], tagline="")), "tagline"), "a blank tagline is refused by name, not with 'max() iterable argument is empty'")
+        try:
+            await D.poster(brief([item()], site="ngoaquaterra.com/volunteer/with-us/this-winter-in-the-sunderbans-and-kolkata"))
+            fits = True
+        except D.BriefError as e:
+            fits = "'site'" not in str(e)
+        ok(not fits, "a site too long to share the footer with the handle is refused (the two were printed over each other)")
+        name, cover, els, gate = (await D.stories(brief([item(head="annual general meeting rescheduled"), item()])))[0]
+        size = int(re.search(r'data-tag="ix0"[^>]*font-size:(\d+)px', cover).group(1))
+        width = (await B.measure_text([dict(text="ANNUAL GENERAL MEETING RESCHEDULED", font="d", size=size, letter_spacing="-.01em")]))[0]["text_w"]
+        room = next(e[3] for e in els if e[0] == "ix0")
+        ok(width <= room, f"a long head fits its card on the story cover ({width:.0f} in {room}px; at a fixed 44px it was 1008)")
+
 asyncio.run(rendered())
 
 print(f"\nALL {N} ASSERTIONS PASSED")
