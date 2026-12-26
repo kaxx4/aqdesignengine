@@ -44,14 +44,25 @@ def grain(opacity=0.06, freq=0.8, octaves=2, size=240):
     svg = (f"<svg xmlns='http://www.w3.org/2000/svg' width='{size}' height='{size}'>"
            f"<filter id='n'><feTurbulence baseFrequency='{freq}' numOctaves='{octaves}'/></filter>"
            f"<rect width='100%' height='100%' filter='url(%23n)' opacity='{opacity}'/></svg>")
-    return f'background-image:url("data:image/svg+xml,{_esc(svg)}")'
+    # single-quoted url(): a double quote ends the style="..." attribute it is pasted into
+    data = _esc(svg).replace("100%'", "100%25'").replace("'", "%27")
+    return f"background-image:url('data:image/svg+xml,{data}')"
 
 def paper_fibre(opacity=0.05, color=INK):
     """Directional fibre — a laid-paper stock rather than TV static. Reads as
     the cream having a grain direction. Ground level only."""
     return (f"background-image:"
-            f"repeating-linear-gradient(97deg,{color}00 0 3px,{color}{_a(opacity)} 3px 4px),"
-            f"repeating-linear-gradient(4deg,{color}00 0 7px,{color}{_a(opacity*0.6)} 7px 8px)")
+            f"repeating-linear-gradient(97deg,{_c(color,0)} 0 3px,{_c(color,opacity)} 3px 4px),"
+            f"repeating-linear-gradient(4deg,{_c(color,0)} 0 7px,{_c(color,opacity*0.6)} 7px 8px)")
+
+def _c(color, opacity=1.0):
+    """`color` at `opacity`, for ANY CSS colour. #RRGGBB keeps the hex-alpha form."""
+    c = color.strip()
+    if len(c) == 4 and c[0] == "#":
+        c = "#" + "".join(ch * 2 for ch in c[1:])
+    if len(c) == 7 and c[0] == "#":
+        return c + _a(opacity)
+    return f"color-mix(in srgb,{c} {opacity * 100:g}%,transparent)"
 
 def _a(opacity):
     """0..1 -> two-digit hex alpha suffix."""
@@ -64,7 +75,7 @@ def halftone(color=INK, size=6, opacity=0.5, angle=0):
     panels — never scattered across a flat brand colour, where it just muddies
     the hue. Returns a background fragment to stack over an image."""
     rot = f"transform:rotate({angle}deg);" if angle else ""
-    return (f"background-image:radial-gradient({color}{_a(opacity)} 1.1px,transparent 1.5px);"
+    return (f"background-image:radial-gradient({_c(color,opacity)} 1.1px,transparent 1.5px);"
             f"background-size:{size}px {size}px;{rot}")
 
 def duotone(src, shadow="#0A0A0A", highlight="#FF4D8C", size_css="width:100%;height:100%",
@@ -101,7 +112,7 @@ def photo_ink(src, size_css="width:100%;height:100%", contrast=1.35, radius="0",
     sit high, so a wide band wants something like "50% 22%".
     """
     return (f'<div style="position:relative;overflow:hidden;{size_css};border-radius:{radius};{extra}">'
-            f'<img src="{src}" style="width:100%;height:100%;object-fit:cover;'
+            f'<img src="{src}" style="display:block;width:100%;height:100%;object-fit:cover;'
             f'object-position:{focus};'
             f'filter:grayscale(1) contrast({contrast}) brightness(1.02)">'
             f'<div style="position:absolute;inset:0;{halftone(INK, 5, 0.28)}'
@@ -116,26 +127,26 @@ def stripes(color=INK, bg=None, width=10, gap=10, angle=45, opacity=1.0):
     """Hard diagonal bars. The classic AQ caution-tape / awning field."""
     base = f"background-color:{bg};" if bg else ""
     return (f"{base}background-image:repeating-linear-gradient({angle}deg,"
-            f"{color}{_a(opacity)} 0 {width}px,transparent {width}px {width+gap}px)")
+            f"{_c(color,opacity)} 0 {width}px,transparent {width}px {width+gap}px)")
 
 def crosshatch(color=INK, step=9, width=2, opacity=1.0):
     """Two hatch angles crossing — engraving shade. Solid lines, not a wash."""
-    a = _a(opacity)
+    c = _c(color, opacity)
     return (f"background-image:"
-            f"repeating-linear-gradient(45deg,{color}{a} 0 {width}px,transparent {width}px {step}px),"
-            f"repeating-linear-gradient(-45deg,{color}{a} 0 {width}px,transparent {width}px {step}px)")
+            f"repeating-linear-gradient(45deg,{c} 0 {width}px,transparent {width}px {step}px),"
+            f"repeating-linear-gradient(-45deg,{c} 0 {width}px,transparent {width}px {step}px)")
 
 def dot_grid(color=INK, size=18, dot=3, opacity=1.0):
     """Regular dot lattice — graph-paper/pegboard. Reads as structure."""
-    return (f"background-image:radial-gradient({color}{_a(opacity)} {dot/2}px,transparent {dot/2+0.6}px);"
+    return (f"background-image:radial-gradient({_c(color,opacity)} {dot/2}px,transparent {dot/2+0.6}px);"
             f"background-size:{size}px {size}px")
 
 def grid_lines(color=INK, step=40, width=2, opacity=1.0):
     """Ruled grid — the engineering/ledger field."""
-    a = _a(opacity)
+    c = _c(color, opacity)
     return (f"background-image:"
-            f"repeating-linear-gradient(0deg,{color}{a} 0 {width}px,transparent {width}px {step}px),"
-            f"repeating-linear-gradient(90deg,{color}{a} 0 {width}px,transparent {width}px {step}px)")
+            f"repeating-linear-gradient(0deg,{c} 0 {width}px,transparent {width}px {step}px),"
+            f"repeating-linear-gradient(90deg,{c} 0 {width}px,transparent {width}px {step}px)")
 
 def checkerboard(c1=INK, c2=CREAM, cell=28):
     """Hard checker. Solid by construction — there is no faint version."""
@@ -151,15 +162,15 @@ def rays(color=INK, n=12, opacity=1.0, from_="50% 50%"):
     stops = []
     for i in range(n):
         a0, a1 = i * step, i * step + step / 2
-        stops.append(f"{color}{_a(opacity)} {a0}deg {a1}deg")
+        stops.append(f"{_c(color, opacity)} {a0}deg {a1}deg")
         stops.append(f"transparent {a1}deg {a0+step}deg")
     return f"background-image:conic-gradient(from 0deg at {from_},{','.join(stops)})"
 
 def concentric(color=INK, step=26, width=6, opacity=1.0, at="50% 50%"):
     """Ripple rings — the AquaTerra water motif as a field."""
-    a = _a(opacity)
+    c = _c(color, opacity)
     return (f"background-image:repeating-radial-gradient(circle at {at},"
-            f"{color}{a} 0 {width}px,transparent {width}px {step}px)")
+            f"{c} 0 {width}px,transparent {width}px {step}px)")
 
 # ── riso misregistration ────────────────────────────────────────────────────
 
@@ -170,12 +181,8 @@ def riso_offset(inner_html, dx=6, dy=6, plate="#FF4D8C", opacity=0.9):
     across a room, which is the whole point. Pass the same markup you're about
     to place; the ghost inherits its silhouette."""
     uid = _uid(inner_html[:120], dx, dy, plate)
-    return (f'<div style="position:relative" data-riso="{uid}">'
-            f'<div style="position:absolute;left:{dx}px;top:{dy}px;'
-            f'filter:brightness(0) saturate(100%);opacity:{opacity};'
-            f'mix-blend-mode:multiply;background:{plate};'
-            f'-webkit-mask-image:none">{inner_html}</div>'
-            f'<div style="position:relative">{inner_html}</div></div>')
+    return (f'<div style="position:relative;filter:drop-shadow({dx}px {dy}px 0 {_c(plate, opacity)})" '
+            f'data-riso="{uid}">{inner_html}</div>')
 
 # ── 4. PHYSICAL OBJECTS ─────────────────────────────────────────────────────
 

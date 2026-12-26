@@ -30,6 +30,7 @@ writeWhatsApp(OUT + '/texts', pushes);
 if (errors.length && !flag('force')) { console.error(`COPY GATE FAILED (${errors.length})\n` + errors.map(e => '  ' + e).join('\n')); process.exit(1); }
 
 const todo = all.filter(i => (!only || only.includes(i.id) || only.includes(i.post)) && (!fam || fam.includes(i.family)));
+if (!todo.length) { console.error(`Nothing matches --only=${only || ''} --family=${fam || ''}`); process.exit(1); }
 const results = await renderSpecs(todo, OUT);
 const bad = results.filter(r => r.issues.length), draft = results.filter(r => r.placeholder);
 
@@ -51,7 +52,8 @@ if (!flag('no-previews')) {
 }
 
 // manifest: every asset, its post, audience and status
-const manifest = all.map(i => ({ id: i.id, family: i.family, canvas: i.canvas, post: i.post, audience: i.aud, file: `${i.dir}/${i.id}.png`, status: i.placeholder ? 'draft: waiting on data' : (results.find(r => r.id === i.id)?.issues.length ? 'gate issues' : 'ok'), sticker: i.sticker || undefined, count: i.count }));
+const statusOf = id => { const r = results.find(x => x.id === id); return !r ? 'not rendered this run' : r.issues.length ? 'gate issues' : 'ok'; };
+const manifest = all.map(i => ({ id: i.id, family: i.family, canvas: i.canvas, post: i.post, audience: i.aud, file: `${i.dir}/${i.id}.png`, status: i.placeholder ? 'draft: waiting on data' : statusOf(i.id), sticker: i.sticker || undefined, count: i.count }));
 fs.writeFileSync(`${OUT}/manifest.json`, JSON.stringify(manifest, null, 1));
 const tally = c => all.filter(i => i.canvas === c).length;
 const summary = `# Campaign build\n\nAssets: ${all.length} (stories ${tally('S')}, feed ${tally('F')}, square ${tally('Q')}, covers ${tally('C')}). Posts: ${new Set(all.map(i => i.post)).size}. Feed or square posts: ${feedPosts().length}.\nRendered this run: ${results.length}. Gate issues: ${bad.length}. Draft (waiting on data): ${all.filter(i => i.placeholder).length}.\nWhatsApp pushes: ${pushes.length}. Data mode: ${data.mode}.\n`;

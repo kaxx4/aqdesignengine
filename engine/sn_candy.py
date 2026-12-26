@@ -2,7 +2,7 @@
 middle, striped candy canes, ticket stubs, fuzzy sprayed fairy lights on a thin wire, on near-black).
 Same SPRAY material as sn_kit3 (flat colour, stipple whose density follows a gradient).
 Every function draws onto a starrynight.Poster at absolute coordinates."""
-import math, random
+import math
 from starrynight import W
 from sn_kit3 import _spray_filter, _mix, _pts
 

@@ -7,41 +7,47 @@ license: Internal AQUATERRA tool. Brand assets embedded in the engine (logo, rea
 # AQ Design Engine
 
 You are operating a **rule-based** poster generator, not a freehand design tool. The engine's own
-operating manual — `AGENTS.md` at the repo root — is the actual source of truth and is exhaustive
+operating manual — `CLAUDE.md` at the repo root — is the actual source of truth and is exhaustive
 on purpose. **This skill file is a map into that manual, not a replacement for it.** Always read
-`AGENTS.md` in full at the start of a session before generating or recreating anything; it changes
+`CLAUDE.md` in full at the start of a session before generating or recreating anything; it changes
 as rules get encoded, so a cached memory of it will drift stale.
 
 Repo: https://github.com/kaxx4/aqdesignengine — clone or locate the local checkout first if it
 isn't already the working directory. Nothing in this engine works without the actual `engine/`
 Python modules and the embedded brand assets in `engine/core.py`.
 
+## Is the brand Shikshaq? Stop. Use the other skill.
+
+If the ask names **Shikshaq / Shikshak** (the tuition-teacher and past-papers site), this engine's AQ palette, fonts,
+doodles and craft layer do NOT apply. Use the `shikshaq-design` skill, `brain/SHIKSHAQ.md` and `engine/shikshaq.py`.
+Check this BEFORE choosing a workflow below.
+
 ## The one non-negotiable principle
 
 **Every poster must be a direct outcome of the engine's rules.** If a piece's quality depends on
 hand-editing one output, that is an ENGINE BUG — fix the rule, then regenerate. Never patch a
-single PNG and move on. See `AGENTS.md` §1.
+single PNG and move on. See `CLAUDE.md` §1.
 
 ## Orientation — read these, in this order, before doing anything
 
-1. `AGENTS.md` — the full manual. Sections 1–3 (principle, workflows, looking gate) are mandatory
+1. `CLAUDE.md` — the full manual. Sections 1–3 (principle, workflows, looking gate) are mandatory
    context for every task; sections 4–12 are reference, read the ones relevant to the task at hand.
 2. `brain/DECISIONS.md` — every standing ruling, chronological. Skim the tail for the most recent.
 3. `brain/RECREATION_QUEUE.json` (via `python engine/runqueue.py next`) — if there's a long-running
    recreation task in progress and the user hasn't given a different task, this is what to resume.
 4. The Obsidian vault at `AQ Design Engine/` mirrors `brain/` as cross-linked notes — useful for
-   tracing *why* a rule exists (Bug Catalog, Decisions) when `AGENTS.md`'s summary isn't enough.
+   tracing *why* a rule exists (Bug Catalog, Decisions) when `CLAUDE.md`'s summary isn't enough.
 
 ## Two workflows — do not mix them
 
 **A. Fresh generation** — a new poster for real content. Code path: `engine.generate(name,
 archetype, content, accent_idx)` from `engine/engine.py`'s `ARCHETYPES` registry. Edit `JOBS` in
-`generate.py`, run `python generate.py`. Full protocol: `AGENTS.md` §4.
+`generate.py`, run `python generate.py`. Full protocol: `CLAUDE.md` §4.
 
 **B. Reference recreation ("training")** — reproduce a specific reference poster element-by-
 element. A **bespoke script** built directly from `engine/core.py` + `build.py` + `doodles.py` +
 `shapes.py` + `layout.py` primitives — **never** through `engine.py`'s ARCHETYPES. Full protocol:
-`AGENTS.md` §5–6 and `brain/RECREATION_PROTOCOL.md` (the mechanical decision-table loop — use this
+`CLAUDE.md` §5–6 and `brain/RECREATION_PROTOCOL.md` (the mechanical decision-table loop — use this
 one, it replaces "iterate until it looks right" with measurement + a fixed table, and is designed
 to converge without Opus-grade visual judgment).
 
@@ -52,31 +58,31 @@ produce different artifacts in different places and are not interchangeable.
 
 Numeric/metric checks are proxies; they pass pieces that are visually broken. **The only reliable
 check is looking at the actual rendered PNG.** After every render: use the Read tool on the PNG (it
-displays visually) and review against every principle in `AGENTS.md` §3 (legibility, hierarchy,
+displays visually) and review against every principle in `CLAUDE.md` §3 (legibility, hierarchy,
 balance, rhythm, contrast, craft, density). Never fabricate a visual review — if you genuinely
 cannot see the image, say so and fall back to `engine/reconcile.py` + `engine/preview.py`.
 
 ## When you catch a visual flaw
 
-Do not hand-edit the PNG. Do not patch just that one poster. Follow `AGENTS.md` §8:
+Do not hand-edit the PNG. Do not patch just that one poster. Follow `CLAUDE.md` §8:
 
 1. Locate the right layer — composition rule → `engine/engine.py`; generalized pre-render check →
    `engine/layout.py`; brand token/asset → `engine/core.py`.
 2. Write the check/rule so it operates on inputs a build already has, returns issues (empty =
    pass), and skips what it can't resolve rather than guessing.
 3. Prove it with a self-test that reconstructs the exact historical bug — see
-   `scratchpad/test_layout_rules.py` for the pattern (28 assertions, each one a real prior
+   `scratchpad/test_layout_rules.py` for the pattern (each assertion is a real prior
    failure). **A rule you can't demonstrate catching its bug is not done.**
 4. Wire it into `layout.preflight()` only if it is zero-false-positive; otherwise it stays a manual
    diagnostic (see `invisible_craft_scan`'s advisory status for why a noisy hard-fail is worse than
    no check).
-5. Document it — a row in `AGENTS.md` §10's bug catalog, an entry in `brain/DECISIONS.md`, and (if
+5. Document it — a row in `brain/BUG_CATALOG.md`, an entry in `brain/DECISIONS.md`, and (if
    the repo's Obsidian vault is present) a linked note under `AQ Design Engine/Bug Catalog/`.
 
 This loop is the entire point of the engine. Skipping step 5 means the next session re-discovers
 the same bug from zero.
 
-## Hard rules worth repeating (full detail in AGENTS.md, these are the ones people forget)
+## Hard rules worth repeating (full detail in CLAUDE.md, these are the ones people forget)
 
 - **Doodles:** instantiate ONLY via `doodles.stamp(kind, color, rot=, style=)`. Never hand-roll
   `try: fn(fill=...) except TypeError: fn(rot=...)` — 5 of the 20 doodles are stroke-drawn and
@@ -99,7 +105,7 @@ the same bug from zero.
 - **Multi-slide references** (moodboards, decks, screenshots) — pick ONE mechanism and recreate it
   as a single poster; do not try to cram the whole board in. Note also: `engine/compare.py` scores
   against the *whole* reference image regardless, so a moodboard reference will show a structurally
-  high score even when the single-mechanism choice is correct per `AGENTS.md` §5 — this is a known
+  high score even when the single-mechanism choice is correct per `CLAUDE.md` §5 — this is a known
   metric limitation, not necessarily a real gap. Say so explicitly if it applies, don't chase the
   number past the point it stops meaning anything.
 - **Preserve every bespoke Workflow-B script.** Copy it into `out/versions/<slug>/` alongside the
@@ -109,16 +115,14 @@ the same bug from zero.
 ## Self-tests — run before trusting the gate stack
 
 ```bash
-PYTHONIOENCODING=utf-8 python scratchpad/test_layout_rules.py     # bounds/collision/invisible-color/etc.
-PYTHONIOENCODING=utf-8 python scratchpad/test_collision_nudge.py  # auto-nudge separation
-PYTHONIOENCODING=utf-8 python scratchpad/test_invisible_craft.py  # outline/shadow-on-matching-field
-PYTHONIOENCODING=utf-8 python scratchpad/test_doodle_stamp.py     # doodle colour kwarg resolution
+python run_tests.py                 # every suite in parallel, about half a minute
+python run_tests.py layout nudge    # only the suites whose name contains a word
 ```
 
-Run these after any change to `engine/layout.py` or `engine/doodles.py`, and add a new assertion
-whenever step 5 above adds a rule.
+Run it after any change under `engine/`, and add a new assertion whenever step 5 above adds a rule. CI runs the same
+command on every pull request.
 
-## Brand constants (full detail: `engine/core.py`, `AGENTS.md` §9)
+## Brand constants (full detail: `engine/core.py`, `CLAUDE.md` §9)
 
 Cream `#F4EFE0` base (never white) · ink `#0A0A0A` (never `#000`, never navy for "dark") · 7
 accents used as punctuation (~30% of a piece, never flooded): pink `#FF4D8C` · mint `#1B8A5A` ·

@@ -36,7 +36,7 @@ export const PUSHES = [
     message: 'A review from Shikshaq:\n\n"{{review.0.text}}"\n{{review.0.first}}, {{review.0.subject}}\n\nSearch by subject, class, board and area, then message the tutor yourself.\n\nshikshaq.in' },
   { id: 'WP27', week: 3, day: 'Thu', time: '12:00', to: 'Tutor and teacher groups', image: ['TT7'], replies: R('tutorlist', 'pay'),
     message: 'This is the first message a parent sends a tutor on Shikshaq. It arrives on your WhatsApp from your profile.\n\nA real person, asking about a real slot.\n\nApply to teach: shikshaq.in' },
-  { id: 'WP28', week: 3, day: 'Sat', time: '18:30', to: 'Student and class groups', image: ['AK1-1'], replies: R('area', 'class'),
+  { id: 'WP28', week: 3, day: 'Sat', time: '18:30', to: 'Student and class groups', image: ['AK1-1', 'AK1-2', 'AK1-3', 'AK1-4', 'AK1-5', 'AK1-6', 'AK1-7'], replies: R('area', 'class'),
     message: 'Five questions to ask a tutor before you say yes. Swipe through, then ask them on WhatsApp.\n\nFind one at shikshaq.in' },
   { id: 'WP13', week: 4, day: 'Mon', time: '11:00', to: 'Parent groups', image: ['WQ1'], replies: R('pay', 'checked'),
     message: 'Still looking for a tutor?\n\nSearch on Shikshaq by subject, class, board and area, then message the tutor yourself. Free for families.\n\nshikshaq.in' },

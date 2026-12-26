@@ -21,7 +21,7 @@ use, so returned (x,y,size) can be passed straight to a doodle helper.
 """
 import os
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 from collections import deque
 
 CELL = 30          # grid resolution in canvas px; 1080x1350 -> 36x45 cells.
@@ -47,7 +47,8 @@ def _cover(im, W, H):
 
 
 def _load(path, W, H):
-    im = _cover(Image.open(path).convert("RGB"), W, H)
+    # the browser honours EXIF orientation; PIL does not unless asked
+    im = _cover(ImageOps.exif_transpose(Image.open(path)).convert("RGB"), W, H)
     rgb = np.asarray(im).astype(np.float32)
     gray = rgb @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
     return rgb, gray
@@ -70,7 +71,8 @@ def analyze(path, W, H, cell=CELL):
     gy = np.abs(np.diff(gray, axis=0, prepend=gray[:1, :]))
     gx = np.abs(np.diff(gray, axis=1, prepend=gray[:, :1]))
     edge = gx + gy
-    skin = _skin(rgb).astype(np.float32)
+    skinpx = _skin(rgb)
+    skin = skinpx.astype(np.float32)
 
     rows, cols = H // cell, W // cell
     def agg(a, fn):
@@ -87,7 +89,8 @@ def analyze(path, W, H, cell=CELL):
         return (a - lo) / (hi - lo) if hi > lo else np.zeros_like(a)
 
     busy = 0.65 * norm(e) + 0.35 * norm(v)   # edges dominate; variance catches flat-but-noisy
-    return dict(busy=busy, lum=lum, skin=skf, cell=cell, rows=rows, cols=cols, W=W, H=H)
+    return dict(busy=busy, lum=lum, skin=skf, cell=cell, rows=rows, cols=cols, W=W, H=H,
+                skinpx=skinpx)
 
 
 def _clearance(free):
@@ -122,8 +125,10 @@ def free_grid(a, exclude=None, busy_pctl=BUSY_PCTL):
     thresh = np.percentile(busy, busy_pctl)
     free = (busy <= thresh) & (skin < SKIN_MAX)
     for (ex, ey, ew, eh) in (exclude or []):
-        c0, c1 = max(0, ex // cell), min(a["cols"] - 1, (ex + ew) // cell)
-        r0, r1 = max(0, ey // cell), min(a["rows"] - 1, (ey + eh) // cell)
+        if ex + ew <= 0 or ey + eh <= 0:
+            continue                       # wholly off-canvas; a negative slice wiped the grid
+        c0, c1 = max(0, int(ex // cell)), min(a["cols"] - 1, int((ex + ew) // cell))
+        r0, r1 = max(0, int(ey // cell)), min(a["rows"] - 1, int((ey + eh) // cell))
         free[r0:r1 + 1, c0:c1 + 1] = False
     return free
 
@@ -187,7 +192,7 @@ def background_grid(a, exclude=None, busy_pctl=BUSY_PCTL, min_cells=6):
 
 # ── the deliverable: placements ────────────────────────────────────────────────
 def plan_spots(path, W, H, n=4, exclude=None, min_size=26, max_size=90,
-               seed=0, busy_pctl=BUSY_PCTL, cell=CELL):
+               seed=0, busy_pctl=BUSY_PCTL, cell=CELL, analysis=None):
     """Return up to n placement dicts, ranked by how much genuinely open room they have.
 
     Each dict: {x, y, size, clearance_px, lum, dark_bg}
@@ -199,7 +204,7 @@ def plan_spots(path, W, H, n=4, exclude=None, min_size=26, max_size=90,
     Spots are spread: once one is taken, its neighbourhood is burned so the next pick can't
     pile up beside it. This is what stops the 'six doodles crammed in one sky pocket' failure.
     """
-    a = analyze(path, W, H, cell=cell)
+    a = analysis or analyze(path, W, H, cell=cell)
     free = background_grid(a, exclude=exclude, busy_pctl=busy_pctl)
     if not free.any():
         return []
@@ -219,8 +224,7 @@ def plan_spots(path, W, H, n=4, exclude=None, min_size=26, max_size=90,
     R_ = free.shape[0]
     def min_clear_at(row):
         return 3 if row < R_ * 0.40 else 4
-    rgb, gray = _load(path, W, H)
-    skinpx = _skin(rgb)
+    skinpx = a["skinpx"]
 
     out, taken = [], np.zeros_like(free, dtype=bool)
     rng = np.random.default_rng(seed)
@@ -276,6 +280,7 @@ def plan_spots_relaxed(path, W, H, n=4, exclude=None, seed=0, want=2,
 
     Returns (spots, info) where info = {'busy_pctl': int|None, 'starved': bool}.
     """
+    kw.setdefault("analysis", analyze(path, W, H, cell=kw.get("cell", CELL)))
     for pct in ladder:
         spots = plan_spots(path, W, H, n=n, exclude=exclude, seed=seed, busy_pctl=pct, **kw)
         if len(spots) >= want:
@@ -326,7 +331,7 @@ def report(path, W, H, exclude=None):
     a = analyze(path, W, H)
     free = background_grid(a, exclude=exclude)
     frac = float(free.mean())
-    spots = plan_spots(path, W, H, n=6, exclude=exclude)
+    spots = plan_spots(path, W, H, n=6, exclude=exclude, analysis=a)
     return dict(free_fraction=round(frac, 3),
                 open_spots=len(spots),
                 largest_clearance_px=max([s["clearance_px"] for s in spots], default=0),

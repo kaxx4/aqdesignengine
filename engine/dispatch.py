@@ -72,19 +72,12 @@ stock image (section 9, real-assets-only). A brief asking for a photo the bank
 does not have raises, rather than quietly rendering an empty <img>.
 """
 
-import os, sys, importlib.util
+import os, sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
-
-
-def _load(name):
-    s = importlib.util.spec_from_file_location(name, os.path.join(_HERE, name + ".py"))
-    m = importlib.util.module_from_spec(s)
-    s.loader.exec_module(m)
-    return m
-
+from boot import load as _load
 
 core = _load("core")
 B = _load("build")
@@ -186,10 +179,17 @@ def validate_brief(brief):
             "size. Split into two issues, or drop the weakest."
             % (len(items), MAX_ITEMS))
 
+    for field in ("tagline", "kicker", "handle", "site"):
+        v = brief.get(field)
+        if v is not None and (not isinstance(v, str) or not v.strip() and field != "site"):
+            raise BriefError("%r is blank. Leave the field out instead." % field)
+        if v and ("—" in v or "–" in v):
+            raise BriefError("%r contains an em/en dash. VOICE.md section 1.1: full stop or comma." % field)
+
     for n, it in enumerate(items, 1):
         for field in ("dept", "chip", "head", "line"):
-            if not it.get(field):
-                raise BriefError("item %d is missing %r." % (n, field))
+            if not isinstance(it.get(field), str) or not it[field].strip():
+                raise BriefError("item %d needs %r as text." % (n, field))
         accent(it["dept"])                                          # raises if unknown
         budgets = [("chip", CHIP_WORDS), ("head", HEAD_WORDS), ("line", LINE_WORDS)]
         if it.get("story"):
@@ -213,6 +213,14 @@ def validate_brief(brief):
                     "item %d %r contains an em/en dash. VOICE.md section 1.1: "
                     "full stop or comma." % (n, field))
     return brief
+
+
+def _html_safe(x):
+    import html
+    if isinstance(x, str): return html.escape(x, quote=False)
+    if isinstance(x, dict): return {k: _html_safe(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)): return [_html_safe(v) for v in x]
+    return x
 
 
 def story_text(it):
@@ -279,7 +287,7 @@ async def poster(brief):
     Returns (html, elements, gate_kwargs) - the caller renders it, so a batch can
     hold one browser open (build.session()).
     """
-    validate_brief(brief)
+    brief = _html_safe(validate_brief(brief))
     items = brief["items"]
     n = len(items)
     inner, els = [], []
@@ -429,21 +437,26 @@ async def poster(brief):
     els.append(("footband", 0, foot_top, W_FEED, H_FEED - foot_top))
     color_pairs.append(("footband", core.INK, BG, True))
 
+    handle, site = brief.get("handle", "@ngo.aquaterra"), brief.get("site", "")
+    fm = await B.measure_text([dict(text=t or "x", font="m", size=17, weight=700, letter_spacing=".08em")
+                               for t in (handle, site)], W_FEED, H_FEED)
+    handle_w, site_w = (int(m["text_w"]) + 2 for m in fm)
+    if site and handle_w + site_w + 24 > W_FEED - 2 * M:
+        raise BriefError("'handle' and 'site' together are wider than the footer. Shorten 'site': %r" % site)
     inner.append(
         f'<span class="measure" data-tag="handle" style="position:absolute;bottom:34px;left:{M}px;'
         f'font-family:var(--m);font-weight:700;font-size:17px;letter-spacing:.08em;'
-        f'color:{core.PAPER};z-index:20">{brief.get("handle", "@ngo.aquaterra")}</span>')
-    els.append(("handle", M, H_FEED - 58, 240, 24))
+        f'color:{core.PAPER};z-index:20">{handle}</span>')
+    els.append(("handle", M, H_FEED - 58, handle_w, 24))
     text_pairs.append(("handle", core.PAPER, core.INK, 17, True))
 
-    site = brief.get("site", "")
     if site:
         site_col = core.on_dark(PINK, 17)
         inner.append(
             f'<span class="measure" data-tag="site" style="position:absolute;bottom:34px;'
             f'right:{M}px;font-family:var(--m);font-weight:700;font-size:17px;'
             f'letter-spacing:.08em;color:{site_col};z-index:20">{site}</span>')
-        els.append(("site", 700, H_FEED - 58, 316, 24))
+        els.append(("site", W_FEED - M - site_w, H_FEED - 58, site_w, 24))
         text_pairs.append(("site", site_col, core.INK, 17, True))
 
     html = B.page(W_FEED, H_FEED, "var(--bg)", "".join(inner), grain=False)
@@ -569,7 +582,7 @@ def _card(inner, els, tp, cp, it, i, acc, y, spec, page_bg):
 
 async def stories(brief):
     """Returns [(name, html, elements, gate_kwargs), ...] - cover first."""
-    validate_brief(brief)
+    brief = _html_safe(validate_brief(brief))
     out = [await _story_cover(brief)]
     n = len(brief["items"])
     for i, it in enumerate(brief["items"]):
@@ -684,6 +697,9 @@ async def _story_cover(brief):
     iy += max(0, (avail - block) // 2)
     edge = core.outline_of(core.INK)
     cw = W_STORY - 2 * M - 10                    # minus the shadow's reach
+    ix_tw = M + cw - 26 - (M + 22 + 64 + 26)
+    ixm = await B.measure_text([_mt(it["head"].upper(), "d", 44, lh=1.05) for it in items], W_STORY, H_STORY)
+    ix_px = min(44, int(44 * ix_tw / max(m["text_w"] for m in ixm)))
     card_tags = []
     for i, it in enumerate(items):
         acc = accent(it["dept"])
@@ -718,11 +734,11 @@ async def _story_cover(brief):
         tp.append(("ixchip%d" % i, chip_fg, tint, 15, True))
         inner.append(
             f'<div class="measure" data-tag="ix{i}" style="position:absolute;top:{iy + 46}px;'
-            f'left:{tx}px;width:{tw}px;font-family:var(--d);font-weight:900;font-size:44px;'
+            f'left:{tx}px;width:{tw}px;font-family:var(--d);font-weight:900;font-size:{ix_px}px;'
             f'letter-spacing:-.01em;line-height:1.05;color:var(--ink);white-space:nowrap;'
             f'z-index:9">{it["head"].upper()}</div>')
         els.append(("ix%d" % i, tx, iy + 46, tw, 48))
-        tp.append(("ix%d" % i, core.INK, tint, 44, True))
+        tp.append(("ix%d" % i, core.INK, tint, ix_px, True))
         iy += step
 
     _story_footer(inner, els, tp, brief, True,
