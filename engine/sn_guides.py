@@ -236,45 +236,51 @@ def menu_end():
 
 
 # ── 4. YOUR SHOPPING SPREE (time-wise calendar) ───────────────────────────────────────────────────
-def shop1(): return cover("YOUR SHOPPING", "SPREE.", "PLAN IT HOUR BY HOUR", "pink", "SWIPE FOR THE CALENDAR")
-def shop2():
-    ev = [("4 PM", "ALL STALLS OPEN", "17 STALLS: EAT, DIY, PLAY"), ("5:30 PM", "GOSSIP GIRL", "OPENS FOR THE NIGHT"), ("6 PM", "DJ MAX", "ON THE DECKS"), ("9 PM", "THE NIGHT WRAPS", "SEE YOU AT THE NEXT ONE")]
+def shop1(): return cover("YOUR SHOPPING", "SPREE.", "EVERY STALL, ONE ROUTE", "pink", "SWIPE FOR THE CALENDAR")
+def _tlrows(ev, tfs=62, y0=565, pitch=140, tone="pink", nfs=40):
+    """Timeline rows: a glowing label on the left, a dot on the spine, a name and one small line on the right."""
     rows = []
     for i, (t, a, b) in enumerate(ev):
-        y = 565 + i * 140
-        rows.append(f'<div style="position:absolute;left:96px;top:{y}px;width:260px;z-index:14;font-family:NF;font-weight:700;font-size:62px;line-height:1;color:{TXT["pink"]};'
-                    f'text-shadow:0 0 30px rgba({GLOWS["pink"]},.8)">{t}</div>'
-                    f'<div style="position:absolute;left:396px;top:{y + 4}px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 0 22px rgba(255,255,255,.9);z-index:15"></div>'
-                    f'<div style="position:absolute;left:452px;top:{y - 2}px;width:560px;z-index:14;font-family:NF;font-weight:700;font-size:40px;line-height:1.05;color:#fff">{a}'
-                    f'<div style="font-weight:400;font-size:27px;margin-top:8px;letter-spacing:.02em;opacity:.85">{b}</div></div>')
-    spine = f'<div style="position:absolute;left:409px;top:585px;width:4px;height:{140 * 3}px;background:rgba(255,255,255,.55);z-index:13"></div>'
-    return _frame("pink", line("THE NIGHT,", 392, 560, bold=True), line("", 490, 760, bold=True, z=14, rich=_hot("HOUR BY HOUR.", "pink")), *rows, spine)
+        y = y0 + i * pitch
+        rows.append(f'<div style="position:absolute;left:50px;top:{y + round((62 - tfs) * .5)}px;width:330px;text-align:right;white-space:nowrap;z-index:14;font-family:NF;font-weight:700;font-size:{tfs}px;line-height:1;color:{TXT[tone]};'
+                    f'text-shadow:0 0 30px rgba({GLOWS[tone]},.8)">{t}</div>'
+                    f'<div style="position:absolute;left:406px;top:{y + 4}px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 0 22px rgba(255,255,255,.9);z-index:15"></div>'
+                    f'<div style="position:absolute;left:468px;top:{y - 2}px;width:560px;z-index:14;font-family:NF;font-weight:700;font-size:{nfs}px;line-height:1.05;color:#fff">{a}'
+                    f'<div style="font-weight:400;font-size:26px;margin-top:8px;letter-spacing:.02em;opacity:.85">{b}</div></div>')
+    spine = f'<div style="position:absolute;left:419px;top:{y0 + 20}px;width:4px;height:{pitch * (len(ev) - 1)}px;background:rgba(255,255,255,.55);z-index:13"></div>'
+    return rows + [spine]
+def shop2():
+    ev = [("4 - 8:30 PM", "ALL 17 STALLS", "OPEN THE WHOLE TIME"), ("5:30 - 8:30 PM", "GOSSIP GIRL", "GET SPOTTED ANYTIME"), ("6 - 8:30 PM", "DJ MAX", "ON THE DECKS")]
+    return _frame("pink", line("THE NIGHT,", 392, 560, bold=True), line("", 490, 760, bold=True, z=14, rich=_hot("AT A GLANCE.", "pink")), *_tlrows(ev, tfs=40, y0=600, pitch=150))
+def _route(t, hot, stops, n0):
+    ev, n = [], n0
+    for a, b in stops:
+        if a == "GOSSIP GIRL": ev.append(("GG", a, b))      # an act, not one of the 17 stalls
+        else: ev.append((f"{n:02d}", a, b)); n += 1
+    return _frame("pink", line(t, 380, 640, bold=True), line("", 506, min(760, round(len(hot) * 52)), bold=True, z=14, rich=_hot(hot, "pink")), *_tlrows(ev, y0=640, pitch=148))
 def shop3():
     return photo_slide("4 PM:", "STALLS OPEN.", "pink", [("sushi.jpg", "50% 50%"), ("shades_clean.jpg", "50% 50%"), ("waffle.jpg", "50% 50%")],
                        [["UNBASIC", "ART ADDA", "SHIMMER POPS BY JG", "DIY SUNGLASSES"], ["ARTILY", "CRAVELLA", "SUBWAY", "PIZZA HUT", "REVER"],
                         ["FUEL UP", "BITECLUB", "BOMBAY KULFI", "NANDU JI"], ["COTTON CANDY", "PHOTOBOOTH", "TOUCH UP MIRROR", "PERIOD PAIN SIMULATOR"]], None, size=18)
-def shop4():
-    rows = [("PARACORD KEY RINGS", "RS. 400", None), ("CHARM PINS", "RS. 350", "3 CHARMS"), ("CHARM KEY RING", "RS. 380", "UP TO 5 CHARMS"), ("CHARM BRACELET", "RS. 300", "3 CHARMS, +RS. 50 EACH"),
-            ("BAG TAG", "RS. 300", None), ("MINI BOUQUET KEYCHAIN", "RS. 350", None), ("NECK PIECE", "RS. 450", None), ("DIY TOTE BAGS", "RS. 450", None)]
-    return menu("ART ADDA", "artadda_logo.jpg", [[(None, None, rows)]], fs=34, rh=60, top=540)
-def shop5():
-    cols = [[("SHIMMER POPS BY JG", None, [("GLITTER ART", "RS. 300", None), ("RHINESTONE ART", "RS. 350", None), ("PRESS ON NAILS", "RS. 350", None), ("HANDMADE PRESS ON NAILS", "RS. 450", None)]),
-             ("DIY SUNGLASSES", None, [("DIY SUNGLASSES", "RS. 150", None)]),
-             ("PHOTOBOOTH", None, [("2 STRIPS", "RS. 100", None)])]]
-    return menu("PRICE LIST", "shimmerpops.jpg", cols, fs=34, rh=58, top=540, tone="pink", suffix="")
+def route1(): return _route("4:00 - 4:45", "SHOP FIRST.", [("UNBASIC", "START WITH THE SHOPPING"), ("ART ADDA", "CHARMS, KEY RINGS, TOTES"), ("SHIMMER POPS BY JG", "NAILS AND GLITTER ART")], 1)
+def route2(): return _route("4:45 - 5:30", "MAKE IT.", [("DIY SUNGLASSES", "DECORATE YOUR OWN PAIR"), ("DIY COTTON CANDY", "SPIN YOUR OWN, ON THE HOUSE"), ("PERIOD PAIN SIMULATOR", "TRY IT")], 4)
+def route3(): return _route("5:30 - 6:00", "GET SPOTTED.", [("TOUCH UP MIRROR", "FIX YOUR LOOK FIRST"), ("PHOTOBOOTH", "TAKE YOUR STRIPS"), ("GOSSIP GIRL", "OPENS NOW, SPOTTED: YOU")], 7)
+def route4(): return _route("6:00 - 6:45", "FIRST BITES.", [("PIZZA HUT", "A SLICE WHILE DJ MAX STARTS"), ("SUBWAY", "A SUB"), ("REVER", "SUSHI AND DIM SUM")], 9)
+def route5(): return _route("6:45 - 7:30", "SIP AND SNACK.", [("ARTILY", "ICED TEAS AND PANCAKES"), ("FUEL UP CAFE", "HOT CHOCOLATE"), ("BITE CLUB", "MAGGI AND FRIES")], 12)
+def route6(): return _route("7:30 - 8:30", "SOMETHING SWEET.", [("CRAVELLA", "TIRAMISU AND BROWNIES"), ("BOMBAY KULFI", "SUNDAES"), ("NANDU JI", "WAI WAI BHEL, ON THE HOUSE")], 15)
 
 def shop6():
     return photo_slide("5:30 PM:", "GOSSIP GIRL.", "violet", [("gossip_disc.jpg", "50% 50%")], [["SPOTTED: YOU"], ["FROM 5:30 PM ONWARDS"]], None) if False else \
-        car.ornament_bigtext(_S["on"], None, "gossip_disc.jpg", "GOSSIP GIRL", "OPENS AT 5:30 PM|SPOTTED: YOU.")
+        car.ornament_bigtext(_S["on"], None, "gossip_disc.jpg", "GOSSIP GIRL", "5:30 PM TO 8:30 PM|SPOTTED: YOU.")
 def shop7():
-    return car.ornament_bigtext(_S["on"], "epk_portrait.jpg", "epk_portrait.jpg", "DJ MAX", "ON THE DECKS|FROM 6 PM ONWARDS", bgo=.3)
+    return car.ornament_bigtext(_S["on"], "epk_portrait.jpg", "epk_portrait.jpg", "DJ MAX", "ON THE DECKS|6 PM TO 8:30 PM", bgo=.3)
 def shop8(): return cta("SEE YOU THERE", "4 PM TO 9 PM", "MON 28 DECEMBER", "pink")
 
 
 def _reg():
     sets = {"g_expect": [expect1, expect2, expect3, expect4, expect5, expect6, expect7], "g_dj": [dj1, dj2, dj3, dj4, dj5, dj6, dj7],
             "g_menu": [menu_cover, menu_artily1, menu_artily2, menu_artily3, menu_cravella, menu_subway, menu_pizzahut, menu_rever, menu_fuelup, menu_biteclub, menu_nandu, menu_kulfi, menu_end],
-            "g_shop": [shop1, shop2, shop3, shop4, shop5, shop6, shop7, shop8]}
+            "g_shop": [shop1, shop2, shop6, shop7, route1, route2, route3, route4, route5, route6, shop8]}
     for k, fns in sets.items():
         for i, f in enumerate(fns, 1):
             sn.KINDS[f"{k}_{i}"] = f
