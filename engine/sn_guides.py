@@ -275,6 +275,18 @@ def shop7():
 def shop8(): return cta("SEE YOU THERE", "4 PM TO 9 PM", "MON 28 DECEMBER", "pink")
 
 
+def cash_entry():
+    """Cash-entry poster (owner, 2026-12-26): 40 spots kept for walk-ins who missed a ticket, Rs. 900 a spot, cash, first come first served,
+    till 6:30 PM. Every figure is the owner's brief; nothing else (no gate or queue detail) is stated."""
+    return _frame("gold", line("MISSED A TICKET?", 392, 640, bold=True),
+                  line("", 486, 900, bold=True, z=14, rich=_hot("WE SAVED 40 SPOTS.", "gold")),
+                  line("", 668, 700, bold=True, z=14, rich=_hot("RS. 900", "gold")),
+                  line("PER SPOT, CASH AT THE DOOR", 810, 820, bold=True),
+                  line("FIRST COME, FIRST SERVED", 884, 700, bold=True),
+                  line("", 968, 640, bold=True, z=14, rich=_hot("TILL 6:30 PM ONLY", "gold")),
+                  _sub("MON 28 DECEMBER  \u00b7  60 CHOWRINGHEE BANQUETS, ROOFTOP", 1056, 26), top=400, h=700)
+
+
 def _reg():
     sets = {"g_expect": [expect1, expect2, expect3, expect4, expect5, expect6, expect7], "g_dj": [dj1, dj2, dj3, dj4, dj5, dj6, dj7],
             "g_menu": [menu_cover, menu_artily1, menu_artily2, menu_artily3, menu_cravella, menu_subway, menu_pizzahut, menu_rever, menu_fuelup, menu_biteclub, menu_nandu, menu_kulfi, menu_end],
@@ -283,5 +295,7 @@ def _reg():
         for i, f in enumerate(fns, 1):
             sn.KINDS[f"{k}_{i}"] = f
             sn.KINDS[f"{k}_{i}_story"] = (lambda f=f: _as_story(f))
+    sn.KINDS["cash_entry"] = cash_entry
+    sn.KINDS["cash_entry_story"] = lambda: _as_story(cash_entry)
     return {k: len(v) for k, v in sets.items()}
 COUNTS = _reg()
