@@ -139,11 +139,11 @@ heuristic-content generations with no iteration, exactly as expected for a first
   character count now — found generating a 44-sample batch pass: "1.2K" (4 chars) spilled past the
   focal circle edge because font-size was fixed for 3-char numbers like "534". Still to encode
   generally: flatness (add ink), uniformity (vary scale + overlap), and text-overflow in the OTHER
-  archetypes (only radial_orbit's focal number is auto-fit so far — number_hero's hero number and
-  giant_type's word already had auto-fit from earlier session work, chips/labels do not yet).
+  archetypes (encoded 2026-12-06 and 2026-12-26: `engine.FIT_JS` fits the hero number, title and list rows in the browser, and
+  overlapping type fails the piece).
 - Looking gate runs when view tool is available; when down, engine flags looking_required and will
   NOT self-certify.
-- Collision auto-fix: encoded (verified 2026-10-08). `layout.collision_nudge()` (layout.py:251) nudges overlapping elements apart. It runs when a caller passes `auto_nudge=True` (layout.py:1149, build.py:151). `engine.generate()` runs the collision audit (engine.py:312) but does not call the nudge, so the nudge is opt-in and not part of the archetype self-correction loop. Corrects the earlier line here and matches `CLAUDE.md` §12 (repo manual, outside this vault).
+- Collision auto-fix: encoded (verified 2026-10-08). `layout.collision_nudge()` nudges overlapping elements apart. It is opt-in: a script passes `auto_nudge=True` to `layout.preflight()` and adopts the returned positions. `build.render()` does not take it (corrected 2026-12-26: it would score positions the page was not drawn with). `engine.generate()` measures overlapping type on the page itself and does not nudge.
 
 > [!note] Resolved 2026-10-08: this file is the canonical archetype roadmap (owner ruling). Code agrees: `engine/engine.py` ARCHETYPES registers exactly number_hero, radial_orbit, giant_type and stacked_zones; `engine/archetypes.py` holds stubs for the five pending names above, plus radial_orbit, stacked_zones and a stub keyed `giant_type_hero` (number_hero has no stub). `card_grid_board`, `sticker_pile` and `photo_card_stack` appear in no engine module, so they are off the canonical roadmap. [[GENERATION_MAP]] (build order) and [[VISUAL_DNA]] §8 are aligned to this list. Adding any of the three off-roadmap names is an owner decision; their demand evidence stays in [[VISUAL_DNA]] §8.
 
@@ -158,8 +158,8 @@ Both are specs, not yet encoded — [[CONTENT_SYSTEM]] §3 states plainly what's
 across the whole content system; §4 there has the dependency-ordered build plan, same spirit as
 this file's own "still manual / pending" list.
 
-## CURRENT MODULE MAP (checked against disk 2026-10-08)
-Present in `engine/`: `engine.py` (generate, ARCHETYPES, rule_fixes), `archetypes.py` (pending geometry), `build.py` (page, render gate, measure_free, html_from_spec), `layout.py` (checks, preflight, collision_nudge), `audit.py`, `preview.py` (critique), `metrics.py` and `ref_metrics.py`, `reconcile.py` (DOM measurement), `rhythm.py` (snap), `tex.py` (grain, cutpaper, crosshatch; halftone_fill returns a flat fill by house rule), `shapes.py` (sticker), `doodles.py` (sparkle and the doodle pack), `core.py` (tokens, SIZES, ACCENTS), `vision.py`, `whitespace.py`, `stylebank.py`, `dispatch.py`, `runqueue.py`, `compare.py`.
+## CURRENT MODULE MAP (checked against disk 2026-12-26)
+Present in `engine/`: `boot.py` (shared module loader, chromium launcher), `engine.py` (generate, ARCHETYPES, rule_fixes), `archetypes.py` (pending geometry), `build.py` (page, render gate, measure_free, html_from_spec), `layout.py` (checks, preflight, collision_nudge), `audit.py`, `preview.py` (critique), `metrics.py` and `ref_metrics.py`, `reconcile.py` (DOM measurement), `rhythm.py` (snap), `tex.py` (grain, cutpaper, crosshatch; halftone_fill returns a flat fill by house rule), `shapes.py` (sticker), `doodles.py` (sparkle and the doodle pack), `core.py` (tokens, SIZES, ACCENTS), `vision.py`, `whitespace.py`, `stylebank.py`, `dispatch.py`, `discodiwali.py`, `shikshaq.py`, `starrynight.py` and the `sn_*.py` Starry Night modules, `deckkit.py`, `runqueue.py`, `compare.py`, `brainweb.py`, `figread.py`.
 Not present: `pieces.py` (named in the retired ENGINE.md FILES list); `finish.py` and its helpers; `engine/autofill.py` (its functions `density_map`, `dead_zones_merged` and `autofill_piece` have no definition anywhere in the repo; the DECISIONS entry that describes it is historical, and `build.measure_free()` is the measured-placement helper that does exist); `ledger.py` (spec only, see [[GENERATION_MAP]] §5).
 
 ---

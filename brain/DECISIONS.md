@@ -8,13 +8,14 @@ One line per ruling. Read before generating. Newest at the bottom. These are LAW
 ## Color
 - 7 accents, FREE per-slide rotation on social (do NOT category-lock; category-lock is web-only).
 - Teal #0E7C86 is canon, the 7th accent.
-- Ink text on lemon/sky/mint-bright; white on mint/tomato/grape/pink/teal/ink.
+- Ink text on lemon/sky/mint-bright; white on mint/tomato/grape/pink/teal/ink. (Superseded in session 10: small type is MEASURED with
+  `core.text_on()`, which picks ink on pink, mint, tomato and grape; display type uses `core.display_on()`.)
 - Cream #F4EFE0 base, never white. Ink #0A0A0A, never #000. Dark = ink, never navy. No gradients.
 
 ## Logo
 - Use the REAL colored wordmark (assets/logo.png). NEVER reconstruct it from text/star.
-- NEVER white-invert it. NEVER wrap it in a pill/box.
-- Bare logo, on LIGHT zones only. On dark/photo pieces, place it in a light top-bar or footer (not floating on dark).
+- NEVER white-invert it. NEVER wrap it in a pill/box. (Superseded: on a dark ground or a photo it sits in a cream pill, `build.logo(dark=True)`.)
+- Bare logo, on LIGHT zones only. On dark/photo pieces, place it in a light top-bar or footer (not floating on dark), or in the cream pill above.
 
 ## Type
 - NeutralFace 900 UPPERCASE headlines; Eina01 lowercase body; JetBrains Mono UPPERCASE labels; Instrument Serif ITALIC accent word (≤1 per piece, always the real Instrument Serif font, embedded — not a system-serif fallback).
@@ -1468,3 +1469,21 @@ with long copy) ran directly. Every finding below shipped with a CLEAN or PASS v
   per-photo safe crop (`PHOTOS['food']` has a baked-in caption and logo); a shared `at()`/`txt()`
   element helper (every persona script copies one); a tone filter in `design.py` and a welfare-story
   style in the bank.
+
+## Whole-codebase audit (2026-12-26)
+
+The owner asked for the codebase to be improved on every front. Four readers went through the gates, the brain tools, the format modules and
+the Shikshaq addon separately; each finding was reproduced before it was fixed. The failures and their guards are rows in [[BUG_CATALOG]].
+The rulings:
+- **One loader, one launcher.** `engine/boot.py`. More than 170 scripts carry their own `load()`, and each makes a private copy of `build`, so an
+  open `B.session()` was invisible to the engine. New code imports `load` and `launch`; old scripts still run.
+- **Workflow A ships its best attempt, and says when that is not good enough.** It used to ship the last one. A brief is checked before
+  anything renders, and every fault in it is named at once.
+- **A gate must not pass in silence.** A skipped check, a missing photo and an unknown name each say so, and a command that made nothing
+  useful exits non-zero.
+- **Text from a brief is text.** Every format module escapes it. Edition numbers and ordinals come from the brief.
+- **Counts are not written in docs.** The manual quoted six different assertion totals. `run_tests.py` prints them.
+- **The manual is for before you build.** `CLAUDE.md` section 10 keeps the rules a person has to hold in mind; the table moved, whole, to
+  [[BUG_CATALOG]]. Every session was reading 54 KB of past failures before its first action.
+- **Left alone on purpose:** `compare._bg_color` reads up to 15 levels dark. Fixing it would move all 50 recorded scores and every measured
+  field in the style bank, so it waits for a full re-measure.

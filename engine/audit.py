@@ -1,6 +1,8 @@
 # AQ LAYOUT AUDIT v2 — ignores parent/child nesting and whitelisted bleed elements.
-import asyncio
+import os, sys
 from playwright.async_api import async_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from boot import launch
 M=64; W,H=1080,1350
 BLEED={"num"}
 SKIP_PAIRS={("portrait","onphoto"),("onphoto","portrait"),("h","onhero"),("onhero","h"),
@@ -61,7 +63,7 @@ async def audit(html, name, page=None, canvas=None, ignore_pairs=(), margin=None
         nest  = await page.eval_on_selector_all(".measure", _NEST_JS)
     else:
         async with async_playwright() as p:
-            b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":aW,"height":aH})
+            b=await launch(p); pg=await b.new_page(viewport={"width":aW,"height":aH})
             await pg.set_content("<!DOCTYPE html><html><head><meta charset='utf-8'></head><body>"+html+"</body></html>",wait_until="load")
             await pg.wait_for_timeout(1200)
             boxes=await pg.eval_on_selector_all(".measure", _BOXES_JS)

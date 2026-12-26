@@ -1,0 +1,8 @@
+# Only rules that mean a real mistake: undefined names, dead imports, syntax, bad escapes, shared defaults.
+# Style is the author's. `ruff check` from the repo root; CI runs the same.
+target-version = "py310"
+include = ["engine/**/*.py", "scratchpad/test_*.py", "run_tests.py", "generate.py", "design.py"]
+
+[lint]
+select = ["F", "E9", "W605", "B006"]
+ignore = ["F841"]    # an unused local is often a kit builder's side effect (it registers an SVG filter)

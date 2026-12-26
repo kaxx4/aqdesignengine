@@ -203,6 +203,9 @@
       {
         "id": "st-puja",
         "theme": "puja-revision",
+        "season": [
+          "puja-break"
+        ],
         "plain": "Puja break,",
         "bold": "sorted.",
         "sub": "A revision plan that still leaves time for pandal hopping.",
