@@ -57,6 +57,9 @@ _MEASURE_JS = r"""els => els.map(e => {
            sw: e.scrollWidth, cw: e.clientWidth,
            sh: e.scrollHeight, ch: e.clientHeight,
            ox: cs.overflowX, oy: cs.overflowY,
+           // the wrapper of one rotated svg: doodles.stamp(rot=) and shapes.sticker(rot=)
+           rotArt: e.children.length === 1 && e.children[0].tagName.toLowerCase() === "svg" &&
+                   !["", "none"].includes(getComputedStyle(e.children[0]).transform),
            fixedW: /\d/.test(e.style.width || ""),
            fixedH: /\d/.test(e.style.height || ""),
            // Does this element's OWN TEXT actually reach the surface? Sample a few
@@ -302,6 +305,8 @@ async def measure_dom(page, W, H, margin=64, bleed_tags=("num", "bleed", "hero-b
                 ("height", over_y, e["sh"], e["ch"], e["fixedH"])):
             if not over:
                 continue
+            if e["rotArt"] and got <= box * 1.45:
+                continue          # a tilted square's corners, not a size mistake; reconcile_boxes reports the footprint
             hides = ("hidden" in (e["ox"], e["oy"])) or ("clip" in (e["ox"], e["oy"]))
             rec = (e["tag"], axis, got, box)
             if hides and e["tag"] in crop_tags:

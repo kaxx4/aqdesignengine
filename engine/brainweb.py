@@ -393,8 +393,10 @@ def add_claim(text, kind="fact", home="", tags=(), src="", conf=0.7, private=Fal
         else:                                  # never write a --private text/tags/src into the public ledger
             _append(dup["vis"], dict(op="reinforce", ref=dup["id"]))
             st = "ALREADY PUBLIC" if private and dup["vis"] == "public" else "reinforced-similar"
-        if dup["superseded_by"]:
+        if dup["superseded_by"] and supersedes:         # "A is true again, and replaces B"
             _append(dup["vis"], dict(op="supersede", old=dup["id"], new=None))
+        elif dup["superseded_by"]:                      # an old document read again must not undo the newer fact
+            st += f" (still SUPERSEDED by {dup['superseded_by']}; add `--supersedes {dup['superseded_by']}` if this is true again)"
         if dup["retired"]:
             st += f" (still RETIRED: {dup['retired']}; `unretire {dup['id']}` brings it back)"
         i = dup["id"]

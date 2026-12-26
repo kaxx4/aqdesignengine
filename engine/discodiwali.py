@@ -133,10 +133,10 @@ def validate_brief(kind, content, canvas):
     if kind == "countdown" and not str(content["days"]).isdigit():
         raise ValueError("countdown: 'days' must be a whole number (use days_to_go(iso_date))")
 
-def _fit(text, size, max_w, weight=700):
+def _fit(text, size, max_w, weight=700, em=None):
     """Shrink a size until the estimated width fits. Uppercase grotesque averages ~0.64em a glyph; the DOM gate
     (reconcile.measure_dom) is the real check, this only stops the obvious overflow before it renders."""
-    est = lambda s: len(_html.unescape(text)) * s * (0.66 if weight >= 700 else 0.62)
+    est = lambda s: len(_html.unescape(text)) * s * (em or (0.66 if weight >= 700 else 0.62))
     while est(size) > max_w and size > 18:
         size -= 2
     return size
@@ -292,7 +292,7 @@ class Poster:
             if label == "sub1":                           # the title's notch was cut for "MASQUERADE SANGEET", 18 characters
                 size = round(size * min(1, 18 / max(n, 1)))
             elif label != "sub2":
-                size = _fit(html, size, (self.W - 120) / ts)
+                size = _fit(html, size, (self.W - 120) / ts, em=.45 if "var(--s)" in css else None)   # the serif italic is narrow: .38em measured
             css = css.replace(fs.group(0), f"font-size:{size}px")
         tf = "translate(-50%,-50%)" + (f" scale({ts})" if ts != 1 else "")
         self.parts.append(f'<div data-tag="{label}" style="position:absolute;left:{cx}px;top:{cy}px;transform:{tf};white-space:nowrap;'

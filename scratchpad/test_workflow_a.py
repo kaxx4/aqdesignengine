@@ -51,6 +51,8 @@ ok(all(boot.load(n[:-3]) for n in sorted(os.listdir("engine")) if n.endswith(".p
 # ── a brief is checked before anything renders ────────────────────────────────────────────
 m = refusal("number_hero", dict(HERO, number="", chips=["one"]))
 ok("missing 'number'" in m and "'chips' needs 2 items, got 1" in m, "every fault in a brief is named at once")
+ok(not refusal("number_hero", dict(HERO, body="")) and "missing 'body'" in refusal("number_hero", {k: v for k, v in HERO.items() if k != "body"}),
+   "a line left out on purpose (\"\") is a valid brief; a line forgotten is not")
 ok("unknown archetype" in refusal("numberhero", HERO) and "field='blue'" in refusal("number_hero", dict(HERO, field="blue")),
    "a misspelt archetype or field is refused by name")
 ok(not any(refusal(a, c) for _, a, c, _ in G.JOBS), "every job in generate.py is a valid brief")
@@ -129,7 +131,8 @@ async def main():
 
         # ── every archetype, both grounds, through the real pipeline ──────────────────────
         jobs = list(G.JOBS) + [("cream", "giant_type", dict(JOBS["giant_type"], field="cream", word="together"), 0),
-                               ("sat", "number_hero", dict(HERO, field="accent", number="7"), 4)]
+                               ("sat", "number_hero", dict(HERO, field="accent", number="7"), 4),
+                               ("nobody", "number_hero", dict(HERO, body=""), 2)]
         for name, archetype, content, acc in jobs:
             rep = await eng.generate(OUT + name, archetype, content, accent_idx=acc)
             ok(rep["final_ok"], f"{name} ({archetype}) passes its own gate {rep['issues']}")

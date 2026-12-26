@@ -103,6 +103,7 @@ e, _ = sk.copy_gate(["Free – always"]); ok(any("dash" in x for x in e), "an en
 e, _ = sk.copy_gate(["Trusted by thousands of parents"]); ok(len(e) >= 1, "unsourced social proof fails")
 e, _ = sk.copy_gate(["The best teacher in Kolkata"]); ok(any("superlative" in x for x in e), "an unprovable superlative fails")
 e, _ = sk.copy_gate(["100% free!"]); ok(any("superlative" in x for x in e), "'100% free!' is caught AS a superlative (\\b after % never matched, so it only failed as an untraceable number)")
+e, _ = sk.copy_gate(["In 2021, one student built it.", "ICSE 2022, ISC 2023"]); ok(e == [], f"a year before a comma is still a year {e}")
 e, _ = sk.copy_gate(["Class 100 papers", "Number #1 site"]); ok(len(e) == 1 and "#1" in e[0], "'Class 100' is not a '100%' claim, but '#1' is")
 _, w = sk.copy_gate(["ok"], today=datetime.date(2027, 3, 1)); ok(any("days old" in x for x in w), "facts older than 14 days WARN")
 _, w = sk.copy_gate(["ok"], today=datetime.date(2026, 11, 28)); ok(w == [], "fresh facts do not warn")

@@ -943,7 +943,7 @@ def occlusion_check(items, min_visible=0.45):
     return out
 
 
-def resolve_label_z(items, min_visible=0.80, max_passes=6):
+def resolve_label_z(items, min_visible=0.80):
     """Re-order a pile's z so that every object's OWN LABEL stays readable.
 
     THE BUG THIS ENCODES (sample 522f2d89, and the sticker swarm before it). In a
@@ -981,18 +981,29 @@ def resolve_label_z(items, min_visible=0.80, max_passes=6):
     #   * raising one at a time still cycles on such a pair, because whichever ends up
     #     on top leaves the other covered. That case is genuinely UNSOLVABLE by
     #     z-order — if two label boxes materially overlap, no stacking makes both
-    #     readable and the composition itself has to move. So a key that has already
-    #     been raised once and is covered again is declared unresolved and frozen,
-    #     which both breaks the cycle and reports the truth.
-    raised, stuck = {}, set()
-    for _ in range(len(keys) * (len(keys) + 1)):
-        covered = {k: v for k, v in _vis(None).items() if k not in stuck}
+    #     readable and the composition itself has to move. A cycle shows as the pile
+    #     returning to an ORDER it has already been in (only overlapping pairs matter):
+    #     the object about to be raised is then frozen. Being covered a second time is
+    #     not yet a cycle, because raising B over C can put B back over A in passing.
+    #   * a cycling pair climbs over everything it touches on the way (a photo went from
+    #     z=7 to 29 and hid three clean labels), so what is returned is the BEST order
+    #     seen, fewest labels covered, the earliest of equals. That can be the input.
+    pairs = [(a, b) for i, a in enumerate(keys) for b in keys[i + 1:] if _overlaps(boxes[a], boxes[b])]
+    best, stuck, seen = None, set(), set()
+    while True:
+        hidden = _vis(None)
+        if best is None or len(hidden) < len(best[0]):
+            best = (hidden, dict(z))
+        covered = {k: v for k, v in hidden.items() if k not in stuck}
         if not covered:
             break
         k = min(covered, key=lambda kk: covered[kk])
-        if raised.get(k, 0) >= len(keys):      # a real cycle, not just a re-shuffle
+        order = tuple((z[a] > z[b]) - (z[a] < z[b]) for a, b in pairs)
+        if order in seen:
             stuck.add(k)
+            seen.clear()
             continue
+        seen.add(order)
         above = [z[kk] for kk in keys if kk != k and z[kk] > z[k]
                  and _overlaps(boxes[k], boxes[kk])]
         if not above:
@@ -1003,8 +1014,7 @@ def resolve_label_z(items, min_visible=0.80, max_passes=6):
             stuck.add(k)
             continue
         z[k] = newz
-        raised[k] = raised.get(k, 0) + 1
-    return z, sorted(_vis(None))
+    return best[1], sorted(best[0])
 
 
 def _overlaps(a, b):

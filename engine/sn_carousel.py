@@ -135,17 +135,10 @@ def theme_launch(T=None, F=None, dress=None):
     NeutralFace (the only face); the inspo's gingerbread man, cats and ribbon are not in the kit, not redrawn."""
     T = T or THEME
     F = dict(F or sn.FACTS, weekday="MONDAY")
-    Wd, Ht = SIZES["feed"]; d, px, top = (510, 52, 392) if dress else (570, 22, 336); R = 846          # R: centre x of the right column
+    Wd, Ht = SIZES["feed"]; d, px, top, R = 570, 22, 336, 846          # R: centre x of the right column
     ph = T["photo"]
     if not ph:
         raise ValueError("theme_dress / theme_launch need a photo: set sn_carousel.GROUP['photo'] or THEME['photo'] = (file in photos/, 'cx% cy%')")
-    if not dress:
-        src = "file:///" + os.path.join(sn.PHOTOS, ph[0]).replace(chr(92), "/")
-        inner = (f'<img src="{src}" style="position:absolute;left:50%;top:50%;width:{ph[2] if len(ph) > 2 else 150}%;height:auto;'
-                 f'transform:translate(-{ph[1].split()[0]},-{ph[1].split()[1]})">')
-    ring = _box(px, top, d, d, inner,
-        "border-radius:50%;overflow:hidden;box-sizing:border-box;border:7px solid #C9A24B;background:#111;transform:rotate(-7deg);"
-        "box-shadow:0 0 0 12px rgba(201,162,75,.18),0 0 70px 14px rgba(255,214,120,.28)", z=10)
     a, b = T["name"]
     L = lambda *x, **k: line(*x, cx=R, **k)
     if dress:
@@ -154,6 +147,12 @@ def theme_launch(T=None, F=None, dress=None):
             line(f"{a} {b} EDITION", 326, 520, bold=True), frame,
             line("DRESS CODE", 978, 270, bold=True),
             line(dress, 1048, 520, bold=True).replace("RED", '<span style="color:#FF3B3B">RED</span>', 1))   # RED in red, the rest white
+    src = "file:///" + os.path.join(sn.PHOTOS, ph[0]).replace(chr(92), "/")
+    inner = (f'<img src="{src}" style="position:absolute;left:50%;top:50%;width:{ph[2] if len(ph) > 2 else 150}%;height:auto;'
+             f'transform:translate(-{ph[1].split()[0]},-{ph[1].split()[1]})">')
+    ring = _box(px, top, d, d, inner,
+        "border-radius:50%;overflow:hidden;box-sizing:border-box;border:7px solid #C9A24B;background:#111;transform:rotate(-7deg);"
+        "box-shadow:0 0 0 12px rgba(201,162,75,.18),0 0 70px 14px rgba(255,214,120,.28)", z=10)
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-2, deco=False),
         ring, img("candy_cane.png", 650, 395, h=110, rot=-18, z=11),
         img("holly.png", 650, 790, w=110, rot=-10, z=11), img("holly.png", 905, 780, w=115, rot=12, z=11, flip=True),

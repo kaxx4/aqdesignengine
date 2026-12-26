@@ -385,7 +385,7 @@ def copy_gate(strings, facts=None, extra_ok=(), today=None):
             if rx.search(s):
                 errors.append(f"{why}: {s[:70]!r}")
         for m in re.finditer(r"[\u20B9]?\d[\d,]*", s):
-            raw = m.group(0).lstrip("\u20B9")
+            raw = m.group(0).lstrip("\u20B9").rstrip(",")       # "In 2021, one student": the comma is the sentence's
             ctx = (re.fullmatch(r"(19|20)\d\d", raw) or re.search(r"\bClass(es)? $", s[:m.start()])
                    or re.match(r" (Class|step)", s[m.end():]))
             if raw not in ok and raw.replace(",", "") not in ok and not ctx:

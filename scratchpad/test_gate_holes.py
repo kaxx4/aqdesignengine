@@ -13,8 +13,8 @@ import numpy as np
 from PIL import Image
 from boot import load, launch
 
-lay, rec, vis, pv, tex, sh, core = (load(n) for n in
-    ("layout", "reconcile", "vision", "preview", "tex", "shapes", "core"))
+lay, rec, vis, pv, tex, sh, core, dd = (load(n) for n in
+    ("layout", "reconcile", "vision", "preview", "tex", "shapes", "core", "doodles"))
 W, H = 1080, 1350
 TMP = tempfile.mkdtemp(prefix="aq_holes_")
 N = 0
@@ -52,6 +52,9 @@ ok(lay.scatter_solve([("band", 1200, 100)], W, H)[1] == ["band"], "an object wid
 
 ok(lay.resolve_label_z([("A", (20, 10, 30, 20), 0), ("B", (0, 0, 200, 60), 1), ("C", (130, 0, 400, 60), 2)])[1] == [],
    "a pile that some order does solve is solved, not called unresolved")
+_pile = [("photo", (0, 0, 200, 200), 3), ("tile", (40, 40, 150, 150), 6), ("pill", (150, 150, 120, 60), 9), ("chip", (0, 150, 60, 60), 12)]
+_z, _un = lay.resolve_label_z(_pile)
+ok(len(_un) == 1 and max(_z.values()) <= 13, f"two labels that cannot both be read do not climb over the readable ones ({_z}, {_un})")
 ok(lay.resolve_label_z([("A", (0, 0, 100, 40), 0), ("B", (0, 0, 100, 40), 1)])[1],
    "two labels on one spot are still unresolved")
 
@@ -125,6 +128,10 @@ async def browser():
         r = await dom('<div data-tag="title" style="position:absolute;left:100px;top:200px;width:300px;height:60px;font-size:60px">volunteer sign ups are open now</div>')
         honest = [("title", 100, 200, 300, 60)]
         ok(rec.suppress_handled(r, honest + [("panel", 0, 700, 1080, 600)])["spilling"], "declaring an unrelated panel does not excuse an oversize title")
+        art = lambda rot, k="star": f'<div data-tag="{k}" style="position:absolute;left:300px;top:300px;width:120px;height:120px">{dd.stamp(k, "#FFC700", rot=rot)}</div>'
+        ok(not (await dom(art(12) + art(-8, "heart")))["spilling"], "a doodle tilted inside its own square box is not an oversize element")
+        big = '<div data-tag="card" style="position:absolute;left:300px;top:300px;width:120px;height:120px"><svg width="400" height="400" style="display:block"></svg></div>'
+        ok((await dom(big))["spilling"], "an svg three times its box still is")
         got = max(x[2] for x in r["spilling"])
         ok(not rec.suppress_handled(r, [("title", 100, 200, 300, got)])["spilling"], "declaring the title at its real size still does")
 

@@ -137,6 +137,10 @@ ok(st == "new" and S["claims"][e1]["superseded_by"] == e2 and e2 in bw.live(S),
 s1, _ = bw.add_claim("The evening had 12 food stalls", "fact", "VOICE")
 s2, st = bw.add_claim("The evening had 45 food stalls", "fact", "VOICE", supersedes=s1)
 ok(st == "new" and s1 not in bw.live(bw.load()), "a correction that only changes a number replaces the old one")
+_, st = bw.add_claim("The evening had 12 food stalls", "fact", "VOICE")
+ok("SUPERSEDED" in st and s1 not in bw.live(bw.load()) and s2 in bw.live(bw.load()), "an old document read again does not bring back the fact it was corrected from")
+bw.add_claim("The evening had 12 food stalls", "fact", "VOICE", supersedes=s2)
+ok(s1 in bw.live(bw.load()) and s2 not in bw.live(bw.load()), "saying plainly that it replaces the correction does")
 
 r1, _ = bw.add_claim("Headlines may use lens flare for energy", "design", "VOICE", conf=0.5)
 bw.feedback(r1, "reject", "no"); bw.feedback(r1, "reject", "still no")

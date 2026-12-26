@@ -393,6 +393,7 @@ REQUIRED = {
   "radial_orbit":  ("meta", "top", "kicker", "number", "label", "orbit", "chips", "big", "footer"),
   "stacked_zones": ("meta", "title", "rows", "footer"),
 }
+MAY_BE_BLANK = {"meta", "kicker", "label", "body", "big", "footer"}     # "" leaves the line out on purpose; the hero cannot be blank
 COUNTS = {"chips": (2, 2), "orbit": (3, 10), "rows": (2, 8)}
 FIELDS = {"number_hero": ("cream", "accent"), "giant_type": ("ink", "cream")}
 
@@ -400,7 +401,8 @@ def check_content(archetype, content):
     """Raise ValueError naming everything wrong with a brief, all at once."""
     if archetype not in ARCHETYPES:
         raise ValueError(f"unknown archetype '{archetype}'. Choose from: {', '.join(ARCHETYPES)}")
-    bad = [f"missing '{k}'" for k in REQUIRED[archetype] if not content.get(k)]
+    bad = [f"missing '{k}'" for k in REQUIRED[archetype]
+           if not content.get(k) and not (content.get(k) == "" and k in MAY_BE_BLANK)]
     for k, (lo, hi) in COUNTS.items():
         if k in REQUIRED[archetype] and content.get(k) and not lo <= len(content[k]) <= hi:
             bad.append(f"'{k}' needs {lo if lo == hi else f'{lo} to {hi}'} items, got {len(content[k])}")

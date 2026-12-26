@@ -321,6 +321,8 @@ lt = dd.Poster("announce", dict(ANN, status="Food <b stalls & music"), "feed").b
 ok(re.search(r"food &lt;b stalls &amp; music", lt, re.I), "supplied copy is escaped: '<b' swallowed the rest of the poster")
 adr = dd.Poster("story_ref", dict(SR, venue="60, Chowringhee Road, Bhowanipore, Kolkata 700020, West Bengal"), "story").build()
 ven = re.search(r'data-tag="([^"]+)"[^>]*font-size:(\d+)px[^>]*>60, Chow', adr, re.I)
+_fs = {ty: re.search(r'data-tag="date"[^>]*font-size:(\d+)px', dd.Poster("announce", dict(ANN, date="10th November, 2026", photo=dd.photo_path("01")), "feed", style="photo", typo=ty).build()).group(1) for ty in ("minimal", "vertical")}
+ok(_fs == {"minimal": str(dd.S(96)), "vertical": str(dd.S(92))}, f"a serif date that already fits keeps its size {_fs}")
 ok(ven and int(ven.group(2)) * 62 * .6 <= 1080, f"a full address shrinks to the canvas instead of running off both sides ({ven and ven.group(2)}px)")
 
 # --- DP badge: placement relative to the other elements -----------------------------------------------------------------------------------------
