@@ -18,6 +18,9 @@ def _load(n):
     m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 
 sb = _load("stylebank"); core = _load("core")
+# work on a COPY: this suite calls measure() and _save(), and must never write the tracked bank
+import shutil, tempfile
+_d = tempfile.mkdtemp(prefix="aq_bank_"); sb.BANK = shutil.copy(sb.BANK, _d)
 N = 0
 def ok(m):
     global N; N += 1; print(f"  ok {N}: {m}")

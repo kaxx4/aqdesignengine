@@ -13,7 +13,7 @@ const w = (dir, f, s) => { fs.mkdirSync(dir, { recursive: true }); fs.writeFileS
 export function altText(it) {
   const parts = visible(it).filter(([k]) => !['tag'].includes(k)).map(([, v]) => v);
   if (it.review) parts.unshift(it.review.text);
-  if (it.tutor) parts.unshift(`${it.tutor.name}, ${it.tutor.subject}: ${it.tutor.quote}`);
+  if (it.tutor) parts.unshift(`${[it.tutor.name, it.tutor.subject].filter(Boolean).join(', ')}: ${it.tutor.quote}`);
   const kind = { S: 'Story', F: 'Instagram post', Q: 'Square image', C: 'Highlight cover' }[it.canvas];
   return `${kind} for Shikshaq. ${[...new Set(parts)].join(' ')}`.slice(0, 380);
 }
@@ -65,7 +65,8 @@ export function pushTexts(data) {
   const errors = [], out = [];
   for (const p of PUSHES) {
     const { text, missing } = fillTokens(p.message, data);
-    if (!missing.length) errors.push(...validateText(p.id, text, { cap: 1000 }));
+    // OUR words are gated, not the reviewer's: a real review that says "Class 10" is quoted exactly
+    if (!missing.length) errors.push(...validateText(p.id, p.message.replace(/\{\{[^}]*\}\}/g, '')), ...(text.length > 1000 ? [`${p.id}: ${text.length} characters, cap is 1000`] : []));
     p.replies.forEach(([q, a]) => errors.push(...validateText(p.id + ' reply', a)));
     out.push({ ...p, text, missing });
   }

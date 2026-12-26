@@ -105,7 +105,7 @@ for _n, _f in PACK.items():
     _p = _inspect.signature(_f).parameters
     COLOR_ARG[_n] = "fill" if "fill" in _p else ("stroke" if "stroke" in _p else None)
 
-def stamp(kind, color=None, rot=0, style="clean", seed=None):
+def stamp(kind, color=None, rot=0, style="clean", seed=None, ink=None):
     """Instantiate ANY doodle with the requested colour actually applied.
 
     WHY THIS EXISTS (bug found 2026-08-03, friendship_day carousel). Every bespoke script — and
@@ -121,6 +121,9 @@ def stamp(kind, color=None, rot=0, style="clean", seed=None):
 
     This resolves the correct kwarg by introspection instead of guessing, so a colour is either
     applied or the doodle genuinely has none (globe). Never silently wrong.
+
+    `ink` recolours the OUTLINE. On a dark field pass core.outline_of(field): the default ink
+    line is invisible there, which drops the whole craft layer (friendship_day, CLAUDE.md §10).
     """
     fn = PACK[kind]
     params = _inspect.signature(fn).parameters
@@ -134,4 +137,5 @@ def stamp(kind, color=None, rot=0, style="clean", seed=None):
     arg = COLOR_ARG.get(kind)
     if color is not None and arg is not None:
         kw[arg] = color
-    return fn(**kw)
+    svg = fn(**kw)
+    return svg.replace("#0A0A0A", ink) if ink else svg

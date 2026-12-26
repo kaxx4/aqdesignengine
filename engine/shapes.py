@@ -20,7 +20,7 @@ Two fixes live here:
 All builders return an SVG path `d` string in a 0..100 x 0..100 box unless noted; `svg()` scales.
 Designed to be callable by a weak model: pick a family name, pass w/h and fill. No judgement needed.
 """
-import math, random
+import hashlib, math, random, re
 
 INK = "#0A0A0A"
 SW = 6                      # ink outline weight at 100-box scale
@@ -269,7 +269,8 @@ def hatch(x, y, w, h, step=8, color=INK, sw=2.5, angle=45):
         o = i * step
         lines.append(f'<line x1="{x+o}" y1="{y}" x2="{x+o-h}" y2="{y+h}" stroke="{color}" '
                      f'stroke-width="{sw}" stroke-linecap="round"/>')
-    return (f'<g clip-path="url(#clip{int(x)}{int(y)})"><clipPath id="clip{int(x)}{int(y)}">'
+    u = "clip" + _hid(x, y, w, h)
+    return (f'<g clip-path="url(#{u})"><clipPath id="{u}">'
             f'<rect x="{x}" y="{y}" width="{w}" height="{h}"/></clipPath>{"".join(lines)}</g>')
 
 
@@ -277,9 +278,29 @@ def hatch(x, y, w, h, step=8, color=INK, sw=2.5, angle=45):
 _UID = [0]
 
 
+def _hid(*parts):
+    """Deterministic id from the drawing's own parameters: same drawing, same id, any process."""
+    return hashlib.md5(repr(parts).encode()).hexdigest()[:10]
+
+
 def _next_uid():
     _UID[0] += 1
     return _UID[0]
+
+
+def _path_centre(d, box=100):
+    """Centre of the path's bbox. These builders emit absolute M/L/Q/A (and h/v/Z in pixel_art)."""
+    xs, ys = [], []
+    for cmd, args in re.findall(r"([MLQA])([^A-Za-z]*)", d):
+        n = [float(v) for v in re.findall(r"-?\d*\.?\d+", args)]
+        step = 7 if cmd == "A" else 2
+        for i in range(0, len(n) - step + 1, step):
+            xs.append(n[i + step - 2]); ys.append(n[i + step - 1])
+    if not xs:
+        return (box / 2, box / 2)
+    mid = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+    # near-centred art (every square silhouette, odd-point stars) scales about its hub
+    return tuple(box / 2 if abs(m - box / 2) <= box * .1 else m for m in mid)
 
 
 def interior(path_d, kind="inner", box=100, color=INK, fill=None, uid=None):
@@ -298,13 +319,13 @@ def interior(path_d, kind="inner", box=100, color=INK, fill=None, uid=None):
       hatch  — diagonal rule fill clipped to the shape
       both   — inner + dots
     """
-    u = uid if uid is not None else _next_uid()
-    c = box / 2
+    u = uid if uid is not None else _hid(path_d, kind, box)
+    cx, cy = _path_centre(path_d, box)
     out = []
     if kind in ("inner", "both"):
         out.append(f'<path d="{path_d}" fill="none" stroke="{color}" stroke-width="2.6" '
                    f'opacity=".55" stroke-linejoin="round" '
-                   f'transform="translate({c},{c}) scale(0.78) translate({-c},{-c})"/>')
+                   f'transform="translate({cx:g},{cy:g}) scale(0.78) translate({-cx:g},{-cy:g})"/>')
     if kind in ("dots", "hatch", "both"):
         marks = []
         if kind in ("dots", "both"):
@@ -505,6 +526,7 @@ INNER_FRAC = {
     "scallop":  0.68,   # round, and the lobes eat the edge
     "blob":     0.64,   # round and irregular — the safest assumption is small
     "gear":     0.62,   # the teeth are not usable width
+    "starburst": 0.52,  # the name SILHOUETTES actually uses
     "burst":    0.52,   # a starburst's waist is the narrowest of all
     "star":     0.42,   # matches layout.star_text_width's measured waist
 }
@@ -617,7 +639,7 @@ def text_on_arc(text, r=34, size=13, fill="#FFFFFF", box=100, start="0%", weight
     stay correct at any radius.
     """
     cx = cy = box / 2
-    pid = f"arc{uid if uid is not None else abs(hash(text)) % 100000}"
+    pid = f"arc{uid if uid is not None else _hid(r, box)}"
     d = (f"M{cx-r:.2f} {cy:.2f} A{r:.2f} {r:.2f} 0 1 1 {cx+r:.2f} {cy:.2f} "
          f"A{r:.2f} {r:.2f} 0 1 1 {cx-r:.2f} {cy:.2f}")
     if isinstance(start, (int, float)):

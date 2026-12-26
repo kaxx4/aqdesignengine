@@ -98,7 +98,7 @@ Export to a flat, posting-ordered folder (`01.png` = cover) with a README record
 what was skipped and why, and any data problems found.
 
 `scripts/fill_images.py` backfills the export's `main_image` / `image_N` / `*_alt` / `label_N`
-columns from the chosen photos. It **only fills empty cells**, stages files under their final
+columns from the chosen photos (set `AQ_WELFARE_CSV` to the export's path). It **only fills empty cells**, stages files under their final
 storage object names, writes a COALESCE-guarded idempotent `patch.sql`, and emits an uploader.
 Verify `EXISTING CELLS OVERWRITTEN: 0` before handing it over.
 
@@ -138,9 +138,9 @@ Surface these and stop; do not guess:
 ## Self-test
 
 ```bash
-PYTHONIOENCODING=utf-8 python scripts/test_vision_starve.py   # 13 assertions, each a real bug
+PYTHONIOENCODING=utf-8 python scripts/test_vision_starve.py   # each assertion is a real bug
 ```
-Plus the engine suites listed in `CLAUDE.md` §12 after touching `engine/`.
+Plus `python run_tests.py` at the repo root after touching `engine/`.
 
 ## Companion art piece
 

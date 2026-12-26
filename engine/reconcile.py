@@ -1,10 +1,10 @@
-import os
+import os, sys
 # GEOMETRIC RECONCILIATION — when eyes are unavailable, catch structural flaws by measuring
 # actual element extents in the rendered DOM. Catches: text overflow, off-canvas, element collisions
 # beyond the audit whitelist, text-wider-than-container, elements past margins.
-import asyncio, importlib.util
-def load(n):
-    s=importlib.util.spec_from_file_location(n,os.path.join(os.path.dirname(os.path.abspath(__file__)),f"{n}.py")); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+import asyncio
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from boot import load, launch
 # engine.py is loaded LAZILY. It imports build.py, and build.py now imports this
 # module for measure_dom() — loading it at import time would close that circle.
 # measure_dom needs nothing from it; only the Workflow A probe() does.
@@ -40,7 +40,7 @@ W,H=1080,1350; M=64
 # loaded page and it reports what is ACTUALLY on screen. build.render() calls it
 # on every render now, reusing the page it already has, so it costs ~15ms.
 
-_MEASURE_JS = """els => els.map(e => {
+_MEASURE_JS = r"""els => els.map(e => {
   const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
   // AN SVG's `className` IS AN SVGAnimatedString, NOT A STRING. It is truthy, so it
   // won every `||` here and the tag serialized as `{}` — real reports read
@@ -57,6 +57,9 @@ _MEASURE_JS = """els => els.map(e => {
            sw: e.scrollWidth, cw: e.clientWidth,
            sh: e.scrollHeight, ch: e.clientHeight,
            ox: cs.overflowX, oy: cs.overflowY,
+           // the wrapper of one rotated svg: doodles.stamp(rot=) and shapes.sticker(rot=)
+           rotArt: e.children.length === 1 && e.children[0].tagName.toLowerCase() === "svg" &&
+                   !["", "none"].includes(getComputedStyle(e.children[0]).transform),
            fixedW: /\d/.test(e.style.width || ""),
            fixedH: /\d/.test(e.style.height || ""),
            // Does this element's OWN TEXT actually reach the surface? Sample a few
@@ -69,7 +72,8 @@ _MEASURE_JS = """els => els.map(e => {
            // the wordmark vanished completely, with nothing reported (session 10f,
            // agent f62f8). A logo is content, not decoration. An <img>/<svg> counts,
            // and so does anything the author tagged `logo`.
-           ownText: [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
+           ownText: [...e.childNodes].some(n => (n.nodeType === 3 || (n.nodeType === 1 &&
+                      getComputedStyle(n).display === "inline")) && n.textContent.trim())
                     // CASE MATTERS: an SVG element's tagName is the lowercase "svg",
                     // not "SVG", because it lives in the SVG namespace. The first
                     // version of this compared against "SVG" and therefore matched
@@ -115,7 +119,7 @@ _MEASURE_JS = """els => els.map(e => {
                                /(transparent|rgba\([^)]*,\s*0(\.0+)?\))/.test(bi);
                  if (!holes) return true;
                }
-               const m = (s.backgroundColor || "").match(/rgba?\\(([^)]+)\\)/);
+               const m = (s.backgroundColor || "").match(/rgba?\(([^)]+)\)/);
                if (!m) return false;
                const p = m[1].split(",").map(parseFloat);
                return p.length < 4 || p[3] >= 0.9;
@@ -151,7 +155,7 @@ _MEASURE_JS = """els => els.map(e => {
            behind: (() => {
              const cs2 = getComputedStyle(e);
              const own = cs2.backgroundColor || "";
-             const m = own.match(/rgba?\\(([^)]+)\\)/);
+             const m = own.match(/rgba?\(([^)]+)\)/);
              if (!m) return null;
              const p = m[1].split(",").map(parseFloat);
              if (p.length >= 4 && p[3] < 0.9) return null;   // not an opaque fill
@@ -191,7 +195,7 @@ _MEASURE_JS = """els => els.map(e => {
                if (/^(img|video|canvas|svg|picture)$/i.test(t.tagName)) return null;
                const s3 = getComputedStyle(t);
                if ((s3.backgroundImage || "none") !== "none") return null;
-               const m3 = (s3.backgroundColor || "").match(/rgba?\\(([^)]+)\\)/);
+               const m3 = (s3.backgroundColor || "").match(/rgba?\(([^)]+)\)/);
                if (!m3) continue;
                const q = m3[1].split(",").map(parseFloat);
                if (q.length >= 4 && q[3] < 0.9) continue;    // see through it
@@ -233,7 +237,8 @@ _MEASURE_JS = """els => els.map(e => {
 # nesting the house style actively RECOMMENDS was the thing that hid elements from the
 # gate. Sample 77e7bb34 lost a whole line of copy off the top of its slab and nothing
 # fired. Now every positioned descendant is measured.
-_SEL = ".p [data-tag], .p [class*=measure], .p div, .p span, .p img, .p svg"
+_SEL = (".p [data-tag], .p [class*=measure], .p div, .p span, .p img, .p svg, "
+        ".p p, .p h1, .p h2, .p h3, .p h4, .p li")
 
 # An auto-sized block only gets reported when it overshoots its line box by BOTH
 # of these. Measured across the corpus: a normal AQ headline at line-height
@@ -294,11 +299,15 @@ async def measure_dom(page, W, H, margin=64, bleed_tags=("num", "bleed", "hero-b
                 out["story_unsafe"].append((e["tag"], e["txt"][:24], e["y"], e["y"] + e["h"]))
         over_x = e["sw"] > e["cw"] + 4
         over_y = e["sh"] > e["ch"] + 4
-        if over_x or over_y:
+        # BOTH axes: a 10px sideways overhang used to hide a 740px vertical overflow
+        for axis, over, got, box, declared in (
+                ("width", over_x, e["sw"], e["cw"], e["fixedW"]),
+                ("height", over_y, e["sh"], e["ch"], e["fixedH"])):
+            if not over:
+                continue
+            if e["rotArt"] and got <= box * 1.45:
+                continue          # a tilted square's corners, not a size mistake; reconcile_boxes reports the footprint
             hides = ("hidden" in (e["ox"], e["oy"])) or ("clip" in (e["ox"], e["oy"]))
-            axis = "width" if over_x else "height"
-            got, box = (e["sw"], e["cw"]) if over_x else (e["sh"], e["ch"])
-            declared = e["fixedW"] if over_x else e["fixedH"]
             rec = (e["tag"], axis, got, box)
             if hides and e["tag"] in crop_tags:
                 # ...unless the author says the clipping IS the technique. A frame
@@ -530,14 +539,18 @@ def suppress_handled(flaws, declared, tol=8):
     """
     if not declared:
         return flaws
-    boxes = [(e[-2], e[-1]) for e in declared]     # (w, h) of every declared element
+    dec = [((e[0] if len(e) == 5 else None), *e[-4:]) for e in declared]
     out = dict(flaws)
     keep = []
     for rec in flaws.get("spilling", []):
         tag, axis, got, box = rec
-        i = 0 if axis == "width" else 1
-        if any(b[i] + tol >= got for b in boxes):
-            continue                                # someone declared a box this big
+        i = 3 if axis == "width" else 4
+        # THIS element's declaration, not any big box in the list: same label, or an
+        # origin within the radius reconcile_boxes already matches on (tol 16 * 4)
+        at = [(b[1], b[2]) for b in flaws.get("boxes", []) if b[0] == tag and b[i] == got]
+        if any(d[i] + tol >= got and (d[0] == tag or any(
+                abs(d[1] - x) + abs(d[2] - y) <= 64 for x, y in at)) for d in dec):
+            continue
         keep.append(rec)
     out["spilling"] = keep
     return out
@@ -578,11 +591,10 @@ async def probe(name, archetype, content, accent_idx):
     from playwright.async_api import async_playwright
     # brute: try densities 0..4, pick first that passes preview (mirror engine)
     prof=eng.ARCHETYPE_PROFILES.get(archetype,dict(fill_min=0.34,max_density=3))
-    import importlib.util as u
-    sp=u.spec_from_file_location("pv","preview.py");pv=u.module_from_spec(sp);sp.loader.exec_module(pv)
+    pv=load("preview")
     density=0; html=None
     async with async_playwright() as p:
-        b=await p.chromium.launch()
+        b=await launch(p)
         for it in range(prof["max_density"]+1):
             inner=eng.ARCHETYPES[archetype](content,accent,density)
             html=eng.B.page(W,H,"var(--bg)",inner,grain=False)

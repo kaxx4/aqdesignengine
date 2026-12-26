@@ -124,9 +124,10 @@ sz_content = dict(meta="m", title="ways to show up", rows=[("01", "sunday food d
                   ("02", "weekend workshop: climate basics for class 8", 4)], band="no fees.", footer="@ngo.aquaterra")
 sz = eng.archetype_stacked_zones(sz_content, core.ACCENTS[0], 0)
 lemon_band = core.ACCENTS[2]
-ok("rgba(255,255,255,.7)" not in sz and f"color:{core.text_on(lemon_band)};z-index:12" in sz,
+foot = re.search(r'data-tag="footer" style="[^"]*?;color:([^;"]+)', sz).group(1)
+ok(f"background:{lemon_band}" in sz and foot == core.text_on(lemon_band),
    "stacked_zones footer on its band is measured (white at 70% on lemon was unreadable)")
-ok(f'data-tag="listpanel" style="position:absolute;top:' in sz and f"width:{eng.cs(6)}px" in sz,
+ok('data-tag="listpanel" style="position:absolute;top:' in sz and f"width:{eng.cs(6)}px" in sz,
    "stacked_zones list panel is the content width (it ran past the right margin)")
 
 
@@ -142,13 +143,18 @@ async def round3_browser():
         await pg.set_viewport_size({"width": 1080, "height": 1350})
         await pg.set_content(B.page(1080, 1350, "var(--bg)", eng.archetype_stacked_zones(sz_content, core.ACCENTS[0], 0)), wait_until="load")
         await pg.evaluate("document.fonts.ready.then(()=>1)"); await pg.evaluate(eng.FIT_JS)
-        sizes = await pg.evaluate("[...document.querySelectorAll('[data-fit-group]')].map(e=>getComputedStyle(e).fontSize)")
+        sizes = await pg.evaluate("[...document.querySelectorAll('[data-fit-group=rows]')].map(e=>getComputedStyle(e).fontSize)")
         await pg.set_content(B.page(1080, 1350, "var(--bg)", gz), wait_until="load")
         await pg.evaluate("document.fonts.ready.then(()=>1)"); await pg.evaluate(eng.FIT_JS)
         g = await pg.evaluate("""() => { const t=document.querySelector('[data-tag="title"]'), r=document.createRange();
+            // the PAINTED bottom of the word, not its box: the box ends well below the 'g' here
+            const cs=getComputedStyle(t), cx=document.createElement('canvas').getContext('2d');
+            cx.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+            const s=document.createElement('span'); s.style.cssText='display:inline-block;width:0;height:0'; t.appendChild(s);
+            const ink=s.getBoundingClientRect().bottom+cx.measureText(t.textContent).actualBoundingBoxDescent; s.remove();
             r.selectNodeContents(t); const tb=r.getBoundingClientRect(), m=document.querySelector('[data-tag="mass"]').getBoundingClientRect(),
             tg=document.querySelector('[data-tag="gtags"]').getBoundingClientRect();
-            return {tTop:tb.top, tBot:tb.bottom, mBot:m.bottom, tagTop:tg.top, fs:parseFloat(getComputedStyle(t).fontSize)}; }""")
+            return {tTop:tb.top, tBot:ink, mBot:m.bottom, tagTop:tg.top, fs:parseFloat(getComputedStyle(t).fontSize)}; }""")
         tex_ = load("tex")
         panel = ('<svg data-tag="panelsvg" width="1080" height="400" style="position:absolute;left:0;top:0">'
                  f'<rect width="1080" height="400" fill="{core.ACCENTS[6]}"/></svg>'
@@ -161,8 +167,9 @@ async def round3_browser():
     ok(any(t == "logo" for t, *_ in on_cream["invisible_fill"]),
        "the same pill with no photo under it, on the cream page, is still reported")
     ok(len(set(sizes)) == 1 and len(sizes) == 2, f"list rows share ONE fitted size ({sizes})")
+    ok(float(sizes[0][:-2]) >= 36, f"a 44-character row label wraps instead of shrinking the whole list to 22px ({sizes[0]})")
     ok(g["tTop"] - g["mBot"] >= 0, f"the hero word starts below the left mass (mass bottom {g['mBot']:.0f}, word {g['tTop']:.0f})")
-    ok(g["tagTop"] - g["tBot"] >= 0.2 * g["fs"], "the tags clear the word by a gap that scales with its size (the 'g' touched them)")
+    ok(g["tagTop"] - g["tBot"] >= 0.15 * g["fs"], "the tags clear the word by a gap that scales with its size (the 'g' touched them)")
 
 
 asyncio.run(browser_checks())

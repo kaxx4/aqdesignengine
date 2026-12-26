@@ -4,7 +4,7 @@ A portable, rule-based poster generator for **AQUATERRA** (youth-led NGO + ventu
 Produces on-brand 1080×1350 (and custom-canvas) Instagram posters as **direct outcomes of encoded
 rules** — not improvisation — with a mandatory visual-review ("looking gate") loop. Designed to be
 dropped into a Claude Code / agentic coding session and run independently of any prior context: the
-operating manual, the reasoning behind every rule, and 44+ reference recreations are all in-repo.
+operating manual, the reasoning behind every rule, and the reference recreations are all in-repo.
 
 ## The one principle
 
@@ -24,6 +24,8 @@ and points into `CLAUDE.md` (the actual source of truth) rather than duplicating
 
 ## Quick start
 
+Python 3.10 or newer.
+
 ```bash
 pip install -r requirements.txt
 python -m playwright install chromium
@@ -31,7 +33,10 @@ python -m playwright install chromium
 # Workflow A — fresh generation from the archetype registry
 python generate.py
 
-# Workflow B — resume the long-running 44-poster recreation run (see CLAUDE.md §5)
+# Workflow C — a style brief for a new poster, drawn from the 74 judged references
+python design.py "sign-ups open" --dept events
+
+# Workflow B — resume the long-running recreation run (74 references, see CLAUDE.md §5)
 python engine/runqueue.py next
 ```
 
@@ -49,13 +54,15 @@ Both are gated by the looking gate and the static pre-render gate stack, and bot
 
 ## Repo layout
 
-- **`CLAUDE.md`** — the full operating manual (also mirrored as `AGENTS.md` for tools that read
-  that convention instead). Read this first.
+- **`CLAUDE.md`** — the full operating manual. Read this first. (`AGENTS.md` only points to it.)
+- **`run_tests.py`** — every self-test, in parallel.
 - **`engine/`** — the generation library:
+  - `boot.py` — `from boot import load, launch`: one shared copy of each engine module, and one way to
+    start chromium that survives a Playwright upgrade.
   - `core.py` — brand tokens (colors, fonts, `SIZES`, `LOGO`, real photos), embedded as base64 so
     the engine has zero external asset dependencies at render time.
   - `build.py` — the HTML/CSS frame, element helpers, and the render+audit gate
-    (`build.render()` auto-runs `css_var_check` + `same_as_bg_scan` on every render).
+    (`build.render()` measures the drawn page on every render: clipped, off-canvas, buried, invisible).
   - `doodles.py` — the 20-shape icon vocabulary. Instantiate ONLY via `doodles.stamp(kind, color,
     rot=, style=)` — 5 of the 20 are stroke-drawn and reject a `fill=` kwarg; `stamp()` resolves
     the correct kwarg by introspection instead of guessing.
@@ -69,44 +76,42 @@ Both are gated by the looking gate and the static pre-render gate stack, and bot
   - `compare.py` — structural comparison between a reference JPG and a recreation PNG:
     occupancy, dispersion, detail, palette, and per-region coverage, returned as a directed
     critique (an instruction, not just a number) — see `brain/RECREATION_PROTOCOL.md`.
-  - `runqueue.py` — the persistent state machine for the 44-poster recreation run
+  - `runqueue.py` — the persistent state machine for the 74-reference recreation run
     (`brain/RECREATION_QUEUE.json`); `next` resumes the in-progress poster, `record` / `fail` log
     an outcome.
   - `engine.py` — Workflow A: the `ARCHETYPES` registry + encoded self-correction loop
     (density escalation, per-archetype fill floors, flat-dominance exemptions).
   - Supporting modules: `audit.py` (DOM margin/overlap gate), `preview.py` (pixel critique —
     dead-quadrant/sparse/crammed/flat), `ref_metrics.py` / `metrics.py`, `reconcile.py`
-    (headless DOM measurement), `rhythm.py` (8px grid snap), `tex.py` (halftone/riso, photos
-    only), `whitespace.py`, `vision.py` (safe doodle/chip placement on real photos), `archetypes.py`
-    (geometry for pending archetypes).
+    (headless DOM measurement), `rhythm.py` (8px grid snap), `tex.py` (15 textures;
+    halftone on photos only), `whitespace.py`, `vision.py` (safe doodle/chip placement on real photos), `archetypes.py`
+    (geometry for pending archetypes), `stylebank.py` (the judged reference styles behind `design.py`),
+    `brainweb.py` (the brain's claim ledger).
+  - Format modules, each with its own look and operator doc: `dispatch.py` (weekly internal roundup),
+    `discodiwali.py`, `sn_poster.py` + `sn_carousel.py` (Starry Night), `shikshaq.py` (a different brand).
 - **`brain/`** — the reasoning behind every rule: `TASTE.md`, `VISUAL_REVIEW.md` (the looking-gate
   protocol), `RECREATION_PROTOCOL.md` (the convergent decision-table loop for Workflow B),
-  `DECISIONS.md` (every standing ruling, chronological), `ENGINE_STATE.md`, `VISUAL_DNA.md`,
+  `BUG_CATALOG.md` (every past failure and its guard), `DECISIONS.md` (every standing ruling,
+  chronological), `ENGINE_STATE.md`, `VISUAL_DNA.md`,
   `RECREATION_AUDIT.md` / `RECREATION_PROGRESS.md` (per-poster write-ups + status),
   `CAROUSEL_PLAYBOOK.md`, `INSPIRATION.md`, `SESSION_LOG.md`, `dna/` (per-batch teardowns).
-- **`AQ Design Engine/`** — an Obsidian vault mirroring `brain/` + `CLAUDE.md` as an atomized,
-  cross-linked note network (Bug Catalog, Decisions, Manual, Recreations) — open the folder
-  directly as an Obsidian vault to navigate it.
-- **`training_samples/reference_posters/`** — the 44 reference posters the engine was trained
-  against.
-- **`sample_outputs/`** — example fresh-generation output.
+- **`AQ Design Engine/`** — an Obsidian vault with an atomized, cross-linked version of the manual, the
+  decisions and the recreations. It covers the older part of `brain/`; where the two differ, `brain/` wins.
+- **`addons/shikshaq/`** — a Node module: the weekly Shikshaq post planner (`npm ci && npm test` there).
+- **`training_samples/reference_posters/`** — the 74 reference posters.
+- **`sample_outputs/`** — example output, kept in git.
 - **`scratchpad/`** — bespoke Workflow B build scripts (`gen_*.py`) and the engine self-test
   suites (`test_*.py`); rendered output is intentionally not tracked here (see `.gitignore`).
 
 ## Self-tests
 
-Every gate in `layout.py` and `doodles.py` is proven against a reconstruction of the real
-historical bug it exists to catch — not just a synthetic case.
-
 ```bash
-PYTHONIOENCODING=utf-8 python scratchpad/test_layout_rules.py     # 28 assertions
-PYTHONIOENCODING=utf-8 python scratchpad/test_collision_nudge.py  #  9 assertions
-PYTHONIOENCODING=utf-8 python scratchpad/test_invisible_craft.py  # 11 assertions
-PYTHONIOENCODING=utf-8 python scratchpad/test_doodle_stamp.py     # 25 assertions
+python run_tests.py                  # everything, in parallel, one line per suite
+python run_tests.py layout shikshaq  # only suites whose name contains a word
 ```
 
-Run these before trusting the gate stack after any change to `engine/layout.py` or
-`engine/doodles.py`.
+Each assertion reconstructs a real past bug. The run also fails if a test changed a tracked file. CI runs the
+same command on every pull request, plus `ruff check` and the addon's tests. Run it after any change under `engine/`.
 
 ## Brand constants (source of truth: `engine/core.py`)
 
