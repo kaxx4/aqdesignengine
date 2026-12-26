@@ -275,16 +275,19 @@ def shop7():
 def shop8(): return cta("SEE YOU THERE", "4 PM TO 9 PM", "MON 28 DECEMBER", "pink")
 
 
-def cash_entry():
+def cash_entry(bg=None):
     """Cash-entry poster (owner, 2026-12-26): 40 spots kept for walk-ins who missed a ticket, Rs. 900 a spot, cash, first come first served,
     till 6:30 PM. Every figure is the owner's brief; nothing else (no gate or queue detail) is stated."""
-    return _frame("gold", line("MISSED A TICKET?", 392, 640, bold=True),
+    Wd, Ht, html = _frame("gold", line("MISSED A TICKET?", 392, 640, bold=True),
                   line("", 486, 900, bold=True, z=14, rich=_hot("WE SAVED 40 SPOTS.", "gold")),
                   line("", 668, 700, bold=True, z=14, rich=_hot("RS. 900", "gold")),
                   line("PER SPOT, CASH AT THE DOOR", 810, 820, bold=True),
                   line("FIRST COME, FIRST SERVED", 884, 700, bold=True),
                   line("", 968, 640, bold=True, z=14, rich=_hot("TILL 6:30 PM ONLY", "gold")),
-                  _sub("MON 28 DECEMBER  \u00b7  60 CHOWRINGHEE BANQUETS, ROOFTOP", 1056, 26), top=400, h=700)
+                  _sub("MON 28 DECEMBER  \u00b7  60 CHOWRINGHEE BANQUETS, ROOFTOP", 1056, 26), top=400, h=700, glow=not bg)
+    if bg:      # a real photo as the ground (owner, 2026-12-26: the blurred pass-request chats); the black base div is swapped for it
+        html = html.replace('<div style="position:absolute;inset:0;background:#000;z-index:0"></div>', sn.photo_bg(Wd, Ht, bg, "50% 50%", .32), 1)
+    return Wd, Ht, html
 
 
 def _reg():
@@ -297,5 +300,7 @@ def _reg():
             sn.KINDS[f"{k}_{i}_story"] = (lambda f=f: _as_story(f))
     sn.KINDS["cash_entry"] = cash_entry
     sn.KINDS["cash_entry_story"] = lambda: _as_story(cash_entry)
+    sn.KINDS["cash_entry_chats"] = lambda: cash_entry("cash_bg.jpg")
+    sn.KINDS["cash_entry_chats_story"] = lambda: _as_story(lambda: cash_entry("cash_bg.jpg"))
     return {k: len(v) for k, v in sets.items()}
 COUNTS = _reg()
