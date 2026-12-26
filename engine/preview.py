@@ -32,7 +32,7 @@ def critique(path):
         # never escalated to break up the field even when it was clearly more uniform than target).
         issues.append(("flat_dominant","one flat color >52% — break up the field with mass/texture"))
     if row_var<0.006 and col_var<0.006 and 0.3<fill<0.85:
-        issues.append(("uniform",f"even grid (bingo-card) — vary scale + overlap"))
+        issues.append(("uniform","even grid (bingo-card) — vary scale + overlap"))
     ok=len(issues)==0
     return dict(ok=ok, fill=round(fill,2), contrast=round(contrast,2),
                 quads={k:round(v,2) for k,v in quads.items()}, issues=issues)

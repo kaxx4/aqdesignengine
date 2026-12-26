@@ -127,7 +127,7 @@ lemon_band = core.ACCENTS[2]
 foot = re.search(r'data-tag="footer" style="[^"]*?;color:([^;"]+)', sz).group(1)
 ok(f"background:{lemon_band}" in sz and foot == core.text_on(lemon_band),
    "stacked_zones footer on its band is measured (white at 70% on lemon was unreadable)")
-ok(f'data-tag="listpanel" style="position:absolute;top:' in sz and f"width:{eng.cs(6)}px" in sz,
+ok('data-tag="listpanel" style="position:absolute;top:' in sz and f"width:{eng.cs(6)}px" in sz,
    "stacked_zones list panel is the content width (it ran past the right margin)")
 
 

@@ -817,7 +817,6 @@ def double_rotation_scan(html, min_deg=1.0):
     """
     out = []
     stack = []
-    pos = 0
     for m in _TAG_RE.finditer(html):
         tag = m.group(0)
         if tag.startswith("</"):
@@ -1263,6 +1262,11 @@ def preflight(W, H, elements, html=None, color_pairs=None, page_bg=None, core=No
         # pair is one the author explicitly declared as "this type sits on that
         # surface" — so a failure here is a real one, not an inference.
         r['unreadable_text'] = text_contrast_check(text_pairs, page_bg, core)
+        # A pair in rgb(), a name or an undefined token is SKIPPED by the check above, and a skipped
+        # HARD FAIL that says nothing reads as a pass. Say which ones nobody judged.
+        tokens = _token_map(core)
+        r['contrast_not_checked'] = [p[0] for p in text_pairs if None in
+                                     (_resolve(p[1], tokens), _resolve(p[2] if len(p) >= 3 else page_bg, tokens))]
     if expect_hero:
         r['missing_hero'] = dominance_check(elements, W, H, min_hero_frac)
     if occlusion is not None:
@@ -1280,7 +1284,7 @@ def preflight(W, H, elements, html=None, color_pairs=None, page_bg=None, core=No
             hidden.extend((gi, i, frac) for i, frac in cascade_peek_check(stack))
         r['cascade_hidden'] = hidden
     ADVISORY = {'under_filled_quadrants', 'nudged_elements', 'invisible_craft',
-                'cascade_hidden', 'faint_wash', 'occluded', 'double_rotation'}
+                'cascade_hidden', 'faint_wash', 'occluded', 'double_rotation', 'contrast_not_checked'}
     hard = {k: v for k, v in r.items() if k not in ADVISORY}
     clean = all(not v for v in hard.values())
     r['clean'] = clean

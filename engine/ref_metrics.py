@@ -2,7 +2,7 @@
 # From a flat JPEG I can extract: palette (dominant colors + accent ratio), VDR proxy (largest
 # high-contrast connected region), edge/ink density, contrast, "ink coverage" (how much dark type),
 # and a structure proxy (vertical/horizontal edge alignment).
-import os, math
+import os
 from PIL import Image, ImageFilter
 import numpy as np
 from collections import Counter

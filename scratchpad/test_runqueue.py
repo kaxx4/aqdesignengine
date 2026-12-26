@@ -12,7 +12,7 @@ the documented entry point. The run sat at 3 done of 74 while 36 had been worked
 
 Run:  PYTHONIOENCODING=utf-8 python scratchpad/test_runqueue.py
 """
-import importlib.util, io, json, os, sys, tempfile
+import importlib.util, io, os, sys, tempfile
 
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ENGINE = os.path.join(os.getcwd(), "engine")
@@ -171,7 +171,7 @@ finally:
 # Twelve sessions recording twelve different posters at once kept FOUR of the results: each one
 # loaded the file, changed its own row and wrote the whole thing back over the others. And a
 # process killed half way through that write left a truncated file every later command died on.
-import json as _json, subprocess as _sp
+import subprocess as _sp
 _tmp3 = tempfile.mkdtemp(prefix="aq_q3_")
 _q = os.path.join(_tmp3, "q.json")
 _real3 = rq.QPATH

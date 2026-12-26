@@ -28,7 +28,6 @@ Usage:
 import os
 import numpy as np
 from PIL import Image, ImageFilter
-from collections import Counter
 
 # Common analysis resolution. BOTH images are resampled to this, so what is compared
 # is RELATIVE geometry — which is the intent, and why the feed aspect here does not

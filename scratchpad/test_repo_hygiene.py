@@ -6,7 +6,7 @@ or an agent follows the instruction and hits a wall.
 
 Run:  PYTHONIOENCODING=utf-8 python scratchpad/test_repo_hygiene.py
 """
-import io, os, sys
+import io, os
 
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 N = 0
@@ -99,6 +99,12 @@ for p in present:
     else:
         ok("CLAUDE.md" in body,
            f"{p} carries no template and points at CLAUDE.md instead")
+
+_tree = lambda root: {os.path.relpath(os.path.join(d, f), root): open(os.path.join(d, f), "rb").read().replace(b"\r\n", b"\n")
+                      for d, _, fs in os.walk(root) for f in fs if not f.endswith(".pyc")}
+_cl, _ag = _tree(".claude/skills"), _tree(".agents/skills")
+ok(_cl == _ag, ".agents/skills is an exact copy of .claude/skills, or an agent reading the other one gets old rules "
+   f"{sorted(k for k in _cl.keys() | _ag.keys() if _cl.get(k) != _ag.get(k))} (copy .claude/skills over it)")
 
 ok("os.chdir(" not in read("AGENTS.md"),
    "AGENTS.md is a pointer, not a second manual that can drift out of step")

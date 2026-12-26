@@ -73,3 +73,6 @@ brain/web/ledger.jsonl.bad
 # queue / style-bank write guards
 brain/*.lock
 brain/*.tmp
+
+# Claude Code session state
+.claude/scheduled_tasks.lock

@@ -319,7 +319,7 @@ def brief(style, subject, canvas=None):
         "",
         "BUILD IT:",
         f"  1. open the reference:  training_samples/reference_posters/{style.get('file')}",
-        f"  2. measure it:          compare.geometry(path)"
+        "  2. measure it:          compare.geometry(path)"
         + ("   <- build to THESE numbers" if targets else
            "   <- read the SHAPE of the layout; see the warning above before"
            " treating any fraction as a target"),

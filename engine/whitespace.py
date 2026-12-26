@@ -59,7 +59,7 @@ def activate(box, brand_word="AQUATERRA", accents=None):
 # rather than spreading across the whole design. Returns a wrapper you place text inside.
 def frame_zone(x, y, w, h, accent, z=2, halftone=True):
     """A contained 'chaotic zone' frame: tinted halftone field + bursts pinned to corners + thick border."""
-    ht = f'background-image:radial-gradient(#0A0A0A18 1.6px,transparent 2px);background-size:12px 12px;' if halftone else ''
+    ht = 'background-image:radial-gradient(#0A0A0A18 1.6px,transparent 2px);background-size:12px 12px;' if halftone else ''
     return (f'<div style="position:absolute;top:{y}px;left:{x}px;width:{w}px;height:{h}px;'
             f'background-color:{accent};{ht}border:4px solid var(--ink);border-radius:14px;'
             f'box-shadow:8px 8px 0 var(--ink);z-index:{z}"></div>')

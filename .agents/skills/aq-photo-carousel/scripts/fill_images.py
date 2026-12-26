@@ -20,7 +20,7 @@ _r = os.path.abspath(__file__)
 while _r != os.path.dirname(_r) and not os.path.exists(os.path.join(_r, "CLAUDE.md")):
     _r = os.path.dirname(_r)
 os.chdir(_r)
-SRC_CSV = r"C:\Users\kanis\Downloads\welfare_projects_rows.csv"
+SRC_CSV = os.environ.get("AQ_WELFARE_CSV", "welfare_projects_rows.csv")
 OUT = "out/CSV_IMAGE_FILL"
 PHOTOS = "scratchpad/carousel_2026"
 BUCKET = "project-images"

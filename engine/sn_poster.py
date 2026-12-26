@@ -242,13 +242,14 @@ EVENT_DAY = _dt.date(2026, 12, 28)          # FACTS["date"] as a date, for the c
 def link_pill(cy, text="LINK IN BIO", z=14, arrow="right", w=380):
     """A 'link in bio' pill in the footer pill's language: translucent dark glass, thin gold keyline, NeutralFace bold."""
     h = 62
+    d = "M12 5v14M6 13l6 6 6-6" if arrow == "down" else "M5 12h14M13 6l6 6-6 6"
     return (f'<div style="position:absolute;left:{W // 2 - w // 2}px;top:{cy - h // 2}px;width:{w}px;height:{h}px;box-sizing:border-box;'
             f'display:flex;align-items:center;justify-content:center;gap:14px;border-radius:999px;'
             f'background:rgba(120,112,138,.55);border:2px solid #C9A24B;font-family:NF;font-weight:700;font-size:30px;'
             f'letter-spacing:{TRACK};color:#fff;line-height:1;z-index:{z}">'
             f'<span>{_html.escape(text)}</span>'
             f'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" '
-            f'stroke-linejoin="round"><path d="{'M12 5v14M6 13l6 6 6-6' if arrow == 'down' else 'M5 12h14M13 6l6 6-6 6'}"/></svg></div>')
+            f'stroke-linejoin="round"><path d="{d}"/></svg></div>')
 
 
 def _heart_after(size=40, gap=10):
@@ -520,10 +521,11 @@ KINDS = {"welcome": welcome, "announce": announce, "save_the_date": save_the_dat
 
 async def render(kinds=None, out_dir=None, scale=2):
     from playwright.async_api import async_playwright
+    from boot import launch
     out_dir = os.path.abspath(out_dir or os.path.join(ROOT, "out", "starry_night", "sn3"))
     os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True); done, missing = [], []
     async with async_playwright() as pw:
-        br = await pw.chromium.launch(args=["--allow-file-access-from-files", "--no-sandbox"], executable_path=os.environ.get("CHR")); pg = await br.new_page(device_scale_factor=scale)
+        br = await launch(pw, args=["--allow-file-access-from-files", "--no-sandbox"]); pg = await br.new_page(device_scale_factor=scale)
         for k in (kinds or KINDS):
             try: Wd, Ht, body = KINDS[k]()
             except ValueError as e: missing.append(f"{k} ({e})"); continue
@@ -543,8 +545,11 @@ async def render(kinds=None, out_dir=None, scale=2):
 
 if __name__ == "__main__":
     import sys
-    import sn_carousel, sn_poster as _sn          # registers the carousel kinds on the imported module, not on __main__
+    import sn_carousel, sn_poster as _sn          # noqa: F401  registers the carousel kinds on the imported module, not on __main__
     bad = [k for k in sys.argv[1:] if k not in _sn.KINDS]
     if bad:
         sys.exit(f"unknown kind(s) {bad}. Known: {', '.join(sorted(_sn.KINDS))}")
-    asyncio.run(_sn.render(sys.argv[1:] or list(KINDS)))
+    try:
+        asyncio.run(_sn.render(sys.argv[1:] or list(KINDS)))
+    except RuntimeError as e:                     # missing photos: a sentence, not a traceback
+        sys.exit(str(e))

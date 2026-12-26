@@ -85,7 +85,7 @@ ok(ss.dy_top < ss.dy_title < ss.dy_info, "extra height is shared top < title < i
 def refused_opt(**kw):
     try:
         dd.Poster("announce", ANN, "feed", **kw)
-    except ValueError as e:
+    except ValueError:
         return True
     return False
 ok(refused_opt(style="neon"), "an unknown style is refused")
@@ -311,6 +311,17 @@ ok(d3["sub1"][2] >= d3["title"][2] + d3["title"][4] - 10, "the DP's MASQUERADE S
 ok(abs((d3["sub1"][1] + d3["sub1"][3] / 2) - 540) <= 1 and abs((d3["sub2"][1] + d3["sub2"][3] / 2) - 540) <= 1, "both edition lines are centred on the circle's vertical axis")
 ok(int(_re4.search(r'data-tag="sub1"[^>]*font-size:(\d+)px', dh3).group(1)) >= 44, "the DP's MASQUERADE SANGEET is at least 44px (it was 33px)")
 ok(d3["sub1"][2] + d3["sub1"][4] < d3["sub2"][2], "EDITION sits below MASQUERADE SANGEET with no overlap")
+
+# --- found by the 2026-12-26 audit --------------------------------------------------------------------------------------------------------------
+days = {d: dd.Poster("announce", dict(ANN, date=f"{d} December, 2026"), "feed")._day_rest()[0] for d in ("1st", "2nd", "3rd", "4th", "21st", "30th")}
+ok(days == {"1st": "1", "2nd": "2", "3rd": "3", "4th": "4", "21st": "21", "30th": "30"}, f"every ordinal is stripped whole {days}: rstrip('TH') printed '1S DECEMBER'")
+ne = dd.Poster("wa_dp", dict(edition="Neon Garba Night"), "square").build()
+ok("NEON GARBA" in ne and "Night" in ne and "MASQUERADE" not in ne, "the edition printed is the brief's (six kinds had this year's typed in)")
+lt = dd.Poster("announce", dict(ANN, status="Food <b stalls & music"), "feed").build()
+ok(re.search(r"food &lt;b stalls &amp; music", lt, re.I), "supplied copy is escaped: '<b' swallowed the rest of the poster")
+adr = dd.Poster("story_ref", dict(SR, venue="60, Chowringhee Road, Bhowanipore, Kolkata 700020, West Bengal"), "story").build()
+ven = re.search(r'data-tag="([^"]+)"[^>]*font-size:(\d+)px[^>]*>60, Chow', adr, re.I)
+ok(ven and int(ven.group(2)) * 62 * .6 <= 1080, f"a full address shrinks to the canvas instead of running off both sides ({ven and ven.group(2)}px)")
 
 # --- DP badge: placement relative to the other elements -----------------------------------------------------------------------------------------
 ok(dbx["badge"][1] + dbx["badge"][3] <= dbx["mask"][1], "the badge sits left of the mask without overlapping it")

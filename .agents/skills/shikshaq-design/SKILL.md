@@ -28,7 +28,7 @@ thick outlines or hard offset shadows apply. Using them is the failure this skil
 4. Run the copy through `sk.copy_gate`, render through `sk.render` (the measured gate), fix what it names.
 5. **Look at the PNG** (the Read tool shows it). The numeric gate passed visibly wrong posters during the build.
 6. If the flaw is a general class, encode it as a rule in `engine/shikshaq.py` plus an assertion in
-   `scratchpad/test_shikshaq.py` (160 assertions), and note it in `brain/SHIKSHAQ.md` section 10. Never patch one output.
+   `scratchpad/test_shikshaq.py`, and note it in `brain/SHIKSHAQ.md` section 10. Never patch one output.
 
 ## Hard rules (each is checked, not hoped for)
 
@@ -45,4 +45,4 @@ the logo (it goes white on dark only). Put a sticker on a teacher's face, tilt a
 grid of comparable items. Scrape shikshaq.in past its bot checkpoint (read the owner's test deployment through the connected
 Vercel account, or ask).
 
-The AQ repo's standing companion-art rule (`AGENTS.md`) still binds the session when engine output is produced.
+The AQ repo's standing companion-art rule (`CLAUDE.md`) still binds the session when engine output is produced.

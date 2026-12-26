@@ -12,7 +12,7 @@ Photos are never committed: set CAR_PHOTOS from a local folder (see the scratchp
 ground is the owner's pure black."""
 import os
 import sn_poster as sn
-from sn_poster import W, SIZES, line, title, stars, lights_top, gift_pile, footer_strip, link_pill, img
+from sn_poster import SIZES, line, title, stars, lights_top, gift_pile, footer_strip, link_pill, img
 
 CAR_PHOTOS = {"charity": None, "location": None}   # each: (file, focus) or None
 CAR_THUMBS = []    # PNG paths of slides 2-4, in order: the cards on slide 1 are literal copies of them
@@ -76,7 +76,7 @@ def calendar(F=sn.FACTS):
         f"background:{tint};border-left:7px solid {blue};border-radius:10px 0 0 0;box-sizing:border-box", z=3)
     card = _box(70, 672, 940, 390,
         f'<div style="position:absolute;left:34px;top:30px;font-family:NF;font-weight:700;font-size:40px;color:{ink};letter-spacing:-0.02em">MON, 28 DEC 2026</div>{hours}{event}',
-        f"background:#fff;border:3px solid #C9A24B;border-radius:34px;overflow:hidden;box-sizing:border-box", z=14)
+        "background:#fff;border:3px solid #C9A24B;border-radius:34px;overflow:hidden;box-sizing:border-box", z=14)
     rings = img("candy_cane.png", 640, 622, h=100, rot=0, z=16) + img("candy_cane.png", 820, 622, h=100, rot=0, z=16)
     return Wd, Ht, _frame(Wd, Ht, "", -40, title(k=.3, dy=-6, deco=False),
         line("BLOCK YOUR", 352, 800, bold=True), line("CALENDAR", 458, 700, bold=True),

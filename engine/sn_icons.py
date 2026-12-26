@@ -11,6 +11,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sn_poster as sn
+from boot import launch
 from sn_rough import rough
 
 PEACH, LAV, PINK, HOT, RED, PERI, PURP = "#FDE3D2", "#E1D2F4", "#F5D3E3", "#F683DB", "#E2303F", "#B5A8F5", "#9B86E0"
@@ -96,7 +97,7 @@ async def build(out_dir=None, only=None):
     if set(only) - set(ICONS):
         raise ValueError(f"unknown icon(s) {sorted(set(only) - set(ICONS))}. Known: {', '.join(ICONS)}")
     async with async_playwright() as pw:
-        br = await pw.chromium.launch(args=["--allow-file-access-from-files", "--no-sandbox"], executable_path=os.environ.get("CHR"))
+        br = await launch(pw, args=["--allow-file-access-from-files", "--no-sandbox"])
         pg = await br.new_page(device_scale_factor=2, viewport={"width": 700, "height": 700})
         for k, (fn, (vw, vh), amp) in ICONS.items():
             if k not in only: continue

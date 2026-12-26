@@ -251,6 +251,7 @@ def broken_links(stems=None):
     """[(file, line, target, suggestion|None, kind)] — 'case' is safe, 'fuzzy' is a unique >=.9 match."""
     stems = stems or doc_stems()
     low = {k.lower(): k for k in stems}
+    generated = {os.path.splitext(f)[0] for f in GENERATED}      # [[CLAIMS]], [[DIGEST]]: real notes, in brain/web/
     out = []
     for p in doc_files():
         try:
@@ -261,7 +262,7 @@ def broken_links(stems=None):
         for n, ln in enumerate(masked.split("\n"), 1):
             for m in _WL.finditer(ln):
                 t = m.group(1).strip()
-                if t in stems:
+                if t in stems or t in generated:
                     continue
                 if t.lower() in low:
                     out.append((p, n, t, low[t.lower()], "case"))

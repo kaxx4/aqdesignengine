@@ -22,7 +22,7 @@ bw.BRAIN = os.path.join(tmp, "brain"); bw.PUB = os.path.join(bw.BRAIN, "web"); b
 bw.LEDGERS = {"public": os.path.join(bw.PUB, "ledger.jsonl"), "private": os.path.join(bw.PRIV, "ledger.jsonl")}
 os.makedirs(bw.BRAIN)
 open(os.path.join(bw.BRAIN, "VOICE.md"), "w").write("# VOICE\n\nNever guilt-trip a donor and never savior-frame the children we work with, ever.\n")
-open(os.path.join(bw.BRAIN, "GAPS.md"), "w").write("# GAPS\n\nSee [[voice]] and [[nothing_like_it_xyz]] for more.\n")
+open(os.path.join(bw.BRAIN, "GAPS.md"), "w").write("# GAPS\n\nSee [[voice]] and [[nothing_like_it_xyz]] [[CLAIMS]] for more.\n")
 
 # 1. a claim is stored once; re-asserting it reinforces instead of duplicating
 i, st = bw.add_claim("The website is ngoaquaterra.com and the handle is ngo.aquaterra", "fact", "VOICE", ["brand"])
@@ -87,6 +87,7 @@ ok(not (S["claims"][i]["superseded_by"] and S["claims"][k]["superseded_by"]), "s
 tg = {t: (s, kd) for _, _, t, s, kd in bw.broken_links()}
 ok(tg["voice"] == ("VOICE", "case"), "case-only break has a safe fix")
 ok(tg["nothing_like_it_xyz"][0] is None, "unknown target is not guessed")
+ok("CLAIMS" not in tg, "a link to a generated note (brain/web/CLAIMS.md) is not broken")
 before = open(os.path.join(bw.BRAIN, "GAPS.md")).read()
 bw.heal(check=True, quiet=True)
 ok(open(os.path.join(bw.BRAIN, "GAPS.md")).read() == before, "heal --check edits nothing")

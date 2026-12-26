@@ -69,7 +69,7 @@ def flow_score(boxes, w=1080, h=1350, reading="top-left"):
     return max(0,1-dist*1.4)
 
 
-def functional_saturation(boxes, cta_tags={"chip","cta","bubble","button","date"}):
+def functional_saturation(boxes, cta_tags=frozenset({"chip","cta","bubble","button","date"})):
     """Do high-saturation accents concentrate on action/CTA elements vs structural text?
     Returns (cta_accent_rate, body_neutral_rate). High FS = accents reserved for actions."""
     # heuristic via role: title/hero can be bold; body/meta should be neutral; chips/cta should be accent
