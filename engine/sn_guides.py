@@ -274,8 +274,7 @@ def shop8(): return cta("SEE YOU THERE", "4 PM TO 9 PM", "MON 28 DECEMBER", "pin
 def _reg():
     sets = {"g_expect": [expect1, expect2, expect3, expect4, expect5, expect6, expect7], "g_dj": [dj1, dj2, dj3, dj4, dj5, dj6, dj7],
             "g_menu": [menu_cover, menu_artily1, menu_artily2, menu_artily3, menu_cravella, menu_subway, menu_pizzahut, menu_rever, menu_fuelup, menu_biteclub, menu_nandu, menu_kulfi, menu_end],
-            "g_shop": [shop1, shop2, shop3, shop4, shop5, menu_artily1, menu_artily2, menu_artily3, menu_cravella, menu_subway, menu_pizzahut, menu_rever,
-                       menu_fuelup, menu_biteclub, menu_nandu, menu_kulfi, shop6, shop7, shop8]}
+            "g_shop": [shop1, shop2, shop3, shop4, shop5, shop6, shop7, shop8]}
     for k, fns in sets.items():
         for i, f in enumerate(fns, 1):
             sn.KINDS[f"{k}_{i}"] = f
