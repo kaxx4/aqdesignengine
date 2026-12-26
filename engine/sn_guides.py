@@ -155,7 +155,8 @@ def _row(item, price, fs, rh, note=None, center=False):
     n = f'<small style="display:block;font-size:{round(fs * .56)}px;font-weight:400;letter-spacing:.06em;opacity:.75;margin-top:2px">{note}</small>' if note else ""
     lead = '<i style="flex:1;border-bottom:2px dotted rgba(255,255,255,.38);margin:0 8px;transform:translateY(-6px)"></i>' if price else ""
     p = f'<b style="font-weight:700;white-space:nowrap">{price}</b>' if price else ""
-    return (f'<div style="display:flex;align-items:baseline;{'justify-content:center;' if center and not price else ''}min-height:{rh + (round(fs * .6) if note else 0)}px;font-family:NF;font-size:{fs}px;line-height:1.05;color:#fff;letter-spacing:-0.005em">'
+    jc = "justify-content:center;" if center and not price else ""
+    return (f'<div style="display:flex;align-items:baseline;{jc}min-height:{rh + (round(fs * .6) if note else 0)}px;font-family:NF;font-size:{fs}px;line-height:1.05;color:#fff;letter-spacing:-0.005em">'
             f'<span style="font-weight:400;white-space:nowrap">{item}{n}</span>{lead}{p}</div>')
 
 

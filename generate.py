@@ -20,13 +20,16 @@ present/open the PNG, review against every principle, and if a visual flaw appea
 numeric gates missed, encode the fix as a RULE and regenerate. In Claude Code, wire the browser/
 screenshot tool into the loop so looking runs every iteration automatically.
 """
-import asyncio, os, sys, importlib.util
-ENGINE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine")
-sys.path.insert(0, ENGINE_DIR)
-def load(n):
-    s=importlib.util.spec_from_file_location(n, os.path.join(ENGINE_DIR, n+".py"))
-    m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+import asyncio, os, sys
+ROOT = os.path.dirname(os.path.abspath(__file__))
+os.chdir(ROOT)                                  # out/ is relative to the repo, wherever you ran this from
+sys.path.insert(0, os.path.join(ROOT, "engine"))
+from boot import load
 eng = load("engine")
+try:
+    sys.stdout.reconfigure(encoding="utf-8")    # a Windows cp1252 console cannot print the gate's glyphs
+except AttributeError:
+    pass
 
 # ---- EXAMPLE CONTENT (edit or replace; content is INPUT, correction is the engine's job) ----
 JOBS = [
@@ -47,12 +50,12 @@ JOBS = [
 ]
 
 async def main():
-    os.makedirs(os.path.join(os.path.dirname(__file__), "out"), exist_ok=True)
-    for name, archetype, content, accent in JOBS:
-        rep = await eng.generate(name, archetype, content, accent_idx=accent)
-        status = "PASS" if rep.get("final_ok") else "NEEDS-LOOK"
-        print(f"[{name:12}] {archetype:13} {status}  fill={rep['iters'][-1]['fill']}  -> out/{name}.png")
-        print(f"               LOOKING GATE REQUIRED: open out/{name}.png and review (brain/VISUAL_REVIEW.md)")
+    async with eng.B.session():                 # one browser for the whole batch
+        for name, archetype, content, accent in JOBS:
+            rep = await eng.generate(name, archetype, content, accent_idx=accent)
+            status = "PASS" if rep["final_ok"] else f"NEEDS-LOOK {rep['issues']}"
+            print(f"[{name:12}] {archetype:13} density={rep['density']} {status}  -> {rep['png']}")
+            print(f"               LOOKING GATE REQUIRED: open {rep['png']} and review (brain/VISUAL_REVIEW.md)")
 
 if __name__ == "__main__":
     asyncio.run(main())

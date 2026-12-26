@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT = os.path.join(ROOT, "engine", "assets", "starry_night", "kit")
 FONTS = os.path.join(ROOT, "engine", "assets", "fonts")
 W = 1080
-SIZES = {"feed": (1080, 1350), "story": (1080, 1920), "square": (1080, 1080)}
+SIZES = {"a3": (1080, 1527), "feed": (1080, 1350), "story": (1080, 1920), "square": (1080, 1080)}
 
 RED = "#E2303F"          # candy stripe red, sampled off the reference (217,66,81 under the noise layer)
 WHITE = "#FFFFFF"
@@ -242,13 +242,14 @@ EVENT_DAY = _dt.date(2026, 12, 28)          # FACTS["date"] as a date, for the c
 def link_pill(cy, text="LINK IN BIO", z=14, arrow="right", w=380):
     """A 'link in bio' pill in the footer pill's language: translucent dark glass, thin gold keyline, NeutralFace bold."""
     h = 62
+    d = "M12 5v14M6 13l6 6 6-6" if arrow == "down" else "M5 12h14M13 6l6 6-6 6"
     return (f'<div style="position:absolute;left:{W // 2 - w // 2}px;top:{cy - h // 2}px;width:{w}px;height:{h}px;box-sizing:border-box;'
             f'display:flex;align-items:center;justify-content:center;gap:14px;border-radius:999px;'
             f'background:rgba(120,112,138,.55);border:2px solid #C9A24B;font-family:NF;font-weight:700;font-size:30px;'
             f'letter-spacing:{TRACK};color:#fff;line-height:1;z-index:{z}">'
             f'<span>{_html.escape(text)}</span>'
             f'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" '
-            f'stroke-linejoin="round"><path d="{'M12 5v14M6 13l6 6 6-6' if arrow == 'down' else 'M5 12h14M13 6l6 6-6 6'}"/></svg></div>')
+            f'stroke-linejoin="round"><path d="{d}"/></svg></div>')
 
 
 def _heart_after(size=40, gap=10):
@@ -287,10 +288,12 @@ def save_the_date(F=FACTS):
 def countdown(F=FACTS, days=None):
     """Title shrunk to the top so a giant day count can be the hero."""
     days = days if days is not None else (EVENT_DAY - _dt.date.today()).days
+    if days < 0:
+        raise ValueError(f"countdown: {F['date']} was {-days} day(s) ago")
     Wd, Ht = SIZES["feed"]
     unit = "DAY TO GO" if days == 1 else "DAYS TO GO"
-    return Wd, Ht, _frame(Wd, Ht, title(dy=-10, k=.72),
-        line(str(days), 715, 150 * len(str(days)), bold=True), line(unit, 860, 470, bold=True),
+    hero = [line(str(days), 715, 150 * len(str(days)), bold=True), line(unit, 860, 470, bold=True)] if days else [line("TODAY", 780, 640, bold=True)]
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-10, k=.72), *hero,
         line(f'{F["date"]}  /  {F["venue"]}', 928, 760))
 
 
@@ -462,8 +465,7 @@ def community_phase_story(F=FACTS):
 def sold_out(F=FACTS):
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
-        line("SOLD OUT", 870, 640, bold=True), line(f'SEE YOU ON {F["date"]}', 965, 600),
-        line(F["cause"], 1018, 330, bold=True), _heart_after(34, 8))
+        line("SOLD OUT", 870, 640, bold=True), line(f'SEE YOU ON {F["date"]}', 965, 600))   # the footer carries the cause line
 
 
 def group_full(F=FACTS, n=1):
@@ -554,7 +556,15 @@ def wa_dp_team(F=FACTS):
     return wa_dp(F, label="TEAM", ground=TEAM_RED)
 
 
-KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
+def welcome(F=FACTS):
+    """A3 portrait (1:1.414) welcome poster: the owner's stack with the title at the top and WELCOME as the single bold
+    line under it. Time, venue and date are left out on purpose (owner, 2026-12: a welcome poster carries no event
+    details); the footer strip already carries the charity line."""
+    Wd, Ht = SIZES["a3"]
+    return Wd, Ht, _frame(Wd, Ht, title(dy=55), line("WELCOME", 1060, 640, bold=True))
+
+
+KINDS = {"welcome": welcome, "announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
          "early_bird_story": early_bird_story, "phase1": phase1, "phase1_story": phase1_story, "phase2": phase2, "phase2_story": phase2_story, "phase3": phase3, "phase3_story": phase3_story, "community_phase": community_phase, "community_phase_story": community_phase_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white, "wa_dp_team": wa_dp_team,
          "wa_poster": wa_poster, "group_full": group_full}
@@ -562,21 +572,35 @@ KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": coun
 
 async def render(kinds=None, out_dir=None, scale=2):
     from playwright.async_api import async_playwright
-    out_dir = out_dir or os.path.join(ROOT, "out", "starry_night", "sn3")
-    os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True); done = []
+    from boot import launch
+    out_dir = os.path.abspath(out_dir or os.path.join(ROOT, "out", "starry_night", "sn3"))
+    os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True); done, missing = [], []
     async with async_playwright() as pw:
-        br = await pw.chromium.launch(args=["--allow-file-access-from-files", "--no-sandbox"], executable_path=os.environ.get("CHR")); pg = await br.new_page(device_scale_factor=scale)
+        br = await launch(pw, args=["--allow-file-access-from-files", "--no-sandbox"]); pg = await br.new_page(device_scale_factor=scale)
         for k in (kinds or KINDS):
-            Wd, Ht, body = KINDS[k]()
+            try: Wd, Ht, body = KINDS[k]()
+            except ValueError as e: missing.append(f"{k} ({e})"); continue
             hp = os.path.join(out_dir, "_html", k + ".html"); open(hp, "w", encoding="utf-8").write(page(Wd, Ht, body))
             await pg.set_viewport_size({"width": Wd, "height": Ht}); await pg.goto("file:///" + hp.replace("\\", "/"))
             await pg.wait_for_function("window.__ready===1"); await pg.wait_for_timeout(400)
+            bad = await pg.evaluate("()=>[...document.images].filter(i=>!i.naturalWidth).map(i=>decodeURIComponent(i.src))")
+            if bad:
+                missing += [f"{k} needs {os.path.basename(b)}" for b in bad]; continue
             out = os.path.join(out_dir, k + ".png"); await pg.screenshot(path=out, clip={"x": 0, "y": 0, "width": Wd, "height": Ht})
             done.append(out); print("saved", out)
         await br.close()
+    if missing:      # used to save a poster with a broken-image icon in it, and exit 0
+        raise RuntimeError("not rendered: " + "; ".join(missing) + ". (The owner's photos are git-ignored: copy them into engine/assets/starry_night/photos/.)")
     return done
 
 
 if __name__ == "__main__":
     import sys
-    asyncio.run(render(sys.argv[1:] or None))
+    import sn_carousel, sn_poster as _sn          # noqa: F401  registers the carousel kinds on the imported module, not on __main__
+    bad = [k for k in sys.argv[1:] if k not in _sn.KINDS]
+    if bad:
+        sys.exit(f"unknown kind(s) {bad}. Known: {', '.join(sorted(_sn.KINDS))}")
+    try:
+        asyncio.run(_sn.render(sys.argv[1:] or list(KINDS)))
+    except RuntimeError as e:                     # missing photos: a sentence, not a traceback
+        sys.exit(str(e))

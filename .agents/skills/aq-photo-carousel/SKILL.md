@@ -10,7 +10,7 @@ For **real-photo carousels built from actual event photographs**: workshop recap
 field visits, distribution drives. For a single illustrated/archetype poster, use the
 `aq-design-engine` skill instead — different code path, different rules.
 
-**Read `AGENTS.md` at the repo root first.** This skill is a pipeline on top of that manual, not a
+**Read `CLAUDE.md` at the repo root first.** This skill is a pipeline on top of that manual, not a
 replacement for it. §3 (looking gate), §8 (encoding fixes), §9 (brand constants) and §10 (bug
 catalog) all apply unchanged. `reference/CAROUSEL_PLAYBOOK.md` in this skill is the per-slide
 checklist and the accumulated failure list — **read it before the first render, not after.**
@@ -89,7 +89,7 @@ followed by e.g. `collisions: [('accent_field','doodle3',58,58)]`. A real collis
 this batch purely because the run was filtered for the wrong string.
 
 ### 7. Fix at the rule, re-render, look again
-Per `AGENTS.md` §8. A per-photo fix (an `extra_exclude` box) is legitimate when the alternative is
+Per `CLAUDE.md` §8. A per-photo fix (an `extra_exclude` box) is legitimate when the alternative is
 a global heuristic that would false-positive — but **measure the box off a render, never estimate
 it.** An estimated box missed on the first try and the doodles landed on hair a second time.
 
@@ -98,7 +98,7 @@ Export to a flat, posting-ordered folder (`01.png` = cover) with a README record
 what was skipped and why, and any data problems found.
 
 `scripts/fill_images.py` backfills the export's `main_image` / `image_N` / `*_alt` / `label_N`
-columns from the chosen photos. It **only fills empty cells**, stages files under their final
+columns from the chosen photos (set `AQ_WELFARE_CSV` to the export's path). It **only fills empty cells**, stages files under their final
 storage object names, writes a COALESCE-guarded idempotent `patch.sql`, and emits an uploader.
 Verify `EXISTING CELLS OVERWRITTEN: 0` before handing it over.
 
@@ -138,11 +138,11 @@ Surface these and stop; do not guess:
 ## Self-test
 
 ```bash
-PYTHONIOENCODING=utf-8 python scripts/test_vision_starve.py   # 13 assertions, each a real bug
+PYTHONIOENCODING=utf-8 python scripts/test_vision_starve.py   # each assertion is a real bug
 ```
-Plus the engine suites listed in `AGENTS.md` §12 after touching `engine/`.
+Plus `python run_tests.py` at the repo root after touching `engine/`.
 
 ## Companion art piece
 
-AGENTS.md carries a standing rule: invoke `/canvas-design` once alongside any engine output to
+CLAUDE.md carries a standing rule: invoke `/canvas-design` once alongside any engine output to
 produce a companion philosophy note + art piece. A batch does not waive it.

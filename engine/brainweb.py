@@ -45,7 +45,7 @@ import argparse, difflib, hashlib, json, math, os, re, sys, time
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BRAIN = os.path.join(ROOT, "brain")
+BRAIN = os.environ.get("AQ_BRAIN_DIR") or os.path.join(ROOT, "brain")
 PUB = os.path.join(BRAIN, "web")
 PRIV = os.path.join(BRAIN, "_private")
 LEDGERS = {"public": os.path.join(PUB, "ledger.jsonl"),
@@ -74,24 +74,40 @@ def _append(vis, rec):
     p = LEDGERS[vis]
     os.makedirs(os.path.dirname(p), exist_ok=True)
     rec.setdefault("ts", _now())
-    with open(p, "a", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
+    line = (json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+    with open(p, "a+b", buffering=0) as f:
+        if f.seek(0, 2):
+            f.seek(-1, 2)
+            if f.read(1) != b"\n":          # torn last line (crash mid-append): do not glue onto it
+                line = b"\n" + line
+        f.write(line)
+
+
+_NEEDS = dict(claim=("id", "text"), reinforce=("ref",), fb=("ref", "verdict"), use=("ref",), link=("a", "b"),
+              retire=("ref",), unretire=("ref",), supersede=("old",), filed=("ref",), rehome=("ref", "home"),
+              gate=("rules",), inbox=("id",))
+
+
+def _valid(r):
+    return (isinstance(r, dict) and isinstance(r.get("ts"), (int, float))
+            and all(k in r for k in _NEEDS.get(r.get("op"), ("op",))))
 
 
 def _read(vis):
     """Tolerant read: returns (records, bad_lines). A corrupt line never stops the web."""
     p = LEDGERS[vis]
-    good, bad = [], []
+    good, bad, seen = [], [], set()
     if not os.path.isfile(p):
         return good, bad
     with open(p, encoding="utf-8", errors="replace") as f:
         for ln in f:
             ln = ln.strip()
-            if not ln:
+            if not ln or ln in seen:         # merge=union keeps a line both sides carry: same event, count once
                 continue
+            seen.add(ln)
             try:
                 r = json.loads(ln)
-                if isinstance(r, dict) and "op" in r:
+                if _valid(r):
                     r["_vis"] = vis
                     good.append(r)
                 else:
@@ -110,8 +126,28 @@ def _jac(a, b):
     return len(a & b) / len(a | b) if a | b else 0.0
 
 
+_FACT = re.compile(r"\d[\d.,]*|\b(?:no|not|never|nor|without|cannot|\w+n't)\b")
+
+
+def _facts(text):
+    """What tokens() throws away but which changes the meaning: numbers, negation, non-Latin words."""
+    t = text.lower().replace("\u2019", "'")
+    return sorted([x.rstrip(".,") for x in _FACT.findall(t)]
+                  + [w for w in t.split() if any(ord(c) > 127 and c.isalpha() for c in w)])
+
+
+def same_claim(a, b):
+    return _facts(a) == _facts(b) and _jac(a, b) >= DUP_JACCARD
+
+
+def _key(text):
+    """The words that decide identity. Compare THIS across claims, not cid(): ids already in the
+    ledger were hashed without _facts, and an id lookup alone would miss every one of them."""
+    return tokens(text), _facts(text)
+
+
 def cid(text):
-    return "c" + hashlib.sha1(" ".join(tokens(text)).encode("utf-8")).hexdigest()[:8]
+    return "c" + hashlib.sha1(" ".join(tokens(text) + _facts(text)).encode("utf-8")).hexdigest()[:8]
 
 
 # ---------------------------------------------------------------- replay -> state
@@ -141,7 +177,7 @@ def load():
                     vis=r["_vis"], born=r["ts"], last=r["ts"], reinforce=0, approve=0, reject=0,
                     uses=0, retired=None, superseded_by=None, filed=False, why_reject=[])
         elif op == "reinforce" and r["ref"] in S["claims"]:
-            S["claims"][r["ref"]]["reinforce"] += 1
+            S["claims"][r["ref"]]["reinforce"] += r.get("n", 1)
             S["claims"][r["ref"]]["last"] = r["ts"]
         elif op == "fb" and r["ref"] in S["claims"]:
             c = S["claims"][r["ref"]]
@@ -160,8 +196,15 @@ def load():
         elif op == "retire" and r["ref"] in S["claims"]:
             S["claims"][r["ref"]]["retired"] = r.get("why", "retired")
         elif op == "unretire" and r["ref"] in S["claims"]:
-            S["claims"][r["ref"]]["retired"] = None
+            S["claims"][r["ref"]].update(retired=None, reject=0)   # a pardon, or heal() re-retires it at once
         elif op == "supersede" and r["old"] in S["claims"]:
+            x, hop = r.get("new"), set()             # latest supersede wins, so a cycle can never form
+            while x in S["claims"] and x not in hop:
+                hop.add(x)
+                if S["claims"][x]["superseded_by"] == r["old"]:
+                    S["claims"][x]["superseded_by"] = None
+                    break
+                x = S["claims"][x]["superseded_by"]
             S["claims"][r["old"]]["superseded_by"] = r.get("new")
         elif op == "filed" and r["ref"] in S["claims"]:
             S["claims"][r["ref"]]["filed"] = True
@@ -208,6 +251,7 @@ def broken_links(stems=None):
     """[(file, line, target, suggestion|None, kind)] — 'case' is safe, 'fuzzy' is a unique >=.9 match."""
     stems = stems or doc_stems()
     low = {k.lower(): k for k in stems}
+    generated = {os.path.splitext(f)[0] for f in GENERATED}      # [[CLAIMS]], [[DIGEST]]: real notes, in brain/web/
     out = []
     for p in doc_files():
         try:
@@ -218,7 +262,7 @@ def broken_links(stems=None):
         for n, ln in enumerate(masked.split("\n"), 1):
             for m in _WL.finditer(ln):
                 t = m.group(1).strip()
-                if t in stems:
+                if t in stems or t in generated:
                     continue
                 if t.lower() in low:
                     out.append((p, n, t, low[t.lower()], "case"))
@@ -311,11 +355,16 @@ def add_inbox(text, source="", title="", ext="md"):
     d = os.path.join(PRIV, "inbox")
     os.makedirs(d, exist_ok=True)
     day = time.strftime("%Y-%m-%d")
-    n = len([f for f in os.listdir(d) if f.startswith(day)]) + 1
     slug = re.sub(r"[^a-z0-9]+", "-", (title or source or "dump").lower()).strip("-")[:40] or "dump"
-    iid = f"{day}_{n:03d}_{slug}"
-    with open(os.path.join(d, iid + "." + ext), "w", encoding="utf-8", newline="\n") as f:
-        f.write(text)
+    n = max([int(m.group(1)) for m in (re.match(day + r"_(\d+)_", f) for f in os.listdir(d)) if m] or [0]) + 1
+    while True:
+        iid = f"{day}_{n:03d}_{slug}"
+        try:
+            with open(os.path.join(d, iid + "." + ext), "x", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+            break
+        except FileExistsError:
+            n += 1
     _append("private", dict(op="inbox", id=iid, source=source, title=title, chars=len(text)))
     return iid
 
@@ -325,29 +374,50 @@ def add_claim(text, kind="fact", home="", tags=(), src="", conf=0.7, private=Fal
     text = " ".join(text.split())
     if kind not in KINDS:
         raise ValueError(f"kind must be one of {KINDS}")
+    if not text:
+        raise ValueError("empty claim")
     S = load()
+    cl = S["claims"]
+    if supersedes and supersedes not in cl:
+        raise ValueError(f"--supersedes {supersedes}: no such claim")
     i = cid(text)
-    if i in S["claims"]:
-        _append(S["claims"][i]["vis"], dict(op="claim", id=i, text=text, kind=kind, home=home,
-                                            tags=list(tags), src=src, conf=conf))
-        _auto()
-        return i, "reinforced"
-    for o in live(S).values():
-        if _jac(text, o["text"]) >= DUP_JACCARD:
-            _append(o["vis"], dict(op="reinforce", ref=o["id"]))
-            _auto()
-            return o["id"], "reinforced-similar"
-    _append("private" if private else "public",
-            dict(op="claim", id=i, text=text, kind=kind, home=home, tags=list(tags), src=src, conf=conf))
-    if supersedes and supersedes in S["claims"]:
-        _append(S["claims"][supersedes]["vis"], dict(op="supersede", old=supersedes, new=i))
+    # exact wording first, dead claims included: a twice-rejected claim must not come back to life
+    # just because someone typed it again
+    dup = (cl.get(i) or next((o for o in cl.values() if _key(o["text"]) == _key(text)), None)
+           or next((o for o in live(S).values()
+                    if o["id"] != supersedes and same_claim(text, o["text"])), None))
+    if dup:
+        if _key(dup["text"]) == _key(text) and not (private and dup["vis"] == "public"):
+            _append(dup["vis"], dict(op="claim", id=dup["id"], text=text, kind=kind, home=home, tags=list(tags), src=src, conf=conf))
+            st = "reinforced"
+        else:                                  # never write a --private text/tags/src into the public ledger
+            _append(dup["vis"], dict(op="reinforce", ref=dup["id"]))
+            st = "ALREADY PUBLIC" if private and dup["vis"] == "public" else "reinforced-similar"
+        if dup["superseded_by"] and supersedes:         # "A is true again, and replaces B"
+            _append(dup["vis"], dict(op="supersede", old=dup["id"], new=None))
+        elif dup["superseded_by"]:                      # an old document read again must not undo the newer fact
+            st += f" (still SUPERSEDED by {dup['superseded_by']}; add `--supersedes {dup['superseded_by']}` if this is true again)"
+        if dup["retired"]:
+            st += f" (still RETIRED: {dup['retired']}; `unretire {dup['id']}` brings it back)"
+        i = dup["id"]
+    else:
+        _append("private" if private else "public",
+                dict(op="claim", id=i, text=text, kind=kind, home=home, tags=list(tags), src=src, conf=conf))
+        st = "new"
+    if supersedes and supersedes != i:
+        _append(cl[supersedes]["vis"], dict(op="supersede", old=supersedes, new=i))
     _auto()
-    return i, "new"
+    return i, st
 
 
-def _vis_of(ref):
-    c = load()["claims"].get(ref)
-    return c["vis"] if c else "public"
+def _vis_of(*refs):
+    """Ledger for a record about these claims. Unknown ref -> KeyError (a typo used to put the `why` in the
+    PUBLIC ledger); any private ref makes the whole record private."""
+    cl = load()["claims"]
+    for r in refs:
+        if r not in cl:
+            raise KeyError(f"no such claim: {r}")
+    return "private" if any(cl[r]["vis"] == "private" for r in refs) else "public"
 
 
 def feedback(ref, verdict, why=""):
@@ -356,7 +426,7 @@ def feedback(ref, verdict, why=""):
 
 
 def link(a, b, why=""):
-    _append(_vis_of(a), dict(op="link", a=a, b=b, why=why))
+    _append(_vis_of(a, b), dict(op="link", a=a, b=b, why=why))
     _auto()
 
 
@@ -419,13 +489,15 @@ def heal(check=False, apply_docs=False, quiet=False):
         if a in gone:
             continue
         for b in ids[k + 1:]:
-            if b not in gone and _jac(cl[a]["text"], cl[b]["text"]) >= DUP_JACCARD:
-                gone.add(b)
-                act(cl[b]["vis"], dict(op="supersede", old=b, new=a),
-                    f"merged duplicate {b} into {a}")
-                if not check:
-                    for _ in range(1 + cl[b]["reinforce"]):
-                        _append(cl[a]["vis"], dict(op="reinforce", ref=a))
+            if b in gone or a in gone or cl[a]["src"] == cl[b]["src"] == "auto" \
+                    or not same_claim(cl[a]["text"], cl[b]["text"]):
+                continue
+            # a public claim must never be replaced by a private one: other clones cannot see it
+            keep, drop = (b, a) if (cl[a]["vis"], cl[b]["vis"]) == ("private", "public") else (a, b)
+            gone.add(drop)
+            act(cl[drop]["vis"], dict(op="supersede", old=drop, new=keep), f"merged duplicate {drop} into {keep}")
+            if not check:
+                _append(cl[keep]["vis"], dict(op="reinforce", ref=keep, n=1 + cl[drop]["reinforce"]))
 
     # 3. home doc vanished -> re-home by token match, else park in GAPS
     for i, c in live(S).items():
@@ -466,7 +538,7 @@ def heal(check=False, apply_docs=False, quiet=False):
             text = (f"Gate rule '{rule}' keeps firing ({RULE_PRESSURE_N}+ times in 30 days): the default "
                     f"that produces it is wrong. Encode the fix upstream per CLAUDE.md section 8.")
             i = cid(text)
-            if i not in cl:
+            if not any(c["src"] == "auto" and rule in c["tags"] for c in cl.values()):
                 act("public", dict(op="claim", id=i, text=text, kind="gap", home="GAPS",
                                    tags=["rule-pressure", rule], src="auto", conf=0.9),
                     f"opened gap for noisy gate rule '{rule}' ({n} hits/30d)")
@@ -486,11 +558,18 @@ def heal(check=False, apply_docs=False, quiet=False):
             by[p].add((t, s))
         log = []
         for p, fixes in by.items():
-            txt = open(p, encoding="utf-8", errors="replace").read()
+            try:
+                with open(p, encoding="utf-8", newline="") as f:      # strict + newline="": never rewrite bytes we did not mean to
+                    parts = re.split(r"(```.*?```)", f.read(), flags=re.S)
+            except UnicodeDecodeError:
+                did.append(f"skipped {os.path.relpath(p, ROOT)}: not valid UTF-8")
+                continue
             for t, s in fixes:
-                txt = re.sub(r"\[\[" + re.escape(t) + r"(?=[\]\|#])", "[[" + s, txt)
+                for k in range(0, len(parts), 2):                     # odd parts are code fences
+                    parts[k] = re.sub(r"\[\[\s*" + re.escape(t) + r"\s*(?=[\]\|#])", "[[" + s, parts[k])
                 log.append(f"- {_iso()} {os.path.relpath(p, ROOT)}: [[{t}]] -> [[{s}]]")
-            open(p, "w", encoding="utf-8", newline="\n").write(txt)
+            with open(p, "w", encoding="utf-8", newline="") as f:
+                f.write("".join(parts))
         os.makedirs(PUB, exist_ok=True)
         open(os.path.join(PUB, "HEAL_LOG.md"), "a", encoding="utf-8").write("\n".join(log) + "\n")
 
@@ -521,10 +600,10 @@ def render_md():
            f"{len(cl)} live public claims. Private claims are in `brain/_private/` (gitignored).\n"]
     for h in sorted(by):
         out.append(f"\n## [[{h}]]\n" if h != "(unhomed)" else "\n## (unhomed)\n")
-        for c in sorted(by[h], key=lambda c: -weight(c)):
+        for c in sorted(by[h], key=lambda c: (c["born"], c["id"])):
             tg = " ".join("#" + t.replace(" ", "-") for t in c["tags"])
             mark = "" if c["filed"] else " *(not yet folded into the doc)*"
-            out.append(f"- `{c['id']}` **{c['kind']}** · w{weight(c):.2f} · {c['text']} {tg}{mark}")
+            out.append(f"- `{c['id']}` **{c['kind']}** · {c['text']} {tg}{mark}")
     os.makedirs(PUB, exist_ok=True)
     open(os.path.join(PUB, "CLAIMS.md"), "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
 
@@ -615,7 +694,15 @@ def main(argv=None):
     h.add_argument("--apply-docs", action="store_true")
     dg = sp.add_parser("digest"); dg.add_argument("--private", action="store_true")
     sp.add_parser("stats")
+    for f in (sys.stdin, sys.stdout, sys.stderr):
+        try: f.reconfigure(encoding="utf-8")
+        except Exception: pass
     a = ap.parse_args(argv)
+    try: _run(a)
+    except (KeyError, ValueError, OSError) as e: ap.error(str(e.args[0]) if isinstance(e, KeyError) else str(e))
+
+
+def _run(a):
     if a.cmd == "brief": brief()
     elif a.cmd == "query":
         res = query(" ".join(a.text), a.n)
