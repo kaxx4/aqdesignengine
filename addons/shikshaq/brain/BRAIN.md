@@ -7,10 +7,10 @@ A Kolkata parent reaches the right teacher. A student reads the right paper. Eve
 
 ## What it decides each week (all in `src/brain.mjs`, all deterministic)
 1. **Season** from the calendar month (`brain/calendar.json`). Seasons tilt which tip themes win. They never create a claim. The calendar is an approximation: check board date sheets and Puja dates before relying on a specific day.
-2. **Five slots** (`brain/pillars.json`): Mon papers, Tue tips, Wed trust, Thu teachers, Sat papers. One template per slot, so a week never repeats a layout.
-3. **Copy** from a bank. An entry is eligible only if every fact it needs exists. It is scored by season fit, minus a penalty for being used in the last eight weeks (`brain/ledger.json`), plus a seeded tiebreak.
+2. **Three slots** (`brain/pillars.json`): Mon papers, Wed tips, Fri teachers. A slot with more than one template takes them in turn, so a week never repeats a layout.
+3. **Copy** from a bank. An entry is eligible only if every fact it needs exists and, when it names a `season`, only in that season. It is scored by season fit, minus a penalty for being used in the last eight weeks (`brain/ledger.json`), plus a seeded tiebreak.
 4. **Subject** featured by least recent use, so eight subjects rotate evenly instead of Maths forever.
-5. **Accent** (orange, indigo, mint) rotates, never the same colour on consecutive posts.
+5. **Accent** is fixed by pillar (papers indigo, tips mint, teachers and trust orange), as on the site. Two posts in a row with the same accent get a warning.
 6. **Caption, hashtags, alt text, post time** assembled from the chosen copy.
 
 ## What it refuses to do (`src/validate.mjs`, hard failures)

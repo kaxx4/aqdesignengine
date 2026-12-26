@@ -13,8 +13,7 @@ wallpaper pattern. What the owner's favourites do instead, and what this kit enc
      glossed, and lit by a glow, so it reads as an object, not as typing.
 """
 import math, random
-import starrynight as sn
-from starrynight import W, RED, PINK, GREEN, GOLD, WHITE, ICE, _font, LINE1, LINE2, _star_pts
+from starrynight import W, RED, PINK, GREEN, GOLD, ICE, _font, LINE1, LINE2, _star_pts
 
 LIGHT = math.radians(-135)          # light from the top-left
 

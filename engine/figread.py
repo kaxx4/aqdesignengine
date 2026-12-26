@@ -188,6 +188,18 @@ def descend(kids, n):
         yield from descend(kids, c)
 
 
+def _runs(kids, n, x=0, y=0):
+    """(abs_y, abs_x, node) for every VISIBLE text at or under n. x/y in a .fig are parent-relative, and hiding a
+    frame hides its children. (Rotated/scaled parents: translation only.)"""
+    if not n["visible"]:
+        return
+    x, y = x + (n["x"] or 0), y + (n["y"] or 0)
+    if n["type"] == "TEXT" and n["text"]:
+        yield y, x, n
+    for c in kids.get(n["id"], []):
+        yield from _runs(kids, c, x, y)
+
+
 def outline(doc, limit=40):
     pgs, kids = pages(doc)
     for p, tops in pgs:
@@ -206,8 +218,7 @@ def texts(doc, frame=None):
         for n in tops:
             if frame and frame.lower() not in str(n["name"]).lower():
                 continue
-            runs = [d for d in descend(kids, n) if d["type"] == "TEXT" and d["text"] and d["visible"]]
-            runs.sort(key=lambda d: (round((d["y"] or 0) / 40), d["x"] or 0))
+            runs = [d for _, _, d in sorted(_runs(kids, n), key=lambda r: (round(r[0] / 40), r[1]))]
             if runs:
                 print(f"\n## {p['name']} / {n['name']}  ({n['type']}, {n['w'] and int(n['w'])}x{n['h'] and int(n['h'])})")
                 for d in runs:
@@ -327,4 +338,13 @@ def main(a):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    for _f in (sys.stdout, sys.stderr):
+        try: _f.reconfigure(encoding="utf-8")
+        except Exception: pass
+    _need = {"parse": 3, "outline": 2, "text": 2, "style": 2, "image": 4, "frames": 3, "sheets": 4}
+    if len(sys.argv) - 1 < _need.get(sys.argv[1] if len(sys.argv) > 1 else "", 99):
+        raise SystemExit(__doc__)
+    try:
+        main(sys.argv[1:])
+    except (OSError, KeyError, zipfile.BadZipFile, ValueError) as e:
+        raise SystemExit(f"figread: {e}")
