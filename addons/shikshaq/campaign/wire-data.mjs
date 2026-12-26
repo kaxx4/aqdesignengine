@@ -21,8 +21,13 @@ export function rows(file) {
   if (Array.isArray(j.result)) return j.result;
   return [];
 }
-const SUBJECTS = ['Maths', 'Science', 'English', 'Commerce', 'Computer', 'Hindi', 'History', 'Geography'];
-export const pickSubject = s => SUBJECTS.find(x => new RegExp(x === 'Maths' ? 'math' : x, 'i').test(s || '')) || SUBJECTS.find(x => (s || '').toLowerCase().includes(x.toLowerCase())) || 'Maths';
+// The first subject the text names, as one of the eight on the site. null when it names none of them:
+// falling back to Maths printed "Maths" under a real person's words about their Biology tutor.
+const SUBJECTS = { Maths: 'math', Computer: 'computer|coding|programming', Commerce: 'commerce|account|econom|business|statistic', Science: 'physic|chemist|biolog|\\bevs\\b|science', English: 'english', Hindi: 'hindi', History: 'history|civics', Geography: 'geograph' };
+export const pickSubject = s => {
+  const text = (s || '').replace(/(political|social|commercial)\s+(science|studies)/gi, '');
+  return Object.entries(SUBJECTS).map(([name, re]) => [text.search(new RegExp(re, 'i')), name]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0])[0]?.[1] ?? null;
+};
 export function byline(r, mode) {
   const first = (r.full_name || '').trim().split(/\s+/)[0];
   if (r.is_anonymous || !first) return 'A parent';

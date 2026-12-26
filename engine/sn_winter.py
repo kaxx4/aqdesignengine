@@ -7,7 +7,7 @@
 Icons are drawn in a 100-unit box: one MAIN shape takes the grainy gradient plus the stipple rim and
 highlight; DETAILS are flat or chalk. `halo=True` puts a blurred copy behind (d_pile's soft glow);
 `blur=px` softens the whole icon for depth of field (big, near, out of focus)."""
-import math, random
+import random
 import starrynight as sn
 from starrynight import RED, PINK, GREEN, GOLD, CREAM, WHITE, ICE, RIMS, W
 
