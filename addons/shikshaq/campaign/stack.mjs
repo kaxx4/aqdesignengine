@@ -144,7 +144,7 @@ const TYPES = {
   tutor(p, A) {
     const bg = fillOf(p.fill || 'card', A), c = p.c || ORANGE;
     const photo = p.photo ? `<img src="${p.photo}" style="width:100%;height:${px(420)};object-fit:cover;border-radius:${px(28)}">` : `<div style="height:${px(420)};border-radius:${px(28)};background:repeating-linear-gradient(45deg,${c}33 0 ${px(16)},${MUTED} ${px(16)} ${px(32)});display:flex;align-items:center;justify-content:center;${FAM}font-size:${px(230)};font-weight:900;color:${c};opacity:.8" data-deco="1">${esc((p.name || '?')[0])}</div>`;
-    return { bg, html: `${photo}<div style="margin-top:${px(26)};display:flex;align-items:center;gap:${px(18)}">${chipEl(p.subject || 'Subject', c, fgOn(c), 34)}${chipEl('Checked and selected', MINT, MINT_DEEP, 30)}</div><div style="${FAM}font-size:${px(72)};font-weight:800;letter-spacing:-.05em;color:${INK};margin-top:${px(22)};line-height:1">${esc(p.name || '')}</div><div data-tag="quote" style="${GEIST}font-size:${px(44)};font-weight:500;color:${PROSE};line-height:1.22;margin-top:${px(16)}">${esc(p.quote || '')}</div>` };
+    return { bg, html: `${photo}<div style="margin-top:${px(26)};display:flex;align-items:center;gap:${px(18)}">${p.subject ? chipEl(p.subject, c, fgOn(c), 34) : ''}${chipEl('Checked and selected', MINT, MINT_DEEP, 30)}</div><div style="${FAM}font-size:${px(72)};font-weight:800;letter-spacing:-.05em;color:${INK};margin-top:${px(22)};line-height:1">${esc(p.name || '')}</div><div data-tag="quote" style="${GEIST}font-size:${px(44)};font-weight:500;color:${PROSE};line-height:1.22;margin-top:${px(16)}">${esc(p.quote || '')}</div>` };
   },
   // a week grid with taped notes (the Linkedist calendar, made ours)
   calendar(p, A) {

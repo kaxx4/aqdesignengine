@@ -148,7 +148,7 @@ _run = _tpl.replace('f"out/versions/{slug}"', repr(_out)) \
 _p = os.path.join("scratchpad", "_tpl_smoke.py")
 io.open(_p, "w", encoding="utf-8").write(_run)
 try:
-    _env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    _env = dict(os.environ, PYTHONIOENCODING="utf-8", AQ_BRAIN_DIR=_out)   # its gate hits are not evidence
     _r = _sp.run([_sys.executable, _p], capture_output=True, text=True,
                  timeout=300, env=_env, errors="replace")
     ok(_r.returncode == 0,

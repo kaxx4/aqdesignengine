@@ -69,3 +69,7 @@ engine/assets/starry_night/photos/
 brain/_private/
 brain/web/*.bad
 brain/web/ledger.jsonl.bad
+
+# queue / style-bank write guards
+brain/*.lock
+brain/*.tmp

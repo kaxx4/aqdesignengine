@@ -1,16 +1,16 @@
 # Phase I metrics implemented — quantify a rendered poster on ACC, VDR, palette, flow.
 # Measures MY output so improvement is data-driven, not vibes.
-import importlib.util
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from boot import load, launch
 from PIL import Image
 import math
-def load(n):
-    s=importlib.util.spec_from_file_location(n,f"" + os.path.dirname(os.path.abspath(__file__)) + "/{n}.py"); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 core=load("core")
 
 async def element_boxes(html, w=1080, h=1350):
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
-        b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":w,"height":h})
+        b=await launch(p); pg=await b.new_page(viewport={"width":w,"height":h})
         await pg.set_content(html,wait_until="load"); await pg.wait_for_timeout(700)
         js = """els => els.map(e => {
             const r = e.getBoundingClientRect();

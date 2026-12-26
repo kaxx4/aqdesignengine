@@ -41,13 +41,15 @@ HOW TO USE
     html = sk.doc(body, kind="poster", W=1080, H=1350)
     res  = sk.render_sync(html, "out/x.png", 1080, 1350, kind="poster")   # gate runs on the DOM
     python engine/shikshaq.py scaffold poster my_poster      # a starter that already passes
-    python engine/shikshaq.py selftest | css | facts | gate <file.html>
+    python engine/shikshaq.py selftest | css | facts | gate <file.html> [page|poster|story]
 """
 import asyncio, base64, colorsys, io, json, os, re, sys, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "engine", "assets", "shikshaq")
 SOURCE = os.path.join(ASSETS, "source")
+sys.path.insert(0, os.path.join(ROOT, "engine"))
+from boot import launch
 
 
 class ShikshaqError(Exception):
@@ -384,7 +386,8 @@ def copy_gate(strings, facts=None, extra_ok=(), today=None):
                 errors.append(f"{why}: {s[:70]!r}")
         for m in re.finditer(r"[\u20B9]?\d[\d,]*", s):
             raw = m.group(0).lstrip("\u20B9")
-            ctx = re.search(r"Class(es)? (%s)\b|\b%s (Class|step)|IV to XII|\b(19|20)\d\d\b" % (re.escape(raw), re.escape(raw)), s)
+            ctx = (re.fullmatch(r"(19|20)\d\d", raw) or re.search(r"\bClass(es)? $", s[:m.start()])
+                   or re.match(r" (Class|step)", s[m.end():]))
             if raw not in ok and raw.replace(",", "") not in ok and not ctx:
                 if raw in facts.get("papers_candidates", {}) and facts.get("papers") is None:
                     errors.append(f"number {raw!r} is an UNCONFIRMED paper count: " + PAPERS_ASK)
@@ -1127,13 +1130,14 @@ GATE_JS = r"""
        let a=e,cl=false;while((a=a.parentElement)){const o=getComputedStyle(a).overflowX;if(o!=='visible'&&a!==document.body&&a!==document.documentElement){cl=true;break}}
        if(!cl)bad.push(e.tagName.toLowerCase()+'.'+(e.className&&e.className.baseVal===undefined?String(e.className).split(' ')[0]:'')+'@'+Math.round(r.right))}});
      out.push(['HARD','OVERFLOW-X page is '+de.scrollWidth+'px in a '+de.clientWidth+'px viewport; widest: '+bad.slice(0,3).join(', ')+'. A scroller inside a grid cell needs min-width:0 on the cell.'])}}
+ document.querySelectorAll('img').forEach(i=>{if(i.complete&&!i.naturalWidth)out.push(['HARD','BROKEN-IMG '+(i.getAttribute('src')||'').slice(0,80)])});
  leaves.forEach(l=>{
    const cs=getComputedStyle(l.el),size=parseFloat(cs.fontSize),wt=parseInt(cs.fontWeight)||400;
    const minSize=kind==='poster'?20:11;
    if(size<minSize&&!l.el.closest('[data-tiny]'))out.push(['HARD','TINY-TEXT '+size+'px < '+minSize+'px on "'+l.txt+'"']);
    const bg=surface(l.el);
    if(bg&&!l.el.closest('[data-lowcontrast]')){
-     const tc=rgb(cs.color);const eff=over(tc,bg);const got=ratio(eff,bg);
+     const tc=rgb(cs.color);for(let e=l.el;e;e=e.parentElement)tc.a*=parseFloat(getComputedStyle(e).opacity);const eff=over(tc,bg);const got=ratio(eff,bg);
      const large=size>=24||(size>=18.66&&wt>=700);const need=large?3:4.5;
      if(got<need){
        // The site's signature payoff (heavy orange display type on bone) measures 2.4:1, under the 3:1
@@ -1226,7 +1230,7 @@ class session:
     async def __aenter__(self):
         from playwright.async_api import async_playwright
         self._pw = await async_playwright().start()
-        self._b = await self._pw.chromium.launch()
+        self._b = await launch(self._pw)
         return self
 
     async def __aexit__(self, *exc):
@@ -1330,15 +1334,19 @@ def _cli(argv):
         if not tpl:
             print("scaffold poster|page <name>"); return 2
         dest = os.path.join(ROOT, "scratchpad", f"shik_{name}.py")
+        if os.path.exists(dest):          # it replaced a shipped example and exited 0
+            print("already exists, not overwritten:", os.path.relpath(dest, ROOT)); return 2
         io.open(dest, "w", encoding="utf-8").write(tpl.format(name=name))
         print("wrote", os.path.relpath(dest, ROOT)); return 0
     if cmd == "gate" and len(argv) >= 3:
         html = io.open(argv[2], encoding="utf-8").read()
         kind = argv[3] if len(argv) > 3 else "page"
-        W, H = SIZES["mobile"] if kind == "page" else SIZES["feed"]
-        r = render_sync(html, os.path.join(ROOT, "out", "shikshaq", "_gate.png"), W, H, kind=kind)
+        if kind not in ("page", "poster", "story"):
+            print("gate <file.html> page|poster|story"); return 2
+        W, H = SIZES[{"page": "mobile", "poster": "feed", "story": "story"}[kind]]
+        r = render_sync(html, os.path.join(ROOT, "out", "shikshaq", "_gate.png"), W, H, kind="page" if kind == "page" else "poster")
         return 0 if r.clean else 1
-    print(__doc__.split("HOW TO USE")[-1]); return 0
+    print(__doc__.split("HOW TO USE")[-1]); return 0 if cmd in ("", "help", "-h", "--help") else 2
 
 
 if __name__ == "__main__":

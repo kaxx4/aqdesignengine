@@ -111,4 +111,65 @@ pub_digest = open(os.path.join(bw.PUB, "DIGEST.md"), encoding="utf-8").read()
 ok("99,999" not in pub_digest and pc2 not in pub_digest, "public DIGEST.md carries no private claim text")
 ok("99,999" in bw.digest(write=False, private=True), "the private digest does carry it")
 
+# ---- 13. the 2026-12-25 audit. Every one of these was reproduced against the old module first ----
+pub = lambda: open(bw.LEDGERS["public"], encoding="utf-8").read()
+
+bw.LEDGERS = {"public": os.path.join(bw.PUB, "ledger.jsonl"), "private": os.path.join(bw.PRIV, "ledger.jsonl")}
+a1, _ = bw.add_claim("The headline partner fee is Rs 5k", "fact", "VOICE")
+_, st = bw.add_claim("The headline partner fee is Rs 5k", "fact", "VOICE", tags=["riya-negotiation"], private=True)
+ok("ALREADY PUBLIC" in st and "riya-negotiation" not in pub(),
+   "re-asserting a public claim with --private does not publish its private tags")
+a2, st = bw.add_claim("The headline partner fee is Rs 9L", "fact", "VOICE", private=True)
+ok(a2 != a1 and "9L" not in pub(), "a private claim differing only in its NUMBER is a new private claim")
+for bad in (lambda: bw.feedback("cdeadbeef", "reject", "Mr Sen paid 9L"), lambda: bw.link(a1, "cdeadbeef", "x")):
+    try: bad(); raised = False
+    except KeyError: raised = True
+    ok(raised and "Mr Sen" not in pub(), "a mistyped claim id is an error, not a line in the public ledger")
+bw.link(a1, a2, "Riya came through")
+ok("Riya came" not in pub() and a2 not in pub(), "a link that touches a private claim stays private")
+
+e1, _ = bw.add_claim("Do use emoji in captions", "rule", "VOICE")
+e2, st = bw.add_claim("Do not use emoji in captions", "rule", "VOICE", supersedes=e1)
+S = bw.load()
+ok(st == "new" and S["claims"][e1]["superseded_by"] == e2 and e2 in bw.live(S),
+   "a correction that only adds NOT replaces the old rule (it was swallowed as a duplicate)")
+s1, _ = bw.add_claim("The evening had 12 food stalls", "fact", "VOICE")
+s2, st = bw.add_claim("The evening had 45 food stalls", "fact", "VOICE", supersedes=s1)
+ok(st == "new" and s1 not in bw.live(bw.load()), "a correction that only changes a number replaces the old one")
+
+r1, _ = bw.add_claim("Headlines may use lens flare for energy", "design", "VOICE", conf=0.5)
+bw.feedback(r1, "reject", "no"); bw.feedback(r1, "reject", "still no")
+_, st = bw.add_claim("Headlines may use lens flare for energy", "design", "VOICE")
+ok("RETIRED" in st and r1 not in bw.live(bw.load()), "typing a twice-rejected claim again does not revive it, and says so")
+bw._append("public", dict(op="unretire", ref=r1)); bw.heal(quiet=True)
+ok(r1 in bw.live(bw.load()), "unretire survives the next heal (the reject count re-retired it at once)")
+
+with open(bw.LEDGERS["public"], "a", encoding="utf-8") as f:
+    f.write('{"op":"reinforce","ts":1.0}\n{"op":"use","ref":"x","ts":"soon"}\n{"op":"claim","id":"c1","te')   # torn, no newline
+t1, _ = bw.add_claim("Volunteers bring their own water bottles", "fact", "VOICE")
+ok(t1 in bw.live(bw.load()), "a claim appended after a torn line survives, and malformed records stop nothing")
+line = [l for l in pub().splitlines() if '"op":"fb"' in l][-1]
+rej = lambda: sum(c["reject"] for c in bw.load()["claims"].values())
+before_n = rej()
+with open(bw.LEDGERS["public"], "a", encoding="utf-8") as f: f.write(line + "\n")
+ok(rej() == before_n, "one event that a union merge kept twice counts once")
+
+p1, _ = bw.add_claim("Sunday classes start from the north gate of the park near the lake", "fact", "VOICE", private=True)
+bw._append("public", dict(op="claim", id="cpublic01", text="Sunday classes start from the north gate of the park near the lake side", kind="fact", home="VOICE", tags=[], src="", conf=.9))
+bw.heal(quiet=True)
+ok("cpublic01" in bw.live(bw.load()), "heal never replaces a public claim with a private one other clones cannot see")
+
+page = open(os.path.join(bw.PUB, "CLAIMS.md"), encoding="utf-8").read()
+real, bw._now = bw._now, lambda: real_now + 40 * 86400
+real_now = real(); bw.heal(quiet=True); bw._now = real
+ok(open(os.path.join(bw.PUB, "CLAIMS.md"), encoding="utf-8").read() == page,
+   "CLAIMS.md does not change when nothing but the date has (it was a 594-line diff on every brief)")
+
+inbox = os.path.join(bw.PRIV, "inbox")
+ids = [bw.add_inbox(f"dump {k}") for k in range(3)]
+os.remove(os.path.join(inbox, ids[0] + ".md"))
+fourth = bw.add_inbox("dump 3")
+ok(fourth not in ids and open(os.path.join(inbox, ids[2] + ".md"), encoding="utf-8").read() == "dump 2",
+   "deleting an old inbox dump never makes a new one overwrite another")
+
 print(f"ALL {n} ASSERTIONS PASSED")

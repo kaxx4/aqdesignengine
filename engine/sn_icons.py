@@ -90,14 +90,16 @@ def _stipple(im, seed):
     return Image.fromarray(a, "RGBA")
 
 
-async def build(out_dir=None):
+async def build(out_dir=None, only=None):
     from playwright.async_api import async_playwright
-    out_dir = out_dir or sn.KIT; done = []; only = sys.argv[1:]
+    out_dir = out_dir or sn.KIT; done = []; only = only or list(ICONS)
+    if set(only) - set(ICONS):
+        raise ValueError(f"unknown icon(s) {sorted(set(only) - set(ICONS))}. Known: {', '.join(ICONS)}")
     async with async_playwright() as pw:
         br = await pw.chromium.launch(args=["--allow-file-access-from-files", "--no-sandbox"], executable_path=os.environ.get("CHR"))
         pg = await br.new_page(device_scale_factor=2, viewport={"width": 700, "height": 700})
         for k, (fn, (vw, vh), amp) in ICONS.items():
-            if only and k not in only: continue
+            if k not in only: continue
             html = (f'<!doctype html><html><head><style>{sn._fontface()}html,body{{margin:0;background:transparent}}</style></head>'
                     f'<body><svg width="{vw}" height="{vh}" viewBox="0 0 {vw} {vh}" xmlns="http://www.w3.org/2000/svg">{fn()}</svg></body></html>')
             hp = os.path.join(out_dir, f"_icon_{k}.html"); open(hp, "w").write(html)
@@ -111,4 +113,4 @@ async def build(out_dir=None):
 
 
 if __name__ == "__main__":
-    asyncio.run(build())
+    asyncio.run(build(only=sys.argv[1:]))

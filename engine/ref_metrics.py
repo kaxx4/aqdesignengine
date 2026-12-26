@@ -39,7 +39,7 @@ def analyze(path):
     else: vdr=0
     # structure/ACC proxy: edge alignment — Sobel, then how peaked are edge histograms (aligned edges = sharp peaks)
     g=small.convert("L").filter(ImageFilter.FIND_EDGES)
-    ga=np.asarray(g)
+    ga=np.asarray(g)[1:-1,1:-1]   # PIL copies the 1px border through unfiltered
     vprof=ga.sum(0); hprof=ga.sum(1)
     def peakiness(p):
         p=p/ (p.sum()+1e-6); 

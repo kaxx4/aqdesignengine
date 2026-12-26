@@ -137,8 +137,9 @@ def theme_launch(T=None, F=None, dress=None):
     F = dict(F or sn.FACTS, weekday="MONDAY")
     Wd, Ht = SIZES["feed"]; d, px, top = (510, 52, 392) if dress else (570, 22, 336); R = 846          # R: centre x of the right column
     ph = T["photo"]
-    inner = ""
-    if ph:
+    if not ph:
+        raise ValueError("theme_dress / theme_launch need a photo: set sn_carousel.GROUP['photo'] or THEME['photo'] = (file in photos/, 'cx% cy%')")
+    if not dress:
         src = "file:///" + os.path.join(sn.PHOTOS, ph[0]).replace(chr(92), "/")
         inner = (f'<img src="{src}" style="position:absolute;left:50%;top:50%;width:{ph[2] if len(ph) > 2 else 150}%;height:auto;'
                  f'transform:translate(-{ph[1].split()[0]},-{ph[1].split()[1]})">')
@@ -170,14 +171,15 @@ def theme_dress():
 
 def story_early_sold(F=sn.FACTS):
     """Story: the owner's 'SOLD OUT' sash (kit/sold_out_banner.png, 2026-12-08) across the early-bird story. No price is shown: none has been given.
-    The logo is shrunk and lifted so the sash, which is thick, lands below it; details sit above the band kept clear for Instagram's link sticker."""
+    The logo is shrunk and lifted so the sash, which is thick, lands below it, and every line sits below the sash (it used to cover the 'EA' of EARLY BIRD
+    and the foot of the logo). That leaves about 1600 to 1680 clear, so put Instagram's link sticker on the gifts or leave it off."""
     Wd, Ht = SIZES["story"]
-    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=100, k=.85, deco=False),
-        img("sold_out_banner.png", -30, 572, w=1140, z=40, extra="filter:drop-shadow(0 14px 0 rgba(0,0,0,.5));"),
-        line("EARLY BIRD", 1198, 560, bold=True),
-        line("MONDAY, 28 DECEMBER", 1334, 800, bold=True),
-        line(F["time"], 1394, 340, bold=True),
-        line(F["venue_short"], 1450, 600),
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=36, k=.7, deco=False),
+        img("sold_out_banner.png", -30, 580, w=1140, z=40, extra="filter:drop-shadow(0 14px 0 rgba(0,0,0,.5));"),
+        line("EARLY BIRD", 1345, 560, bold=True),
+        line("MONDAY, 28 DECEMBER", 1432, 800, bold=True),
+        line(F["time"], 1490, 340, bold=True),
+        line(F["venue_short"], 1540, 600),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 def dj_reveal():

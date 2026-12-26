@@ -22,15 +22,13 @@ Kinds: announce | countdown | tickets_open | sold_out | save_the_date | teaser_f
 
 CLI:   PYTHONIOENCODING=utf-8 python engine/discodiwali.py            -> renders the demo set to out/discodiwali/
 """
-import asyncio, base64, datetime, os, sys, importlib.util
+import asyncio, base64, datetime, html as _html, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENGINE_DIR = os.path.join(ROOT, "engine")
 if ENGINE_DIR not in sys.path:
     sys.path.insert(0, ENGINE_DIR)
-def _load(n):
-    s = importlib.util.spec_from_file_location(n, os.path.join(ENGINE_DIR, n + ".py"))
-    m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+from boot import load as _load
 core = _load("core"); B = _load("build")
 
 ASSETS = os.path.join(ROOT, "engine", "assets", "disco_diwali") + os.sep
@@ -138,7 +136,7 @@ def validate_brief(kind, content, canvas):
 def _fit(text, size, max_w, weight=700):
     """Shrink a size until the estimated width fits. Uppercase grotesque averages ~0.64em a glyph; the DOM gate
     (reconcile.measure_dom) is the real check, this only stops the obvious overflow before it renders."""
-    est = lambda s: len(text) * s * (0.66 if weight >= 700 else 0.62)
+    est = lambda s: len(_html.unescape(text)) * s * (0.66 if weight >= 700 else 0.62)
     while est(size) > max_w and size > 18:
         size -= 2
     return size
@@ -153,6 +151,8 @@ class Poster:
             raise ValueError(f"mask must be one of {MASKS}, got {mask!r}")
         if typo not in TYPOS:
             raise ValueError(f"typo must be one of {TYPOS}, got {typo!r}")
+        # supplied copy is TEXT: "Food <b stalls" used to swallow everything after it
+        content = {k: _html.escape(v, quote=False) if isinstance(v, str) and k != "photo" else v for k, v in content.items()}
         self.kind, self.c, self.canvas, self.style, self.mask, self.typo = kind, content, canvas, style, mask, typo
         if kind in ("story_launch", "wa_poster", "story_ref", "poster_ref"):
             style = self.style = "photo"                      # these kinds ARE the photo direction
@@ -286,6 +286,14 @@ class Poster:
         if ts != 1 and label in ("date", "month", "time", "status", "note"):
             mid = S(1105) + self.dy_info                  # just above the date: scaled type spreads its lines DOWN from it,
             cy = round(mid + (cy - mid) * ts)             # otherwise bigger type simply lands on its neighbours
+        fs = re.search(r"font-size:(\d+)px", css)
+        if fs and "<" not in html:                        # plain supplied text: shrink to the room there is, never run off it
+            size, n = int(fs.group(1)), len(_html.unescape(html))
+            if label == "sub1":                           # the title's notch was cut for "MASQUERADE SANGEET", 18 characters
+                size = round(size * min(1, 18 / max(n, 1)))
+            elif label != "sub2":
+                size = _fit(html, size, (self.W - 120) / ts)
+            css = css.replace(fs.group(0), f"font-size:{size}px")
         tf = "translate(-50%,-50%)" + (f" scale({ts})" if ts != 1 else "")
         self.parts.append(f'<div data-tag="{label}" style="position:absolute;left:{cx}px;top:{cy}px;transform:{tf};white-space:nowrap;'
                           f'line-height:1;color:{OFFWHITE};z-index:{z};{css}">{html}</div>')
@@ -314,21 +322,21 @@ class Poster:
         cx = self._tcx
         b = self._tbottom
         if self.neutral_only:                        # launch pack: the edition name is a real line of type, not a caption (user, 2026-10-13)
-            self.raw("sub1", "MASQUERADE SANGEET", cx, S(b - 118) + self.dy_title, S(640), S(52),
+            self.raw("sub1", self._edition()[0], cx, S(b - 118) + self.dy_title, S(640), S(52),
                      "font-family:var(--e);font-weight:600;font-size:%dpx;letter-spacing:.34em;text-indent:.34em" % S(46))
         else:
-            self.raw("sub1", "MASQUERADE SANGEET", cx, S(b - 108) + self.dy_title, S(560 * min(self.title_scale, 1.0)), S(40),
+            self.raw("sub1", self._edition()[0], cx, S(b - 108) + self.dy_title, S(560 * min(self.title_scale, 1.0)), S(40),
                      "font-family:var(--e);font-weight:600;font-size:%dpx;letter-spacing:.34em;text-indent:.34em" % S(26))
         if self.neutral_only:                        # NeutralFace is an uppercase face: a small tracked gold EDITION, not a 58px serif word
-            self.raw("sub2", "Edition", cx, S(b - 50) + self.dy_title, S(210), S(34),
+            self.raw("sub2", self._edition()[1], cx, S(b - 50) + self.dy_title, S(210), S(34),
                      f"font-family:var(--e);font-weight:600;font-size:{S(28)}px;letter-spacing:.42em;text-indent:.42em;color:{self.GL}")
         else:
-            self.raw("sub2", "Edition", cx, S(b - 52) + self.dy_title, S(260), S(60),
+            self.raw("sub2", self._edition()[1], cx, S(b - 52) + self.dy_title, S(260), S(60),
                      f"font-family:var(--s);font-style:italic;font-size:{S(58)}px;color:{self.GL}")
 
     def _day_rest(self):
         day, _, rest = self.c["date"].upper().partition(" ")
-        return day.rstrip("TH"), rest
+        return re.sub(r"(?<=\d)(ST|ND|RD|TH)$", "", day), rest
 
     def _info_editorial(self):
         c, di, W, GL = self.c, self.dy_info, self.W, self.GL
@@ -483,9 +491,13 @@ class Poster:
         self.img("title_lockup.png", tx, ty, tw, z=9, tag="title", extra="filter:url(#ca);" if self.style == "blue" else "")
         self.box("title", S(30) + cx_shift, S(y_ref) + self.dy_title, S(1160 * scale), S(670 * scale))
 
+    def _edition(self):
+        """The brief's own edition as its two lines: "Masquerade Sangeet Edition" -> "MASQUERADE SANGEET", "Edition"."""
+        a, _, b = self.c["edition"].rpartition(" ")
+        return _html.escape(_html.unescape(a).upper(), quote=False), b
+
     def edition(self, y_sub=950, y_ed=1000):
-        e = self.c["edition"]
-        a, _, b = e.rpartition(" ")            # "Masquerade Sangeet Edition" -> bold "Masquerade Sangeet" / light "Edition"
+        a, _, b = self.c["edition"].rpartition(" ")
         cx = S(673)
         self.line("sub1", a, S(y_sub) + self.dy_title, S(46), cx=cx, max_w=S(620))
         self.line("sub2", b, S(y_ed) + self.dy_title, S(44), weight=400, cx=cx, max_w=S(300))
@@ -625,8 +637,8 @@ class Poster:
         t = .6034                                         # ball-free title lockup: visible outline 35..1071 x 461..1012
         self.img("title_lockup_noball.png", round(35 - 265 * t), round(461 - 401 * t), round(2000 * t), z=9, tag="title")
         self.box("title", 35, 461, 1036, 551)
-        self.raw("sub1", "MASQUERADE SANGEET", 612, 917, 520, 44, "font-family:var(--e);font-weight:600;font-size:38px")
-        self.raw("sub2", "Edition", 612, 962, 170, 40, "font-family:var(--e);font-weight:400;font-size:37px")
+        self.raw("sub1", self._edition()[0], 612, 917, 520, 44, "font-family:var(--e);font-weight:600;font-size:38px")
+        self.raw("sub2", self._edition()[1], 612, 962, 170, 40, "font-family:var(--e);font-weight:400;font-size:37px")
         link = c.get("link", "Link in bio")
         nolink = link is False                            # WhatsApp: nothing to link to, so no pill, and the info lines drop into the freed space
         dy = 62 if nolink else 0
@@ -689,9 +701,9 @@ class Poster:
         t = .59                                            # title lockup, no ball: visible outline 38..1051 x 480..1018
         self.img("title_lockup_noball.png", round(38 - 265 * t), round(480 - 401 * t), round(2000 * t), z=9, tag="title")
         self.box("title", 38, 480, 1013, 538)
-        self.raw("sub1", "MASQUERADE SANGEET", 617, 938, 520, 46,
+        self.raw("sub1", self._edition()[0], 617, 938, 520, 46,
                  "font-family:var(--e);font-weight:600;font-size:40px")
-        self.raw("sub2", "Edition", 617, 981, 180, 42, "font-family:var(--e);font-weight:400;font-size:38px")
+        self.raw("sub2", self._edition()[1], 617, 981, 180, 42, "font-family:var(--e);font-weight:400;font-size:38px")
         if c.get("banner"):                               # SOLD OUT variant (user, 2026-10-24: "phase 1 sold out"): the phase is the hero line, the speckled banner crosses under it, no link pill
             self.raw("phase", c["status"], 541, 1190, 960, 150, "font-family:var(--e);font-weight:700;font-size:128px")
             bw = 1060; bh = round(bw * 470 / 2000); by = 1420 - bh // 2
@@ -779,8 +791,8 @@ class Poster:
         self.box("title", tx, ty, 800, 425)
         # The edition lines are NOT tucked into the title's notch here (they are on the posters): at DP size a tucked 33px line is unreadable.
         # They sit as a clear centred pair below the lockup: 46px bold MASQUERADE SANGEET, 40px regular EDITION.
-        self.raw("sub1", "MASQUERADE SANGEET", 540, 820 + DY + TY, 560, 54, "font-family:var(--e);font-weight:600;font-size:46px;letter-spacing:.01em")
-        self.raw("sub2", "Edition", 540, 874 + DY + TY, 190, 46, "font-family:var(--e);font-weight:400;font-size:40px")
+        self.raw("sub1", self._edition()[0], 540, 820 + DY + TY, 560, 54, "font-family:var(--e);font-weight:600;font-size:46px;letter-spacing:.01em")
+        self.raw("sub2", self._edition()[1], 540, 874 + DY + TY, 190, 46, "font-family:var(--e);font-weight:400;font-size:40px")
         if self.c.get("date"):
             self.raw("date", self.c["date"], 540, 972, 400, 40, "font-family:var(--e);font-weight:600;font-size:32px")   # optional; sized so its box stays inside the circle at this height
 
@@ -877,7 +889,7 @@ DEMO_DATE = "2026-11-10"
 DEMO = [
     ("announce", dict(edition="Masquerade Sangeet Edition", date="10th November, 2026", time="4:30 PM Onwards",
                       status="Ticket sales open soon", note="More details to follow", cta="Link in bio")),
-    ("countdown", dict(edition="Masquerade Sangeet Edition", date="10th November, 2026", days=days_to_go(DEMO_DATE), cta="Link in bio")),
+    ("countdown", dict(edition="Masquerade Sangeet Edition", date="10th November, 2026", days=max(1, days_to_go(DEMO_DATE)), cta="Link in bio")),
     ("tickets_open", dict(edition="Masquerade Sangeet Edition", headline="Tickets are live", date="10th November, 2026", cta="Link in bio")),
     ("sold_out", dict(edition="Masquerade Sangeet Edition", date="10th November, 2026", thanks="Thank you for the love")),
     ("save_the_date", dict(edition="Masquerade Sangeet Edition", day="10", month="November", year="2026", time="4:30 PM Onwards", cta="Link in bio")),

@@ -6,7 +6,10 @@ import numpy as np
 def critique(path):
     im=Image.open(path).convert("RGB")
     arr=np.asarray(im.resize((216,270))).astype(int)
-    bg=arr[2,2]; dist=np.abs(arr-bg).sum(2); content=(dist>45)
+    # modal colour of the border ring, not one corner pixel (a frame or corner sticker flipped it)
+    ring=np.concatenate([arr[:16].reshape(-1,3),arr[-16:].reshape(-1,3),arr[:,:13].reshape(-1,3),arr[:,-13:].reshape(-1,3)])
+    b=ring//24; code=b[:,0]*121+b[:,1]*11+b[:,2]
+    bg=np.median(ring[code==np.bincount(code).argmax()],axis=0); dist=np.abs(arr-bg).sum(2); content=(dist>45)
     H2,W2=content.shape
     quads={"TL":content[:H2//2,:W2//2].mean(),"TR":content[:H2//2,W2//2:].mean(),
            "BL":content[H2//2:,:W2//2].mean(),"BR":content[H2//2:,W2//2:].mean()}
