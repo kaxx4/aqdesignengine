@@ -204,7 +204,7 @@ def bulb_lights(p, x=0, y=0, scale=1.0, z=8):
 # ── 8. SMALL TREE ──────────────────────────────────────────────────────────────────────────────
 def small_tree(p, x=0, y=0, scale=1.0, z=8, seed=8):
     g = _G(p, scale); r = random.Random(seed)
-    s = f'<rect x="184" y="370" width="34" height="74" fill="#7A3524"/>'
+    s = '<rect x="184" y="370" width="34" height="74" fill="#7A3524"/>'
     s += g.spray(RED, '<rect x="184" y="370" width="34" height="74" fill="FILL"/>', g.lin(0, 370, 0, 444, [(0, .9), (1, .1)]), seed=1)
     tiers = [(60, 150, 62), (110, 218, 96), (162, 292, 126), (220, 378, 156)]
     for i, (t, b, hw) in enumerate(reversed(tiers)):

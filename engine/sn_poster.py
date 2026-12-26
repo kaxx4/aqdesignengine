@@ -242,13 +242,14 @@ EVENT_DAY = _dt.date(2026, 12, 28)          # FACTS["date"] as a date, for the c
 def link_pill(cy, text="LINK IN BIO", z=14, arrow="right", w=380):
     """A 'link in bio' pill in the footer pill's language: translucent dark glass, thin gold keyline, NeutralFace bold."""
     h = 62
+    d = "M12 5v14M6 13l6 6 6-6" if arrow == "down" else "M5 12h14M13 6l6 6-6 6"
     return (f'<div style="position:absolute;left:{W // 2 - w // 2}px;top:{cy - h // 2}px;width:{w}px;height:{h}px;box-sizing:border-box;'
             f'display:flex;align-items:center;justify-content:center;gap:14px;border-radius:999px;'
             f'background:rgba(120,112,138,.55);border:2px solid #C9A24B;font-family:NF;font-weight:700;font-size:30px;'
             f'letter-spacing:{TRACK};color:#fff;line-height:1;z-index:{z}">'
             f'<span>{_html.escape(text)}</span>'
             f'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" '
-            f'stroke-linejoin="round"><path d="{'M12 5v14M6 13l6 6 6-6' if arrow == 'down' else 'M5 12h14M13 6l6 6-6 6'}"/></svg></div>')
+            f'stroke-linejoin="round"><path d="{d}"/></svg></div>')
 
 
 def _heart_after(size=40, gap=10):
@@ -287,10 +288,12 @@ def save_the_date(F=FACTS):
 def countdown(F=FACTS, days=None):
     """Title shrunk to the top so a giant day count can be the hero."""
     days = days if days is not None else (EVENT_DAY - _dt.date.today()).days
+    if days < 0:
+        raise ValueError(f"countdown: {F['date']} was {-days} day(s) ago")
     Wd, Ht = SIZES["feed"]
     unit = "DAY TO GO" if days == 1 else "DAYS TO GO"
-    return Wd, Ht, _frame(Wd, Ht, title(dy=-10, k=.72),
-        line(str(days), 715, 150 * len(str(days)), bold=True), line(unit, 860, 470, bold=True),
+    hero = [line(str(days), 715, 150 * len(str(days)), bold=True), line(unit, 860, 470, bold=True)] if days else [line("TODAY", 780, 640, bold=True)]
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-10, k=.72), *hero,
         line(f'{F["date"]}  /  {F["venue"]}', 928, 760))
 
 
@@ -333,14 +336,14 @@ def tickets_open(F=FACTS):
         line(f'{F["date"]}  /  {F["time"]}', 975, 560), line(F["venue"], 1022, 470))
 
 
-def early_bird(F=FACTS, price="RS 650", opens="8TH DECEMBER", time="6 PM"):
+def early_bird(F=FACTS, price="RS 650", opens="8TH DECEMBER", time="6 PM", head="EARLY BIRD TICKETS"):
     """Early bird ticket sale (owner, 2026-12-07: price 600rs per spot, changed to 650 the same day, date 8/12/2026, 6 PM; first called "phase 1", corrected to
     "early bird" the same day). The date and time are read as when the sale opens, since the event itself is FACTS["date"];
     price, sale date and time are arguments, not facts of the event."""
     Wd, Ht = SIZES["feed"]
-    sale = f"ON SALE {opens} \u00b7 {time}"
+    sale = f"ON SALE {opens}" + (f" \u00b7 {time}" if time else "")
     return Wd, Ht, _frame(Wd, Ht, title(),
-        line("EARLY BIRD TICKETS", 866, 720, bold=True),
+        line(head, 866, 720, bold=True),
         line(price, 940, 170 * len(price) / 3.2, bold=True),
         line("PER SPOT", 998, 200, bold=True),
         line(sale, 1052, 600, rich=_on_sale(opens, time)))
@@ -352,13 +355,13 @@ def _on_sale(opens, time=""):
     return f'ON SALE <b style="font-weight:700">{_html.escape(day)}</b> {_html.escape(rest)}{t}'
 
 
-def early_bird_story(F=FACTS, price="RS 650", opens="8TH DECEMBER", time="6 PM"):
+def early_bird_story(F=FACTS, price="RS 650", opens="8TH DECEMBER", time="6 PM", head="EARLY BIRD TICKETS"):
     """9:16 early bird story, laid out like story(): title below the lights, copy under it, the band ~1420-1680 left clear
     for Instagram's link sticker, footer pill lifted off the bottom edge. No link-in-bio pill: no link was given."""
     Wd, Ht = SIZES["story"]
-    sale = f"ON SALE {opens} \u00b7 {time}"
+    sale = f"ON SALE {opens}" + (f" \u00b7 {time}" if time else "")
     return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=230, k=1.0),
-        line("EARLY BIRD TICKETS", 1128, 860, bold=True),
+        line(head, 1128, 860, bold=True),
         line(price, 1232, 170 * len(price) / 3.2 * 1.2, bold=True),
         line("PER SPOT", 1306, 250, bold=True),
         line(sale, 1372, 720, rich=_on_sale(opens, time)),
@@ -408,11 +411,61 @@ def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS"):
         gift_pile(Ht, Wd), footer_strip(Ht, Wd)])
 
 
+def _phase_lines(price, day, month, time, head, extra, story):
+    """The three loud lines (head, date, price), PER SPOT, and an optional extra line (spot count), for feed or story."""
+    when = f"ON THE {day} {month}" + (f", {time}" if time else "")
+    if story:
+        dy = -40 if extra else 0
+        out = [line(head, 820 + dy, 940, bold=True), line(when, 965 + dy, 900, bold=True),
+               line(price, 1168 + dy, 960, bold=True), line("PER SPOT", 1332 + dy, 360, bold=True)]
+        if extra:
+            out.append(line(extra, 1396, 300, bold=True))
+        return out
+    dy = -18 if extra else 0
+    out = [line(head, 494 + dy, 840, bold=True), line(when, 622 + dy, 860, bold=True),
+           line(price, 816 + dy, 940, bold=True), line("PER SPOT", 976 + dy, 330, bold=True)]
+    if extra:
+        out.append(line(extra, 1052, 280, bold=True))
+    return out
+
+
+def phase1(F=FACTS, price="RS 750", day="11TH", month="DECEMBER", time="6 PM", head="PHASE ONE", extra=None):
+    """Phase 1 ticket sale (owner, 2026-12-10: Rs 750, on sale 11/12/2026, 6 PM), laid out like the owner's Disco Diwali phase-one poster:
+    the headline, the date and the price are the three loud lines, the logo steps back. Type only, in NeutralFace; none of that poster's ground,
+    ticket art or logo is used. The photo ground, when wanted, is BG_PHOTO."""
+    Wd, Ht = SIZES["feed"]
+    return Wd, Ht, _frame(Wd, Ht, title(dy=-30, k=.4, deco=False, tree=False), *_phase_lines(price, day, month, time, head, extra, False))
+
+
+def phase1_story(F=FACTS, price="RS 750", day="11TH", month="DECEMBER", time="6 PM", head="PHASE ONE", extra=None):
+    """9:16 cut: same lines, the band ~1420-1680 left clear for Instagram's link sticker."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=60, k=.68, deco=False, tree=False),
+        *_phase_lines(price, day, month, time, head, extra, True), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+
+def phase2(F=FACTS): return phase1(F, price="RS 850", day="14TH", head="PHASE TWO")
+def phase2_story(F=FACTS): return phase1_story(F, price="RS 850", day="14TH", head="PHASE TWO")
+
+
+# Phase 3 (owner, 2026-12-19): Rs 900 per spot, on the 20th of December, 6 PM onwards
+def phase3(F=FACTS): return phase1(F, price="RS 900", day="20TH", time="6 PM ONWARDS", head="PHASE THREE")
+def phase3_story(F=FACTS): return phase1_story(F, price="RS 900", day="20TH", time="6 PM ONWARDS", head="PHASE THREE")
+
+
+def community_phase(F=FACTS):
+    """Community phase (owner, 2026-12-10: Rs 700, 11th December, 50 spots). No sale time was given, so none is shown."""
+    return phase1(F, price="RS 700", time="", head="COMMUNITY PHASE", extra="50 SPOTS")
+
+
+def community_phase_story(F=FACTS):
+    return phase1_story(F, price="RS 700", time="", head="COMMUNITY PHASE", extra="50 SPOTS")
+
+
 def sold_out(F=FACTS):
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, _frame(Wd, Ht, title(),
-        line("SOLD OUT", 870, 640, bold=True), line(f'SEE YOU ON {F["date"]}', 965, 600),
-        line(F["cause"], 1018, 330, bold=True), _heart_after(34, 8))
+        line("SOLD OUT", 870, 640, bold=True), line(f'SEE YOU ON {F["date"]}', 965, 600))   # the footer carries the cause line
 
 
 def group_full(F=FACTS, n=1):
@@ -529,27 +582,41 @@ def welcome(F=FACTS):
 
 KINDS = {"welcome": welcome, "announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
-         "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white, "wa_dp_team": wa_dp_team,
+         "early_bird_story": early_bird_story, "phase1": phase1, "phase1_story": phase1_story, "phase2": phase2, "phase2_story": phase2_story, "phase3": phase3, "phase3_story": phase3_story, "community_phase": community_phase, "community_phase_story": community_phase_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white, "wa_dp_team": wa_dp_team,
          "wa_poster": wa_poster, "group_full": group_full, "throwback": throwback}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
     from playwright.async_api import async_playwright
-    out_dir = out_dir or os.path.join(ROOT, "out", "starry_night", "sn3")
-    os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True); done = []
+    from boot import launch
+    out_dir = os.path.abspath(out_dir or os.path.join(ROOT, "out", "starry_night", "sn3"))
+    os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True); done, missing = [], []
     async with async_playwright() as pw:
-        br = await pw.chromium.launch(args=["--allow-file-access-from-files", "--no-sandbox"], executable_path=os.environ.get("CHR")); pg = await br.new_page(device_scale_factor=scale)
+        br = await launch(pw, args=["--allow-file-access-from-files", "--no-sandbox"]); pg = await br.new_page(device_scale_factor=scale)
         for k in (kinds or KINDS):
-            Wd, Ht, body = KINDS[k]()
+            try: Wd, Ht, body = KINDS[k]()
+            except ValueError as e: missing.append(f"{k} ({e})"); continue
             hp = os.path.join(out_dir, "_html", k + ".html"); open(hp, "w", encoding="utf-8").write(page(Wd, Ht, body))
             await pg.set_viewport_size({"width": Wd, "height": Ht}); await pg.goto("file:///" + hp.replace("\\", "/"))
             await pg.wait_for_function("window.__ready===1"); await pg.wait_for_timeout(400)
+            bad = await pg.evaluate("()=>[...document.images].filter(i=>!i.naturalWidth).map(i=>decodeURIComponent(i.src))")
+            if bad:
+                missing += [f"{k} needs {os.path.basename(b)}" for b in bad]; continue
             out = os.path.join(out_dir, k + ".png"); await pg.screenshot(path=out, clip={"x": 0, "y": 0, "width": Wd, "height": Ht})
             done.append(out); print("saved", out)
         await br.close()
+    if missing:      # used to save a poster with a broken-image icon in it, and exit 0
+        raise RuntimeError("not rendered: " + "; ".join(missing) + ". (The owner's photos are git-ignored: copy them into engine/assets/starry_night/photos/.)")
     return done
 
 
 if __name__ == "__main__":
     import sys
-    asyncio.run(render(sys.argv[1:] or None))
+    import sn_carousel, sn_poster as _sn          # noqa: F401  registers the carousel kinds on the imported module, not on __main__
+    bad = [k for k in sys.argv[1:] if k not in _sn.KINDS]
+    if bad:
+        sys.exit(f"unknown kind(s) {bad}. Known: {', '.join(sorted(_sn.KINDS))}")
+    try:
+        asyncio.run(_sn.render(sys.argv[1:] or list(KINDS)))
+    except RuntimeError as e:                     # missing photos: a sentence, not a traceback
+        sys.exit(str(e))

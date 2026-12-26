@@ -14,12 +14,12 @@ export function resolveItem(item, data) {
   it.placeholder = false;
   if (it.bind?.review != null) {
     const r = data.reviews?.[it.bind.review];
-    if (r && r.text && r.id) it.review = { text: r.text, first: r.first || 'A parent', subject: r.subject || 'Maths', cls: r.cls || '' };
+    if (r && r.text && r.id) it.review = { text: r.text, first: r.first || 'A parent', subject: r.subject || null, cls: r.cls || '' };
     else { it.review = { ...PH_REVIEW }; it.placeholder = true; }
   }
   if (it.bind?.tutor != null) {
     const t = data.tutors?.[it.bind.tutor];
-    if (t && t.approved === true && t.name && t.quote) it.tutor = { name: t.name, subject: t.subject || 'Maths', quote: t.quote, photo: t.photo || null };
+    if (t && t.approved === true && t.name && t.quote) it.tutor = { name: t.name, subject: t.subject || null, quote: t.quote, photo: t.photo || null };
     else { it.tutor = { ...PH_TUTOR }; it.placeholder = true; }
   }
   // fill the bound panels: a quote or tutor panel carries the data's words, in its subject's colour, and nothing from the catalog
@@ -38,11 +38,12 @@ export function resolveItem(item, data) {
 // Fill {{review.N.field}} and {{tutor.N.field}} in a WhatsApp message. Returns {text, missing}.
 export function fillTokens(text, data) {
   const missing = [];
-  const out = text.replace(/\{\{(review|tutor)\.(\d+)\.(\w+)\}\}/g, (m, kind, i, f) => {
+  const out = text.replace(/(, )?\{\{(review|tutor)\.(\d+)\.(\w+)\}\}/g, (m, lead = '', kind, i, f) => {
     const row = kind === 'review' ? data.reviews?.[+i] : (data.tutors?.[+i]?.approved ? data.tutors[+i] : null);
     const v = row?.[f];
-    if (!v) { missing.push(m); return `[${kind} ${f} pending]`; }
-    return v;
+    if (row && !v && f === 'subject') return '';        // a review need not name a subject we list
+    if (!v) { missing.push(m); return `${lead}[${kind} ${f} pending]`; }
+    return lead + v;
   });
   return { text: out, missing };
 }

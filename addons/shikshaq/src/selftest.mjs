@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { subjectPalette, C, contrast } from './tokens.mjs';
-import { planWeek, loadBrain } from './brain.mjs';
+import { planWeek, loadBrain, isoWeek, weekOf } from './brain.mjs';
 import { validatePlan } from './validate.mjs';
 import { pickStyle, ACCENT_FOR, loadBank } from './style.mjs';
 
@@ -11,12 +11,15 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 let n = 0;
 const ok = (c, m) => { n++; if (!c) { console.error(`FAIL ${n}: ${m}`); process.exit(1); } };
 const facts = JSON.parse(fs.readFileSync(path.join(root, 'facts/facts.sample.json'), 'utf8'));
-const week = { id: '2026-W41', n: 202641, month: 10 };
+const week = weekOf('2026-W41');
 
 // 1-4 tokens still match the site
-const siteCss = path.join(process.env.SHIKSHAQ_REPO || path.join(root, '..'), 'src/index.css');
-const css = fs.existsSync(siteCss) ? fs.readFileSync(siteCss, 'utf8').toUpperCase() : null; // skipped when no Shikshaq checkout is beside this copy
-for (const k of ['page', 'card', 'muted', 'hairline', 'panel']) ok(!css || css.includes(C[k].toUpperCase()), `token ${k} ${C[k]} missing from src/index.css`);
+// a Shikshaq checkout if there is one, else the snapshot of the site's CSS this repo already carries. Never skipped:
+// with neither file it used to pass every token without reading anything.
+const siteCss = [process.env.SHIKSHAQ_REPO && path.join(process.env.SHIKSHAQ_REPO, 'src/index.css'), path.join(root, '../src/index.css'), path.join(root, '../../engine/assets/shikshaq/source/index.css')].find(p => p && fs.existsSync(p));
+ok(siteCss, 'no site CSS to check the tokens against: set SHIKSHAQ_REPO to a Shikshaq checkout');
+const css = fs.readFileSync(siteCss, 'utf8').toUpperCase();
+for (const k of ['page', 'card', 'muted', 'hairline', 'panel']) ok(css.includes(C[k].toUpperCase()), `token ${k} ${C[k]} missing from ${siteCss}`);
 const spec = { Maths: ['#FCECDE', '#F2A15A'], Science: ['#E3F7EC', '#34B268'], Commerce: ['#E2EAF8', '#4775D1'], Hindi: ['#F9E2E2', '#D74242'] };
 for (const [s, [t, sol]] of Object.entries(spec)) { const p = subjectPalette(s); ok(p.tint === t && p.solid === sol, `${s} palette drifted from VISUAL_LANGUAGE section 3`); }
 ok(contrast(C.ink, C.orange) > 4.5, 'ink on orange must pass AA');
@@ -37,9 +40,22 @@ ok(bad(p => { p.caption += ' Trusted by thousands of parents.'; }).length >= 1, 
 ok(bad(p => { p.caption += ' We have 9,999 papers.'; }).some(e => /9,999|9999/.test(e)), 'an untraceable number must fail');
 ok(bad(p => { p.copy.sub = 'The best teacher guaranteed.'; }).length >= 1, 'superlative must fail');
 
+ok(bad(p => { p.caption = 'We have 9,999 teachers for Classes IV to XII.'; }).some(e => /9,999/.test(e)), 'naming the classes must not switch the number check off');
+
+// which week it is
+ok(isoWeek(new Date('2026-10-04T20:00:00Z')).id === '2026-W41', '01:30 on Monday in Kolkata is Monday, wherever the server is');
+ok(weekOf('2027-W01').n - weekOf('2026-W53').n === 1, 'weeks count on across New Year (they jumped by 48, and the rotation forgot what it had posted)');
+ok(weekOf('2026-W14').month === 4, 'a week takes the month most of it falls in, not the month the plan was run in');
+let refused = 0; for (const id of ['41', '2026-41', '2026-W60', undefined]) try { weekOf(id); } catch { refused++; }
+ok(refused === 4, 'a mistyped week id must be refused, not planned as an invalid date');
+for (let w = 1; w <= 53; w++) {
+  const p = planWeek({ facts, week: weekOf(`2026-W${String(w).padStart(2, '0')}`), brain });
+  ok(p.season === 'puja-break' || !p.posts.some(x => x.copyId === 'st-puja'), `the Puja post was planned in ${p.week} (${p.season})`);
+}
+
 // rotation: the same week planned after a ledger entry must not repeat its copy
-const ledger = { weeks: [{ id: '2026-W40', n: 202640, posts: plan.posts.map(p => ({ copy: p.copyId, subject: p.subject || null, paperId: p.paperId || null })) }] };
-const next = planWeek({ facts, week: { id: '2026-W42', n: 202642, month: 10 }, brain: { ...brain, ledger } });
+const ledger = { weeks: [{ id: '2026-W40', n: weekOf('2026-W40').n, posts: plan.posts.map(p => ({ copy: p.copyId, subject: p.subject || null, paperId: p.paperId || null })) }] };
+const next = planWeek({ facts, week: weekOf('2026-W42'), brain: { ...brain, ledger } });
 const same = next.posts.filter((p, i) => p.copyId === plan.posts[i].copyId).length;
 ok(same <= 1, `rotation repeated ${same} of 3 copy entries from last week`);
 

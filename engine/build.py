@@ -7,11 +7,11 @@ OPTIONAL and chosen per piece. Variety = different choices, including leaving th
 
 Pipeline:  spec -> html_from_spec() -> render_and_audit()  (audit is the gate)
 """
-import asyncio, importlib.util, os, re
+import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-def _load(name):
-    s = importlib.util.spec_from_file_location(name, os.path.join(HERE, name+".py"))
-    m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from boot import load as _load, launch
 core = _load("core"); rhythm = _load("rhythm"); dd = _load("doodles"); audit = _load("audit")
 layout = _load("layout"); reconcile = _load("reconcile")
 
@@ -112,7 +112,7 @@ class RenderSession:
     async def start(self):
         from playwright.async_api import async_playwright
         self._pw = await async_playwright().start()
-        self._browser = await self._pw.chromium.launch()
+        self._browser = await launch(self._pw)
         return self
 
     async def page(self, W, H):
@@ -167,7 +167,7 @@ async def render(html, out_png, W, H, elements=None, color_pairs=None, page_bg=N
                  expect_hero=False, collision_ignore=frozenset(), containers=(),
                  text_pairs=None, cascade_stacks=None, reading_order=None,
                  contains=None, occlusion=None, bleed_tags=None, crop_tags=(),
-                 auto_nudge=False, margin=None):
+                 margin=None):
     """Render + gate. Always: playwright screenshot + audit.py (DOM) + css_var_check (auto,
     zero false positives). OPTIONAL: pass `elements` (and optionally color_pairs/page_bg/
     expect_hero) and render also runs the full layout.preflight static gate for free — the
@@ -208,7 +208,7 @@ async def render(html, out_png, W, H, elements=None, color_pairs=None, page_bg=N
     # what is actually painted underneath (`invisible_fill`, below). The static scan
     # remains available as a manual pre-render diagnostic, like antipattern_scan.
     if elements is not None:
-        # collision_ignore/auto_nudge pass THROUGH. Without them the render-time
+        # collision_ignore passes THROUGH. Without it the render-time
         # convenience gate re-reported by-design overlaps that the caller's own
         # preflight had already accepted — the two gates contradicting each other a
         # few lines apart, which teaches people to distrust both.
@@ -223,15 +223,16 @@ async def render(html, out_png, W, H, elements=None, color_pairs=None, page_bg=N
                                collision_ignore=collision_ignore, containers=containers,
                                text_pairs=text_pairs, cascade_stacks=cascade_stacks,
                                reading_order=reading_order, contains=contains,
-                               occlusion=occlusion, bleed_tags=(bleed_tags or ()),
-                               auto_nudge=auto_nudge)
+                               occlusion=occlusion, bleed_tags=(bleed_tags or ()))
+        # (auto_nudge is preflight's alone. The HTML is already built by now, so nudging only the
+        #  element LIST here printed CLEAN over an overlap that was still in the PNG.)
         # LEARNING SIGNAL: which gate rules fired. brainweb turns a rule that keeps firing
         # into an open gap ("the upstream default is wrong"). Never raises; see brainweb.log_gate.
-        try:
+        # A self-test renders broken pages ON PURPOSE, so nothing it fires is evidence: 33 hits
+        # from one fixture had pushed `off_canvas` over the threshold and opened a false gap.
+        if not os.path.basename(sys.argv[0] or "").startswith("test_"):
             _load("brainweb").log_gate([k for k, v in (_pf or {}).items() if k != "clean" and v],
                                        ctx=name)
-        except Exception:
-            pass
     # The DOM audit and the screenshot both need this html LOADED in a browser.
     # They now share one page load instead of cold-starting a browser each.
     return await _shoot(html, out_png, W, H, name, elements=elements,
@@ -249,7 +250,7 @@ async def _shoot(html, out_png, W, H, name, elements=None, collision_ignore=(),
         await pg.set_content(html, wait_until="load")
         await _settle(pg)
         issues = await audit.audit(html, name, page=pg, canvas=(W, H),
-                                   ignore_pairs=collision_ignore, margin=(M if margin is None else margin),
+                                   ignore_pairs=collision_ignore, margin=margin,
                                    bleed_tags=(bleed_tags or ()))
         # MEASURED geometry, on the page we already have. This is the only check
         # that can see what the hand-maintained (x,y,w,h) tuples structurally
@@ -448,7 +449,7 @@ async def measure_free(html, W, H):
     """Return bounding boxes of .measure elements so a spec can place fillers in REAL gaps."""
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
-        b = await p.chromium.launch(); pg = await b.new_page(viewport={"width":W,"height":H})
+        b = await launch(p); pg = await b.new_page(viewport={"width":W,"height":H})
         await pg.set_content(html, wait_until="load"); await pg.wait_for_timeout(1000)
         boxes = await pg.eval_on_selector_all(".measure",
           "els=>els.map(e=>{const r=e.getBoundingClientRect();return{tag:e.dataset.tag,x:Math.round(r.x),y:Math.round(r.y),b:Math.round(r.bottom),rgt:Math.round(r.right)}})")

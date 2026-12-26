@@ -71,12 +71,12 @@ Do not hand-edit the PNG. Do not patch just that one poster. Follow `CLAUDE.md` 
 2. Write the check/rule so it operates on inputs a build already has, returns issues (empty =
    pass), and skips what it can't resolve rather than guessing.
 3. Prove it with a self-test that reconstructs the exact historical bug — see
-   `scratchpad/test_layout_rules.py` for the pattern (28 assertions, each one a real prior
+   `scratchpad/test_layout_rules.py` for the pattern (each assertion is a real prior
    failure). **A rule you can't demonstrate catching its bug is not done.**
 4. Wire it into `layout.preflight()` only if it is zero-false-positive; otherwise it stays a manual
    diagnostic (see `invisible_craft_scan`'s advisory status for why a noisy hard-fail is worse than
    no check).
-5. Document it — a row in `CLAUDE.md` §10's bug catalog, an entry in `brain/DECISIONS.md`, and (if
+5. Document it — a row in `brain/BUG_CATALOG.md`, an entry in `brain/DECISIONS.md`, and (if
    the repo's Obsidian vault is present) a linked note under `AQ Design Engine/Bug Catalog/`.
 
 This loop is the entire point of the engine. Skipping step 5 means the next session re-discovers
@@ -115,14 +115,12 @@ the same bug from zero.
 ## Self-tests — run before trusting the gate stack
 
 ```bash
-PYTHONIOENCODING=utf-8 python scratchpad/test_layout_rules.py     # bounds/collision/invisible-color/etc.
-PYTHONIOENCODING=utf-8 python scratchpad/test_collision_nudge.py  # auto-nudge separation
-PYTHONIOENCODING=utf-8 python scratchpad/test_invisible_craft.py  # outline/shadow-on-matching-field
-PYTHONIOENCODING=utf-8 python scratchpad/test_doodle_stamp.py     # doodle colour kwarg resolution
+python run_tests.py                 # every suite in parallel, about half a minute
+python run_tests.py layout nudge    # only the suites whose name contains a word
 ```
 
-Run these after any change to `engine/layout.py` or `engine/doodles.py`, and add a new assertion
-whenever step 5 above adds a rule.
+Run it after any change under `engine/`, and add a new assertion whenever step 5 above adds a rule. CI runs the same
+command on every pull request.
 
 ## Brand constants (full detail: `engine/core.py`, `CLAUDE.md` §9)
 
