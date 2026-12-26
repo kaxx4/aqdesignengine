@@ -14,6 +14,7 @@ Notes in this folder have no YAML frontmatter, so there are no `updated:` fields
 |---|---|---|
 | What is this brain, and which doc owns which surface? | [[CONTENT_SYSTEM]] (hub and node map) | the owning doc for that surface |
 | What does the poster engine do today, and what is still manual? | [[ENGINE_STATE]] (single source of truth) | [[ENGINE]] (superseded 2026-10-08; its creative rules now sit in [[ENGINE_STATE]]) |
+| Has this failure happened before, and what guards it? | [[BUG_CATALOG]] | [[DECISIONS]] |
 | Why does a rule exist? | [[DECISIONS]] (running log) | [[SESSION_LOG]] (the feedback that shaped the engine) |
 | How is a generated image judged? | [[VISUAL_REVIEW]] (the looking gate) | [[TASTE]] (decision cascade and craft layer) |
 | What did the 44 reference posters teach? | [[VISUAL_DNA]] | [[INSPIRATION]] and the batch files [[batch_01]] to [[batch_06]] |
@@ -23,7 +24,7 @@ Notes in this folder have no YAML frontmatter, so there are no `updated:` fields
 | How do I run the weekly internal roundup? | [[DISPATCH_PLAYBOOK]] | [[VISUAL_REVIEW]] |
 | What is the voice, and what must never be said? | [[VOICE]] (§9 is the do-not-say list) | [[AQ_FACTS]] for real numbers |
 | What should we post next? | [[IDEATION]] (pillars, post types, rotation) | [[VOICE]] |
-| Brochures, catalogs, impact reports, decks? | [[BROCHURE_CATALOG]] (spec only) | [[CONTENT_SYSTEM]] §4 (build order) |
+| Brochures, catalogs, impact reports? | [[BROCHURE_CATALOG]] (spec only; for a sponsor deck see [[SPONSOR_DECKS]]) | [[CONTENT_SYSTEM]] §4 (build order) |
 | Which number or fact can I use? | [[AQ_FACTS]] (sourced fact bank) | never invent one; gaps are in [[GAPS]] |
 | What events has AQ run, when, where, with whom? | [[EVENTS]] (timeline, built from the events dump) | [[CLAIMS]] for the sourced atoms behind each line |
 | How do I build a sponsor deck or stall pitch? | [[SPONSOR_DECKS]] (slide order, pitch angles, measured design) | private pricing: `python engine/brainweb.py query pricing` |
@@ -45,6 +46,7 @@ Notes in this folder have no YAML frontmatter, so there are no `updated:` fields
 - [[ENGINE]]: superseded 2026-10-08 by [[ENGINE_STATE]]. Kept as a snapshot.
 - [[TASTE]]: the decision cascade and the non-negotiable craft layer.
 - [[VISUAL_REVIEW]]: the looking gate. Numbers are proxies, and a person or agent must look.
+- [[BUG_CATALOG]]: every past failure and its guard, one row each.
 - [[DECISIONS]] and [[SESSION_LOG]]: the rulings, and the reasons behind them.
 - [[AUDIT]]: an early self-audit (2026-07-14). Historical; see §4.
 
@@ -125,7 +127,7 @@ Status as of 2026-10-08. Each item is also flagged inside the note where it occu
 
 - `CLAUDE.md` at the repo root: the operating manual. §11 is the repo map, and §12 is the current state.
 - `AGENTS.md` at the repo root: a pointer to `CLAUDE.md`.
-- `engine/`: the code. `training_samples/reference_posters/`: the 44 references. `out/`: generated output.
+- `engine/`: the code. `training_samples/reference_posters/`: the 74 references. `out/`: generated output.
 - `RECREATION_QUEUE.json`, `STYLE_BANK.json` and `style_judgments/*.json` are data files in this folder. They are not Markdown, so they are not linked here.
 - Source documents (not in this folder):
   - `Desktop/Working Files/AquaTerra/AQ Content dump/`: `aq-master-brief.md`, `AquaTerra_Revenue_Streams.md`, `AquaTerra_Operating_Model.md`, `AquaTerra_Journey_2021_2026.md`, `AquaTerra_Customers.md`, `AquaTerra_Emami_CSR_Proposal_Revised.docx`.

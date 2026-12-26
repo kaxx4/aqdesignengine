@@ -6,15 +6,12 @@ recreations, updated to call the standing gate (§7).
 > [!note] Resolved 2026-10-08: the template below now uses `dd.stamp()`, as [[Stroke-drawn doodles silently discard the requested colour]] and [[Doodles - chips]] require (verified in this file). The template's margin and render call were also out of date with the repo's current template (`M` now 64, to match `build.M`; the render call now passes `elements=`, which runs the reconciliation). Repo `CLAUDE.md` §6 is the fuller copy.
 
 ```python
-import asyncio, os, sys, importlib.util
+import asyncio, os, sys
 # Repo root from THIS FILE's location — never an absolute path. A hardcoded
 # root has broken something five times now; it reached 50 files before a sweep.
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-ENGINE_DIR = os.path.join(os.getcwd(), "engine")
-sys.path.insert(0, ENGINE_DIR)
-def load(n):
-    s = importlib.util.spec_from_file_location(n, os.path.join(ENGINE_DIR, n+".py"))
-    m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+sys.path.insert(0, os.path.join(os.getcwd(), "engine"))
+from boot import load                       # one shared copy of each module: never re-implement this
 core = load("core"); B = load("build"); dd = load("doodles"); lay = load("layout")
 W, H = core.SIZES["feed"]; M = 64          # feed canvas is 1080x1350 — NEVER assume taller (M=64 matches build.M)
 A = core.ACCENTS                            # A[0..6]: pink,mint,lemon,tomato,sky,grape,teal

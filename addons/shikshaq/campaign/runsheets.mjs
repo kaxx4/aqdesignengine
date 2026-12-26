@@ -1,11 +1,12 @@
 // node campaign/runsheets.mjs  -> three run sheets (one per person) and the reply bank, in out/.../texts/
 // Run sheets are checklists generated from the plan. The reply bank is hand-written, gated, and holds only claims the facts file supports.
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import { WEEKS, AQUATERRA } from './plan.mjs';
 import { expand } from './catalog.mjs';
 import { PUSHES } from './wa.mjs';
 import { validateText } from './validate-campaign.mjs';
-const OUT = new URL('../out/campaign-what-is-shikshaq/texts', import.meta.url).pathname;
+const OUT = fileURLToPath(new URL('../out/campaign-what-is-shikshaq/texts', import.meta.url));
 fs.mkdirSync(OUT, { recursive: true });
 const files = t => expand(t).map(i => `${i.dir}/${i.id}.png`).join(', ');
 const gated = t => expand(t).some(i => i.gated);

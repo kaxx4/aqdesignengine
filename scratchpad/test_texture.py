@@ -7,7 +7,7 @@ smears through body copy while every numeric gate reports CLEAN.
 
 Run:  PYTHONIOENCODING=utf-8 python scratchpad/test_texture.py
 """
-import os, sys, re, importlib.util
+import os, sys, importlib.util
 
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ENGINE = os.path.join(os.getcwd(), "engine")

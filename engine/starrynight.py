@@ -21,15 +21,16 @@ Rules (from Disco Diwali, applied):
   R6 the lettering is never rebuilt from a font: every mark is cut or recoloured from the owner's
      wordmark file (owner granted full edit rights, 2026-11-30).
 """
-import base64, io, math, os, random, importlib.util
+import base64, io, math, os, random, sys
 from PIL import Image
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "assets", "starry_night")
 MARKS = os.path.join(ASSETS, "marks")
-_spec = importlib.util.spec_from_file_location("build", os.path.join(HERE, "build.py"))
-B = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(B)
+sys.path.insert(0, HERE)
+from boot import load
+B = load("build")
 
 W, H = 1080, 1350
 NIGHT, BLACK, WHITE = "#0B0B12", "#050505", "#FFFFFF"
