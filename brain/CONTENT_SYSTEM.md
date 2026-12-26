@@ -44,7 +44,8 @@ is missing something general, not that the surface gets a local escape hatch —
 | Voice / copy, any surface | [[VOICE]] | **spec** | n/a — feeds every surface |
 | AQ event messaging (WhatsApp broadcasts, event groups, volunteer comms, 1:1 scripts, event captions) | `.claude/skills/aq-event-messaging/SKILL.md` | **built** (a skill, trained on the Paradox 2026 corpus) | n/a — text only. Not for the Shikshaq addon, which has its own voice |
 | LinkedIn text post | [[IDEATION]] §7 | **spec** | none yet (no canvas needed — text only) |
-| One-pager / brochure / catalog / report / deck | [[BROCHURE_CATALOG]] | **spec** | would extend `build.py`/`core.py` to new `SIZES` + a PDF assembler |
+| Sponsor deck or brochure | [[SPONSOR_DECKS]] | **built** | `engine/deckkit.py` + a per-deck script; the partner data is private and local |
+| One-pager / catalog / report | [[BROCHURE_CATALOG]] | **spec** | would extend `build.py`/`core.py` to new `SIZES` + a PDF assembler |
 
 Reading order for a new task: **this file** → the owning doc for the surface → [[VOICE]] for the
 copy → `CLAUDE.md` §7 gate stack for what must pass before it ships.

@@ -2,3 +2,4 @@ playwright>=1.40
 Pillow>=10.0
 numpy>=1.24
 scipy>=1.10
+fonttools>=4.40    # Starry Night's lettering is drawn from font outlines

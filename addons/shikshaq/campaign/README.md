@@ -6,10 +6,9 @@ DOM it actually drew. Nothing is hand-edited. A weak asset is a missing rule: fi
 ```
 npm run campaign              build everything (about two minutes): 240 images, sheets, phone and WhatsApp previews, all text
 npm run campaign -- --family=faq          one family      (--only=FQ1,FQ2 for named assets)
-npm run campaign:test         36 assertions, each one a failure this build actually hit
+npm run campaign:test         each assertion is a failure this build actually hit
 npm run campaign:wire         pull the Supabase export into the gated slots (see below)
 npm run campaign:final        refuses to finish while any slot still holds placeholder data
-npm run lookbook              one sample of every look on every canvas
 ```
 
 Output is `out/campaign-what-is-shikshaq/` (git-ignored): one folder per family, `_sheets/` contact sheets, `_phones/` story frames with the
@@ -19,7 +18,7 @@ volunteer answers, reel scripts) and `manifest.json` (every asset, its post, aud
 ## Per-week packages and run sheets
 `node campaign/weekset.mjs N` makes the week's contact sheets (feed, stories) and `npm run campaign:weeks` writes `texts/week1..4.md` (every caption, alt text, story and push in posting order), three run sheets (Instagram, Stories, WhatsApp) and `reply-bank.md`. Reels are on hold; their engine is in `reels/`.
 
-## Wiring the data (tomorrow)
+## Wiring the data
 1. Run the queries in `queries.sql` against the Shikshaq project (read-only) and save each result as JSON in `campaign/import/`.
 2. Put the approved tutors in `import/tutors.json`: `[{"name","subject","quote","photo","approved":true}]`. A tutor with `approved` false stays a DRAFT.
 3. `npm run campaign:wire`, then `npm run campaign:final`.

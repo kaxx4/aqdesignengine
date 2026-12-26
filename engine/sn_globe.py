@@ -14,7 +14,7 @@ cream-white with a pink shade, teal roofs became snow.
 Draw with snow_globe(p, x, y, scale). The frame's top-left lands at (x, y)."""
 import math, random
 from starrynight import W
-from sn_kit3 import _spray_filter, _mix
+from sn_kit3 import _spray_filter
 from sn_candy import CANDY_RED, CANDY_PINK, CANDY_GREEN, CANDY_WHITE
 
 MAROON, GREEN_DEEP, GREEN_LIT, GOLD, CREAM, LIT = "#6A0F1E", "#0E4430", "#2F9C60", "#FFC21A", "#F6E6CC", "#FFD98A"
@@ -122,7 +122,7 @@ def snow_globe(p, x=0, y=0, scale=1.0, z=10, seed=3):
                     g.lin(400, 0, 330, 160, [(0, .75), (1, 0)]), seed=3)                 # snow on the window
     trees = _tree(g, 112, 150, [(22, 192, 16), (42, 214, 24), (66, 238, 30)], seed=5, baubles=False)
     trees += _tree(g, 300, 160, [(22, 204, 15), (44, 228, 22), (68, 252, 28)], seed=7, baubles=False)
-    trees += f'<rect x="186" y="228" width="12" height="30" fill="#6B3A22"/>'
+    trees += '<rect x="186" y="228" width="12" height="30" fill="#6B3A22"/>'
     trees += _tree(g, 192, 72, [(14, 128, 34), (40, 166, 52), (72, 204, 68), (106, 244, 84)], seed=9)
     trees += f'<polygon points="{_star(192, 80, 15)}" fill="{GOLD}"/><polygon points="{_star(192, 80, 6)}" fill="#FFF1B8"/>'
     back_snow = "M20 286 C90 246 170 246 240 254 C300 260 350 250 395 270 L395 400 L20 400 Z"
@@ -165,8 +165,8 @@ def snow_globe(p, x=0, y=0, scale=1.0, z=10, seed=3):
         return (f'<path d="M{x0:.1f} {y0:.1f} A{rr} {rr} 0 0 1 {x1:.1f} {y1:.1f}" fill="none" stroke="#fff" '
                 f'stroke-opacity="{op}" stroke-width="{w}" stroke-linecap="round"/>')
     s += arc(196, 246, R - 16, 9, .9) + arc(252, 262, R - 16, 9, .9) + arc(150, 186, R - 12, 4, .55) + arc(30, 70, R - 14, 5, .45)
-    s += (f'<path d="M292 42 Q338 58 362 98 L340 150 Q312 112 276 96 Z" fill="#fff" opacity=".32"/>'
-          f'<path d="M262 104 Q300 118 330 160 L318 196 Q290 152 252 138 Z" fill="#fff" opacity=".18"/>')
+    s += ('<path d="M292 42 Q338 58 362 98 L340 150 Q312 112 276 96 Z" fill="#fff" opacity=".32"/>'
+          '<path d="M262 104 Q300 118 330 160 L318 196 Q290 152 252 138 Z" fill="#fff" opacity=".18"/>')
 
     # ── THE BASE (drawn after the glass so its collar covers the sphere's bottom) ───────────────
     # proportions from the reference: base is ~30% of the height, a low collar the glass sits INTO

@@ -59,7 +59,7 @@ h1,h2,h3,h4,h5,.brand,.btn,.eyebrow,.tag,.tl .hd,.blk strong,dl.meta dd,.today-t
 /* ---------- hero ---------- */
 .hero{padding:56px 0 30px;position:relative}
 .eyebrow{display:inline-block;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--cream);border:3px solid var(--orchid);padding:6px 16px;border-radius:999px;font-weight:900}
-h1{font-weight:900;font-size:clamp(56px,11vw,132px);line-height:.92;letter-spacing:-.02em;margin:22px 0 14px;text-transform:uppercase}
+h1{font-weight:900;font-size:clamp(min(56px,14.4vw),11vw,132px);line-height:.92;letter-spacing:-.02em;margin:22px 0 14px;text-transform:uppercase}
 h1 em{font-style:normal;color:var(--orchid)}
 .lede{max-width:34ch;font-size:clamp(19px,2.4vw,24px);color:var(--muted)}
 .facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;padding:0;list-style:none}
@@ -72,6 +72,8 @@ h1 em{font-style:normal;color:var(--orchid)}
 h2{font-weight:900;font-size:clamp(30px,4.4vw,48px);line-height:1;text-transform:uppercase;letter-spacing:-.01em}
 .section{padding:38px 0}
 .section > .wrap > p.sub{color:var(--muted);margin:10px 0 26px;max-width:60ch}
+/* on a phone the timeline is hidden, so its heading and caption go with it */
+@media (max-width:899px){.overview{display:none}}
 .tl{display:none}
 @media (min-width:900px){
   .tl{display:grid;grid-template-columns:64px repeat(3,1fr);gap:0 18px;padding:22px;border:2px solid var(--line);border-radius:28px;background:var(--panel)}
@@ -97,7 +99,8 @@ h2{font-weight:900;font-size:clamp(30px,4.4vw,48px);line-height:1;text-transform
 .legend .r{display:inline-block;width:22px;border-top:2px dotted var(--cream);margin-right:8px;vertical-align:4px}
 
 /* ---------- day-by-day cards (the semantic schedule) ---------- */
-.day{margin-top:44px}
+.day{margin-top:44px;scroll-margin-top:84px}
+@media (max-width:600px){.day{scroll-margin-top:170px}}   /* the sticky nav wraps to three rows here */
 .day > header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--line)}
 .day h3{font-weight:900;font-size:clamp(28px,4vw,42px);text-transform:uppercase;line-height:1}
 .day h3 b{color:var(--cream)}
@@ -178,7 +181,7 @@ footer .fine{margin-top:26px;font-size:13px;color:#8d8d97}
   </section>
 
   <!-- Overview: decorative timeline (the day-by-day cards below carry every fact) -->
-  <section class="section" aria-labelledby="ov">
+  <section class="section overview" aria-labelledby="ov">
     <div class="wrap">
       <h2 id="ov">At a glance</h2>
       <p class="sub">Dotted lines mark the report-by time. Solid blocks are the match windows.</p>

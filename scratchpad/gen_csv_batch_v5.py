@@ -27,7 +27,7 @@ def load(n):
 core = load("core"); B = load("build"); dd = load("doodles")
 lay = load("layout"); tex = load("tex")
 
-CSV = r"C:\Users\kanis\Downloads\welfare_projects_rows.csv"
+CSV = os.environ.get("AQ_WELFARE_CSV", "welfare_projects_rows.csv")
 ROWS = list(csv.DictReader(io.open(CSV, encoding="utf-8")))
 OBJ = collections.Counter(r["objective"] for r in ROWS)
 LOC = collections.Counter(r["location"].strip() for r in ROWS if r["location"].strip())

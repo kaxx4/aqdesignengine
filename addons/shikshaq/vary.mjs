@@ -19,6 +19,9 @@ const facts = JSON.parse(fs.readFileSync(factsPath, 'utf8'));
 const brain = loadBrain(), r = rng(seed);
 const TEMPLATE_PILLAR = { 'paper-spotlight': 'papers', 'subject-mosaic': 'papers', steps: 'tips', 'find-teacher': 'teachers', 'number-bento': 'trust', 'bento-board': 'teachers' };
 const templates = opt('--template') ? [opt('--template')] : Object.keys(TEMPLATE_PILLAR);
+if (!templates.every(t => TEMPLATE_PILLAR[t])) { console.error(`No template "${templates[0]}". Choose from: ${Object.keys(TEMPLATE_PILLAR).join(', ')}`); process.exit(2); }
+// the default facts are SAMPLES: a poster carrying an invented count says so in its file name
+const sample = facts.mode === 'sample' ? 'SAMPLE-' : '';
 const outDir = path.join(root, 'out', `vary-${seed}`);
 const month = isoWeek(new Date()).month;
 const kept = [], rejects = [];
@@ -38,14 +41,17 @@ for (let i = 0; i < n; i++) {
     if (errors.length) { rejects.push(`${template}/${post.style.id}: copy: ${errors[0]}`); continue; }
     const [res] = await renderPlan({ posts: [post] }, path.join(outDir, `_try-${i}-${attempt}`));
     if (res.issues.length) { rejects.push(`${template}/${post.style.id}: layout: ${res.issues[0]}`); continue; }
-    const file = path.join(outDir, `${String(i + 1).padStart(2, '0')}-${template}-${post.style.id}.png`);
+    const file = path.join(outDir, `${sample}${String(i + 1).padStart(2, '0')}-${template}-${post.style.id}.png`);
     fs.mkdirSync(outDir, { recursive: true }); fs.renameSync(res.file, file); post.file = file; kept.push(post); break;
   }
 }
+fs.mkdirSync(outDir, { recursive: true });
 fs.readdirSync(outDir).filter(f => f.startsWith('_try')).forEach(f => fs.rmSync(path.join(outDir, f), { recursive: true, force: true }));
 if (kept.length) await contactSheet(kept.map(p => p.file), path.join(outDir, '_variations.png'));
 const brief = kept.map((p, i) => `${i + 1}. ${p.template} / ${p.style.id} (${p.style.energy}), accent ${p.accent} (semantic for ${p.pillar})\n   ${p.style.mechanism}\n   Recipe: ${p.style.recipe}\n   Headline: ${p.copy.plain} ${p.copy.bold}`).join('\n\n');
-fs.writeFileSync(path.join(outDir, 'brief.md'), `# Variations, seed ${seed}\n\n${brief}\n\nRejected draws: ${rejects.length}\n${rejects.map(x => '- ' + x).join('\n')}\n`);
+fs.writeFileSync(path.join(outDir, 'brief.md'), `# Variations, seed ${seed}\n\n${sample ? 'SAMPLE FACTS: every number on these posters is a stand-in. Do not post them; pass --facts facts/facts.live.json for real ones.\n\n' : ''}${brief}\n\nRejected draws: ${rejects.length}\n${rejects.map(x => '- ' + x).join('\n')}\n`);
 console.log(brief);
 console.log(`\n${kept.length}/${n} kept, ${rejects.length} rejected draw(s). Seed ${seed}. Output: ${outDir}`);
 rejects.slice(0, 8).forEach(x => console.log('  rejected: ' + x));
+if (sample) console.log('SAMPLE FACTS: every number on these posters is a stand-in. Do not post them.');
+process.exit(kept.length === n ? 0 : 1);

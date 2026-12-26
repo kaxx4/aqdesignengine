@@ -253,7 +253,7 @@ def cascade_peek_check(stack, min_peek_frac=0.06):
 
 
 def collision_nudge(elements, W, H, min_overlap=12, ignore_pairs=frozenset(),
-                     max_iters=40, step=6, margin=8):
+                     max_iters=40, step=6, margin=8, containers=()):
     """
     AUTO-REPOSITION pass for collision_check hits — the piece §12/§10 flagged as
     still manual ("detection done, reposition still manual"). Given the same
@@ -279,34 +279,22 @@ def collision_nudge(elements, W, H, min_overlap=12, ignore_pairs=frozenset(),
     auto-fix it further).
     """
     import math
-    labeled = len(elements) > 0 and len(elements[0]) == 5
     cur = list(elements)
-
-    def unpack(e):
-        return (e[0], e[1], e[2], e[3], e[4]) if labeled else (None, e[0], e[1], e[2], e[3])
-
-    def repack(lbl, x, y, w, h):
-        return (lbl, x, y, w, h) if labeled else (x, y, w, h)
+    n0 = lambda k: cur[k] if len(cur[k]) == 5 else (k, *cur[k])
 
     for _ in range(max_iters):
-        hits = collision_check(cur, min_overlap=min_overlap, ignore_pairs=ignore_pairs)
+        hits = collision_check(cur, min_overlap=min_overlap, ignore_pairs=ignore_pairs,
+                               containers=containers)
         if not hits:
             break
-        la, lb, _, _ = hits[0]
-        # map labels/indices back to positions in cur
-        idx_a = idx_b = None
-        for i, e in enumerate(cur):
-            lbl = e[0] if labeled else i
-            if lbl == la and idx_a is None:
-                idx_a = i
-            if lbl == lb and idx_b is None:
-                idx_b = i
-        if idx_a is None or idx_b is None:
-            break
-        j = max(idx_a, idx_b)  # move the later-placed element only
-        i = idx_a if j == idx_b else idx_b
-        _, ax, ay, aw, ah = unpack(cur[i])
-        lbl_j, bx, by, bw, bh = unpack(cur[j])
+        # labels are not unique (three "chip"s), so find the PAIR that produced this hit
+        la, lb, hx, hy = hits[0]
+        i, j = next((p, q) for p in range(len(cur)) for q in range(p + 1, len(cur))
+                    if n0(p)[0] == la and n0(q)[0] == lb
+                    and min(n0(p)[1] + n0(p)[3], n0(q)[1] + n0(q)[3]) - max(n0(p)[1], n0(q)[1]) == hx
+                    and min(n0(p)[2] + n0(p)[4], n0(q)[2] + n0(q)[4]) - max(n0(p)[2], n0(q)[2]) == hy)
+        _, ax, ay, aw, ah = n0(i)
+        lbl_j, bx, by, bw, bh = n0(j)              # move the later-placed element only
         acx, acy = ax + aw / 2, ay + ah / 2
         bcx, bcy = bx + bw / 2, by + bh / 2
         dx, dy = bcx - acx, bcy - acy
@@ -314,11 +302,13 @@ def collision_nudge(elements, W, H, min_overlap=12, ignore_pairs=frozenset(),
         if dist < 1e-6:
             dx, dy, dist = 1.0, 1.0, math.sqrt(2)
         ux, uy = dx / dist, dy / dist
-        nx = min(max(bx + ux * step, margin), W - margin - bw)
-        ny = min(max(by + uy * step, margin), H - margin - bh)
-        cur[j] = repack(lbl_j, nx, ny, bw, bh)
+        # an element too big for the margins on an axis cannot move on that axis
+        nx = bx if bw > W - 2 * margin else min(max(bx + ux * step, margin), W - margin - bw)
+        ny = by if bh > H - 2 * margin else min(max(by + uy * step, margin), H - margin - bh)
+        cur[j] = (lbl_j, nx, ny, bw, bh) if len(cur[j]) == 5 else (nx, ny, bw, bh)
 
-    unresolved = collision_check(cur, min_overlap=min_overlap, ignore_pairs=ignore_pairs)
+    unresolved = collision_check(cur, min_overlap=min_overlap, ignore_pairs=ignore_pairs,
+                                 containers=containers)
     return cur, unresolved
 
 
@@ -327,7 +317,7 @@ def _token_map(core):
     the ACCENTS list resolved by index so callers passing raw A[i] hex compare too."""
     m = {}
     if core is not None:
-        for name, hx in re.findall(r'--([\w]+)\s*:\s*(#[0-9A-Fa-f]{3,6})', core.ROOT):
+        for name, hx in re.findall(r'--([\w-]+)\s*:\s*(#[0-9A-Fa-f]{3,6})', core.ROOT):
             m['--' + name] = hx.lower()
     return m
 
@@ -347,7 +337,7 @@ def _resolve(color, tokens):
     if not isinstance(color, str):
         return None
     color = color.strip()
-    mv = re.fullmatch(r'var\(\s*(--[\w]+)\s*\)', color)
+    mv = re.fullmatch(r'var\(\s*(--[\w-]+)\s*\)', color)
     if mv:
         return tokens.get(mv.group(1))
     if re.fullmatch(r'#[0-9A-Fa-f]{3,6}', color):
@@ -413,7 +403,7 @@ def same_as_bg_scan(html, page_bg, core=None, thresh=18):
     return out
 
 
-_CRAFT_COLOR = re.compile(r'(var\(\s*--[\w]+\s*\)|#[0-9A-Fa-f]{3,6})')
+_CRAFT_COLOR = re.compile(r'(var\(\s*--[\w-]+\s*\)|#[0-9A-Fa-f]{3,6})')
 
 
 def invisible_craft_scan(html, page_bg, core=None, thresh=18):
@@ -476,6 +466,16 @@ def invisible_craft_scan(html, page_bg, core=None, thresh=18):
 _PATTERN_FN = ("repeating-linear-gradient", "repeating-radial-gradient",
                "repeating-conic-gradient", "conic-gradient", "radial-gradient")
 
+def _pattern_alpha(low, fn):
+    """Strongest colour-stop alpha inside the pattern declaration (1.0 if any stop is solid)."""
+    g = low[low.index(fn):].split(";")[0]
+    if re.search(r'#(?:[0-9a-f]{3}|[0-9a-f]{6})\b|var\(|rgb\(', g):
+        return 1.0
+    a = [int(h, 16) / 255 for h in re.findall(r'#[0-9a-f]{6}([0-9a-f]{2})\b', g)]
+    a += [float(v) for v in re.findall(r'rgba\([^)]*,\s*([0-9.]+)\s*\)', g)]
+    return max(a, default=1.0)
+
+
 def wash_scan(html, W=1080, H=1350, lo=0.05, hi=0.34, min_area_frac=0.22):
     """Flag large PATTERNED decoration rendered at low opacity — the 'faint wash'
     defect.
@@ -519,12 +519,15 @@ def wash_scan(html, W=1080, H=1350, lo=0.05, hi=0.34, min_area_frac=0.22):
         if fn is None:
             continue
         om = re.search(r'(?:^|[;\s])opacity\s*:\s*([0-9.]+)', low)
-        if not om:
-            continue
         try:
-            op = float(om.group(1))
+            op = float(om.group(1)) if om else 1.0
         except ValueError:
             continue
+        # tex.*(opacity=) bakes alpha into the COLOUR (#0A0A0A26), not into `opacity:`.
+        # A blended layer is a photo screen, which is legitimate.
+        if "mix-blend-mode" not in low and ("repeating-" in low or "conic-" in low
+                                            or "background-size" in low):
+            op *= _pattern_alpha(low, fn)
         if not (lo < op < hi):
             continue
         # area: explicit w/h, or inset:0 which means "the whole parent"
@@ -652,10 +655,11 @@ def css_var_check(html, core=None):
     (inline + whatever core.ROOT defines), and returns the sorted list of
     referenced-but-never-defined property names. Empty == all vars resolve.
     """
-    defined = set(re.findall(r'(--[\w]+)\s*:', html))
+    defined = set(re.findall(r'(--[\w-]+)\s*:', html))
     if core is not None:
-        defined |= set('--' + n for n in re.findall(r'--([\w]+)\s*:', core.ROOT))
-    referenced = set(re.findall(r'var\(\s*(--[\w]+)', html))
+        defined |= set('--' + n for n in re.findall(r'--([\w-]+)\s*:', core.ROOT))
+    # var(--x, fallback) renders its fallback, so only a bare var(--x) can go invisible
+    referenced = set(re.findall(r'var\(\s*(--[\w-]+)\s*\)', html))
     return sorted(referenced - defined)
 
 
@@ -752,6 +756,8 @@ def scatter_solve(items, W, H, protect=(), keep_out=(), zones=None, margin=28,
             y = rng.uniform(zy, max(zy, zy + zh - h))
             x = min(max(x, margin), W - margin - w)
             y = min(max(y, margin), H - margin - h)
+            if x < margin or y < margin:
+                break                      # wider/taller than the canvas allows: unplaceable
             box = (x, y, w, h)
             area = max(1.0, w * h)
 
@@ -783,9 +789,9 @@ def scatter_solve(items, W, H, protect=(), keep_out=(), zones=None, margin=28,
             unplaced.append(lab)
         else:
             placed.append(best)
-            out[lab] = (best[0], best[1])
+            out[i] = (best[0], best[1])
 
-    return ([(items[i][0], *out[items[i][0]]) for i in order if items[i][0] in out],
+    return ([(items[i][0], *out[i]) for i in order if i in out],
             unplaced)
 
 
@@ -811,7 +817,6 @@ def double_rotation_scan(html, min_deg=1.0):
     """
     out = []
     stack = []
-    pos = 0
     for m in _TAG_RE.finditer(html):
         tag = m.group(0)
         if tag.startswith("</"):
@@ -868,6 +873,9 @@ def reading_order_check(parts, align_tol=24, band_tol=0.35):
         aligned_ac = abs(xa - xc) <= align_tol
         aligned_ab = abs(xa - xb) <= align_tol
         between = ya < yb + hb and yb < yc + hc          # i+1 falls between i and i+2
+        # ordinary text wrap: i+1 is on i's ROW, to its right -> it is read before i+2
+        if xb > xa and min(ya + ha, yb + hb) - max(ya, yb) > band_tol * min(ha, hb):
+            continue
         if aligned_ac and not aligned_ab and between:
             out.append(
                 f"COLUMN TRAP: '{la}' and '{lc}' share a left edge (x={xa} / x={xc}) "
@@ -935,7 +943,7 @@ def occlusion_check(items, min_visible=0.45):
     return out
 
 
-def resolve_label_z(items, min_visible=0.80, max_passes=6):
+def resolve_label_z(items, min_visible=0.80):
     """Re-order a pile's z so that every object's OWN LABEL stays readable.
 
     THE BUG THIS ENCODES (sample 522f2d89, and the sticker swarm before it). In a
@@ -973,18 +981,29 @@ def resolve_label_z(items, min_visible=0.80, max_passes=6):
     #   * raising one at a time still cycles on such a pair, because whichever ends up
     #     on top leaves the other covered. That case is genuinely UNSOLVABLE by
     #     z-order — if two label boxes materially overlap, no stacking makes both
-    #     readable and the composition itself has to move. So a key that has already
-    #     been raised once and is covered again is declared unresolved and frozen,
-    #     which both breaks the cycle and reports the truth.
-    raised, stuck = set(), set()
-    for _ in range(max_passes * max(1, len(keys))):
-        covered = {k: v for k, v in _vis(None).items() if k not in stuck}
+    #     readable and the composition itself has to move. A cycle shows as the pile
+    #     returning to an ORDER it has already been in (only overlapping pairs matter):
+    #     the object about to be raised is then frozen. Being covered a second time is
+    #     not yet a cycle, because raising B over C can put B back over A in passing.
+    #   * a cycling pair climbs over everything it touches on the way (a photo went from
+    #     z=7 to 29 and hid three clean labels), so what is returned is the BEST order
+    #     seen, fewest labels covered, the earliest of equals. That can be the input.
+    pairs = [(a, b) for i, a in enumerate(keys) for b in keys[i + 1:] if _overlaps(boxes[a], boxes[b])]
+    best, stuck, seen = None, set(), set()
+    while True:
+        hidden = _vis(None)
+        if best is None or len(hidden) < len(best[0]):
+            best = (hidden, dict(z))
+        covered = {k: v for k, v in hidden.items() if k not in stuck}
         if not covered:
             break
         k = min(covered, key=lambda kk: covered[kk])
-        if k in raised:
+        order = tuple((z[a] > z[b]) - (z[a] < z[b]) for a, b in pairs)
+        if order in seen:
             stuck.add(k)
+            seen.clear()
             continue
+        seen.add(order)
         above = [z[kk] for kk in keys if kk != k and z[kk] > z[k]
                  and _overlaps(boxes[k], boxes[kk])]
         if not above:
@@ -995,8 +1014,7 @@ def resolve_label_z(items, min_visible=0.80, max_passes=6):
             stuck.add(k)
             continue
         z[k] = newz
-        raised.add(k)
-    return z, sorted(_vis(None))
+    return best[1], sorted(best[0])
 
 
 def _overlaps(a, b):
@@ -1142,7 +1160,9 @@ def img_src_check(html):
     Returns [] (pass) or the list of offending src values.
     """
     bad = []
-    for src in re.findall(r'<img[^>]+src\s*=\s*"([^"]*)"', html):
+    for tag in re.findall(r'<img\b[^>]*>', html, re.I):
+        m = re.search(r'''\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+))''', tag, re.I)
+        src = next((g for g in m.groups() if g is not None), "") if m else "(no src)"
         if not (src.startswith("data:") or src.startswith("http://") or src.startswith("https://")):
             bad.append(src)
     return bad
@@ -1194,7 +1214,8 @@ def preflight(W, H, elements, html=None, color_pairs=None, page_bg=None, core=No
     r['nudged_elements'] = None
     if auto_nudge and collision_check(elements, ignore_pairs=collision_ignore,
                                       containers=containers):
-        elements, _ = collision_nudge(elements, W, H, ignore_pairs=collision_ignore)
+        elements, _ = collision_nudge(elements, W, H, ignore_pairs=collision_ignore,
+                                      containers=containers)
         r['nudged_elements'] = elements
     # legacy checks want plain (x,y,w,h); collision_check keeps labels for readable output
     plain = [e[-4:] for e in elements]
@@ -1215,7 +1236,8 @@ def preflight(W, H, elements, html=None, color_pairs=None, page_bg=None, core=No
         print(f"   [preflight] bleed_tags {sorted(_bleed)} MATCHED NO ELEMENT — this "
               f"exempts labelled tuples, i.e. ('pill', x, y, w, h). Bare (x,y,w,h) "
               f"tuples carry no label to match.")
-    r['off_canvas'] = bounds_check(W, H, [e[-4:] for e in _checked])
+    _at = [i for i, e in enumerate(elements) if not (len(e) == 5 and str(e[0]) in _bleed)]
+    r['off_canvas'] = [(_at[i], *b) for i, *b in bounds_check(W, H, [e[-4:] for e in _checked])]
     r['collisions'] = collision_check(elements, ignore_pairs=collision_ignore,
                                       containers=containers)
     _band = (0, H)
@@ -1250,6 +1272,11 @@ def preflight(W, H, elements, html=None, color_pairs=None, page_bg=None, core=No
         # pair is one the author explicitly declared as "this type sits on that
         # surface" — so a failure here is a real one, not an inference.
         r['unreadable_text'] = text_contrast_check(text_pairs, page_bg, core)
+        # A pair in rgb(), a name or an undefined token is SKIPPED by the check above, and a skipped
+        # HARD FAIL that says nothing reads as a pass. Say which ones nobody judged.
+        tokens = _token_map(core)
+        r['contrast_not_checked'] = [p[0] for p in text_pairs if None in
+                                     (_resolve(p[1], tokens), _resolve(p[2] if len(p) >= 3 else page_bg, tokens))]
     if expect_hero:
         r['missing_hero'] = dominance_check(elements, W, H, min_hero_frac)
     if occlusion is not None:
@@ -1267,7 +1294,7 @@ def preflight(W, H, elements, html=None, color_pairs=None, page_bg=None, core=No
             hidden.extend((gi, i, frac) for i, frac in cascade_peek_check(stack))
         r['cascade_hidden'] = hidden
     ADVISORY = {'under_filled_quadrants', 'nudged_elements', 'invisible_craft',
-                'cascade_hidden', 'faint_wash', 'occluded', 'double_rotation'}
+                'cascade_hidden', 'faint_wash', 'occluded', 'double_rotation', 'contrast_not_checked'}
     hard = {k: v for k, v in r.items() if k not in ADVISORY}
     clean = all(not v for v in hard.values())
     r['clean'] = clean
