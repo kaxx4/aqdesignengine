@@ -468,6 +468,46 @@ def sold_out(F=FACTS):
         line("SOLD OUT", 870, 640, bold=True), line(f'SEE YOU ON {F["date"]}', 965, 600))   # the footer carries the cause line
 
 
+def sold_out_story(F=FACTS):
+    """9:16 sold out (owner, 2026-12-12): the story() skeleton (title below the lights, the ~1420-1680 band left clear for
+    Instagram's link sticker, footer pill lifted) carrying the sold_out copy. No phase is named: the ask did not name one."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=230, k=1.0),
+        line("SOLD OUT", 1200, 860, bold=True), line(f'SEE YOU ON {F["date"]}', 1310, 760),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])   # no cause line: the footer pill already carries it
+
+
+def _call_story(rows, F=FACTS):
+    """9:16 vendor-call skeleton (owner, 2026-12-17): the title (80%) pushed down below the lights, `rows` of (text, cy, width, bold) copy,
+    then the question and a DM US pill, the ~1420-1680 link-sticker band left clear, footer pill lifted. The owner's copy had a sparkle
+    emoji; the kit's own star replaces it (emoji glyphs are not in the brand fonts). Bold copy: the thin weight was not visible enough."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=210, k=.8),
+        *[line(t, cy, w, bold=b) for t, cy, w, b in rows],
+        line("KNOW SOMEONE WHO MIGHT BE INTERESTED?", 1345, 900, bold=True),
+        link_pill(1416, "DM US", arrow="right"), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+
+def stall_call_story(F=FACTS, big=(("CHARMS AND", 900), ("NAILS / PRESS ONS", 960))):
+    """9:16 vendor call (owner, 2026-12-17): we are looking for a charms and nails / press-ons stall; know someone, DM us.
+    Same skeleton as story(): title below the lights, the ~1420-1680 link-sticker band left clear, footer pill lifted.
+    The owner's copy had a sparkle emoji; the kit's own star replaces it (emoji glyphs are not in the brand fonts).
+    `big` is the two highlighted lines as (text, width); keep width / len(text) near 90 so both lines share one type size."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=210, k=.8),
+        line("WE ARE LOOKING FOR", 990, 720, bold=True),
+        line(big[0][0], 1090, big[0][1], bold=True),
+        line(big[1][0], 1190, big[1][1], bold=True),
+        line("STALL AT STARRY NIGHTS", 1275, 840, bold=True),
+        line("KNOW SOMEONE WHO MIGHT BE INTERESTED?", 1345, 900, bold=True),
+        link_pill(1416, "DM US", arrow="right"), gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
+
+
+def stall_call_crochet_story(F=FACTS):
+    """Same vendor call for a crochet or plushie stall (owner, 2026-12-17)."""
+    return stall_call_story(F, big=(("CROCHET OR", 900), ("PLUSHIE", 470)))
+
+
 def group_full(F=FACTS, n=1):
     """WhatsApp 'group N is full' poster: the Disco Diwali sold-out beat (small group tag, huge IS FULL, a wink line, details to follow) in the Starry Night kit."""
     Wd, Ht = SIZES["feed"]
@@ -567,7 +607,7 @@ def welcome(F=FACTS):
 KINDS = {"welcome": welcome, "announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
          "early_bird_story": early_bird_story, "phase1": phase1, "phase1_story": phase1_story, "phase2": phase2, "phase2_story": phase2_story, "phase3": phase3, "phase3_story": phase3_story, "community_phase": community_phase, "community_phase_story": community_phase_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white, "wa_dp_team": wa_dp_team,
-         "wa_poster": wa_poster, "group_full": group_full}
+         "wa_poster": wa_poster, "group_full": group_full, "sold_out_story": sold_out_story, "stall_call_story": stall_call_story, "stall_call_crochet_story": stall_call_crochet_story}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
