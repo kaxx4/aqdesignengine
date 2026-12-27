@@ -290,6 +290,19 @@ def cash_entry(bg=None):
     return Wd, Ht, html
 
 
+def invitation():
+    """Special invitation poster (owner, 2026-12-27): 'YOU'RE INVITED' in the gold glow, the when and where on a gold-keyline card with the kit's own
+    icons. Only facts the brief already holds (date, hours, venue, the event's cause); no dress code, gate or guest-list wording is invented."""
+    card = ('<div style="position:absolute;left:110px;top:716px;width:860px;height:290px;box-sizing:border-box;border:3px solid #C9A24B;border-radius:34px;'
+            'background:rgba(255,214,120,.06);box-shadow:0 0 60px rgba(255,214,120,.18);z-index:6"></div>')
+    rows = [sn._info_row("icon_calendar.png", "MONDAY, 28 DECEMBER 2026", 782, 34), sn._info_row("icon_clock.png", "4 PM TO 9 PM", 860, 34),
+            sn._info_row("icon_pin.png", "60 CHOWRINGHEE BANQUETS, ROOFTOP", 938, 30)]
+    return _frame("gold", line("A SPECIAL INVITATION", 392, 600, bold=True),
+                  line("", 506, 900, bold=True, z=14, rich=_hot("YOU'RE INVITED", "gold")),
+                  line("TO A NIGHT UNDER THE STARS", 628, 820, bold=True),
+                  card, *rows, _sub("WITH LOVE, TEAM AQUATERRA", 1066, 28), top=420, h=700)
+
+
 def _reg():
     sets = {"g_expect": [expect1, expect2, expect3, expect4, expect5, expect6, expect7], "g_dj": [dj1, dj2, dj3, dj4, dj5, dj6, dj7],
             "g_menu": [menu_cover, menu_artily1, menu_artily2, menu_artily3, menu_cravella, menu_subway, menu_pizzahut, menu_rever, menu_fuelup, menu_biteclub, menu_nandu, menu_kulfi, menu_end],
@@ -298,6 +311,8 @@ def _reg():
         for i, f in enumerate(fns, 1):
             sn.KINDS[f"{k}_{i}"] = f
             sn.KINDS[f"{k}_{i}_story"] = (lambda f=f: _as_story(f))
+    sn.KINDS["invitation"] = invitation
+    sn.KINDS["invitation_story"] = lambda: _as_story(invitation)
     sn.KINDS["cash_entry"] = cash_entry
     sn.KINDS["cash_entry_story"] = lambda: _as_story(cash_entry)
     sn.KINDS["cash_entry_chats"] = lambda: cash_entry("cash_bg.jpg")
