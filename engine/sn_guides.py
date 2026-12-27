@@ -300,9 +300,19 @@ def _rules(items, top=452, fs=26):
 def ev1(): return cover("EVERYTHING YOU", "NEED TO KNOW.", "ABOUT STARRY NIGHT 3.0", "gold", "SWIPE FOR THE GUIDE")
 def ev2(): return car.ornament_bigtext(_S["on"], "epk_portrait.jpg", "epk_portrait.jpg", "DJ MAX", "ON THE DECKS|6 PM TO 8:30 PM", bgo=.3)
 def ev3():
-    return photo_slide("FOOD &", "DRINKS.", "gold", [("sushi.jpg", "50% 50%"), ("waffle.jpg", "50% 50%")],
-                       [["PIZZA HUT", "SUBWAY", "REVER", "ARTILY"], ["FUEL UP CAFE", "BITE CLUB", "CRAVELLA"], ["BOMBAY KULFI", "NANDU JI", "DIY COTTON CANDY"]],
-                       None, size=22, foot="NANDU JI AND DIY COTTON CANDY ARE ON THE HOUSE")
+    """Food & drinks as the stalls' own logo roundels (owner, 2026-12-27): eight logos (3 + 3 + 2), a gold ring on each. Nandu Ji (a photo, not a logo) and DIY Cotton Candy have no logo, so both are named in the footnote."""
+    logos = [["subway.jpg", "pizzahut.jpg", "rever.jpg"], ["artily_logo.jpg", "fuelup.jpg", "biteclub_logo.jpg"], ["cravella_logo.jpg", "bombaykulfi.jpg"]]
+    d, gap, pitch, y0 = 176, 36, 202, 462
+    out = []
+    for r, row in enumerate(logos):
+        x0 = (W - (len(row) * d + (len(row) - 1) * gap)) // 2
+        for c, f in enumerate(row):
+            out.append(f'<div style="position:absolute;left:{x0 + c * (d + gap)}px;top:{y0 + r * pitch}px;width:{d}px;height:{d}px;border-radius:50%;overflow:hidden;background:#000;'
+                       f'box-sizing:border-box;border:5px solid #C9A24B;box-shadow:0 0 34px rgba(255,190,70,.35);z-index:14">'
+                       f'<img src="{_src(f)}" style="width:100%;height:100%;object-fit:cover"></div>')
+    return _frame("gold", line("", 396, 760, bold=True, z=14, rich=_hot("FOOD & DRINKS", "gold")), *out,
+                  _sub("NANDU JI AND DIY COTTON CANDY ARE ON THE HOUSE", 1092, 24))
+
 def ev4():
     ev = [("4:00 PM", "STALLS OPEN", "UNTIL 9 PM"), ("5:30 PM", "GOSSIP GIRL", "UNTIL 8:30 PM"), ("6:00 PM", "DJ MAX", "UNTIL 8:30 PM"), ("9:00 PM", "THE NIGHT WRAPS", "SEE YOU THERE")]
     return _frame("gold", line("THE SCHEDULE", 392, 640, bold=True), *_tlrows(ev, tfs=40, y0=470, pitch=104, tone="gold", nfs=34),
