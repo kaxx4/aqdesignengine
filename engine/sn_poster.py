@@ -573,6 +573,7 @@ KINDS = {"welcome": welcome, "announce": announce, "save_the_date": save_the_dat
          "phase2_pay": lambda: early_bird_pay(price="RS 850", slots=None, tier="PHASE 2 TICKETS"),
          "last_phase_pay": lambda: early_bird_pay(price=None, slots=40, tier="LAST PHASE", line2="22ND DECEMBER"),
          "phase3_pay": lambda: early_bird_pay(price="RS 900", slots=None, tier="PHASE 3 TICKETS", unit="SPOT"),
+         "spots10_pay": lambda: early_bird_pay(price=None, slots=None, tier="10 SPOTS ONLY", line2="RS 900 \u00b7 SCAN & PAY"),
          "volunteers_pay": lambda: early_bird_pay(price=None, slots=None, tier="VOLUNTEERS", line2="RS 650 \u00b7 SCAN & PAY"),
          "stalls_pay": lambda: early_bird_pay(price=None, slots=None, tier="STALLS"),
          "special_guests_pay": lambda: early_bird_pay(price="RS 650", slots=None, tier="SPECIAL GUESTS", unit="PERSON"),
