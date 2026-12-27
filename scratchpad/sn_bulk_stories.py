@@ -237,11 +237,11 @@ def surprise_story(i):
     """Surprise phase (owner, 2026-12-27): only 10 spots, Rs 900 per spot, on sale 6 PM. No sale date was given, so none is shown."""
     name, dim = SURPRISE_JOBS[i]
     body = [sn.photo_bg(Wd, Ht, name, "50% 50%", dim), sn.stars(Wd, Ht), sn.lights_top(Wd), sn.title(dy=90, k=.84),
-            t(F["date"], 905, 92), t(f'{F["time"]} &middot; {F["year"]}', 983, 50, bold=False),
+            t(F["date"], 905, 92, bold=False), t(f'{F["time"]} &middot; {F["year"]}', 983, 50, bold=False),
             t(VENUE, 1043, 44, bold=False), rule(1091),
             t("SURPRISE PHASE", 1140, 88), t("ONLY 10 SPOTS", 1220, 72),
-            t('RS 900 <span style="font-weight:400">PER SPOT</span>', 1290, 62),
-            t('ON SALE <b style="font-weight:700">6 PM</b>', 1348, 42, bold=False),
+            t('RS 900 <b style="font-weight:700">PER SPOT</b>', 1290, 62),
+            t('ON SALE 6 PM', 1348, 42),
             sn.link_pill(1414), sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)]
     return "".join(body)
 
