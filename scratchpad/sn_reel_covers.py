@@ -1,5 +1,5 @@
 """NO title lockup and NO footer pill (owner, 2026-12-17): photo runs nearly full height and fades into the gift pile.
-16 reel covers (1080x1920) in the STARRY NIGHT design language (brain/STARRY_NIGHT.md section 0).
+18 reel covers (1080x1920) in the STARRY NIGHT design language (brain/STARRY_NIGHT.md section 0).
 Built from engine/sn_poster.py and the owner's kit as it is: stars overlay, lights garland, the 'starry / Night 3.0'
 lockup with tree + snowman, the gift pile bleeding off the bottom, the footer strip, and the difference-blend noise layer on top.
 Only the photo layer is new: a full-width photo in the top ~1330px that fades to the black ground, so the title sits on black
@@ -35,6 +35,8 @@ SHOTS = [   # Drive folder "Starry nights 23/12/24" (the event's own DSLR + phon
     (os.path.join(SRC, "1Y2xbiIc4bzaBy-RvCiPpw2FaMmlD9OLs.jpg"), 50, 45),   # DJ in purple light
     (os.path.join(SRC, "1qoTabErRfnVfGyjrIdKRbFhlR5PzFOaD.jpg"), 50, 40),   # two friends by the tree and neon sign
     (os.path.join(SRC, "1JXw-tks4ow0y3Ak9rQFqxCO-wlqZbszR.jpg"), 50, 50),   # a guest photographing by the tree
+    (os.path.join(SRC, "1_akLbtjXvz2oMS61nmrp-Z9p0nnV46Cs.jpg"), 50, 55),   # the group by the tree
+    (os.path.join(SRC, "1YvyZXS63fYdWg8NXlAOgBY0RVsU58FGx.jpg"), 50, 50),   # the food stall
 ]
 if os.environ.get("FOCUS"):   # "i:x:y,i:x:y" overrides
     for s in os.environ["FOCUS"].split(","):
