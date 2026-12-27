@@ -229,6 +229,23 @@ def final_story(i):
     return "".join(body)
 
 
+SURPRISE_JOBS = [("lf_02.jpg", .42), ("ph3_10.jpg", .40), ("fin_10.jpg", .44), ("fin_06.jpg", .44), ("ph1_02.jpg", .46),
+                 ("fin_04.jpg", .42), ("fin_07.jpg", .40), ("bg_05.jpg", .48), ("fin_08.jpg", .42), ("ph3_03.jpg", .42)]
+
+
+def surprise_story(i):
+    """Surprise phase (owner, 2026-12-27): only 10 spots, Rs 900 per spot, on sale 6 PM. No sale date was given, so none is shown."""
+    name, dim = SURPRISE_JOBS[i]
+    body = [sn.photo_bg(Wd, Ht, name, "50% 50%", dim), sn.stars(Wd, Ht), sn.lights_top(Wd), sn.title(dy=90, k=.84),
+            t(F["date"], 905, 92), t(f'{F["time"]} &middot; {F["year"]}', 983, 50, bold=False),
+            t(VENUE, 1043, 44, bold=False), rule(1091),
+            t("SURPRISE PHASE", 1140, 88), t("ONLY 10 SPOTS", 1220, 72),
+            t('RS 900 <span style="font-weight:400">PER SPOT</span>', 1290, 62),
+            t('ON SALE <b style="font-weight:700">6 PM</b>', 1348, 42, bold=False),
+            sn.link_pill(1414), sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=52)]
+    return "".join(body)
+
+
 def last_story(i):
     """Urgency story (owner, 2026-12-18): last few phases remaining. No price or phase number: none was given."""
     name, focus, dim = LAST_JOBS[i]
@@ -251,24 +268,26 @@ def photo_story(i, tk=None, jobs=None):
     return "".join(body)
 
 
-async def main_photo(keys=None, scale=1, phase1=False, phase2=False, last=False, phase3=False, final=False):
+async def main_photo(keys=None, scale=1, phase1=False, phase2=False, last=False, phase3=False, final=False, surprise=False):
     from playwright.async_api import async_playwright
-    out_dir = os.path.join(OUT, "final" if final else "phase3" if phase3 else "last" if last else "phase2" if phase2 else "phase1" if phase1 else "photo"); os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True)
+    out_dir = os.path.join(OUT, "surprise" if surprise else "final" if final else "phase3" if phase3 else "last" if last else "phase2" if phase2 else "phase1" if phase1 else "photo"); os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True)
     async with async_playwright() as pw:
         br = await pw.chromium.launch(args=["--allow-file-access-from-files", "--no-sandbox"], executable_path=os.environ.get("CHR"))
         pg = await br.new_page(device_scale_factor=scale)
         for i in (keys if keys is not None else range(10)):
             hp = os.path.join(out_dir, "_html", f"p{i + 1:02d}.html")
-            open(hp, "w", encoding="utf-8").write(sn.page(Wd, Ht, final_story(i) if final else phase3_story(i) if phase3 else last_story(i) if last else photo_story(i, PHASE2, PHASE2_JOBS) if phase2 else photo_story(i, PHASE1, PHASE1_JOBS) if phase1 else photo_story(i)))
+            open(hp, "w", encoding="utf-8").write(sn.page(Wd, Ht, surprise_story(i) if surprise else final_story(i) if final else phase3_story(i) if phase3 else last_story(i) if last else photo_story(i, PHASE2, PHASE2_JOBS) if phase2 else photo_story(i, PHASE1, PHASE1_JOBS) if phase1 else photo_story(i)))
             await pg.set_viewport_size({"width": Wd, "height": Ht}); await pg.goto("file:///" + hp)
             await pg.wait_for_function("window.__ready===1"); await pg.wait_for_timeout(500)
-            out = os.path.join(out_dir, f"{'fin' if final else 'ph3' if phase3 else 'lf' if last else 'ph2' if phase2 else 'ph1' if phase1 else 'p'}{i + 1:02d}_photo.png")
+            out = os.path.join(out_dir, f"{'sur' if surprise else 'fin' if final else 'ph3' if phase3 else 'lf' if last else 'ph2' if phase2 else 'ph1' if phase1 else 'p'}{i + 1:02d}_photo.png")
             await pg.screenshot(path=out, clip={"x": 0, "y": 0, "width": Wd, "height": Ht}); print("saved", out)
         await br.close()
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["final"]:
+    if sys.argv[1:2] == ["surprise"]:
+        asyncio.run(main_photo(scale=int(os.environ.get("SCALE", "1")), surprise=True))
+    elif sys.argv[1:2] == ["final"]:
         asyncio.run(main_photo(scale=int(os.environ.get("SCALE", "1")), final=True))
     elif sys.argv[1:2] == ["phase3"]:
         asyncio.run(main_photo(scale=int(os.environ.get("SCALE", "1")), phase3=True))
