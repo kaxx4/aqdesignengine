@@ -26,7 +26,20 @@ def wp_final():
         sn.line("RS 900 PER SPOT", 880, 520, bold=True),
         sn.line("ON SALE 22ND DECEMBER \u00b7 6 PM", 938, 700, bold=True),
         sn.link_pill(1030, "LINK BELOW", arrow="down"))
+def wp_surprise():
+    """WhatsApp poster, surprise phase (owner, 2026-12-27): only 10 spots, Rs 900 per spot, on sale 6 PM. No sale date given."""
+    Wd, Ht = sn.SIZES["feed"]
+    return Wd, Ht, sn._frame(Wd, Ht, sn.title(dy=-40, k=.62),
+        sn.line(F["date"], 594, 500, bold=False),
+        sn.line(f'{F["time"]} \u00b7 {F["year"]}', 646, 420),
+        sn.line(F["venue"], 698, 860),
+        sn.line("SURPRISE PHASE", 800, 640, bold=True),
+        sn.line("ONLY 10 SPOTS", 876, 520, bold=True),
+        sn.line("RS 900 PER SPOT", 942, 520, bold=True),
+        sn.line("ON SALE 6 PM", 998, 360, bold=True),
+        sn.link_pill(1074, "LINK BELOW", arrow="down"))
 sn.KINDS["wp_phase2"] = wp_phase2
+sn.KINDS["wp_surprise"] = wp_surprise
 sn.KINDS["wp_final"] = wp_final
 if __name__ == "__main__":
     asyncio.run(sn.render([k for k in (sys.argv[1:] or ["wp_phase2"])], out_dir=os.path.abspath(os.path.join("out", "starry_night", "wp")), scale=1))
