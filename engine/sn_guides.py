@@ -316,7 +316,7 @@ def ev3():
 def ev4():
     ev = [("4:00 PM", "STALLS OPEN", "UNTIL 9 PM"), ("5:30 PM", "GOSSIP GIRL", "UNTIL 8:30 PM"), ("6:00 PM", "DJ MAX", "UNTIL 8:30 PM"), ("9:00 PM", "THE NIGHT WRAPS", "SEE YOU THERE")]
     return _frame("gold", line("THE SCHEDULE", 392, 640, bold=True), *_tlrows(ev, tfs=40, y0=470, pitch=104, tone="gold", nfs=34),
-                  line("PARKING", 930, 360, bold=True), _sub("NO PARKING AVAILABLE OUTSIDE THE LOCATION.", 1000, 28, bold=True))
+                  line("PARKING", 930, 360, bold=True), _sub("NO PARKING AT THE VENUE", 1000, 34, bold=True))
 def ev5():
     return _frame("gold", line("RULES & GUIDELINES", 392, 820, bold=True), _rules([
         (1, "WRISTBANDS", "OUR TEAM WILL GIVE YOU A WRISTBAND AT ENTRY. <b>LOSING OR REMOVING</b> IT MEANS BUYING AN ENTRY TICKET AGAIN"),
