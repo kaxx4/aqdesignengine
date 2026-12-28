@@ -116,7 +116,7 @@ def page(Wd, Ht, body):
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{_fontface()}'
             f'html,body{{margin:0;background:#000}}.c{{position:relative;width:{Wd}px;height:{Ht}px;overflow:hidden;background:#000}}'
             f'img{{display:block;transform-origin:50% 50%}}</style></head><body><div class="c">{body}'
-            f'<img src="{_url("diff_layer.jpg")}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:difference;z-index:50">'
+            + ('' if '<!--no-noise-->' in body else f'<img src="{_url("diff_layer.jpg")}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:difference;z-index:50">') +
             f'</div><script>{FIT_JS}</script></body></html>')
 
 
@@ -513,15 +513,50 @@ def welcome(F=FACTS):
     return Wd, Ht, _frame(Wd, Ht, title(dy=55), line("WELCOME", 1060, 640, bold=True))
 
 
-def sign_period_pain(F=FACTS):
-    """A3 LANDSCAPE stall sign (owner, 2026-12-28: "A3 landscape and keep it simple with just the name of the stall").
-    The Starry Night ground only (stars, the owner's garland in the corners, the difference-blend noise) and the stall
-    name, set as the hero in the info face. No title, tagline, price, pile or footer: nothing but the name is printed,
-    so nothing unconfirmed can be."""
+def _pile_wide(Hp, Wp):
+    """The gift pile for a landscape card: the kit's gifts, canes (behind) and holly (on top), repeated along the width,
+    low enough (about 200 px) to leave a landscape card its middle. Inked edges, as on a white ground."""
+    ink = _outline(4, "#0A0A0A"); out = []
+    for i, x in enumerate(range(-50, Wp, 175)):
+        out.append(img("candy_cane.png", x + 70, Hp - 150 - (i % 2) * 14, h=135, rot=(-8, 6, -4, 8)[i % 4], flip=i % 3 == 1, z=20, extra=ink))
+    for i, x in enumerate(range(-50, Wp, 175)):
+        g = ("gift_2.png", "gift_3.png", "gift_1.png")[i % 3]
+        out.append(img(g, x, Hp - 92 - (i % 2) * 24, w=215, rot=(-4, 3, -3, 4)[i % 4], z=22, extra=ink))
+    for i, x in enumerate(range(30, Wp, 350)):
+        out.append(img("holly.png", x, Hp - 150, w=105, rot=(-12, 10)[i % 2], z=24))
+    return "".join(out)
+
+
+def sign_period_pain(F=FACTS, photo=None):
+    """A3 LANDSCAPE stall sign in the printed stall-sign format (the Photobooth sign, photographed on the day): white card,
+    black pinstripe frame, rounded white panel with the garland in the corners, the title in black fill, the stall name,
+    the gift pile with inked edges and the owner's LIVE / AQUATERRA pill. Owner, 2026-12-28: "A3 landscape and keep it simple
+    with just the name of the stall". The name is the only copy: no tagline, price or rule is printed.
+    `photo` (absolute path) fills a round photo slot above the name, as on the Photobooth sign; there is no
+    Period Pain Simulator photo in the repo, so by default the name takes that room."""
     Wd, Ht = SIZES["a3_land"]
-    cx = Wd // 2
-    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, dy=-95, center=False),
-        line("PERIOD PAIN", 430, 1120, bold=True, cx=cx, bw=Wd), line("SIMULATOR", 650, 1120, bold=True, cx=cx, bw=Wd)])
+    inset, band = 14, 64
+    px, py = inset + band, inset + band
+    Wp, Hp = Wd - 2 * px, Ht - 2 * py
+    ink = "#0A0A0A"
+    black = lambda h: h.replace("color:#fff", f"color:{ink}")
+    frame = (f'<div style="position:absolute;left:{inset}px;top:{inset}px;right:{inset}px;bottom:{inset}px;background:{ink};'
+             f'background-image:repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.3) 34px 36px)"></div>')
+    dy_name = 40 if photo else 0
+    circle = ""
+    if photo:
+        d = 330
+        circle = (f'<div style="position:absolute;left:{Wp // 2 - d // 2}px;top:268px;width:{d}px;height:{d}px;border-radius:50%;'
+                  f'border:5px solid {ink};box-sizing:border-box;overflow:hidden;z-index:10">'
+                  f'<img src="file:///{photo.replace(chr(92), "/")}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>')
+    lines = ([black(line("PERIOD PAIN", 650, 760, bold=True, cx=Wp // 2, bw=Wp)), black(line("SIMULATOR", 760, 760, bold=True, cx=Wp // 2, bw=Wp))] if photo else
+             [black(line("PERIOD PAIN", 450, 900, bold=True, cx=Wp // 2, bw=Wp)), black(line("SIMULATOR", 592, 900, bold=True, cx=Wp // 2, bw=Wp))])
+    pill = (f'<div style="position:absolute;left:{Wp // 2 - 215}px;top:{Hp - 118}px;width:430px;height:82px;box-sizing:border-box;border-radius:999px;'
+            f'background:#141414;border:3px solid #C9A24B;display:flex;align-items:center;justify-content:space-evenly;z-index:30">'
+            f'<img src="{_url("footer_live.png")}" style="position:static;height:56px;width:auto"><img src="{_url("footer_aq.png")}" style="position:static;height:40px;width:auto"></div>')
+    panel = (f'<div style="position:absolute;left:{px}px;top:{py}px;width:{Wp}px;height:{Hp}px;background:#fff;border-radius:46px;overflow:hidden;z-index:2">'
+             + lights_top(Wp, center=False) + title(dx=Wp // 2 - 531, dy=34, k=.34, black=True) + circle + "".join(lines) + _pile_wide(Hp, Wp) + pill + '</div>')
+    return Wd, Ht, "<!--no-noise-->" + f'<div style="position:absolute;inset:0;background:#fff;z-index:0"></div>' + frame + panel
 
 
 KINDS = {"sign_period_pain": sign_period_pain, "welcome": welcome, "announce": announce, "save_the_date": save_the_date, "countdown": countdown,
