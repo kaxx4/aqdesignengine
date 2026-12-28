@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT = os.path.join(ROOT, "engine", "assets", "starry_night", "kit")
 FONTS = os.path.join(ROOT, "engine", "assets", "fonts")
 W = 1080
-SIZES = {"a3": (1080, 1527), "feed": (1080, 1350), "story": (1080, 1920), "square": (1080, 1080)}
+SIZES = {"a3": (1080, 1527), "a3_land": (1527, 1080), "feed": (1080, 1350), "story": (1080, 1920), "square": (1080, 1080)}
 
 RED = "#E2303F"          # candy stripe red, sampled off the reference (217,66,81 under the noise layer)
 WHITE = "#FFFFFF"
@@ -88,10 +88,10 @@ def _fontface():
 TRACK = "-0.02em"   # owner: tighter than NeutralFace's default
 
 
-def line(text, cy, width, bold=False, z=12, rich=None, cx=540):
+def line(text, cy, width, bold=False, z=12, rich=None, cx=540, bw=W):
     """One centred info line, fitted in the browser to `width` px of ink (data-fit), centred on cy."""
     wgt = 700 if bold else 400
-    return (f'<div class="fit" data-w="{width}" data-cy="{cy}" style="position:absolute;left:{cx - W // 2}px;width:{W}px;text-align:center;'
+    return (f'<div class="fit" data-w="{width}" data-cy="{cy}" style="position:absolute;left:{cx - bw // 2}px;width:{bw}px;text-align:center;'
             f'font-family:NF;font-weight:{wgt};letter-spacing:{TRACK};color:#fff;white-space:nowrap;line-height:1;z-index:{z}">'
             f'{rich if rich is not None else _html.escape(text)}</div>')
 
@@ -513,7 +513,18 @@ def welcome(F=FACTS):
     return Wd, Ht, _frame(Wd, Ht, title(dy=55), line("WELCOME", 1060, 640, bold=True))
 
 
-KINDS = {"welcome": welcome, "announce": announce, "save_the_date": save_the_date, "countdown": countdown,
+def sign_period_pain(F=FACTS):
+    """A3 LANDSCAPE stall sign (owner, 2026-12-28: "A3 landscape and keep it simple with just the name of the stall").
+    The Starry Night ground only (stars, the owner's garland in the corners, the difference-blend noise) and the stall
+    name, set as the hero in the info face. No title, tagline, price, pile or footer: nothing but the name is printed,
+    so nothing unconfirmed can be."""
+    Wd, Ht = SIZES["a3_land"]
+    cx = Wd // 2
+    return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, dy=-95, center=False),
+        line("PERIOD PAIN", 430, 1120, bold=True, cx=cx, bw=Wd), line("SIMULATOR", 650, 1120, bold=True, cx=cx, bw=Wd)])
+
+
+KINDS = {"sign_period_pain": sign_period_pain, "welcome": welcome, "announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
          "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white, "wa_dp_team": wa_dp_team,
          "wa_poster": wa_poster, "group_full": group_full}
