@@ -556,7 +556,7 @@ def sign_period_pain(F=FACTS, photo=None):
             f'<img src="{_url("footer_live.png")}" style="position:static;height:56px;width:auto"><img src="{_url("footer_aq.png")}" style="position:static;height:40px;width:auto"></div>')
     panel = (f'<div style="position:absolute;left:{px}px;top:{py}px;width:{Wp}px;height:{Hp}px;background:#fff;border-radius:46px;overflow:hidden;z-index:2">'
              + lights_top(Wp, center=False) + title(dx=Wp // 2 - 531, dy=34, k=.34, black=True) + circle + "".join(lines) + _pile_wide(Hp, Wp) + pill + '</div>')
-    return Wd, Ht, "<!--no-noise-->" + f'<div style="position:absolute;inset:0;background:#fff;z-index:0"></div>' + frame + panel
+    return Wd, Ht, "<!--no-noise-->" + '<div style="position:absolute;inset:0;background:#fff;z-index:0"></div>' + frame + panel
 
 
 KINDS = {"sign_period_pain": sign_period_pain, "welcome": welcome, "announce": announce, "save_the_date": save_the_date, "countdown": countdown,
