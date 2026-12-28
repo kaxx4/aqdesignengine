@@ -527,39 +527,71 @@ def _pile_wide(Hp, Wp):
     return "".join(out)
 
 
-def sign_period_pain(F=FACTS, photo=None):
-    """A3 LANDSCAPE stall sign in the printed stall-sign format (the Photobooth sign, photographed on the day): white card,
-    black pinstripe frame, rounded white panel with the garland in the corners, the title in black fill, the stall name,
-    the gift pile with inked edges and the owner's LIVE / AQUATERRA pill. Owner, 2026-12-28: "A3 landscape and keep it simple
-    with just the name of the stall". The name is the only copy: no tagline, price or rule is printed.
-    `photo` (absolute path) fills a round photo slot above the name, as on the Photobooth sign; there is no
-    Period Pain Simulator photo in the repo, so by default the name takes that room."""
-    Wd, Ht = SIZES["a3_land"]
+def _card(inner, Wd, Ht, pile=True):
+    """The printed stall-sign card shared by the A3 landscape signs: white card, black pinstripe frame, rounded panel with the garland in the
+    corners, the black title, inked gift pile and the LIVE / AQUATERRA pill. `inner(Wp, Hp)` returns the middle (the sign's own copy)."""
     inset, band = 14, 64
     px, py = inset + band, inset + band
     Wp, Hp = Wd - 2 * px, Ht - 2 * py
     ink = "#0A0A0A"
-    black = lambda h: h.replace("color:#fff", f"color:{ink}")
     frame = (f'<div style="position:absolute;left:{inset}px;top:{inset}px;right:{inset}px;bottom:{inset}px;background:{ink};'
              f'background-image:repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.3) 34px 36px)"></div>')
-    dy_name = 40 if photo else 0
-    circle = ""
-    if photo:
-        d = 330
-        circle = (f'<div style="position:absolute;left:{Wp // 2 - d // 2}px;top:268px;width:{d}px;height:{d}px;border-radius:50%;'
-                  f'border:5px solid {ink};box-sizing:border-box;overflow:hidden;z-index:10">'
-                  f'<img src="file:///{photo.replace(chr(92), "/")}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>')
-    lines = ([black(line("PERIOD PAIN", 650, 760, bold=True, cx=Wp // 2, bw=Wp)), black(line("SIMULATOR", 760, 760, bold=True, cx=Wp // 2, bw=Wp))] if photo else
-             [black(line("PERIOD PAIN", 450, 900, bold=True, cx=Wp // 2, bw=Wp)), black(line("SIMULATOR", 592, 900, bold=True, cx=Wp // 2, bw=Wp))])
     pill = (f'<div style="position:absolute;left:{Wp // 2 - 215}px;top:{Hp - 118}px;width:430px;height:82px;box-sizing:border-box;border-radius:999px;'
             f'background:#141414;border:3px solid #C9A24B;display:flex;align-items:center;justify-content:space-evenly;z-index:30">'
             f'<img src="{_url("footer_live.png")}" style="position:static;height:56px;width:auto"><img src="{_url("footer_aq.png")}" style="position:static;height:40px;width:auto"></div>')
     panel = (f'<div style="position:absolute;left:{px}px;top:{py}px;width:{Wp}px;height:{Hp}px;background:#fff;border-radius:46px;overflow:hidden;z-index:2">'
-             + lights_top(Wp, center=False) + title(dx=Wp // 2 - 531, dy=34, k=.34, black=True) + circle + "".join(lines) + _pile_wide(Hp, Wp) + pill + '</div>')
+             + lights_top(Wp, center=False) + title(dx=Wp // 2 - 531, dy=34, k=.34, black=True) + inner(Wp, Hp) + _pile_wide(Hp, Wp) + pill + '</div>')
     return Wd, Ht, "<!--no-noise-->" + '<div style="position:absolute;inset:0;background:#fff;z-index:0"></div>' + frame + panel
 
 
-KINDS = {"sign_period_pain": sign_period_pain, "welcome": welcome, "announce": announce, "save_the_date": save_the_date, "countdown": countdown,
+def _black(h):
+    return h.replace("color:#fff", "color:#0A0A0A")
+
+
+def sign_period_pain(F=FACTS, photo=None):
+    """A3 LANDSCAPE stall sign in the printed stall-sign format (the Photobooth sign, photographed on the day). Owner, 2026-12-28:
+    "A3 landscape and keep it simple with just the name of the stall". The name is the only copy: no tagline, price or rule is
+    printed. `photo` (absolute path) fills a round photo slot above the name, as on the Photobooth sign; there is no Period Pain
+    Simulator photo in the repo, so by default the name takes that room."""
+    Wd, Ht = SIZES["a3_land"]
+    def inner(Wp, Hp):
+        circle = ""
+        if photo:
+            d = 330
+            circle = (f'<div style="position:absolute;left:{Wp // 2 - d // 2}px;top:268px;width:{d}px;height:{d}px;border-radius:50%;'
+                      f'border:5px solid #0A0A0A;box-sizing:border-box;overflow:hidden;z-index:10">'
+                      f'<img src="file:///{photo.replace(chr(92), "/")}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>')
+        ys = (650, 760, 760) if photo else (450, 592, 900)
+        return circle + _black(line("PERIOD PAIN", ys[0], ys[2] if not photo else 760, bold=True, cx=Wp // 2, bw=Wp)) + \
+            _black(line("SIMULATOR", ys[1], ys[2] if not photo else 760, bold=True, cx=Wp // 2, bw=Wp))
+    return _card(inner, Wd, Ht)
+
+
+def _no_entry_sign(cx, cy, d):
+    """The prohibition sign in the kit's candy red, with the kit's own candy cane lying across it as the bar (the joke), inked like the
+    gifts. Not in the owner's kit as a shape, so it is plain geometry; only the cane is the owner's art."""
+    r = d / 2; ring = d * .105
+    svg = (f'<svg style="position:absolute;left:{cx - r}px;top:{cy - r}px;z-index:10" width="{d}" height="{d}" viewBox="0 0 {d} {d}">'
+           f'<circle cx="{r}" cy="{r}" r="{r - 3}" fill="#0A0A0A"/><circle cx="{r}" cy="{r}" r="{r - 3 - 4}" fill="{RED}"/>'
+           f'<circle cx="{r}" cy="{r}" r="{r - 4 - ring}" fill="#fff"/></svg>')
+    ch = d * .98
+    cane = img("candy_cane.png", cx - ch * 337 / 554 / 2, cy - ch / 2 - 22, h=ch, rot=55, z=12, extra=_outline(4, "#0A0A0A"))
+    return svg + cane
+
+
+def sign_no_entry(F=FACTS):
+    """A3 LANDSCAPE joke sign, same printed card as the stall signs (owner, 2026-12-28: "a funny signage that says no entry").
+    The no-entry symbol is barred by a candy cane; the gag line is invented copy, makes no claim about the event."""
+    Wd, Ht = SIZES["a3_land"]
+    def inner(Wp, Hp):
+        return (_no_entry_sign(290, 560, 340)
+                + _black(line("NO ENTRY", 470, 640, bold=True, cx=840, bw=Wp))
+                + _black(line("EVEN SANTA HAD TO", 580, 560, bold=True, cx=840, bw=Wp))
+                + _black(line("USE THE OTHER DOOR.", 645, 560, bold=True, cx=840, bw=Wp)))
+    return _card(inner, Wd, Ht)
+
+
+KINDS = {"sign_no_entry": sign_no_entry, "sign_period_pain": sign_period_pain, "welcome": welcome, "announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
          "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white, "wa_dp_team": wa_dp_team,
          "wa_poster": wa_poster, "group_full": group_full}
