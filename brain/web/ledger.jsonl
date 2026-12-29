@@ -730,3 +730,5 @@
 {"op":"use","ref":"cbb682d07","ctx":"query","ts":1797693432.632874}
 {"op":"use","ref":"c506a301c","ctx":"query","ts":1797693432.6333554}
 {"op":"use","ref":"c4e56b0de","ctx":"query","ts":1797693432.6333923}
+{"op":"claim","id":"c6cc79454","text":"out/drives_nov2026/_src is AQ's public press photo set on purpose: the originals stay in the public repo and more are added from the website's published photos","kind":"decision","home":"DECISIONS","tags":["photos","press"],"src":"","conf":0.7,"ts":1798525534.5547452}
+{"op":"filed","ref":"c6cc79454","ts":1798525599.8741882}
