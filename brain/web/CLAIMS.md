@@ -192,6 +192,10 @@
 - `cbb339573` **source** · The Paradox 4.0 Figma holds 224 unique embedded images (3,775 refs before dedupe across the dump): 62 event photos, 48 partner logos, 39 stickers, 24 icons, 19 illustrations, 16 posters, 7 textures, 6 screenshots #assets #figma #paradox *(not yet folded into the doc)*
 - `cd1d6c524` **source** · THINGY.fig embeds 1,222 unique images (1,389 references) across its pages: 291 event photos, 324 stickers, 250 textures, 171 illustrations, 57 partner logos, 31 phone screenshots, 8 posters, 6 icons; descriptions were written by a small model from contact sheets, so treat them as hints #assets #figma #thingy *(not yet folded into the doc)*
 
+## [[DECISIONS]]
+
+- `c6cc79454` **decision** · out/drives_nov2026/_src is AQ's public press photo set on purpose: the originals stay in the public repo and more are added from the website's published photos #photos #press
+
 ## [[DISPATCH_PLAYBOOK]]
 
 - `c79026397` **fact** · Website is ngoaquaterra.com and the Instagram handle is @ngo.aquaterra #brand #dispatch
