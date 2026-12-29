@@ -735,3 +735,5 @@
 {"op":"gate","rules":["missing_hero","under_filled_quadrants"],"ctx":"hamper_card_7x5_landscape_v3.png","ts":1796737485.1632793}
 {"op":"gate","rules":["missing_hero","under_filled_quadrants"],"ctx":"hamper_card_7x5_landscape_v3.png","ts":1796737489.076512}
 {"op":"gate","rules":["missing_hero","under_filled_quadrants"],"ctx":"hamper_card_7x5_landscape_v4.png","ts":1796737497.0609245}
+{"op":"claim","id":"c6cc79454","text":"out/drives_nov2026/_src is AQ's public press photo set on purpose: the originals stay in the public repo and more are added from the website's published photos","kind":"decision","home":"DECISIONS","tags":["photos","press"],"src":"","conf":0.7,"ts":1798525534.5547452}
+{"op":"filed","ref":"c6cc79454","ts":1798525599.8741882}
