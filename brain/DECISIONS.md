@@ -1487,3 +1487,12 @@ The rulings:
   [[BUG_CATALOG]]. Every session was reading 54 KB of past failures before its first action.
 - **Left alone on purpose:** `compare._bg_color` reads up to 15 levels dark. Fixing it would move all 50 recorded scores and every measured
   field in the style bank, so it waits for a full re-measure.
+
+## Press photos (2026-12-29)
+- **`out/drives_nov2026/_src/` is AQ's public press set, on purpose (user, 2026-12-26: "keep it add more ... this is basically a press drive").**
+  The originals stay in the public repo. `README.md` in that folder is the gallery to share. The drives builder still reads the post folders.
+- **Where more come from:** the website's own published photos in Supabase (`post_images` for posts, `welfare_projects` for the archive),
+  read with the site's public key, so nothing goes in that a visitor cannot already see. `out/` is ignored: add with `git add -f`.
+- **Left out:** children's homes and shelters (post 942 is an orphanage visit), abuse and menstrual-health workshops, readable IDs or payment codes.
+  A caption never names the school or home of a child who is shown.
+- **One photo, one event.** 82 of the website's 742 archive photos sit on more than one write-up, so check a photo is on only one before captioning it.
