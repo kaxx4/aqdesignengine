@@ -69,7 +69,7 @@ ok(B.logo_box(dark=False)[2] == round(32 * 1332 / 225),
 async def browser_checks():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
-        b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1080, "height": 1920})
+        b = await load("boot").launch(p); pg = await b.new_page(viewport={"width": 1080, "height": 1920})
         html = B.page(1080, 1920, "var(--bg)",
                       '<div data-tag="cta" style="position:absolute;top:1800px;left:64px;'
                       'font-size:40px">VOLUNTEER WITH US</div>'
@@ -134,7 +134,7 @@ ok('data-tag="listpanel" style="position:absolute;top:' in sz and f"width:{eng.c
 async def round3_browser():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
-        b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1080, "height": 1920})
+        b = await load("boot").launch(p); pg = await b.new_page(viewport={"width": 1080, "height": 1920})
         img = f'<img src="{core.PHOTOS["food"]}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'
         await pg.set_content(B.page(1080, 1920, "var(--bg)", img + B.logo(dark=True, story=True)), wait_until="load")
         on_photo = await rc.measure_dom(pg, 1080, 1920)
