@@ -218,6 +218,12 @@ Found by four independent reads of the code plus old-against-new test runs. Each
 | `-2 DAYS TO GO`, `0 DAYS TO GO` | Starry Night countdown | a past date raises; the day itself says TODAY |
 | A test that writes to the brain's ledger or the style bank passes and leaves the repo changed | `test_brainweb`, `test_stylebank` | suites work on temporary copies; **`run_tests.py` fails if any tracked file changed** |
 | Two sessions writing the recreation queue at once lost one writer's result | `runqueue` | a lock file around every write, and an atomic replace (the style bank gets the replace too) |
+| Two-word orbit labels ran out of their circles onto the ring, and the piece passed | `radial_orbit` | stickers are sized from their longest word, labels wrap, `orbitlabel` is in `TEXT_TAGS`; **any fitted type still too big at its smallest size is a hard fault (`too big:<tag>`)** |
+| The line above the number crossed the outline of the corner mass, which no gate measures | `number_hero` | the line is fitted to the room left of `corner_w()` |
+| "pick any." and "ongoing" printed on a poster whose brief said neither; the brief's own chips ignored | `stacked_zones` | no stock words, `chips` is read, `check_content` refuses a field the layout never reads |
+| A long word in a roundup headline ran off the story ("ASTROPHOTOGRAPHY" at a fixed 88px) | `dispatch` | the headline is sized from its longest word |
+| Two roundup items floated in a poster that was half empty | `dispatch` | `CARD_SIZES` steps up as well as down, `CARD_GAP_MAX` puts the spare room in the cards |
+| A sticker's word shrunk to 16px to fit one line | `dispatch` | `_word_burst`: words split over lines, the sticker grows, and it is left out below `STICKER_TYPE` |
 
 **Known and left alone:** `compare._bg_color` takes the floor of a colour bucket, so it reads up to 15 levels dark. Changing it
 would move every recorded score and every measured field in the style bank, so it waits for a full re-measure.
