@@ -2,7 +2,9 @@ import os, sys
 # AQ ENGINE — single entry point. Everything is a DIRECT OUTCOME of encoded rules here.
 # No hand-tuning per piece. You give it (intent, archetype, content); it produces + self-corrects
 # using ONLY encoded rules. If a piece is wrong, we fix the RULE here, never the individual output.
-import asyncio, io, math
+import asyncio, io, math, re
+from functools import lru_cache
+from PIL import ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from boot import load as _load
 core=_load("core"); B=_load("build"); dd=_load("doodles"); audit=_load("audit"); rc=_load("reconcile"); T=_load("tex"); rm=_load("ref_metrics"); pv=_load("preview")
@@ -66,7 +68,8 @@ FIT_JS = r'''
                     const kb = kr.getBoundingClientRect(), s2 = star.getBoundingClientRect();
                     if (s2.left < kb.right + 12 && s2.top < kb.bottom + 4) star.style.top = Math.round(kb.bottom + 4) + 'px'; } }
     }
-    out.push({fs, w: Math.round(w), maxW, group: el.dataset.fitGroup || null});
+    out.push({fs, w: Math.round(w), maxW, group: el.dataset.fitGroup || null, tag: el.closest('[data-tag]').dataset.tag,
+              over: w > maxW + 2 || h > maxH + 2});   // still too big at its smallest size: a hard fault, see _dom_issues
   }
   const groups = {};
   for (const el of document.querySelectorAll('[data-fit-group]')) {
@@ -173,12 +176,12 @@ def R_doodle(kind,x,y,size,accent,rot=0,style="rough",tag="doodle",ink=None):
     return f'<div class="measure" data-tag="{tag}" style="position:absolute;top:{snap(y)}px;left:{snap(x)}px;width:{size}px;height:{size}px;z-index:6">{inner}</div>'
 def R_logo(dark=False): return B.logo(dark=dark, y=52)      # one logo rule: cream pill on dark / saturated
 def R_meta(txt, color="var(--ink)"): return f'<span data-tag="meta" style="position:absolute;top:{snap(58)}px;right:{M}px;font-family:var(--m);font-weight:700;font-size:{RULES["fs"]["meta"]}px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:{color};z-index:20">{txt}</span>'
+def corner_w(meta): return max(320, int(len(meta)*RULES["fs"]["meta"]*.7) + M + 48)
 def R_corner(bg, meta):
     """Top-right colour mass, for density 2. Returns (html, meta colour): the meta label sits on
     it, so the label is coloured for what is actually BEHIND it, not for the field, and the mass
     is wide enough to hold all of it (a mono label is .7em a character with its tracking)."""
-    w = max(320, int(len(meta)*RULES["fs"]["meta"]*.7) + M + 48)
-    return (f'<div style="position:absolute;top:0;right:0;width:{w}px;height:240px;background:{bg};border-radius:0 0 0 50%;'
+    return (f'<div style="position:absolute;top:0;right:0;width:{corner_w(meta)}px;height:240px;background:{bg};border-radius:0 0 0 50%;'
             f'border-bottom:5px solid var(--ink);border-left:5px solid var(--ink);z-index:1"></div>'), core.text_on(bg)
 def R_footer(txt, color="var(--ink3)", bottom=52, align="left"):
     pos = {"left": f"left:{M}px", "right": f"right:{M}px", "center": "left:0;right:0;text-align:center"}[align]
@@ -216,11 +219,14 @@ def archetype_number_hero(content, accent, density=0):
     block_w = 5 + min(density,1)                           # rule: widen accent block
     block_h = 340 + density*20
     corner, meta_fg = R_corner(A(2), content["meta"]) if density>=2 else ("", onfield)
+    # rule (2026-12-31): the line above the number stops short of the corner mass. The mass is decoration, so no
+    # gate measures type running over its outline.
+    kicker_w = W-corner_w(content["meta"])-M-24 if density>=2 else cs(6)
     band = R_band(180+density*20, core.INK if sat else A(1), content.get("band","every number is a person."), content["footer"]) if density>=1 else ''
     return "".join([
       _fill(f"background:{accent}" if sat else "background:var(--bg)"), corner,
       R_logo(dark=sat), R_meta(content["meta"], meta_fg),
-      f'<div class="measure" data-tag="kicker" style="position:absolute;top:{snap(200)}px;left:{M}px;font-family:var(--d);font-weight:900;font-size:48px;white-space:nowrap;text-transform:uppercase;color:{onfield};z-index:6">{content["kicker"]}</div>',
+      f'<div class="measure" data-tag="kicker" data-fit="{kicker_w}" data-fit-group="kicker" data-fit-min="30" style="position:absolute;top:{snap(200)}px;left:{M}px;font-family:var(--d);font-weight:900;font-size:48px;white-space:nowrap;text-transform:uppercase;color:{onfield};z-index:6">{content["kicker"]}</div>',
       # rule (2026-12-06, persona run): the number is NESTED in its block and FITTED in the
       # browser, never sized by a density constant. A fixed 340px "4,000+" ran 60px off-canvas
       # while generate() printed final_ok=True; a short "4K+" left 40% of the block dead. The
@@ -244,6 +250,12 @@ def archetype_number_hero(content, accent, density=0):
       band or R_footer(content["footer"], onfield if sat else "var(--ink3)"),
     ])
 
+ORBIT_FS, ORBIT_FIT = 24, 0.82        # the type size a sticker is sized for, and how much of its width the label may use
+
+@lru_cache(maxsize=None)
+def _display_font(): return ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "fonts", "NeutralFace-Bold.otf"), 100)
+def word_w(word, fs): return _display_font().getlength(word.upper()) * fs / 100
+
 def archetype_radial_orbit(content, accent, density=0):
     """Radial: focal centre + orbiting stickers. From density 1 the orbit becomes a solid accent
     DISC and the headline moves into a footer band. Without them the cream ground stayed over
@@ -253,11 +265,19 @@ def archetype_radial_orbit(content, accent, density=0):
     items = content["orbit"]; n = len(items)
     solid = density >= 1
     band_h = 236 if solid else 0
-    d_big = int((128+density*14)*1.14)                         # largest sticker
     # rule (2026-12-06): the ORBIT is solved to fit between the top line and the bottom headline.
     top, bot = 56+76+24, H - (band_h+40 if solid else 120+104+24)
     cy = (top+bot)//2
-    r = min((bot-top)//2, W//2-M//2) - d_big//2
+    reach = min((bot-top)//2, W//2-M//2)
+    # rule (2026-12-31): the stickers are as big as their longest WORD needs at ORBIT_FS (labels wrap, words do not),
+    # as long as neighbours stay apart and the centre keeps its room. "food distribution" used to run out of its circle.
+    d0 = 128+density*14
+    longest = max(word_w(w, ORBIT_FS) for lab,_ in items for w in re.split(r"\s+|(?<=-)", re.sub("<[^>]+>", " ", lab)) if w)
+    while (d0*0.92*ORBIT_FIT < longest and 2*(reach-1.14*(d0+4))-40 >= 320
+           and 2*(reach-0.57*(d0+4))*math.sin(math.pi/n) >= 1.03*(d0+4)+16):
+        d0 += 4
+    d_big = int(d0*1.14)                                       # largest sticker
+    r = reach - d_big//2
     focal_d = min(420+density*24, 2*(r-d_big//2) - 40)         # clear of every sticker
     field = (f'<div style="position:absolute;top:{cy-r}px;left:{cx-r}px;width:{2*r}px;height:{2*r}px;border-radius:50%;'
              f'background:{accent};border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);z-index:1"></div>') if solid else ''
@@ -275,11 +295,11 @@ def archetype_radial_orbit(content, accent, density=0):
         col = RULES["accents"][ai]
         # rule: orbit stickers alternate scale — identical diameters are the literal
         # "bingo-card uniformity" failure preview.critique flags.
-        d = int((128+density*14) * (1.14 if i%2==0 else 0.92))
+        d = int(d0 * (1.14 if i%2==0 else 0.92))
         spoke = 'stroke-width="5"' if solid else 'stroke-width="2.5" stroke-dasharray="3 10"'
         orb += (f'<svg style="position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><line x1="{cx}" y1="{cy}" x2="{x}" y2="{y}" stroke="#0A0A0A" {spoke}/></svg>'
                 f'<div style="position:absolute;top:{y-d//2}px;left:{x-d//2}px;width:{d}px;height:{d}px;border-radius:50%;background:{col};border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);z-index:6;display:flex;align-items:center;justify-content:center">'
-                f'<span data-tag="orbitlabel" data-fit="{int(d*0.78)}" data-fit-group="orbit" data-fit-min="20" style="font-family:var(--d);font-weight:900;font-size:32px;white-space:nowrap;text-transform:uppercase;color:{core.text_on(col)}">{lab}</span></div>')
+                f'<span data-tag="orbitlabel" data-fit="{int(d*ORBIT_FIT)}" data-fit-h="{int(d*0.66)}" data-fit-group="orbit" data-fit-min="20" style="width:{int(d*ORBIT_FIT)}px;text-align:center;line-height:1;font-family:var(--d);font-weight:900;font-size:32px;text-transform:uppercase;color:{core.text_on(col)}">{lab}</span></div>')
     # rule (2026-12-06): NO unlabeled corner mass (it read as stray debris). The chips take two
     # opposite corners the circle leaves free, so neither half of the poster is bare.
     low = bot-60 if solid else 210
@@ -343,7 +363,10 @@ def archetype_stacked_zones(content, accent, density=0):
     n = len(rows); A = _wheel(accent)
     gap, pad = 16, 24
     title_h = 260 if n <= 6 else 200
-    header_top = snap(136); list_top = header_top + title_h + 96
+    # rule (2026-12-31): only the brief's own words are printed. Two stock phrases stood in for missing chips, so a
+    # poster for dated drives said "ongoing". No chips, no strip left for them.
+    chips = list(content.get("chips") or (content.get("kicker_left"), content.get("kicker_right"))) + [None, None]
+    header_top = snap(136); list_top = header_top + title_h + (96 if any(chips) else 40)
     band_h = 190
     room = H - band_h - 40 - list_top
     row_h = min(150, (room - 2*pad - (n-1)*gap)//n)
@@ -375,8 +398,8 @@ def archetype_stacked_zones(content, accent, density=0):
       f'<div style="position:absolute;top:{header_top}px;left:{M}px;width:{cs(6)}px;height:{title_h}px;background:{accent};border-radius:24px;border:5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);z-index:3;display:flex;align-items:center;padding:0 32px">'
       f'<span class="measure" data-tag="title" data-fit="{int(cs(6)-64-10)}" data-fit-h="{title_h-48}" style="font-family:var(--d);font-weight:900;font-size:110px;line-height:.92;letter-spacing:-.03em;text-transform:uppercase;color:{core.text_on(accent)}">{content["title"]}</span></div>',
       R_doodle("star", cs(6)-40, header_top-50, 110, A(5), -10),
-      R_chip(content.get("kicker_left","pick any."), A(3), M, list_top-74, -3),
-      R_chip(content.get("kicker_right","ongoing"), A(4), 0, list_top-70, 3, right=M),
+      R_chip(chips[0], A(3), M, list_top-74, -3) if chips[0] else "",
+      R_chip(chips[1], A(4), 0, list_top-70, 3, right=M) if chips[1] else "",
       rows_html,
       # the band's colour is DERIVED from the hero's, never equal to it: two big fields of one
       # hue flood the piece, and neither fill nor quadrant numbers can see that.
@@ -393,6 +416,12 @@ REQUIRED = {
   "radial_orbit":  ("meta", "top", "kicker", "number", "label", "orbit", "chips", "big", "footer"),
   "stacked_zones": ("meta", "title", "rows", "footer"),
 }
+OPTIONAL = {
+  "number_hero":   ("band", "field"),
+  "giant_type":    ("tags", "band", "field"),
+  "radial_orbit":  (),
+  "stacked_zones": ("chips", "kicker_left", "kicker_right", "band"),     # kicker_left / kicker_right: the older name for the two chips
+}
 MAY_BE_BLANK = {"meta", "kicker", "label", "body", "big", "footer"}     # "" leaves the line out on purpose; the hero cannot be blank
 COUNTS = {"chips": (2, 2), "orbit": (3, 10), "rows": (2, 8)}
 FIELDS = {"number_hero": ("cream", "accent"), "giant_type": ("ink", "cream")}
@@ -406,6 +435,11 @@ def check_content(archetype, content):
     for k, (lo, hi) in COUNTS.items():
         if k in REQUIRED[archetype] and content.get(k) and not lo <= len(content[k]) <= hi:
             bad.append(f"'{k}' needs {lo if lo == hi else f'{lo} to {hi}'} items, got {len(content[k])}")
+    # a field this layout never reads is a phrase that would go missing from the poster without a word
+    bad += [f"'{k}' is not used by this layout (it takes {', '.join(REQUIRED[archetype] + OPTIONAL[archetype])})"
+            for k in content if k not in REQUIRED[archetype] + OPTIONAL[archetype] and content[k]]
+    if archetype == "stacked_zones" and len(content.get("chips") or ()) > 2:
+        bad.append(f"'chips' takes up to 2 items, got {len(content['chips'])}")
     f = content.get("field")
     if f and f not in FIELDS.get(archetype, ()):
         bad.append(f"field='{f}' is not one of {FIELDS.get(archetype, ())}")
@@ -414,10 +448,10 @@ def check_content(archetype, content):
 
 # TYPE whose loss or escape fails the piece outright. "spilling" by HEIGHT is not in here: a
 # tight display line-height always paints taller than its line box.
-TEXT_TAGS = {"number","label","body","chip","kicker","title","top","big","band","footer","meta","row"}
+TEXT_TAGS = {"number","label","body","chip","kicker","title","top","big","band","footer","meta","row","orbitlabel"}
 
-def _dom_issues(dom, overlaps):
-    out = []
+def _dom_issues(dom, overlaps, fits=()):
+    out = [f"too big:{f['tag']}" for f in fits if f["over"]]      # fitted type that did not fit even at its smallest
     for kind in ("clipped", "spilling", "off_canvas"):
         for f in dom.get(kind, []):
             if str(f[0]).split(" ")[0] in TEXT_TAGS and not (kind == "spilling" and f[1] == "height"):
@@ -463,7 +497,7 @@ async def _attempt(pg, archetype, content, accent, prof, density):
             hard.append(code)
             if code not in codes:
                 codes.append(code)
-    dom_issues = _dom_issues(dom, fit["overlaps"])
+    dom_issues = _dom_issues(dom, fit["overlaps"], fit["fits"])
     # rule: flat_dominant is part of the PASS/FAIL gate, not only an escalation trigger (session 5)
     # preview's own floors ("sparse" under .32, "uniform") are advisory: each archetype has its own fill floor
     ok = not dom_issues and "flat_dominant" not in codes and not hard     # lost/escaping/colliding TEXT is a hard fail
