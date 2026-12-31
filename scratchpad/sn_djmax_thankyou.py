@@ -43,8 +43,7 @@ def thank_dj_max():
     beam = ('<div style="position:absolute;left:300px;top:250px;width:480px;height:760px;z-index:1;'
             'background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(130,80,255,.38),transparent 72%)"></div>')
     twinkles = "".join([sparkle(352, 305, 46), sparkle(726, 312, 34, "#DCCBFF", 15), sparkle(86, 402, 30, "#FFE9A8", 0, .9),
-                        sparkle(992, 862, 34, "#FFE9A8", 10), sparkle(118, 1000, 30, "#DCCBFF"), sparkle(958, 1000, 38, "#FFE9A8", 20),
-                        sparkle(120, 1088, 22, "#FFE9A8"), sparkle(962, 1092, 24, "#DCCBFF")])
+                        sparkle(992, 862, 34, "#FFE9A8", 10)])
     return Wd, Ht, "".join([glow, beam, twinkles, sn.stars(Wd, Ht), left_lights(), mirror_lights(), sn.title(dx=(540 - 558), dy=-34, k=.34, deco=False),
         photo("dj_mic_full.jpg", 96, 413, 250, 444, glow="255,170,60"), photo("dj_purple_full.jpg", 360, 315, 360, 640), photo("dj_lav_full.jpg", 734, 413, 250, 444, glow="120,170,255"),
         glow_word("THANK YOU, DJ MAX.", 1048, 900),
