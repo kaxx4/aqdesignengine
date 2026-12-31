@@ -1,5 +1,5 @@
 """Starry Night 3.0 thank-you post for DJ Max (feed 1080x1350).
-Three of the folder's photos (centre one larger), uncropped (full 9:16 frame), plain (white keyline, no stamp frame, no clip), the small title lockup
+Three photos from the owner's second batch (centre one larger) (full 9:16 frame), plain (white keyline, no stamp frame, no clip), the small title lockup
 at the top, THANK YOU, + a lavender glow DJ MAX. as the hero word (the owner's glow-word treatment), the standard
 gift pile and footer strip. No details that were not supplied (no date, venue, handle)."""
 import os, sys, asyncio
@@ -45,7 +45,7 @@ def thank_dj_max():
     twinkles = "".join([sparkle(352, 305, 46), sparkle(726, 312, 34, "#DCCBFF", 15), sparkle(86, 402, 30, "#FFE9A8", 0, .9),
                         sparkle(992, 862, 34, "#FFE9A8", 10)])
     return Wd, Ht, "".join([glow, beam, twinkles, sn.stars(Wd, Ht), left_lights(), mirror_lights(), sn.title(dx=(540 - 558), dy=-34, k=.34, deco=False),
-        photo("dj_mic_full.jpg", 96, 413, 250, 444, glow="255,170,60"), photo("dj_purple_full.jpg", 360, 315, 360, 640), photo("dj_lav_full.jpg", 734, 413, 250, 444, glow="120,170,255"),
+        photo("dj_a.jpg", 96, 413, 250, 444, focus="38% 40%", glow="120,170,255"), photo("dj_b.jpg", 360, 315, 360, 640, focus="48% 40%"), photo("dj_c.jpg", 734, 413, 250, 444, focus="50% 40%", glow="255,110,170"),
         glow_word("THANK YOU, DJ MAX.", 1048, 900),
         sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=14)])
 
