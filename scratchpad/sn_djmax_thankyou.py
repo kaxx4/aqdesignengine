@@ -1,5 +1,5 @@
 """Starry Night 3.0 thank-you post for DJ Max (feed 1080x1350).
-Two of the folder's photos, uncropped (full 9:16 frame), plain (white keyline, no stamp frame, no clip), the small title lockup
+Three of the folder's photos (centre one larger), uncropped (full 9:16 frame), plain (white keyline, no stamp frame, no clip), the small title lockup
 at the top, THANK YOU, + a lavender glow DJ MAX. as the hero word (the owner's glow-word treatment), the standard
 gift pile and footer strip. No details that were not supplied (no date, venue, handle)."""
 import os, sys, asyncio
@@ -34,7 +34,7 @@ def mirror_lights():
 def thank_dj_max():
     glow = '<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 20% at 50% 80%,rgba(70,40,140,.5),rgba(40,20,90,.18) 55%,transparent 80%)"></div>'
     return Wd, Ht, "".join([glow, sn.stars(Wd, Ht), left_lights(), mirror_lights(), sn.title(dx=(540 - 558), dy=-34, k=.34, deco=False),
-        photo("dj_mic_full.jpg", 156, 295, 375, 667), photo("dj_purple_full.jpg", 549, 295, 375, 667),
+        photo("dj_mic_full.jpg", 56, 375, 290, 516), photo("dj_purple_full.jpg", 360, 315, 360, 640), photo("dj_lav_full.jpg", 734, 375, 290, 516),
         glow_word("THANK YOU, DJ MAX.", 1048, 900),
         sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=14)])
 
