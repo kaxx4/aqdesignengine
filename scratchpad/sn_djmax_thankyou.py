@@ -22,10 +22,19 @@ def photo(name, x, y, w, h, focus="50% 40%"):
             f'object-position:{focus};border:5px solid #fff;border-radius:20px;z-index:10;box-shadow:0 0 50px rgba(150,100,255,.35)">')
 
 
+def left_lights():
+    return sn.img("lights.png", -95, -120, w=330, rot=78, z=4)
+
+
+def mirror_lights():
+    """The left garland, replicated on the right as an exact mirror image."""
+    return f'<div style="position:absolute;inset:0;transform:scaleX(-1);z-index:4;pointer-events:none">{left_lights()}</div>'
+
+
 def thank_dj_max():
     glow = '<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 20% at 50% 80%,rgba(70,40,140,.5),rgba(40,20,90,.18) 55%,transparent 80%)"></div>'
-    return Wd, Ht, "".join([glow, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), sn.title(dx=(540 - 558), dy=-34, k=.34, deco=False),
-        photo("dj_mic_full.jpg", 150, 315, 340, 604), photo("dj_purple_full.jpg", 508, 315, 340, 604),
+    return Wd, Ht, "".join([glow, sn.stars(Wd, Ht), left_lights(), mirror_lights(), sn.title(dx=(540 - 558), dy=-34, k=.34, deco=False),
+        photo("dj_mic_full.jpg", 156, 295, 375, 667), photo("dj_purple_full.jpg", 549, 295, 375, 667),
         glow_word("THANK YOU, DJ MAX.", 1048, 900),
         sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=14)])
 
