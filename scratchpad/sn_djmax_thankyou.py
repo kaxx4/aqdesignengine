@@ -1,6 +1,6 @@
 """Starry Night 3.0 thank-you post for DJ Max (feed 1080x1350).
-Two of the folder's photos in the owner's perforated stamp frames (sn.stamp, paperclip on one), the title lockup scaled
-down at the top, THANK YOU, + a lavender glow DJ MAX. as the hero word (the owner's glow-word treatment), the standard
+Two of the folder's photos large and plain (white keyline, no stamp frame, no clip), the small title lockup
+at the top, THANK YOU, + a lavender glow DJ MAX. as the hero word (the owner's glow-word treatment), the standard
 gift pile and footer strip. No details that were not supplied (no date, venue, handle)."""
 import os, sys, asyncio
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,13 +16,17 @@ def glow_word(word, cy, width, color="#DCCBFF", glowrgb="150,100,255"):
             f'text-shadow:0 0 22px rgba({glowrgb},.85),0 0 60px rgba({glowrgb},.6),0 0 120px rgba({glowrgb},.45)">{word}</div>')
 
 
+def photo(name, x, y, w, h, focus="50% 40%"):
+    src = "file:///" + os.path.join(sn.PHOTOS, name).replace("\\", "/")
+    return (f'<img src="{src}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;object-fit:cover;'
+            f'object-position:{focus};border:5px solid #fff;border-radius:20px;z-index:10;box-shadow:0 0 50px rgba(150,100,255,.35)">')
+
+
 def thank_dj_max():
-    p = lambda n: os.path.join(sn.PHOTOS, n)
-    glow = '<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 22% at 50% 78%,rgba(70,40,140,.5),rgba(40,20,90,.18) 55%,transparent 80%)"></div>'
-    return Wd, Ht, "".join([glow, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), sn.title(dy=-8, k=.46),
-        sn.stamp(p("dj_mic.jpg"), 320, 630, 290, 310, -5, focus="50% 40%", pad=40, clip=(14, 100, 5)),
-        sn.stamp(p("dj_purple.jpg"), 760, 640, 290, 310, 4, focus="50% 40%", pad=40),
-        sn.line("THANK YOU", 895, 540, bold=True), glow_word("DJ MAX.", 1012, 640),
+    glow = '<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 20% at 50% 80%,rgba(70,40,140,.5),rgba(40,20,90,.18) 55%,transparent 80%)"></div>'
+    return Wd, Ht, "".join([glow, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), sn.title(dx=(540 - 558), dy=-24, k=.34, deco=False),
+        photo("dj_mic.jpg", 24, 285, 502, 600), photo("dj_purple.jpg", 554, 285, 502, 600),
+        sn.line("THANK YOU", 950, 480, bold=True), glow_word("DJ MAX.", 1040, 600),
         sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=14)])
 
 
