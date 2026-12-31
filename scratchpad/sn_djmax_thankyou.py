@@ -25,7 +25,7 @@ def photo(name, x, y, w, h, focus="50% 40%"):
 def thank_dj_max():
     glow = '<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 20% at 50% 80%,rgba(70,40,140,.5),rgba(40,20,90,.18) 55%,transparent 80%)"></div>'
     return Wd, Ht, "".join([glow, sn.stars(Wd, Ht), sn.lights_top(Wd, center=False), sn.title(dx=(540 - 558), dy=-34, k=.34, deco=False),
-        photo("dj_mic_full.jpg", 145, 288, 380, 676), photo("dj_purple_full.jpg", 555, 288, 380, 676),
+        photo("dj_mic_full.jpg", 160, 300, 355, 631), photo("dj_purple_full.jpg", 533, 300, 355, 631),
         glow_word("THANK YOU, DJ MAX.", 1048, 900),
         sn.gift_pile(Ht, Wd), sn.footer_strip(Ht, Wd, bottom=14)])
 
