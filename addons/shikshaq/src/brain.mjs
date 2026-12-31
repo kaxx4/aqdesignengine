@@ -41,8 +41,23 @@ export function getFact(facts, p) {
 }
 export const fmt = n => (typeof n === 'number' ? n.toLocaleString('en-IN') : String(n));
 
+// The shelf a live paper sits on. The site stores "Mathematics", "English Language" and "History & Civics"; the posts and
+// the palette say Maths, English and History. A subject that is not one of the eight is left off, never guessed.
+const SHELVES = [[/math/i, 'Maths'], [/^english/i, 'English'], [/^history/i, 'History'], [/^geography/i, 'Geography'], [/^hindi/i, 'Hindi'],
+  [/^commerc/i, 'Commerce'], [/^computer/i, 'Computer'], [/^(science|physics|chemistry|biology)\b/i, 'Science']];
+export function subjectShelf(rows) { // live papers -> the subjects that have any, fullest first
+  const n = {};
+  for (const r of rows) { const s = SHELVES.find(([re]) => re.test((r.subject || '').trim())); if (s) n[s[1]] = (n[s[1]] || 0) + 1; }
+  return Object.entries(n).map(([name, papers]) => ({ name, papers })).sort((a, b) => b.papers - a.papers);
+}
+export const COUNT_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
+const andList = a => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0]);
+
 function fill(str, facts) {
+  const names = (facts.subjects || []).map(s => s.name);
   return str.replace(/\{(\w+)\}/g, (_, k) => {
+    if (k === 'subjectCount' && names.length) return COUNT_WORDS[names.length];
+    if (k === 'subjectList' && names.length) return andList(names);
     const map = { freeWord: 'constants.freeWord', classes: 'constants.classes', teachers: 'counts.teachers', papers: 'counts.papers' };
     const v = getFact(facts, map[k] || k);
     if (v == null) throw new Error(`copy token {${k}} has no fact`);
@@ -65,6 +80,7 @@ export function planWeek({ facts, week, brain = loadBrain() }) {
   const used = new Set(), posts = [];
   const subjects = Object.keys(SUBJECT_SEEDS);
   const subjOrder = leastRecent(subjects, 'subject', ledger, week, week.id);
+  const shelfOrder = leastRecent(facts.subjects.map(s => s.name), 'subject', ledger, week, week.id);
   let subjPtr = 0;
 
   pillars.slots.forEach((slot0, i) => {
@@ -103,7 +119,8 @@ export function planWeek({ facts, week, brain = loadBrain() }) {
       post.paper = paper; post.paperId = paper.id; post.subject = paper.subject;
     }
     if (slot.template === 'subject-mosaic') {
-      post.featuredSubject = subjOrder[subjPtr++ % 8]; post.subject = post.featuredSubject;
+      post.subjects = facts.subjects.map(s => s.name); // only what the site has papers in, never the eight typed out
+      post.featuredSubject = shelfOrder[0]; post.subject = post.featuredSubject;
       post.subjectCounts = Object.fromEntries(facts.subjects.filter(s => s.papers != null).map(s => [s.name, fmt(s.papers)]));
     }
     if (slot.template === 'steps') {

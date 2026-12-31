@@ -176,16 +176,20 @@
         "id": "sm-pick",
         "plain": "Pick your",
         "bold": "subject.",
-        "sub": "Eight subjects, one shelf. Past papers for every one.",
-        "needs": [],
-        "caption": "Maths, Science, English, Commerce, Computer, Hindi, History and Geography. Pick the one that worries you most and start there."
+        "sub": "{subjectCount} subjects, one shelf. Past papers for every one.",
+        "needs": [
+          "subjects.1.papers"
+        ],
+        "caption": "{subjectList}. Pick the one that worries you most and start there."
       },
       {
         "id": "sm-weak",
         "plain": "Start with the",
         "bold": "one you avoid.",
         "sub": "That is where the marks are hiding.",
-        "needs": [],
+        "needs": [
+          "subjects.0"
+        ],
         "caption": "Most of us have a subject we keep pushing to tomorrow. Open a paper in it today."
       },
       {
@@ -194,6 +198,7 @@
         "bold": "ICSE, ISC, CBSE.",
         "sub": "Filter by board and class, then open a paper.",
         "needs": [
+          "subjects.0",
           "constants.classes"
         ],
         "caption": "Classes {classes}, across ICSE, ISC and CBSE. Filter, pick, solve."
