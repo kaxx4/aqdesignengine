@@ -176,7 +176,7 @@ def story_early_sold(F=sn.FACTS, label="EARLY BIRD", label_cy=None, details=True
     if label_cy is None:      # the default EARLY BIRD story: every line below the sash (main's fix, covered by test_starry_night)
         return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=36, k=.7, deco=False),
             img("sold_out_banner.png", -30, 580, w=1140, z=40, extra="filter:drop-shadow(0 14px 0 rgba(0,0,0,.5));"),
-            line("EARLY BIRD", 1345, 560, bold=True),
+            line(label, 1345, label_w, bold=True),
             line("MONDAY, 28 DECEMBER", 1432, 800, bold=True),
             line(F["time"], 1490, 340, bold=True),
             line(F["venue_short"], 1540, 600),
@@ -192,13 +192,13 @@ def story_phase1_sold(F=sn.FACTS):
     return story_early_sold(F, label="PHASE 1", label_cy=1250)
 
 
-def phase1_sold(F=sn.FACTS, label="PHASE 1", details=True, label_w=340):
+def phase1_sold(F=sn.FACTS, label="PHASE 1", details=True, label_w=340, dy=0):
     """Phase 1 SOLD OUT feed poster: the same sash across the lockup and the label, scaled to the 1080x1350 frame."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=-52, k=.46, deco=False),
         img("sold_out_banner.png", -30, 262, w=1140, z=40, extra="filter:drop-shadow(0 12px 0 rgba(0,0,0,.5));"),
-        line(label, 960 if not details else 948, label_w, bold=True),
-        *([line("MONDAY, 28 DECEMBER", 1004, 540, bold=True), line(F["time"], 1045, 230, bold=True), line(F["venue_short"], 1082, 380)] if details else []),
+        line(label, (960 if not details else 948) + dy, label_w, bold=True),
+        *([line("MONDAY, 28 DECEMBER", 1004 + dy // 2, 540, bold=True), line(F["time"], 1045 + dy // 3, 230, bold=True), line(F["venue_short"], 1082 + dy // 5, 380)] if details else []),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 def phase2_sold(F=sn.FACTS):
@@ -207,6 +207,13 @@ def phase2_sold(F=sn.FACTS):
 
 def story_phase2_sold(F=sn.FACTS):
     return story_early_sold(F, label="PHASE 2", label_cy=1262, label_w=500, dy=22)
+
+def surprise_sold(F=sn.FACTS):
+    """SURPRISE PHASE SOLD OUT feed poster (owner, 2026-12-27): the phase sold-out layout, label SURPRISE PHASE; no price (none given)."""
+    return phase1_sold(F, label="SURPRISE PHASE", label_w=560, dy=22)
+
+def story_surprise_sold(F=sn.FACTS):
+    return story_early_sold(F, label="SURPRISE PHASE", label_w=600)      # the default layout: every line below the sash
 
 def phase3_sold(F=sn.FACTS):
     """Phase 3 SOLD OUT feed poster (owner, 2026-12-19): the phase 2 sold-out layout; the label reads LAST PHASE (owner, 2026-12-22)."""
@@ -977,7 +984,7 @@ def dj_teaser_story(): return dj_teaser(True)
 sn.KINDS.update({"dj_teaser": dj_teaser, "dj_teaser_story": dj_teaser_story})
 
 ORDER = ["car_happening", "car_calendar", "car_location", "car_cause"]     # the cause slide closes the carousel (owner, 2026-12-07)
-sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
+sn.KINDS.update({"car_happening": happening, "car_cause": cause, "car_calendar": calendar, "car_location": location, "wa_details": wa_details, "story_details": story_details, "theme_launch": theme_launch, "theme_dress": theme_dress, "story_early_sold": story_early_sold, "story_phase1_sold": story_phase1_sold, "phase1_sold": phase1_sold, "phase2_sold": phase2_sold, "surprise_sold": surprise_sold, "story_surprise_sold": story_surprise_sold, "story_phase2_sold": story_phase2_sold, "dj_reveal": dj_reveal, "dj_reveal_story": dj_reveal_story, "dj_nandu": dj_nandu, "diy_shades": diy_shades, "cravella": cravella, "artily": artily, "charm": charm, "charm_tray": charm_tray, "charm_bauble": charm_bauble, "nandu_bauble": nandu_bauble, "nandu_bauble_story": nandu_bauble_story, "charm_bauble_story": charm_bauble_story, "charm_tray_story": charm_tray_story, "charm_story": charm_story, "touchup": touchup, "touchup_story": touchup_story, "artily_story": artily_story, "cravella_logo": cravella_logo, "cravella_logo_story": cravella_logo_story, "cravella_story": cravella_story, "pain_sim": pain_sim, "pain_sim_story": pain_sim_story, "gossip": gossip, "gossip_story": gossip_story, "diy_shades_story": diy_shades_story, "dj_nandu_story": dj_nandu_story})
 
 _reg_orn()
 
