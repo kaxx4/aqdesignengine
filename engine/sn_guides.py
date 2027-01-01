@@ -312,7 +312,7 @@ def rc1(): return _recap("THE NIGHT", "IN PHOTOS.", "gold", [("rc_team.jpg", "50
 def rc2(): return _recap("THE", "CROWD.", "pink", [("rc_9605.jpg", "40% 45%"), ("rc_9558.jpg", "60% 45%"), ("rc_9615.jpg", "35% 40%")])
 def rc3(): return _recap("THE", "MUSIC.", "violet", [("rc_9600.jpg", "70% 45%"), ("rc_9597.jpg", "50% 30%")], "DJ MAX ON THE DECKS", subbold=True)
 def rc4(): return _recap("THE", "STALLS.", "red", [("rc_9478.jpg", "50% 50%"), ("rc_9490.jpg", "50% 50%")], stack=True)
-def rc5(): return _recap("MADE WITH", "FRIENDS.", "ice", [("rc_9541.jpg", "50% 35%"), ("rc_9462.jpg", "45% 40%")])
+def rc5(): return _recap("MADE WITH", "FRIENDS.", "ice", [("rc_duo.jpg", "50% 40%"), ("rc_9462.jpg", "45% 40%")])
 def rc6(): return _recap("LIGHTS", "UP.", "mint", [("rc_9620.jpg", "45% 35%"), ("rc_9559.jpg", "60% 40%"), ("rc_9616.jpg", "45% 40%")])
 def rc7(): return _recap("FESTIVE", "CHAOS.", "red", [("rc_9468.jpg", "50% 40%"), ("rc_girls.jpg", "50% 40%")], stack=True)
 def rc8():
