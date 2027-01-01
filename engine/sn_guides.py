@@ -316,9 +316,8 @@ def rc5(): return _recap("MADE WITH", "FRIENDS.", "ice", [("rc_9541.jpg", "50% 3
 def rc6(): return _recap("LIGHTS", "UP.", "mint", [("rc_9620.jpg", "45% 35%"), ("rc_9559.jpg", "60% 40%"), ("rc_9616.jpg", "45% 40%")])
 def rc7(): return _recap("FESTIVE", "CHAOS.", "red", [("rc_9468.jpg", "50% 40%"), ("rc_girls.jpg", "50% 40%")], stack=True)
 def rc8():
-    return _frame("gold", line("THANK YOU", 410, 640, bold=True), line("", 540, 940, bold=True, z=14, rich=_hot("FOR COMING.", "gold")),
-                  line("EVERY TICKET SUPPORTED", 700, 700, bold=True), line("CHILDREN'S EDUCATION AND WELFARE", 770, 860, bold=True),
-                  _sub("STARRY NIGHT 3.0  |  28 DECEMBER 2026", 890, 32), _sub("60 CHOWRINGHEE BANQUETS, ROOFTOP", 940, 28))
+    return _frame("gold", line("THANK YOU", 460, 640, bold=True), line("", 590, 940, bold=True, z=14, rich=_hot("FOR COMING.", "gold")),
+                  line("EVERY TICKET SUPPORTED", 750, 700, bold=True), line("CHILDREN'S EDUCATION AND WELFARE", 820, 860, bold=True))
 
 
 def _reg():
