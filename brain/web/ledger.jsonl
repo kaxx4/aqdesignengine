@@ -745,3 +745,9 @@
 {"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"new_year_stalls.png","ts":1798802750.7779996}
 {"op":"gate","rules":["collisions","under_filled_quadrants"],"ctx":"new_year_stalls.png","ts":1798802759.6467078}
 {"op":"gate","rules":["under_filled_quadrants"],"ctx":"new_year_stalls.png","ts":1798802769.9148383}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"new_year_stalls.png","ts":1798802808.5912967}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"new_year_artily.png","ts":1798802809.0698023}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"new_year_trevor.png","ts":1798802809.4862401}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"new_year_stalls.png","ts":1798802815.0570283}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"new_year_artily.png","ts":1798802815.5184793}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"new_year_trevor.png","ts":1798802815.9187686}
