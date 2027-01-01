@@ -22,7 +22,7 @@ def doodle(kind, x, y, size, fill, rot=0, z=7, tag=None):
 
 async def build(slug="stalls", line=None):
     elements.clear()
-    line = line or "to every stall that showed up at starry night 3.0. here's to a new year with you."
+    line = line or "for showing up at starry night 3.0 and being part of it. here's to a new year together."
     # solve the headline size so HAPPY fills the measure exactly
     probe = await B.measure_text([{"text": "HAPPY", "font": "d", "size": 400, "weight": 900, "line_height": .8, "letter_spacing": "-.03em"}])
     fs = int(400 * (W - 2 * M) / probe[0]["glyph_w"])
@@ -79,16 +79,8 @@ async def build(slug="stalls", line=None):
     print("fs", fs, "LH", LH, "head_bottom", head_bottom, "thanks_y", ty, "body_y", body_y)
 
 
-STALLS = {
-    "artily": "<b style='font-weight:700'>artily</b>, for the stall and for all the matchas and drinks you served at starry night 3.0. here's to a new year with you.",
-    "trevor": "<b style='font-weight:700'>trevor</b>, for the stall and for the chocolate, strawberries, dim sums and sushi at starry night 3.0. here's to a new year with you.",
-}
-
-
 async def main():
     async with B.session():
-        await build()                                  # the all-stalls version
-        for slug, line in STALLS.items():
-            await build(slug, line)
+        await build()    # one poster, no stall named: each stall gets the same personal-sounding thanks
 
 asyncio.run(main())
