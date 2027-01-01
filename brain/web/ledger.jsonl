@@ -727,5 +727,10 @@
 {"op":"use","ref":"c85e6f8d7","ctx":"query","ts":1796717640.9580832}
 {"op":"use","ref":"c538d523c","ctx":"query","ts":1796717640.9580963}
 {"op":"use","ref":"c526a308d","ctx":"query","ts":1796717640.9581091}
+{"op":"claim","id":"ce527bc54","text":"The event is Starry Night 3.0, not 2.0. Captions must say STARRY NIGHT 3.0 even though the poster wordmark can read like 2.0.","kind":"fact","home":"STARRY_NIGHT","tags":["starry-night","naming","caption"],"src":"","conf":0.7,"ts":1797673381.2575655}
+{"op":"use","ref":"c219d61b3","ctx":"query","ts":1798449899.294298}
+{"op":"use","ref":"ca26295fa","ctx":"query","ts":1798449899.2944343}
+{"op":"use","ref":"c81f137c6","ctx":"query","ts":1798449899.2944705}
+{"op":"use","ref":"ccd101cdd","ctx":"query","ts":1798449899.2944922}
 {"op":"claim","id":"c6cc79454","text":"out/drives_nov2026/_src is AQ's public press photo set on purpose: the originals stay in the public repo and more are added from the website's published photos","kind":"decision","home":"DECISIONS","tags":["photos","press"],"src":"","conf":0.7,"ts":1798525534.5547452}
 {"op":"filed","ref":"c6cc79454","ts":1798525599.8741882}

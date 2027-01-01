@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT = os.path.join(ROOT, "engine", "assets", "starry_night", "kit")
 FONTS = os.path.join(ROOT, "engine", "assets", "fonts")
 W = 1080
-SIZES = {"a3": (1080, 1527), "feed": (1080, 1350), "story": (1080, 1920), "square": (1080, 1080)}
+SIZES = {"a3": (1080, 1527), "a3_land": (1527, 1080), "feed": (1080, 1350), "story": (1080, 1920), "square": (1080, 1080)}
 
 RED = "#E2303F"          # candy stripe red, sampled off the reference (217,66,81 under the noise layer)
 WHITE = "#FFFFFF"
@@ -88,10 +88,10 @@ def _fontface():
 TRACK = "-0.02em"   # owner: tighter than NeutralFace's default
 
 
-def line(text, cy, width, bold=False, z=12, rich=None, cx=540):
+def line(text, cy, width, bold=False, z=12, rich=None, cx=540, bw=W):
     """One centred info line, fitted in the browser to `width` px of ink (data-fit), centred on cy."""
     wgt = 700 if bold else 400
-    return (f'<div class="fit" data-w="{width}" data-cy="{cy}" style="position:absolute;left:{cx - W // 2}px;width:{W}px;text-align:center;'
+    return (f'<div class="fit" data-w="{width}" data-cy="{cy}" style="position:absolute;left:{cx - bw // 2}px;width:{bw}px;text-align:center;'
             f'font-family:NF;font-weight:{wgt};letter-spacing:{TRACK};color:#fff;white-space:nowrap;line-height:1;z-index:{z}">'
             f'{rich if rich is not None else _html.escape(text)}</div>')
 
@@ -116,7 +116,7 @@ def page(Wd, Ht, body):
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{_fontface()}'
             f'html,body{{margin:0;background:#000}}.c{{position:relative;width:{Wd}px;height:{Ht}px;overflow:hidden;background:#000}}'
             f'img{{display:block;transform-origin:50% 50%}}</style></head><body><div class="c">{body}'
-            f'<img src="{_url("diff_layer.jpg")}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:difference;z-index:50">'
+            + ('' if '<!--no-noise-->' in body else f'<img src="{_url("diff_layer.jpg")}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:difference;z-index:50">') +
             f'</div><script>{FIT_JS}</script></body></html>')
 
 
@@ -564,7 +564,85 @@ def welcome(F=FACTS):
     return Wd, Ht, _frame(Wd, Ht, title(dy=55), line("WELCOME", 1060, 640, bold=True))
 
 
-KINDS = {"welcome": welcome, "announce": announce, "save_the_date": save_the_date, "countdown": countdown,
+def _pile_wide(Hp, Wp):
+    """The gift pile for a landscape card: the kit's gifts, canes (behind) and holly (on top), repeated along the width,
+    low enough (about 200 px) to leave a landscape card its middle. Inked edges, as on a white ground."""
+    ink = _outline(4, "#0A0A0A"); out = []
+    for i, x in enumerate(range(-50, Wp, 175)):
+        out.append(img("candy_cane.png", x + 70, Hp - 150 - (i % 2) * 14, h=135, rot=(-8, 6, -4, 8)[i % 4], flip=i % 3 == 1, z=20, extra=ink))
+    for i, x in enumerate(range(-50, Wp, 175)):
+        g = ("gift_2.png", "gift_3.png", "gift_1.png")[i % 3]
+        out.append(img(g, x, Hp - 92 - (i % 2) * 24, w=215, rot=(-4, 3, -3, 4)[i % 4], z=22, extra=ink))
+    for i, x in enumerate(range(30, Wp, 350)):
+        out.append(img("holly.png", x, Hp - 150, w=105, rot=(-12, 10)[i % 2], z=24))
+    return "".join(out)
+
+
+def _card(inner, Wd, Ht, pile=True):
+    """The printed stall-sign card shared by the A3 landscape signs: white card, black pinstripe frame, rounded panel with the garland in the
+    corners, the black title, inked gift pile and the LIVE / AQUATERRA pill. `inner(Wp, Hp)` returns the middle (the sign's own copy)."""
+    inset, band = 14, 64
+    px, py = inset + band, inset + band
+    Wp, Hp = Wd - 2 * px, Ht - 2 * py
+    ink = "#0A0A0A"
+    frame = (f'<div style="position:absolute;left:{inset}px;top:{inset}px;right:{inset}px;bottom:{inset}px;background:{ink};'
+             f'background-image:repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.3) 34px 36px)"></div>')
+    pill = (f'<div style="position:absolute;left:{Wp // 2 - 215}px;top:{Hp - 118}px;width:430px;height:82px;box-sizing:border-box;border-radius:999px;'
+            f'background:#141414;border:3px solid #C9A24B;display:flex;align-items:center;justify-content:space-evenly;z-index:30">'
+            f'<img src="{_url("footer_live.png")}" style="position:static;height:56px;width:auto"><img src="{_url("footer_aq.png")}" style="position:static;height:40px;width:auto"></div>')
+    panel = (f'<div style="position:absolute;left:{px}px;top:{py}px;width:{Wp}px;height:{Hp}px;background:#fff;border-radius:46px;overflow:hidden;z-index:2">'
+             + lights_top(Wp, center=False) + title(dx=Wp // 2 - 531, dy=34, k=.34, black=True) + inner(Wp, Hp) + _pile_wide(Hp, Wp) + pill + '</div>')
+    return Wd, Ht, "<!--no-noise-->" + '<div style="position:absolute;inset:0;background:#fff;z-index:0"></div>' + frame + panel
+
+
+def _black(h):
+    return h.replace("color:#fff", "color:#0A0A0A")
+
+
+def sign_period_pain(F=FACTS, photo=None):
+    """A3 LANDSCAPE stall sign in the printed stall-sign format (the Photobooth sign, photographed on the day). Owner, 2026-12-28:
+    "A3 landscape and keep it simple with just the name of the stall". The name is the only copy: no tagline, price or rule is
+    printed. `photo` (absolute path) fills a round photo slot above the name, as on the Photobooth sign; there is no Period Pain
+    Simulator photo in the repo, so by default the name takes that room."""
+    Wd, Ht = SIZES["a3_land"]
+    def inner(Wp, Hp):
+        circle = ""
+        if photo:
+            d = 330
+            circle = (f'<div style="position:absolute;left:{Wp // 2 - d // 2}px;top:268px;width:{d}px;height:{d}px;border-radius:50%;'
+                      f'border:5px solid #0A0A0A;box-sizing:border-box;overflow:hidden;z-index:10">'
+                      f'<img src="file:///{photo.replace(chr(92), "/")}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>')
+        ys = (650, 760, 760) if photo else (450, 592, 900)
+        return circle + _black(line("PERIOD PAIN", ys[0], ys[2] if not photo else 760, bold=True, cx=Wp // 2, bw=Wp)) + \
+            _black(line("SIMULATOR", ys[1], ys[2] if not photo else 760, bold=True, cx=Wp // 2, bw=Wp))
+    return _card(inner, Wd, Ht)
+
+
+def _no_entry_sign(cx, cy, d):
+    """The prohibition sign in the kit's candy red, with the kit's own candy cane lying across it as the bar (the joke), inked like the
+    gifts. Not in the owner's kit as a shape, so it is plain geometry; only the cane is the owner's art."""
+    r = d / 2; ring = d * .105
+    svg = (f'<svg style="position:absolute;left:{cx - r}px;top:{cy - r}px;z-index:10" width="{d}" height="{d}" viewBox="0 0 {d} {d}">'
+           f'<circle cx="{r}" cy="{r}" r="{r - 3}" fill="#0A0A0A"/><circle cx="{r}" cy="{r}" r="{r - 3 - 4}" fill="{RED}"/>'
+           f'<circle cx="{r}" cy="{r}" r="{r - 4 - ring}" fill="#fff"/></svg>')
+    ch = d * .98
+    cane = img("candy_cane.png", cx - ch * 337 / 554 / 2, cy - ch / 2 - 22, h=ch, rot=55, z=12, extra=_outline(4, "#0A0A0A"))
+    return svg + cane
+
+
+def sign_no_entry(F=FACTS):
+    """A3 LANDSCAPE joke sign, same printed card as the stall signs (owner, 2026-12-28: "a funny signage that says no entry").
+    The no-entry symbol is barred by a candy cane; the gag line is invented copy, makes no claim about the event."""
+    Wd, Ht = SIZES["a3_land"]
+    def inner(Wp, Hp):
+        return (_no_entry_sign(290, 560, 340)
+                + _black(line("NO ENTRY", 470, 640, bold=True, cx=840, bw=Wp))
+                + _black(line("EVEN SANTA HAD TO", 580, 560, bold=True, cx=840, bw=Wp))
+                + _black(line("USE THE OTHER DOOR.", 645, 560, bold=True, cx=840, bw=Wp)))
+    return _card(inner, Wd, Ht)
+
+
+KINDS = {"sign_no_entry": sign_no_entry, "sign_period_pain": sign_period_pain, "welcome": welcome, "announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
          "early_bird_story": early_bird_story, "phase1": phase1, "phase1_story": phase1_story, "phase2": phase2, "phase2_story": phase2_story, "phase3": phase3, "phase3_story": phase3_story, "community_phase": community_phase, "community_phase_story": community_phase_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp, "wa_dp_stall": wa_dp_stall, "wa_dp_stall_photo": wa_dp_stall_photo, "wa_dp_stall_white": wa_dp_stall_white, "wa_dp_team": wa_dp_team,
          "wa_poster": wa_poster, "group_full": group_full}
