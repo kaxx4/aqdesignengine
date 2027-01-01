@@ -20,7 +20,9 @@ def doodle(kind, x, y, size, fill, rot=0, z=7, tag=None):
             f'filter:drop-shadow(0 4px 0 {INK})">{dd.stamp(kind, fill, rot=rot)}</div>')
 
 
-async def build():
+async def build(slug="stalls", line=None):
+    elements.clear()
+    line = line or "to every stall that showed up at starry night 3.0. here's to a new year with you."
     # solve the headline size so HAPPY fills the measure exactly
     probe = await B.measure_text([{"text": "HAPPY", "font": "d", "size": 400, "weight": 900, "line_height": .8, "letter_spacing": "-.03em"}])
     fs = int(400 * (W - 2 * M) / probe[0]["glyph_w"])
@@ -57,7 +59,7 @@ async def build():
     elements.append(("thanks", M, ty, 470, 110))
     body_y = ty + 128
     body = (f'<div data-tag="body" style="position:absolute;left:{M}px;top:{body_y}px;width:{W - 2 * M - 40}px;font-family:var(--e);font-size:36px;'
-            f'line-height:1.25;color:{INK};z-index:6">to every stall that showed up at starry night 3.0. here\'s to a new year with you.</div>')
+            f'line-height:1.25;text-wrap:balance;color:{INK};z-index:6">{line}</div>')
     elements.append(("body", M, body_y, W - 2 * M - 40, 90))
     footer = (f'<span data-tag="footer" style="position:absolute;bottom:52px;left:{M}px;font-family:var(--m);font-weight:700;font-size:15px;'
               f'letter-spacing:.08em;color:{core.INK3 if hasattr(core, "INK3") else INK};z-index:20">@ngo.aquaterra</span>')
@@ -72,8 +74,21 @@ async def build():
     inner_html = "".join([f'<div style="position:absolute;inset:0;background:var(--bg)"></div>', B.logo(), kick, "".join(out), sticker, thanks, body, dood, footer])
     html = B.page(W, H, "var(--bg)", inner_html, grain=False)
     os.makedirs("out/aq_new_year", exist_ok=True)
-    await B.render(html, "out/aq_new_year/new_year_stalls.png", W, H, elements=elements, page_bg="var(--bg)", expect_hero=True,
+    await B.render(html, f"out/aq_new_year/new_year_{slug}.png", W, H, elements=elements, page_bg="var(--bg)", expect_hero=True,
                    text_pairs=[("head", INK, "var(--bg)", fs, True), ("thanks", core.on_cream(PINK, 110), "var(--bg)", 110, False), ("body", INK, "var(--bg)", 36, False)])
     print("fs", fs, "LH", LH, "head_bottom", head_bottom, "thanks_y", ty, "body_y", body_y)
 
-asyncio.run(build())
+
+STALLS = {
+    "artily": "<b style='font-weight:700'>artily</b>, for the stall and for all the matchas and drinks you served at starry night 3.0. here's to a new year with you.",
+    "trevor": "<b style='font-weight:700'>trevor</b>, for the stall and for the chocolate, strawberries, dim sums and sushi at starry night 3.0. here's to a new year with you.",
+}
+
+
+async def main():
+    async with B.session():
+        await build()                                  # the all-stalls version
+        for slug, line in STALLS.items():
+            await build(slug, line)
+
+asyncio.run(main())
