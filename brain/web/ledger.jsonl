@@ -751,3 +751,7 @@
 {"op":"gate","rules":["under_filled_quadrants"],"ctx":"new_year_stalls.png","ts":1798802815.0570283}
 {"op":"gate","rules":["under_filled_quadrants"],"ctx":"new_year_artily.png","ts":1798802815.5184793}
 {"op":"gate","rules":["under_filled_quadrants"],"ctx":"new_year_trevor.png","ts":1798802815.9187686}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"new_year_stalls.png","ts":1798802862.3392735}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"new_year_artily.png","ts":1798802862.80016}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"new_year_trevor.png","ts":1798802863.2003264}
+{"op":"gate","rules":["under_filled_quadrants"],"ctx":"new_year_stalls.png","ts":1798802878.3545682}
