@@ -1,5 +1,6 @@
 // Copy gates. Run on the PLAN, before anything is drawn. Hard failures stop the week.
-import { getFact, fmt } from './brain.mjs';
+import { getFact, fmt, COUNT_WORDS } from './brain.mjs';
+import { SUBJECT_SEEDS } from './tokens.mjs';
 
 const BANNED = [
   [/[—–]/, 'em or en dash (site rule: none in copy)'],
@@ -34,6 +35,15 @@ export function validatePlan(plan, facts, { dry = false } = {}) {
         const raw = m[0].replace('₹', '');
         const classCtx = new RegExp(`Class(es)? (${raw})\\b|\\b${raw} (Class|step)`).test(s);
         if (!ok.has(raw) && !ok.has(raw.replace(/,/g, '')) && !classCtx) errors.push(`${tag}: number "${raw}" does not trace to a fact: "${s.slice(0, 60)}"`);
+      }
+    }
+    if (post.template === 'subject-mosaic') { // a subject is named only when the site has papers in it
+      const shelf = (facts.subjects || []).filter(s => s.papers !== 0).map(s => s.name), said = visibleStrings(post).join('\n');
+      const named = Object.keys(SUBJECT_SEEDS).filter(n => (post.subjects || []).includes(n) || new RegExp(`\\b${n}\\b`).test(said));
+      for (const n of named) if (!shelf.includes(n)) errors.push(`${tag}: ${n} is on the post but has no live papers`);
+      for (const m of said.matchAll(/\b(\w+) subjects\b/gi)) {
+        const k = COUNT_WORDS.findIndex(w => w.toLowerCase() === m[1].toLowerCase());
+        if (k >= 0 && k !== shelf.length) errors.push(`${tag}: "${m[0]}", but ${shelf.length} have live papers`);
       }
     }
     const hl = `${post.copy.plain} ${post.copy.bold}`;

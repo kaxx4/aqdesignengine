@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { subjectPalette, C, contrast } from './tokens.mjs';
-import { planWeek, loadBrain, isoWeek, weekOf } from './brain.mjs';
+import { planWeek, loadBrain, isoWeek, weekOf, subjectShelf } from './brain.mjs';
 import { validatePlan } from './validate.mjs';
 import { pickStyle, ACCENT_FOR, loadBank } from './style.mjs';
 
@@ -41,6 +41,27 @@ ok(bad(p => { p.caption += ' We have 9,999 papers.'; }).some(e => /9,999|9999/.t
 ok(bad(p => { p.copy.sub = 'The best teacher guaranteed.'; }).length >= 1, 'superlative must fail');
 
 ok(bad(p => { p.caption = 'We have 9,999 teachers for Classes IV to XII.'; }).some(e => /9,999/.test(e)), 'naming the classes must not switch the number check off');
+
+// the subject post names only subjects with live papers (it said "Eight subjects ... Past papers for every one" when the site had three)
+const rowsOf = (...a) => a.flatMap(([subject, k]) => Array(k).fill({ subject }));
+const shelf = subjectShelf(rowsOf(['Mathematics', 5], ['Applied Mathematics', 1], ['English Language', 2], ['English', 1], ['History & Civics', 1], ['Political Science', 4], [null, 1]));
+ok(JSON.stringify(shelf) === JSON.stringify([{ name: 'Maths', papers: 6 }, { name: 'English', papers: 3 }, { name: 'History', papers: 1 }]), 'live papers must be counted on the right shelf, and an empty subject left off: ' + JSON.stringify(shelf));
+const monday = (f, id) => { // the Monday subject post for one copy entry, whatever the rotation would have drawn
+  const b = structuredClone(brain); b.pillars.slots = [{ ...b.pillars.slots[0], template: ['subject-mosaic'] }];
+  if (id) b.pillars.copy['subject-mosaic'] = b.pillars.copy['subject-mosaic'].filter(e => e.id === id);
+  return planWeek({ facts: f, week: weekOf('2027-W01'), brain: b });
+};
+const three = { ...facts, subjects: shelf }, pick = monday(three, 'sm-pick'), p0 = pick.posts[0];
+ok(p0.copy.sub === 'Three subjects, one shelf. Past papers for every one.' && p0.caption.startsWith('Maths, English and History. Pick'), 'the subject line must be written from the live subjects: ' + p0.copy.sub);
+ok(p0.subjects.join() === 'Maths,English,History' && p0.subjects.includes(p0.featuredSubject), 'the picture must list the same subjects as the line');
+ok(validatePlan(pick, three, { dry: true }).errors.length === 0, 'a true subject line must pass: ' + validatePlan(pick, three, { dry: true }).errors.join('; '));
+const mosaicBad = mut => { const p = structuredClone(pick); mut(p.posts[0]); return validatePlan(p, three, { dry: true }).errors; };
+ok(mosaicBad(p => { p.copy.sub = 'Eight subjects, one shelf. Past papers for every one.'; }).some(e => /Eight subjects/.test(e)), 'a wrong number of subjects must fail');
+ok(mosaicBad(p => { p.caption = 'Maths, Science and Hindi. Pick one.'; }).length === 2, 'naming a subject with no live papers must fail');
+ok(mosaicBad(p => { p.subjects.push('Commerce'); }).some(e => /Commerce/.test(e)), 'a tile for a subject with no live papers must fail');
+const offline = { ...facts, subjects: facts.subjects.map(s => ({ name: s.name, papers: null })) };
+let offlineRefused = false; try { monday(offline, 'sm-pick'); } catch { offlineRefused = true; }
+ok(offlineRefused && monday(offline).posts[0].copyId !== 'sm-pick', 'a week with no live figures must not promise papers in every subject');
 
 // which week it is
 ok(isoWeek(new Date('2026-10-04T20:00:00Z')).id === '2026-W41', '01:30 on Monday in Kolkata is Monday, wherever the server is');

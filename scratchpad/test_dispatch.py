@@ -175,6 +175,32 @@ async def rendered():
         room = next(e[3] for e in els if e[0] == "ix0")
         ok(width <= room, f"a long head fits its card on the story cover ({width:.0f} in {room}px; at a fixed 44px it was 1008)")
 
+        # ---- a long word, a short week and the sticker's label (2026-12-31) -------
+        slides = await D.stories(brief([item("labs", "labs", "astrophotography recordings"), item("content", "photography"),
+                                        item("events", "starry night"), item("ops", "internationalisation")]))
+        size = int(re.search(r'data-tag="head"[^>]*font-size:(\d+)px', slides[1][1]).group(1))
+        width = (await B.measure_text([dict(text="ASTROPHOTOGRAPHY", font="d", size=size, letter_spacing="-.015em")]))[0]["text_w"]
+        ok(width <= D.W_STORY - 2 * D.M < width * 88 / size, f"the longest word sets the story headline's size ({size}px; at a fixed 88 it ran off the slide)")
+        ok(f"font-size:{D.STORY_HEAD}px" in slides[2][1], "a headline of ordinary words keeps its full size")
+
+        def sticker(k):                 # (px of each line of type on the slide's department burst)
+            if 'data-tag="dept"' not in slides[k][1]:
+                return []
+            part = slides[k][1].split('data-tag="dept"')[1].split("</svg>")[0]
+            wide = int(re.search(r"width:(\d+)px", part).group(1))
+            return [float(f) * wide / 100 for f in re.findall(r'<text[^>]*font-size="([\d.]+)"', part)]
+        ok(len(sticker(2)) == 1 and sticker(2)[0] >= D.STICKER_TYPE[1], "a long label is readable on its sticker (%.0fpx; it was 16)" % sticker(2)[0])
+        ok(len(sticker(3)) == 2 and sticker(3)[0] >= D.STICKER_TYPE[0], "two words take two lines (%.0fpx each)" % sticker(3)[0])
+        ok(not sticker(4), "a label no sticker can hold leaves the sticker out")
+
+        for n in range(1, 7):
+            items = [item("welfare", "welfare", "blankets for sudder street"), item("content", "magazine", "edition five")] * 3
+            html, els, _ = await D.poster(brief(items[:n], cover_photo="xmas"))
+            cards = sorted((e[2], e[2] + e[4]) for e in els if e[0].endswith("card"))
+            foot = next(e[2] for e in els if e[0] == "footband")
+            gaps = [b[0] - a[1] for a, b in zip(cards, cards[1:])] + [foot - cards[-1][1]]
+            ok(len(cards) == n and 0 < min(gaps) and max(gaps) <= 60, f"{n} item(s): the cards fill the poster down to the footer (widest gap {max(gaps):.0f}px)")
+
 asyncio.run(rendered())
 
 print(f"\nALL {N} ASSERTIONS PASSED")

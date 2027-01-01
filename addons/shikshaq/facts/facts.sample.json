@@ -7,11 +7,8 @@
     "papers": { "value": 1487, "label": "papers", "source": "CLAUDE.md: 1,063 verified + 424 live needs_review", "verified": false },
     "schools": { "value": null, "label": "schools", "source": "not recorded; never claimed", "verified": false }
   },
-  "subjects": [
-    { "name": "Maths", "papers": null }, { "name": "Science", "papers": null }, { "name": "English", "papers": null },
-    { "name": "Commerce", "papers": null }, { "name": "Computer", "papers": null }, { "name": "Hindi", "papers": null },
-    { "name": "History", "papers": null }, { "name": "Geography", "papers": null }
-  ],
+  "subjectsNote": "The subjects with live papers as recorded on 2026-12-31. A live run counts them again and an offline run uses the names only.",
+  "subjects": [ { "name": "Maths", "papers": 618 }, { "name": "English", "papers": 53 }, { "name": "History", "papers": 35 } ],
   "newPapers": [
     { "id": "sample-1", "subject": "Maths", "cls": "X", "board": "ICSE", "year": "2025", "exam": "Pre-Board", "school": null, "questions": null }
   ],

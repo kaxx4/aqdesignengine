@@ -116,9 +116,13 @@ LEMON = core.ACCENTS[2]       # the single hero-shine
 # the next row. So every card is MEASURED at a candidate type size, the stack is
 # summed, and the sizes step down until it fits. If even the smallest pair does
 # not fit, that is a CONTENT problem and the brief is told so by name.
-CARD_SIZES = ((34, 19), (32, 18), (30, 18), (30, 17), (28, 17), (26, 16))
+# (headline px, body px, scale of the badge, chip and padding). The steps above 34 are for a short week: two items
+# at 34px floated in a poster that was half empty, and passed (2026-12-31).
+CARD_SIZES = tuple((int(34 * k), int(19 * k), (1 + k) / 2) for k in (2.4, 2.2, 2.0, 1.8, 1.6, 1.45, 1.3, 1.15)) + (
+    (34, 19, 1), (32, 18, 1), (30, 18, 1), (30, 17, 1), (28, 17, 1), (26, 16, 1))
 CARD_PAD = (14, 14)           # (top, bottom) inside a card
 CARD_GAP_MIN = 16             # must clear the hard shadow, with air to spare
+CARD_GAP_MAX = 34             # room past this goes into the cards, not between them
 CARD_BORDER, CARD_SHADOW = 3, 6
 CARD_TINT = 0.80              # shapes.lighten amount for a card's pastel fill
 BADGE = 60                    # the department numeral disc
@@ -140,7 +144,9 @@ STORY_BAND_Y, STORY_BAND_H = 1400, 360
 STORY_NUM_SIZES = (380, 330, 280, 230)   # stepped down until the block fits
 STORY_HEAD, STORY_BODY = 88, 29
 STORY_CARD_PAD = 34
-STORY_STICKER = (270, 150)    # (preferred, smallest) department burst size
+STORY_STICKER = (270, 150, 390)   # (preferred, smallest, largest) department burst size
+STICKER_TYPE = (34, 24)       # (wanted, smallest) px of the word on it: it grows for the first, is left out below the second
+STICKER_WAIST = 0.60          # of its size: a 12-point burst with r=37 is rounder than shapes' "burst"
 
 
 class BriefError(ValueError):
@@ -258,21 +264,48 @@ def _mt(text, tok, size, max_width=None, lh=0.9):
     return d
 
 
+def _splits(words):
+    """Every way to set these words, in order, on one line or more."""
+    if len(words) <= 1:
+        return [words]
+    rest = _splits(words[1:])
+    return [[words[0]] + r for r in rest] + [[words[0] + " " + r[0]] + r[1:] for r in rest]
+
+
+async def _word_burst(text, fill, room, rot):
+    """A starburst with a word or two on it, all one size. Returns (svg, size), or None when the words cannot be read
+    at any size there is room for. One line shrunk to fit had no smallest size: "PHOTOGRAPHY" came out 16px tall."""
+    options = _splits(text.split())
+    strings = sorted({l for o in options for l in o})
+    ms = await B.measure_text([dict(_mt(s, "d", 20, lh=1), letter_spacing="0") for s in strings], W_STORY, H_STORY)
+    width = {s: m["text_w"] for s, m in zip(strings, ms)}
+
+    def px(size, lines):                    # the type size these lines get: the waist across, the same again in height
+        waist = size * STICKER_WAIST
+        return min(20 * waist / max(width[l] for l in lines), waist / (len(lines) - 0.28), size * 0.20)
+    size, limit = min(STORY_STICKER[0], room), min(STORY_STICKER[2], room)
+    lines = max(options, key=lambda o: px(size, o))
+    while px(size, lines) < STICKER_TYPE[0] and size < limit:
+        size = min(size + 10, limit)
+    if size < STORY_STICKER[1] or px(size, lines) < STICKER_TYPE[1]:
+        return None
+    box = px(size, lines) * 100 / size
+    top = 50 + box * 0.36 - box * (len(lines) - 1) / 2
+    inner = "".join(shapes.label(l, size=round(box, 2), y=round(top + box * k, 2), fill=core.text_on(fill)) for k, l in enumerate(lines))
+    return shapes.sticker(shapes.starburst(12, 48, 37), fill, size=size, shadow=True, rot=rot, inner=inner, detail="none"), size
+
+
 def _burst_svg(lines, fill, size, rot, measured):
-    """A die-cut starburst carrying 1-2 lines of label, each FITTED to the burst's
+    """A die-cut starburst carrying a number over a small word, each FITTED to the burst's
     waist (shapes.fit_font returns BOX units - the unit trap is its whole point).
     `measured` is [(text, px_width_at_20px)], from build.measure_text."""
     fg = core.text_on(fill)
-    if len(lines) == 1:
-        box, _ = shapes.fit_font(measured[0][1], 20, "burst", size, max_box=24)
-        inner = shapes.label(lines[0], size=box, y=50 + box * 0.36, fill=fg)
-    else:
-        # BIG line first, small line under it: "5 / THINGS" reads as "5 things".
-        # The first build put the small word on top and read "things 5".
-        b0, _ = shapes.fit_font(measured[0][1], 20, "burst", size, max_box=30)
-        b1, _ = shapes.fit_font(measured[1][1], 20, "burst", size, max_box=13)
-        inner = (shapes.label(lines[0], size=b0, y=50, fill=fg)
-                 + shapes.label(lines[1], size=b1, y=50 + b1 * 1.25, fill=fg))
+    # BIG line first, small line under it: "5 / THINGS" reads as "5 things".
+    # The first build put the small word on top and read "things 5".
+    b0, _ = shapes.fit_font(measured[0][1], 20, "burst", size, max_box=30)
+    b1, _ = shapes.fit_font(measured[1][1], 20, "burst", size, max_box=13)
+    inner = (shapes.label(lines[0], size=b0, y=50, fill=fg)
+             + shapes.label(lines[1], size=b1, y=50 + b1 * 1.25, fill=fg))
     return shapes.sticker(shapes.starburst(12, 48, 37), fill, size=size,
                           shadow=True, rot=rot, inner=inner, detail="none")
 
@@ -483,34 +516,40 @@ async def poster(brief):
 
 # -- R6, the card solver ------------------------------------------------------
 
-def _card_geometry():
-    """Where a card's badge and text column sit, and how wide the text may be.
+def _card_geometry(k):
+    """Where a card's badge and text column sit at scale k, and how wide the text may be.
     One function so the MEASURE pass and the DRAW pass cannot disagree."""
-    bx = M + 20
-    cx = bx + BADGE + 22
+    bx = M + int(20 * k)
+    cx = bx + int((BADGE + 22) * k)
     return bx, cx, (W_FEED - M - 28) - cx
 
 
 async def _plan_cards(items, region):
     """Measure every card, then pick the largest type pair whose stack fits."""
-    _, _, tw = _card_geometry()
-    for hsize, bsize in CARD_SIZES:
-        specs = []
+    ms = iter(await B.measure_text([
+        m for hsize, bsize, k in CARD_SIZES for it in items for m in (
+            _mt(it["head"].upper(), "d", hsize, max_width=_card_geometry(k)[2], lh=1.02),
+            {"text": it["line"], "font": "e", "size": bsize, "weight": 500,
+             "line_height": BODY_LH, "max_width": _card_geometry(k)[2]})], W_FEED, H_FEED))
+    n = len(items)
+    for hsize, bsize, k in CARD_SIZES:
+        tw = _card_geometry(k)[2]
+        specs, words_fit = [], True
         for it in items:
-            m = await B.measure_text([
-                _mt(it["head"].upper(), "d", hsize, max_width=tw, lh=1.02),
-                {"text": it["line"], "font": "e", "size": bsize, "weight": 500,
-                 "line_height": BODY_LH, "max_width": tw},
-            ], W_FEED, H_FEED)
-            pt, pb = CARD_PAD
-            text_h = CHIP_H + CHIP_GAP + m[0]["ink_h"] + HEAD_GAP + m[1]["ink_h"]
-            specs.append({"hsize": hsize, "bsize": bsize, "tw": tw, "pad_top": pt,
-                          "head_h": m[0]["ink_h"], "line_h": m[1]["ink_h"],
-                          "content": pt + max(BADGE, text_h) + pb})
+            head, line = next(ms), next(ms)
+            pt, pb = (int(p * k) for p in CARD_PAD)
+            text_h = int((CHIP_H + CHIP_GAP + HEAD_GAP) * k) + head["ink_h"] + line["ink_h"]
+            words_fit = words_fit and head["ink_w"] <= tw + 1        # one long word cannot wrap
+            specs.append({"hsize": hsize, "bsize": bsize, "k": k, "tw": tw, "pad_top": pt,
+                          "head_h": head["ink_h"], "line_h": line["ink_h"],
+                          "content": pt + max(int(BADGE * k), text_h) + pb})
         total = sum(s["content"] for s in specs)
-        if total + CARD_GAP_MIN * len(items) <= region:
-            gap = (region - total) // len(items)
+        if words_fit and total + CARD_GAP_MIN * n <= region:
+            gap = min((region - total) // n, CARD_GAP_MAX)
+            stretch = (region - total) // n - gap                    # the rest is air inside every card alike
             for s in specs:
+                s["content"] += stretch
+                s["pad_top"] += stretch // 2
                 s["h"], s["gap"] = s["content"] + gap, gap
             return specs
     raise BriefError(
@@ -536,28 +575,30 @@ def _card(inner, els, tp, cp, it, i, acc, y, spec, page_bg):
     els.append((tag + "card", M, y, cw + CARD_SHADOW, h + CARD_SHADOW))
     cp.append((tag + "card", tint, page_bg, True))           # edged: outline + shadow
 
-    bx, cx, tw = _card_geometry()
+    k = spec["k"]
+    bx, cx, tw = _card_geometry(k)
+    badge, chip_px = int(BADGE * k), int(13 * k)
     by = y + spec["pad_top"]
     num_fg = core.text_on(acc)
     inner.append(
         f'<div class="measure" data-tag="{tag}badge" style="position:absolute;top:{by}px;left:{bx}px;'
-        f'width:{BADGE}px;height:{BADGE}px;border-radius:50%;background:{acc};'
+        f'width:{badge}px;height:{badge}px;border-radius:50%;background:{acc};'
         f'border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:flex;'
         f'align-items:center;justify-content:center;font-family:var(--d);font-weight:900;'
-        f'font-size:24px;letter-spacing:-.02em;color:{num_fg};z-index:9">{i + 1:02d}</div>')
-    els.append((tag + "badge", bx, by, BADGE + 3, BADGE + 3))
-    tp.append((tag + "badge", num_fg, acc, 24, True))
+        f'font-size:{int(24 * k)}px;letter-spacing:-.02em;color:{num_fg};z-index:9">{i + 1:02d}</div>')
+    els.append((tag + "badge", bx, by, badge + 3, badge + 3))
+    tp.append((tag + "badge", num_fg, acc, int(24 * k), True))
     cp.append((tag + "badge", acc, tint, True))
 
-    chip_fg = core.on_ground(acc, tint, 13)
+    chip_fg = core.on_ground(acc, tint, chip_px)
     inner.append(
         f'<div class="measure" data-tag="{tag}chip" style="position:absolute;top:{by}px;left:{cx}px;'
-        f'font-family:var(--m);font-weight:700;font-size:13px;letter-spacing:.16em;'
+        f'font-family:var(--m);font-weight:700;font-size:{chip_px}px;letter-spacing:.16em;'
         f'text-transform:uppercase;color:{chip_fg};z-index:9">{it["chip"]}</div>')
-    els.append((tag + "chip", cx, by, 320, CHIP_H - 6))
-    tp.append((tag + "chip", chip_fg, tint, 13, True))
+    els.append((tag + "chip", cx, by, int(320 * k), int((CHIP_H - 6) * k)))
+    tp.append((tag + "chip", chip_fg, tint, chip_px, True))
 
-    hy = by + CHIP_H + CHIP_GAP - 8
+    hy = by + int((CHIP_H + CHIP_GAP - 8) * k)
     inner.append(
         f'<div class="measure" data-tag="{tag}head" style="position:absolute;top:{hy}px;left:{cx}px;'
         f'width:{tw}px;font-family:var(--d);font-weight:900;font-size:{spec["hsize"]}px;'
@@ -566,7 +607,7 @@ def _card(inner, els, tp, cp, it, i, acc, y, spec, page_bg):
     els.append((tag + "head", cx, hy, tw, spec["head_h"]))
     tp.append((tag + "head", core.INK, tint, spec["hsize"], True))
 
-    ly = hy + spec["head_h"] + HEAD_GAP
+    ly = hy + spec["head_h"] + int(HEAD_GAP * k)
     inner.append(
         f'<div class="measure" data-tag="{tag}line" style="position:absolute;top:{ly}px;left:{cx}px;'
         f'width:{tw}px;font-family:var(--e);font-weight:500;font-size:{spec["bsize"]}px;'
@@ -773,13 +814,19 @@ async def _story_item(brief, it, i, n):
     G1, G2 = 46, 40
     region_h = (STORY_BAND_Y - 44) - STORY_TOP
 
+    # rule (2026-12-31): the headline is as big as its LONGEST WORD allows. A brief is counted in words, and one
+    # long word at a fixed 88px ran off the slide ("ASTROPHOTOGRAPHY").
+    wm = await B.measure_text([dict(_mt(w, "d", STORY_HEAD), letter_spacing="-.015em") for w in it["head"].upper().split()],
+                              W_STORY, H_STORY)
+    head_px = min(STORY_HEAD, int(STORY_HEAD * hw / max(m["text_w"] for m in wm)))
+
     # THE NUMERAL IS SOLVED, NOT SET: it is the most compressible thing on the
     # slide, so it gives way until the whole stack (numeral, head, body card)
     # fits - exactly as the poster's card solver steps its type down.
     for num_size in STORY_NUM_SIZES:
         nm, hm, bm = await B.measure_text([
             _mt("%02d" % (i + 1), "d", num_size, lh=0.86),
-            _mt(it["head"].upper(), "d", STORY_HEAD, max_width=hw, lh=0.98),
+            _mt(it["head"].upper(), "d", head_px, max_width=hw, lh=0.98),
             {"text": story_text(it), "font": "e", "size": STORY_BODY, "weight": 500,
              "line_height": 1.42, "max_width": body_w},
         ], W_STORY, H_STORY)
@@ -809,14 +856,13 @@ async def _story_item(brief, it, i, n):
     # room that is actually there, and dropped rather than squeezed below a floor.
     srot = 8
     room = (W_STORY - M) - (M + num_w) - 40
-    S = int(min(STORY_STICKER[0], room / 1.08))
-    if S >= STORY_STICKER[1]:
+    burst = await _word_burst(it["chip"].upper(), acc, int(room / 1.12), srot)
+    if burst:
+        stk, S = burst
         _, _, sbw, _ = lay.rotated_bbox(0, 0, S, S, srot)
         so = (sbw - S) / 2.0
         sx = int(W_STORY - M - S - so)
-        sy = int(y + num_ink / 2 - S / 2)
-        cm = await B.measure_text([_mt(it["chip"].upper(), "d", 20, lh=1)], W_STORY, H_STORY)
-        stk = _burst_svg([it["chip"].upper()], acc, S, srot, [(it["chip"], cm[0]["text_w"])])
+        sy = int(min(y + num_ink / 2 - S / 2, y + num_ink + G1 - 20 - S - so))     # a big one grows up, off the headline
         inner.append(f'<div class="measure" data-tag="dept" style="position:absolute;top:{sy}px;'
                      f'left:{sx}px;width:{S}px;height:{S}px;z-index:12">{stk}</div>')
         els.append(("dept", *lay.rotated_bbox(sx, sy, S, S, srot)))
@@ -825,11 +871,11 @@ async def _story_item(brief, it, i, n):
     hy = y + num_ink + G1
     inner.append(
         f'<div class="measure" data-tag="head" style="position:absolute;top:{hy}px;left:{M}px;'
-        f'width:{hw}px;font-family:var(--d);font-weight:900;font-size:{STORY_HEAD}px;'
+        f'width:{hw}px;font-family:var(--d);font-weight:900;font-size:{head_px}px;'
         f'line-height:.98;letter-spacing:-.015em;color:var(--ink);z-index:9">'
         f'{it["head"].upper()}</div>')
     els.append(("head", M, hy, hw, hm["ink_h"]))
-    tp.append(("head", core.INK, ground, STORY_HEAD, True))
+    tp.append(("head", core.INK, ground, head_px, True))
 
     # the body card: same craft layer as the poster's cards. The text is NESTED
     # in it, so the browser - not a tuple - enforces that it stays inside.

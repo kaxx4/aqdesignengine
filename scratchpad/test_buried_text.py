@@ -83,7 +83,7 @@ NESTED = page(
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await _load("boot").launch(p)
         pg = await b.new_page(viewport={"width": W, "height": H})
 
         async def measure(html):
@@ -235,7 +235,7 @@ async def main():
     # posters layer. The browser knows exactly.
     from playwright.async_api import async_playwright as _apw
     async with _apw() as p2:
-        b2 = await p2.chromium.launch()
+        b2 = await _load("boot").launch(p2)
         pg2 = await b2.new_page(viewport={"width": W, "height": H})
 
         async def fills(inner):

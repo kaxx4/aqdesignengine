@@ -56,6 +56,13 @@ ok(not refusal("number_hero", dict(HERO, body="")) and "missing 'body'" in refus
 ok("unknown archetype" in refusal("numberhero", HERO) and "field='blue'" in refusal("number_hero", dict(HERO, field="blue")),
    "a misspelt archetype or field is refused by name")
 ok(not any(refusal(a, c) for _, a, c, _ in G.JOBS), "every job in generate.py is a valid brief")
+LIST = dict(meta="january · drives", title="where to<br>show up.", rows=[("04", "blankets, sudder street", 1), ("11", "teaching, khidirpur", 4)], footer="@ngo.aquaterra")
+ok("'chips' is not used" in refusal("giant_type", dict(JOBS["giant_type"], chips=["a", "b"])) and "'chips' takes up to 2" in refusal("stacked_zones", dict(LIST, chips=["a", "b", "c"])),
+   "a field the layout never reads is refused, not dropped without a word")
+html = eng.archetype_stacked_zones(LIST, core.ACCENTS[3])
+ok('data-tag="chip"' not in html, "the list poster prints no chip nobody wrote (it said 'pick any.' and 'ongoing')")
+html = eng.archetype_stacked_zones(dict(LIST, chips=["sign up", "bring water"]), core.ACCENTS[3])
+ok("sign up" in html and "bring water" in html, "and it prints the two it was given")
 
 GEOMETRY = """() => { const q = t => document.querySelector(`[data-tag="${t}"]`), R = t => q(t).getBoundingClientRect(), n = q('number');
   const cs = getComputedStyle(n), cx = document.createElement('canvas').getContext('2d'); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
@@ -108,6 +115,26 @@ async def main():
             '<div data-tag="body" style="position:absolute;left:64px;top:240px;font-size:40px;white-space:nowrap">that is the ask</div>'), wait_until="load")
         fit = await pg.evaluate(eng.FIT_JS)
         ok(fit["overlaps"] == ["titlexbody"] and eng._dom_issues({}, fit["overlaps"]) == ["overlap:titlexbody"], "overlapping type is found and fails the piece")
+
+        # ── long orbit labels stay inside their stickers, and one that cannot is a hard failure ─
+        async def orbit(labels, density=1):
+            c = dict(ORBIT, orbit=[(t, i % 7) for i, t in enumerate(labels)])
+            await pg.set_content(B.page(1080, 1350, "var(--bg)", eng.archetype_radial_orbit(c, core.ACCENTS[1], density)), wait_until="load")
+            await B._settle(pg)
+            fit = await pg.evaluate(eng.FIT_JS)
+            return fit, await pg.evaluate('''() => [...document.querySelectorAll('[data-tag="orbitlabel"]')].filter(e => { const r = document.createRange(); r.selectNodeContents(e);
+                const t = r.getBoundingClientRect(), c = e.parentElement.getBoundingClientRect(); return t.left < c.left + 6 || t.right > c.right - 6 || t.top < c.top + 6 || t.bottom > c.bottom - 6; }).length''')
+        for labels in (("teaching workshops", "trees", "food distribution", "beach clean-ups"),
+                       ("teaching workshops", "trees", "food distribution", "beach clean-ups", "blood donation camp", "dogs", "clothes", "health", "sports day", "art")):
+            fit, out = await orbit(labels)
+            ok(not out and not eng._dom_issues({}, fit["overlaps"], fit["fits"]), f"{len(labels)} orbit labels wrap inside their circles, nothing overlaps")
+        fit, out = await orbit(("internationalisation", "trees", "food", "dogs", "clothes", "health", "art", "sport", "books", "camps"))
+        ok("too big:orbitlabel" in eng._dom_issues({}, fit["overlaps"], fit["fits"]), "a label that cannot fit fails the piece instead of running over the ring")
+
+        # ── the line above the number stops before the corner mass ────────────────────────
+        await lay(dict(HERO, meta="welfare · blankets", kicker="on one night we gave out"), 2, 0)
+        right = await pg.evaluate('''() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('[data-tag="kicker"]')); return r.getBoundingClientRect().right }''')
+        ok(right <= 1080 - eng.corner_w("welfare · blankets") - 16, f"a long line above the number ends at {right:.0f}px, clear of the corner block")
 
         # ── the loop: never the same density twice, and the best attempt is the one shipped ─
         real_attempt, seen = eng._attempt, []
