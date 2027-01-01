@@ -79,13 +79,13 @@ def cover(l1, hot, l2, tone, sub="SWIPE"):
                   *([line(l2, 850, min(860, round(len(l2) * 46)), bold=True)] if l2 else []), _sub(sub, 960, 34))
 
 
-def photo_slide(h1, hot, tone, photos, chips, sub=None, size=24):
+def photo_slide(h1, hot, tone, photos, chips, sub=None, size=24, foot=None):
     """Headline (white line + glowing word), three tilted photo cards, then rows of pills."""
     xs = ((100, 596, -7), (410, 590, 1), (710, 598, 7)) if len(photos) == 3 else ((200, 590, -5), (590, 598, 5))
     cw = 262 if len(photos) == 3 else 290
     cards = [_card(f, x, y, cw, 262, rot, foc, 11 + i) for i, ((f, foc), (x, y, rot)) in enumerate(zip(photos, xs))]
     return _frame(tone, line(h1, 392, round(len(h1) * 54), bold=True), line("", 498, min(920, round(len(hot) * 80)), bold=True, z=14, rich=_hot(hot, tone)),
-                  *([_sub(sub, 590, 30)] if sub else []), *cards, _chips(chips, 880 if len(chips) >= 3 else 930, size, 14 if len(chips) > 3 else 16))
+                  *([_sub(sub, 590, 30)] if sub else []), *([_sub(foot, 1080, 24)] if foot else []), *cards, _chips(chips, 880 if len(chips) >= 3 else 930, size, 14 if len(chips) > 3 else 16))
 
 
 def big_slide(h1, big, h2, tone, rows=(), bigw=900):
@@ -277,22 +277,66 @@ def shop8(): return cta("SEE YOU THERE", "4 PM TO 9 PM", "MON 28 DECEMBER", "pin
 
 def cash_entry(bg=None):
     """Cash-entry poster (owner, 2026-12-26): 40 spots kept for walk-ins who missed a ticket, Rs. 900 a spot, cash, first come first served,
-    till 6:30 PM. Every figure is the owner's brief; nothing else (no gate or queue detail) is stated."""
+    from 4 PM till 6:30 PM (owner, 2026-12-27: it starts at 4 PM). Every figure is the owner's brief; nothing else (no gate or queue detail) is stated."""
     Wd, Ht, html = _frame("gold", line("MISSED A TICKET?", 392, 640, bold=True),
                   line("", 486, 900, bold=True, z=14, rich=_hot("WE SAVED 40 SPOTS.", "gold")),
                   line("", 668, 700, bold=True, z=14, rich=_hot("RS. 900", "gold")),
                   line("PER SPOT, CASH AT THE DOOR", 810, 820, bold=True),
                   line("FIRST COME, FIRST SERVED", 884, 700, bold=True),
-                  line("", 968, 640, bold=True, z=14, rich=_hot("TILL 6:30 PM ONLY", "gold")),
+                  line("", 968, 780, bold=True, z=14, rich=_hot("4 PM TO 6:30 PM ONLY", "gold")),
                   _sub("MON 28 DECEMBER  \u00b7  60 CHOWRINGHEE BANQUETS, ROOFTOP", 1056, 26), top=400, h=700, glow=not bg)
     if bg:      # a real photo as the ground (owner, 2026-12-26: the blurred pass-request chats); the black base div is swapped for it
         html = html.replace('<div style="position:absolute;inset:0;background:#000;z-index:0"></div>', sn.photo_bg(Wd, Ht, bg, "50% 50%", .32), 1)
     return Wd, Ht, html
 
 
+# ── 5. EVENT GUIDE (owner, 2026-12-27: the Disco Diwali guide's rules, remade for Starry Night) ───────────────────────────────
+# ADAPTATIONS: the rules are the Disco Diwali guide's own wording for the same venue, kept in meaning; the start time reads 4 PM, and the 'gates closed'
+# time is left out (not given). Wristbands, ticket ID and the repurchase rule are CARRIED OVER and need the owner's confirmation for Starry Night.
+def _rules(items, top=452, fs=26):
+    rows = "".join(f'<div style="margin-bottom:18px"><b style="font-weight:700">{i}. {a}:</b> {b}</div>' for i, a, b in items)
+    return (f'<div style="position:absolute;left:56px;top:{top}px;width:968px;box-sizing:border-box;padding:34px 38px 20px;border:3px solid #C9A24B;border-radius:34px;'
+            f'background:rgba(0,0,0,.55);z-index:14;font-family:NF;font-weight:400;font-size:{fs}px;line-height:1.28;color:#fff;letter-spacing:-0.01em">{rows}</div>')
+def ev1(): return cover("EVERYTHING YOU", "NEED TO KNOW.", "ABOUT STARRY NIGHT 3.0", "gold", "SWIPE FOR THE GUIDE")
+def ev2(): return car.ornament_bigtext(_S["on"], "epk_portrait.jpg", "epk_portrait.jpg", "DJ MAX", "ON THE DECKS|6 PM TO 8:30 PM", bgo=.3)
+def ev3():
+    """Food & drinks as the stalls' own logo roundels (owner, 2026-12-27): eight logos (3 + 3 + 2), a gold ring on each. Nandu Ji (a photo, not a logo) and DIY Cotton Candy have no logo, so both are named in the footnote."""
+    logos = [["subway.jpg", "pizzahut.jpg", "rever.jpg"], ["artily_logo.jpg", "fuelup.jpg", "biteclub_logo.jpg"], ["cravella_logo.jpg", "bombaykulfi.jpg"]]
+    d, gap, pitch, y0 = 176, 36, 202, 462
+    out = []
+    for r, row in enumerate(logos):
+        x0 = (W - (len(row) * d + (len(row) - 1) * gap)) // 2
+        for c, f in enumerate(row):
+            out.append(f'<div style="position:absolute;left:{x0 + c * (d + gap)}px;top:{y0 + r * pitch}px;width:{d}px;height:{d}px;border-radius:50%;overflow:hidden;background:#000;'
+                       f'box-sizing:border-box;border:5px solid #C9A24B;box-shadow:0 0 34px rgba(255,190,70,.35);z-index:14">'
+                       f'<img src="{_src(f)}" style="width:100%;height:100%;object-fit:cover"></div>')
+    return _frame("gold", line("", 396, 760, bold=True, z=14, rich=_hot("FOOD & DRINKS", "gold")), *out,
+                  _sub("NANDU JI AND DIY COTTON CANDY ARE ON THE HOUSE", 1092, 24))
+
+def ev4():
+    ev = [("4:00 PM", "STALLS OPEN", "UNTIL 9 PM"), ("5:30 PM", "GOSSIP GIRL", "UNTIL 8:30 PM"), ("6:00 PM", "DJ MAX", "UNTIL 8:30 PM"), ("9:00 PM", "THE NIGHT WRAPS", "SEE YOU THERE")]
+    return _frame("gold", line("THE SCHEDULE", 392, 640, bold=True), *_tlrows(ev, tfs=40, y0=470, pitch=104, tone="gold", nfs=34),
+                  line("PARKING", 930, 360, bold=True), _sub("NO PARKING AT THE VENUE", 1000, 34, bold=True))
+def ev5():
+    return _frame("gold", line("RULES & GUIDELINES", 392, 820, bold=True), _rules([
+        (1, "WRISTBANDS", "OUR TEAM WILL GIVE YOU A WRISTBAND AT ENTRY. <b>LOSING OR REMOVING</b> IT MEANS BUYING AN ENTRY TICKET AGAIN"),
+        (2, "TICKET ID", "ENTRY ONLY ON SHOWING THE <b>TICKET ID</b>. PLEASE <b>KEEP YOUR TICKET QR READY ON YOUR PHONE</b> BEFORE YOU REACH THE REGISTRATION DESK"),
+        (3, "EVENT TIMING", "THE EVENT BEGINS AT <b>4 PM</b>. ARRIVE ON TIME TO MAKE THE MOST OF THE EVENING"),
+        (4, "RESTRICTED ACCESS", "DO NOT ENTER AREAS OF THE BUILDING <b>BEYOND</b> THE VENUE WITHOUT APPROVAL")], fs=31), glow=False)
+def ev6():
+    return _frame("gold", line("RULES & GUIDELINES", 392, 820, bold=True), _rules([
+        (5, "PROHIBITED ITEMS", "ALCOHOL, VAPES, E-CIGARETTES OR ANY INTOXICATING SUBSTANCES ARE STRICTLY PROHIBITED AND WILL BE <b>CONFISCATED</b> IF FOUND"),
+        (6, "PERSONAL BELONGINGS", "WE HOLD <b>NO LIABILITY</b> FOR LOSS, THEFT OR DAMAGE. PLEASE TAKE CARE OF YOUR VALUABLES"),
+        (7, "ASSISTANCE", "IF YOU FEEL UNCOMFORTABLE OR NEED HELP, APPROACH THE <b>SECURITY DESK</b> OR ANY CORE MEMBER"),
+        (8, "STALLS", "THERE ARE FOOD AND ACCESSORY STALLS. <b>WE ADVISE CARRYING CASH</b>"),
+        (9, "SECURITY", "THE SECURITY TEAM CAN REMOVE ANYONE NOT FOLLOWING THE GUIDELINES. WE ARE NOT RESPONSIBLE FOR UNOFFICIAL TICKET EXCHANGES VIA PERSONAL CHANNELS")], top=440, fs=28), glow=False)
+def ev7(): return cta("SEE YOU THERE", "4 PM TO 9 PM", "MON 28 DECEMBER", "gold")
+
+
 def _reg():
     sets = {"g_expect": [expect1, expect2, expect3, expect4, expect5, expect6, expect7], "g_dj": [dj1, dj2, dj3, dj4, dj5, dj6, dj7],
             "g_menu": [menu_cover, menu_artily1, menu_artily2, menu_artily3, menu_cravella, menu_subway, menu_pizzahut, menu_rever, menu_fuelup, menu_biteclub, menu_nandu, menu_kulfi, menu_end],
+            "g_event": [ev1, ev2, ev3, ev4, cash_entry, ev5, ev6, ev7],
             "g_shop": [shop1, shop2, route1, route2, route3, shop6, shop7, route4, shop8]}
     for k, fns in sets.items():
         for i, f in enumerate(fns, 1):
