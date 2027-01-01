@@ -290,10 +290,42 @@ def cash_entry(bg=None):
     return Wd, Ht, html
 
 
+# ── 5. THE NIGHT IN PHOTOS (recap, owner, 2027-01-01: 'make a carousel showcasing starry night and use these pics') ─────────────────
+# Real event photographs only, in the guides' language (tilted white-bordered cards on a tone glow). Headlines name what the frame shows
+# and nothing else: no attendance or funds figure is stated, because none was supplied.
+def _recap(h1, hot, tone, photos, sub=None, sub2=None, stack=False):
+    """`photos` is [(file, focus)]: 1 = one wide hero card, 2 = wide + portrait (or `stack`: two wide cards, for signs whose words a portrait crop would cut), 3 = three tilted cards."""
+    if len(photos) == 1:
+        cards = [_card(photos[0][0], 150, 596, 780, 400, -3, photos[0][1], 11)]
+    elif len(photos) == 2 and stack:
+        cards = [_card(photos[0][0], 70, 590, 560, 360, -4, photos[0][1], 11), _card(photos[1][0], 430, 700, 560, 360, 4, photos[1][1], 12)]
+    elif len(photos) == 2:
+        cards = [_card(photos[0][0], 70, 612, 560, 400, -4, photos[0][1], 11), _card(photos[1][0], 640, 626, 370, 400, 4, photos[1][1], 12)]
+    else:
+        xs = ((70, 624, -6), (395, 612, 1), (720, 624, 6))
+        cards = [_card(f, x, y, 290, 340, rot, foc, 11 + i) for i, ((f, foc), (x, y, rot)) in enumerate(zip(photos, xs))]
+    return _frame(tone, line(h1, 392, round(len(h1) * 54), bold=True), line("", 498, min(920, round(len(hot) * 80)), bold=True, z=14, rich=_hot(hot, tone)),
+                  *cards, *([_sub(sub, 1042, 30)] if sub else []), *([_sub(sub2, 1080, 26)] if sub2 else []))
+
+
+def rc1(): return _recap("THE NIGHT", "IN PHOTOS.", "gold", [("rc_9619.jpg", "50% 40%")], "STARRY NIGHT 3.0  |  28 DECEMBER 2026", "60 CHOWRINGHEE BANQUETS, ROOFTOP")
+def rc2(): return _recap("THE", "CROWD.", "pink", [("rc_9605.jpg", "40% 45%"), ("rc_9558.jpg", "60% 45%"), ("rc_9615.jpg", "35% 40%")])
+def rc3(): return _recap("THE", "MUSIC.", "violet", [("rc_9600.jpg", "70% 45%"), ("rc_9597.jpg", "50% 30%")], "DJ MAX ON THE DECKS")
+def rc4(): return _recap("THE", "STALLS.", "red", [("rc_9478.jpg", "50% 50%"), ("rc_9490.jpg", "50% 50%")], stack=True)
+def rc5(): return _recap("MADE WITH", "FRIENDS.", "ice", [("rc_9541.jpg", "50% 35%"), ("rc_9462.jpg", "45% 40%")])
+def rc6(): return _recap("LIGHTS", "UP.", "mint", [("rc_9620.jpg", "45% 35%"), ("rc_9559.jpg", "60% 40%"), ("rc_9616.jpg", "45% 40%")])
+def rc7(): return _recap("FESTIVE", "CHAOS.", "red", [("rc_9468.jpg", "50% 40%"), ("rc_9569.jpg", "45% 40%")])
+def rc8():
+    return _frame("gold", line("THANK YOU", 410, 640, bold=True), line("", 540, 940, bold=True, z=14, rich=_hot("FOR COMING.", "gold")),
+                  line("EVERY TICKET SUPPORTED", 700, 700, bold=True), line("CHILDREN'S EDUCATION AND WELFARE", 770, 860, bold=True),
+                  _sub("STARRY NIGHT 3.0  |  28 DECEMBER 2026", 890, 32), _sub("60 CHOWRINGHEE BANQUETS, ROOFTOP", 940, 28))
+
+
 def _reg():
     sets = {"g_expect": [expect1, expect2, expect3, expect4, expect5, expect6, expect7], "g_dj": [dj1, dj2, dj3, dj4, dj5, dj6, dj7],
             "g_menu": [menu_cover, menu_artily1, menu_artily2, menu_artily3, menu_cravella, menu_subway, menu_pizzahut, menu_rever, menu_fuelup, menu_biteclub, menu_nandu, menu_kulfi, menu_end],
-            "g_shop": [shop1, shop2, route1, route2, route3, shop6, shop7, route4, shop8]}
+            "g_shop": [shop1, shop2, route1, route2, route3, shop6, shop7, route4, shop8],
+            "g_recap": [rc1, rc2, rc3, rc4, rc5, rc6, rc7, rc8]}
     for k, fns in sets.items():
         for i, f in enumerate(fns, 1):
             sn.KINDS[f"{k}_{i}"] = f
